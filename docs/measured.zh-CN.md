@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 109 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 111 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -283,6 +283,12 @@
   <sub>`基准测试` · AlperKartkaya · `Py` · `choice` · [调用点](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py)，2026-11-16 模型阅读</sub>
 
   > Codex 等 LLM 控制器、Ollama 和本地部署的决策模型以及基线控制器都不是 Jev。分数来自作者自己的运行：Jev 1.14 得 80.5 分，LLM 只在逐步暂停模式下着陆。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-16 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[gr-jev](https://github.com/Rushab1/gr-jev)**<br>
+  一篇论文的代码，研究当多个选项都正确时决策模型会怎样：面对同样必要的段落或完全相同的选项，Jev 把大部分概率压在其中一个上，因此用阈值挑选多个选项时会漏选；论文在多个任务上测量了这一现象。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · Rushab1 · `Py` · `choice` · `noul` · [调用点](https://github.com/Rushab1/gr-jev/blob/HEAD/src/grjev/jev.py)，2026-11-29 模型阅读</sub>
+
+  > 它还通过 Vercel AI Gateway 测试了 Liquid 的 d1 和 OpenAI 的决策模型，数据集为 MetaTool、HotpotQA、ECtHR 和 ChaosNLI。论文已发布在 arXiv 上。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)**<br>
   基于评分细则的零样本分类、链式决策树执行和考试评分基准。每份文档以一个 choice 发给 Jev，criteria 是细则中各文件夹的完整描述，并与两个 Claude 模型、OpenJev 和其他开源权重决策模型比较准确率、校准和价格。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
@@ -577,6 +583,12 @@
   <sub>`基准测试` · etsabary · `Py` · `choice` · [调用点](https://github.com/etsabary/system-1-decision-benchmark/blob/HEAD/scripts/run_benchmark.py)，2026-11-15 模型阅读</sub>
 
   > 原名 etsabary/jev-1.14-comparison-benchmark。它排名的大多数模型不是 Jev，成绩是作者自己跑的。在暂定的 v5 报告里，Jev 答对 1,456 题中的 786 题，低于榜上多数模型。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-15 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[System-One Control Bench](https://github.com/Exemocaro/System-One-Control-Bench)**<br>
+  一个基准，检验决策模型能否引导智能体走完小型网格谜题：Jev 以文本形式读取网格，从列表中选出下一步，与最短路径求解器、对话模型和开源 Laya 模型对比，既测固定局面，也测完整对局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · Exemocaro · `Py` · `choice` · [调用点](https://github.com/Exemocaro/System-One-Control-Bench/blob/HEAD/src/system_one_control/players/remote.py)，2026-11-29 模型阅读</sub>
+
+  > 主要发现：Jev 在约 90% 的固定局面中选出最优走法，但完整对局 100 局只完成了 57 局。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[typesafe-jev-calibrate-for-code-review](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review)**<br>
   关于为代码审查校准 Jev 的研究。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

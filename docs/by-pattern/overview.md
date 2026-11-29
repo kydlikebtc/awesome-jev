@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 554 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 557 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 406 · wire shape 108 · example only 0 · independent reports 35 · negative results 1 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 409 · wire shape 108 · example only 0 · independent reports 35 · negative results 1 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -908,6 +908,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[system-one-adapter-rust](https://github.com/codeitlikemiley/system-one-adapter-rust)** — Rust port of TypeSafe system-one-adapter (LLM-backed system_one evaluations) <sub>(upstream description)</sub>
   <sub>`Integration` · codeitlikemiley · `Rs` · call site [`src/client.rs`](https://github.com/codeitlikemiley/system-one-adapter-rust/blob/HEAD/src/client.rs), read 2026-09-22</sub>
 
+- **[system2](https://github.com/jhartquist/system2)** — Unofficial idiomatic Rust SDK for Jev's System One API: questions and states can be plain strings or built from your own enums, structs and images, and each answer returns the values you passed in with their probabilities. <sub>(written by a model)</sub>
+  <sub>`SDK` · jhartquist · `Rs` · `noul` · `choice` · `score` · call site [`system2/src/client.rs`](https://github.com/jhartquist/system2/blob/HEAD/system2/src/client.rs), read by a model 2026-11-29</sub>
+
 - **[SystemOneDotNet](https://github.com/daniel-nordstein/SystemOneDotNet)** — .NET client for TypeSafe System One (Jev) — typed questions in, typed answers with probabilities and confidence out. No prompt engineering, no output parsing. <sub>(upstream description)</sub>
   <sub>`SDK` · jabbakadabra · `C#` · call site [`samples/SystemOneDotNet.Sample/Program.cs`](https://github.com/daniel-nordstein/SystemOneDotNet/blob/HEAD/samples/SystemOneDotNet.Sample/Program.cs), read 2026-09-24</sub>
 
@@ -961,6 +964,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[typesafe-ai-ruby](https://github.com/hnegishi/typesafe-ai-ruby)** — Ruby client for the TypeSafe AI(Jev) System One API <sub>(upstream description)</sub>
   <sub>`SDK` · hnegishi · `Rb` · call site [`lib/typesafe/constants.rb`](https://github.com/hnegishi/typesafe-ai-ruby/blob/HEAD/lib/typesafe/constants.rb), read 2026-09-22</sub>
+
+- **[typesafe-ai-sdk (Rust)](https://github.com/aoprisan/typesafe-ai-rust-sdk)** — Unofficial Rust client for Jev's System One API that mirrors the official Python SDK's settings, retries and error handling: send a state with named yes/no, choice and score questions and get typed answers, with async and blocking clients and a derive macro for rubrics. <sub>(written by a model)</sub>
+  <sub>`SDK` · aoprisan · `Rs` · `noul` · `choice` · `score` · call site [`src/client.rs`](https://github.com/aoprisan/typesafe-ai-rust-sdk/blob/HEAD/src/client.rs), read by a model 2026-11-29</sub>
 
 - **[typesafe-client](https://github.com/JedimEmO/typesafe-client)** — Unofficial typed async Rust client for the TypeSafe System One API <sub>(upstream description)</sub>
   <sub>`SDK` · jedimemo · `Rs` · call site [`crates/typesafe-client/src/client/mod.rs`](https://github.com/JedimEmO/typesafe-client/blob/HEAD/crates/typesafe-client/src/client/mod.rs), read 2026-09-22</sub>
@@ -1134,7 +1140,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 190 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 191 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1354,6 +1360,9 @@ Projects and plugins with code, 190 of them, whose only pattern is `overview` an
 
 - **[Jev DevTools](https://github.com/diegoag64/jev-devtools)** — React inspector for Jev requests: a Node server adapter wraps the TypeSafe SDK client's fetch and records each request's state, questions, answers, probabilities, retries and errors for an in-app panel; an optional flow API draws requests and app steps as diagrams. <sub>(written by a model)</sub>
   <sub>`Project` · diegoag64 · `TS` · call site [`packages/jev-devtools/server/index.ts`](https://github.com/diegoag64/jev-devtools/blob/HEAD/packages/jev-devtools/server/index.ts), read by a model 2026-11-09</sub>
+
+- **[Jev Inspector](https://github.com/diegoag64/jev-inspector)** — Desktop inspector for Jev traffic: a local relay forwards your backend's requests to the TypeSafe API unchanged and keeps a bounded history, and the Rust app shows each request, its answers with probabilities, a diagram of every question, diffs against a baseline and estimated cost. <sub>(written by a model)</sub>
+  <sub>`Project` · diegoag64 · `Rs` · call site [`crates/jev-bridge/src/main.rs`](https://github.com/diegoag64/jev-inspector/blob/HEAD/crates/jev-bridge/src/main.rs), read by a model 2026-11-29</sub>
 
 - **[Jev Observer](https://github.com/LimePencil/jev-observer)** — Local proxy and dashboard for Jev: an application sends its requests through it to TypeSafe or another provider, and it saves each question and answer so you can inspect decisions, group repeated questions and compare their statistics when a question's definition changes. It asks Jev nothing itself. <sub>(written by a model)</sub>
   <sub>`Project` · LimePencil · `Rs` · call site [`src/config.rs`](https://github.com/LimePencil/jev-observer/blob/HEAD/src/config.rs), read by a model 2026-11-25</sub>

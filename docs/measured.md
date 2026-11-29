@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 109 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 111 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -285,6 +285,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · AlperKartkaya · `Py` · `choice` · [call site](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py), read by a model 2026-11-16</sub>
 
   > The Codex and other LLM controllers, the Ollama and locally served decision models, and the baseline are not Jev. The scores are the author's runs: Jev 1.14 scored 80.5 and the LLMs landed only in lockstep. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-16; a maintainer has not yet read the call site.
+
+- **[gr-jev](https://github.com/Rushab1/gr-jev)**<br>
+  Code for a paper on what decision models do when several choices are correct: given passages that are both needed, or identical options, Jev puts most of the probability on one, so a threshold for picking several choices misses some; the paper measures this across tasks. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · Rushab1 · `Py` · `choice` · `noul` · [call site](https://github.com/Rushab1/gr-jev/blob/HEAD/src/grjev/jev.py), read by a model 2026-11-29</sub>
+
+  > It also tests Liquid's d1 and OpenAI's decisions model through Vercel AI Gateway, on MetaTool, HotpotQA, ECtHR and ChaosNLI. The paper is on arXiv. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-29; a maintainer has not yet read the call site.
 
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)**<br>
   Benchmark of rubric-based zero-shot classification, chained decision-tree execution and exam grading. Each document goes to Jev as one choice whose criteria are the rubric's folder descriptions, against two Claude models, OpenJev and open-weight decision models on accuracy, calibration and price. <sub>(written by a model)</sub><br>
@@ -583,6 +589,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · etsabary · `Py` · `choice` · [call site](https://github.com/etsabary/system-1-decision-benchmark/blob/HEAD/scripts/run_benchmark.py), read by a model 2026-11-15</sub>
 
   > Formerly etsabary/jev-1.14-comparison-benchmark. Most of the models it ranks are not Jev, and the figures are the author's runs. In the provisional v5 report Jev answers 786 of 1,456, below most models listed. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-15; a maintainer has not yet read the call site.
+
+- **[System-One Control Bench](https://github.com/Exemocaro/System-One-Control-Bench)**<br>
+  Benchmark of whether a decision model can steer an agent through small grid puzzles: Jev reads the grid as text and chooses the next move from a list, against a shortest-route solver, chat models and the open Laya model, in fixed positions and in whole games. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · Exemocaro · `Py` · `choice` · [call site](https://github.com/Exemocaro/System-One-Control-Bench/blob/HEAD/src/system_one_control/players/remote.py), read by a model 2026-11-29</sub>
+
+  > Its main finding: Jev picks an optimal move in about 90% of fixed positions yet finishes only 57 of 100 whole games. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-29; a maintainer has not yet read the call site.
 
 - **[typesafe-jev-calibrate-for-code-review](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review)**<br>
   About calibrating Jev for code reviews <sub>(upstream description)</sub><br>
