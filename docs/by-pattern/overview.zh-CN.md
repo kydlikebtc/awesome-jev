@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 557 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 561 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 409 · 接口形态 108 · 仅示例 0 · 独立报告 35 · 负面结果 1 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 412 · 接口形态 109 · 仅示例 0 · 独立报告 35 · 负面结果 1 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -728,6 +728,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-does-not-play-dice](https://github.com/KantaHayashiAI/jev-does-not-play-dice)** — 关于 Jev 概率校准、不确定性表达以及预测概率保真度的实验。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · kantahayashiai · `JS` · 调用点 [`src/run.mjs`](https://github.com/KantaHayashiAI/jev-does-not-play-dice/blob/HEAD/src/run.mjs)，2026-09-24 阅读</sub>
 
+- **[jev-driver](https://github.com/Shearerbeard/jev-driver)** — 一个 Jev System One API 的类型化 Rust 驱动：派生宏把状态结构体、选项集、评分细则和是非陈述变成 Rust 类型；未知选项键、未提问的答案、缺失的评分标准或未归一化的概率分布都作为错误返回，而不是悄悄用默认值。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · Shearerbeard · `Rs` · `choice` · `score` · `noul` · 调用点 [`jev-driver/src/client.rs`](https://github.com/Shearerbeard/jev-driver/blob/HEAD/jev-driver/src/client.rs)，2026-11-30 模型阅读</sub>
+
 - **[jev-go](https://github.com/guillemus/jev-go)** — 非官方的 Jev Go SDK。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · guillemus · `Go` · 调用点 [`jev.go`](https://github.com/guillemus/jev-go/blob/HEAD/jev.go)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
@@ -848,6 +851,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[KLibJev](https://github.com/BoD/klibjev)** — Jev 的 Kotlin Multiplatform 客户端：用 noul、choice 和 score 问题评估文本或结构化数据，得到带概率的类型化答案；从 1.1.0 起还能发送图片和 Box 问题。发布在 Maven Central。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · BoD · `Kt` · `noul` · `choice` · `score` · 调用点 [`library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt`](https://github.com/BoD/klibjev/blob/HEAD/library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt)，2026-11-23 模型阅读</sub>
 
+- **[kneejerk](https://github.com/moudrkat/kneejerk)** — 一个 C 库，在设备上直接运行 GGUF 格式的类 Jev 决策模型，用的是 llama.cpp 的代码、去掉了服务器部分：它接受与 llama-server 的 /v1/systemone 相同的 System One JSON 请求并返回类型化答案，附带命令行工具和供应用使用的 Capacitor 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · moudrkat · `C` · 引用文件 [`include/systemone.h`](https://github.com/moudrkat/kneejerk/blob/HEAD/include/systemone.h)，2026-11-30 模型阅读 · ⚠ `并非 Jev 本身`</sub>
+
 - **[kunobi-jev](https://github.com/kunobi-ninja/kunobi-decision)** — System One API 的 Rust 客户端。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · kunobi-ninja · `Rs` · 调用点 [`src/client/mod.rs`](https://github.com/kunobi-ninja/kunobi-decision/blob/HEAD/src/client/mod.rs)，2026-09-22 阅读</sub>
 
@@ -940,6 +946,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[TypeSafe C++ SDK](https://github.com/pewriebontal/typesafe-sdk-cpp)** — TypeSafe System One API 的 C++20 SDK：通过构建器从 TYPESAFE_API_KEY 或为 OpenRouter 配置客户端，Choice、Score、Noul 问题都有类型，答案以字段形式返回；可同步或以 future 方式向 Jev 发送请求，并列出账户的模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · pewriebontal · `C++` · `choice` · `score` · `noul` · 调用点 [`src/client.cpp`](https://github.com/pewriebontal/typesafe-sdk-cpp/blob/HEAD/src/client.cpp)，2026-11-20 模型阅读</sub>
+
+- **[TypeSafe for Rust](https://github.com/phiat/typesafe-rust-sdk)** — 一个非官方的 Jev System One API Rust 客户端，沿用官方 Python SDK 的环境变量、默认值、重试策略和错误类型：异步和阻塞客户端发送一个 state 和具名的是非题、选择题、评分题，返回带概率的类型化答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · phiat · `Rs` · `noul` · `choice` · `score` · 调用点 [`src/request.rs`](https://github.com/phiat/typesafe-rust-sdk/blob/HEAD/src/request.rs)，2026-11-30 模型阅读</sub>
 
 - **[TypeSafe models in Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/)** — Pydantic AI 的一方支持：用 typesafe:jev-latest 这个模型串、配 output_type=bool 建 Agent。
   <sub>`平台集成` · `Py`</sub>
@@ -1140,7 +1149,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 191 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 192 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1357,6 +1366,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jeff-cli](https://github.com/saembit/jeff-cli)** — jeff：用 Go 写的 Jev 命令行工具。在 shell 脚本里给它 state 和一个固定选项的问题，就能拿回校准概率；支持排序命令和有意义的退出码。 <sub>(机翻)</sub>
   <sub>`开源项目` · saembit · `Go` · 调用点 [`pkg/jev/client.go`](https://github.com/saembit/jeff-cli/blob/HEAD/pkg/jev/client.go)，2026-09-24 阅读</sub>
+
+- **[Jev Dashboard (jev-laya-toolkit)](https://github.com/codelivin/jev-laya-toolkit)** — 一个用来试用 Jev 的本地网页面板：写一个 state 和至多八道选择题、是非题、评分题，经一个小型 Python 代理发到 OpenCode Zen 的免费 Jev 路线（默认）或其他 System One 端点，并以图表展示每个答案及其延迟和 token 数。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · codelivin · `JS` · `Py` · `choice` · `noul` · `score` · 调用点 [`index.html`](https://github.com/codelivin/jev-laya-toolkit/blob/HEAD/index.html)，2026-11-30 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Jev DevTools](https://github.com/diegoag64/jev-devtools)** — Jev 请求的 React 检查器：Node 服务端适配器包装 TypeSafe SDK 客户端的 fetch，记录每个请求的状态、问题、答案、概率、重试和错误，显示在应用内的面板里；可选的 flow API 把请求和应用步骤画成流程图。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · diegoag64 · `TS` · 调用点 [`packages/jev-devtools/server/index.ts`](https://github.com/diegoag64/jev-devtools/blob/HEAD/packages/jev-devtools/server/index.ts)，2026-11-09 模型阅读</sub>

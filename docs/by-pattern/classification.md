@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 261 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 269 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 249 · wire shape 3 · example only 0 · independent reports 26 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 257 · wire shape 3 · example only 0 · independent reports 26 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -371,6 +371,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[astrbot_plugin_jev](https://github.com/czyczy23/astrbot_plugin_jev)** — Fork of an AstrBot group-chat plugin that asks a System One decision model, before the bot joins a conversation, whether it is worth speaking (noul), how relevant the topic is (score) and how to join in (choice). Jev answers when the provider is OpenRouter. <sub>(written by a model)</sub>
   <sub>`Plugin` · czyczy23 · `Py` · `noul` · `score` · `choice` · call site [`utils/systemone_judge.py`](https://github.com/czyczy23/astrbot_plugin_jev/blob/HEAD/utils/systemone_judge.py), read by a model 2026-11-20</sub>
 
+- **[Basura Vision](https://github.com/sipelepis/basura-vision)** — Windows app and pipeline that finds waste in video and sorts each item into the four bins Philippine law requires: a local detector or Jev's own box search proposes regions, and Jev checks each crop is a separate solid object and picks its material, asked in two option orders. <sub>(written by a model)</sub>
+  <sub>`Project` · sipelepis · `JS` · `choice` · `noul` · call site [`src/questions.js`](https://github.com/sipelepis/basura-vision/blob/HEAD/src/questions.js), read by a model 2026-11-30 · ⚠ `no licence` `vendor numbers`</sub>
+
 - **[btx-skill-jev-judge](https://github.com/bitranox/btx-skill-jev-judge)** — Claude Code plugin with one skill, jev-judge: when the same judgment repeats over many items, such as labelling 600 support tickets, Claude hands it to Jev through a tested command-line tool that asks each item a noul, choice or score instead of reading every item into its own context. <sub>(written by a model)</sub>
   <sub>`Plugin` · bitranox · `Py` · `noul` · `choice` · `score` · call site [`src/btx_skill_jev_judge/adapters/jev/client.py`](https://github.com/bitranox/btx-skill-jev-judge/blob/HEAD/src/btx_skill_jev_judge/adapters/jev/client.py), read by a model 2026-11-25</sub>
 
@@ -473,6 +476,12 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jeff](https://github.com/saembit/jeff-bot)** — Discord bot in which every feature is a Jev question: /settle picks the better of two answers, /rank scores items on each criterion, forum posts get the fitting tag or none, help channels check whether a message is a question a FAQ entry answers, and tabletop oracle and odds games use nouls. <sub>(written by a model)</sub>
   <sub>`Project` · saembit · `Py` · `choice` · `noul` · `score` · call site [`src/utils/jev.py`](https://github.com/saembit/jeff-bot/blob/HEAD/src/utils/jev.py), read by a model 2026-11-24</sub>
 
+- **[Jev Active Reply (AstrBot plugin)](https://github.com/muyouzhi6/astrbot_plugin_jev_active_reply)** — AstrBot plugin that decides when a bot joins a group chat: Jev answers yes/no questions on whether the latest message addresses the bot, continues its exchange, would welcome a short reply or would be intruded on, and only then the bot's main model writes the reply. <sub>(written by a model)</sub>
+  <sub>`Plugin` · muyouzhi6 · `Py` · `noul` · call site [`policy.py`](https://github.com/muyouzhi6/astrbot_plugin_jev_active_reply/blob/HEAD/policy.py), read by a model 2026-11-30 · ⚠ `no licence`</sub>
+
+- **[JEV Attack Surface Analysis](https://github.com/franciscocarloserra/jev-attack-surface-analysis)** — Maps a Python or JavaScript backend's attack surface within a dollar budget: Jev decides which directories hold production code, scores how exposed each file is, picks each function's role and then the line where untrusted input reaches a dangerous call, for an agent to validate. <sub>(written by a model)</sub>
+  <sub>`Project` · franciscocarloserra · `Py` · `noul` · `score` · `choice` · call site [`attack_surface_scan.py`](https://github.com/franciscocarloserra/jev-attack-surface-analysis/blob/HEAD/attack_surface_scan.py), read by a model 2026-11-30</sub>
+
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)** — Benchmark of rubric-based zero-shot classification, chained decision-tree execution and exam grading. Each document goes to Jev as one choice whose criteria are the rubric's folder descriptions, against two Claude models, OpenJev and open-weight decision models on accuracy, calibration and price. <sub>(written by a model)</sub>
   <sub>`Benchmark` · yididev · `Py` · `choice` · call site [`arms/jev.py`](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py), read by a model 2026-11-18</sub>
 
@@ -532,6 +541,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-chess](https://github.com/hemanth/jev-chess)** — Chess moves, evaluations, persona opponents, and game classification with TypeSafe AI System One <sub>(upstream description)</sub>
   <sub>`Project` · hemanth · `TS` · call site [`src/typeSafeClient.ts`](https://github.com/hemanth/jev-chess/blob/HEAD/src/typeSafeClient.ts), read 2026-09-22 · ⚠ `no licence`</sub>
+
+- **[jev-claud](https://github.com/thiago-lage/jev-claud)** — Claude Code plugin and Python library that keeps noise out of the agent's context and splits AI work: Jev answers the typed choice, yes/no, score and ranking questions code branches on, after a free local heuristic settles the obvious ones, and the session's LLM writes text for people. <sub>(written by a model)</sub>
+  <sub>`Plugin` · thiago-lage · `Py` · `noul` · `choice` · `score` · call site [`src/jev_claud/backends/jev.py`](https://github.com/thiago-lage/jev-claud/blob/HEAD/src/jev_claud/backends/jev.py), read by a model 2026-11-30</sub>
 
 - **[jev-clean](https://github.com/Kunyanli230/jev-clean)** — decision-first data cleaning system powered by Jev <sub>(upstream description)</sub>
   <sub>`Project` · kunyanli230 · `Py` · call site [`src/idac/typesafe_client.py`](https://github.com/Kunyanli230/jev-clean/blob/HEAD/src/idac/typesafe_client.py), read 2026-09-24</sub>
@@ -623,6 +635,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jevatar](https://github.com/AppChainAI/Jevatar)** — An AI companion that replies only with facial expressions. Jev (TypeSafe System One) judges your message and picks 1 of 14 moods; blobatar morphs its face. React + Vite + Bun. <sub>(upstream description)</sub>
   <sub>`Project` · appchainai · `TS` · call site [`server.ts`](https://github.com/AppChainAI/Jevatar/blob/HEAD/server.ts), read 2026-09-24</sub>
 
+- **[jevban](https://github.com/FMXExpress/JevBan)** — fail2ban-style daemon for web servers: it follows access logs, flags clients probing for holes, asks a decision model in one batch whether each is really attacking and what it is doing, and bans attackers in the firewall, falling back to its signatures when the model fails. <sub>(written by a model)</sub>
+  <sub>`Project` · FMXExpress · `Pas` · `noul` · `choice` · call site [`Ban.Jev.pas`](https://github.com/FMXExpress/JevBan/blob/HEAD/Ban.Jev.pas), read by a model 2026-11-30</sub>
+
 - **[jevbench](https://github.com/dhruvmehra/jevbench)** — Small reproducible benchmark of Jev as a text classifier: one choice question per example over three public datasets, against the open Laya model, a small and a frontier LLM, fine-tuned DistilBERT and zero-shot BART, reporting accuracy, macro-F1, calibration, latency, throughput and cost. <sub>(written by a model)</sub>
   <sub>`Benchmark` · dhruvmehra · `Py` · `choice` · call site [`src/jevbench/classifiers/jev.py`](https://github.com/dhruvmehra/jevbench/blob/HEAD/src/jevbench/classifiers/jev.py), read by a model 2026-11-28</sub>
 
@@ -701,6 +716,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[metis](https://github.com/Ayush0054/metis)** — Metis: automatic GitHub issue triage powered by TypeSafe AI Jev. A reusable GitHub Action. <sub>(upstream description)</sub>
   <sub>`Project` · ayush0054 · `Py` · call site [`src/metis_workflow/integrations/jev.py`](https://github.com/Ayush0054/metis/blob/HEAD/src/metis_workflow/integrations/jev.py), read by a model 2026-11-05</sub>
 
+- **[Multi-Decision (KiraAI plugin)](https://github.com/2skr1996-cloud/kira-ai-plugin-multi-decision)** — KiraAI chat plugin that decides when a bot speaks in a group chat and how much history it carries. Its Jev step asks a decision model whether to reply now, as a reply or no-reply choice through the host or one noul through a System One endpoint; a chat model then writes. <sub>(written by a model)</sub>
+  <sub>`Plugin` · 2skr1996-cloud · `Py` · `choice` · `noul` · call site [`state/jev_phase.py`](https://github.com/2skr1996-cloud/kira-ai-plugin-multi-decision/blob/HEAD/state/jev_phase.py), read by a model 2026-11-30</sub>
+
 - **[mysql-ailike](https://github.com/maayanlevy/mysql-ailike)** — Natural-language row filtering for MySQL, powered by TypeSafe Jev. <sub>(upstream description)</sub>
   <sub>`Plugin` · maayanlevy · `C++` · call site [`src/typesafe.h`](https://github.com/maayanlevy/mysql-ailike/blob/HEAD/src/typesafe.h), read 2026-09-24</sub>
 
@@ -752,11 +770,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Qualixar Jev Decision Layer](https://github.com/qualixar/jev-decision-layer)** — Plugin and local MCP server that lets an agent hand Jev one closed question at a time, such as which tool, skill or format fits, whether a draft meets its brief, or which team a request belongs to, from 55 recipes; local policy gates check each typed answer and record a receipt. <sub>(written by a model)</sub>
   <sub>`Plugin` · qualixar · `Py` · `choice` · `score` · `noul` · call site [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/jev-decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py), read by a model 2026-11-10</sub>
 
+- **[Quiet Feed](https://github.com/briwilcox/quiet-feed)** — Chrome extension that hides rage bait, LLM slop, AI video slop and topics you choose from the X home timeline: Jev, the default judge, answers one yes/no question per filter about each post's text and media labels, and a hidden post collapses to one line you can undo. <sub>(written by a model)</sub>
+  <sub>`Plugin` · briwilcox · `TS` · `noul` · call site [`src/background/jev.ts`](https://github.com/briwilcox/quiet-feed/blob/HEAD/src/background/jev.ts), read by a model 2026-11-30</sub>
+
 - **[reflex](https://github.com/starttoaster/reflex)** — Alertmanager webhook receiver that routes each alert group to an urgent or an informational Discord channel. Jev chooses page now or informational (choice) and gives a 0-4 urgency score that is only logged; when Jev is slow, unsure or down, label rules route instead, and groups only escalate. <sub>(written by a model)</sub>
   <sub>`Project` · starttoaster · `Go` · `choice` · `score` · call site [`internal/jev/client.go`](https://github.com/starttoaster/reflex/blob/HEAD/internal/jev/client.go), read by a model 2026-11-18</sub>
 
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)** — Code and data for the paper "Jev for Scientific Decisions": 20 choices in 10 cases from published studies, each asking which relation holds between samples. It asks Jev through OpenRouter's decisions API, five times per case, and scores the choices, outputs and labels. <sub>(written by a model)</sub>
   <sub>`Benchmark` · bydeng01 · `Py` · `choice` · call site [`development/s2-execution-v1/providers.py`](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2-execution-v1/providers.py), read by a model 2026-11-16</sub>
+
+- **[slop-block](https://github.com/alexzomai/slop-block)** — Chrome extension that filters the YouTube feed by tags you write in plain language: for each video card Jev answers whether it matches each enabled tag, and the extension keeps only matching videos or hides them, caching each decision for at most 30 days. <sub>(written by a model)</sub>
+  <sub>`Plugin` · alexzomai · `TS` · `noul` · call site [`src/background/jev.ts`](https://github.com/alexzomai/slop-block/blob/HEAD/src/background/jev.ts), read by a model 2026-11-30</sub>
 
 - **[Social Risk · Qwen3-VL + Jev](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev)** — Research project on misogyny in Chinese image-and-text memes: a LoRA-tuned Qwen3-VL turns each post into structured evidence, and Jev answers one noul under a fixed policy on whether the post attacks or demeans women; code turns the probability into risk bands. <sub>(written by a model)</sub>
   <sub>`Project` · TianJinWeiBoss520 · `Py` · `noul` · call site [`experiments/v1/src/run_ltedi_jev_cloud20.py`](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev/blob/HEAD/experiments/v1/src/run_ltedi_jev_cloud20.py), read by a model 2026-11-10</sub>
