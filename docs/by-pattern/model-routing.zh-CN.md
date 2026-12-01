@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 119 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 121 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 109 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 111 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -246,6 +246,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jeffort](https://github.com/andrewstephenson-v1/jeffort)** — 一个 Claude Code 模组，为每一轮设置 Claude 的投入程度：Jev 从推理深度、范围、风险和模糊程度四个方面给提示打分，并用一个 noul 判断它是否只是让助手继续上一个请求，Jeffort 再把分数映射成投入等级，模型保持不变。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · andrewstephenson-v1 · `TS` · `score` · `noul` · 调用点 [`hooks/register.tsx`](https://github.com/andrewstephenson-v1/jeffort/blob/HEAD/hooks/register.tsx)，2026-11-21 模型阅读</sub>
 
+- **[jeffort (vntrungld)](https://github.com/vntrungld/jeffort)** — 一个 Claude Code 模组：针对用户输入的每条提示词，用几道是非信号题和一道力度评分题询问 Jev 需要多少推理力度，然后以该力度发送这一轮的所有请求，不更换模型；另有一道选择题判断每个子智能体的工作类型，据此分配模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · vntrungld · `TS` · `noul` · `score` · `choice` · 调用点 [`hooks/lib/questions.ts`](https://github.com/vntrungld/jeffort/blob/HEAD/hooks/lib/questions.ts)，2026-12-01 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[Jev AI Skill](https://github.com/King4s/Jev-AI-Skill)** — 一个技能加一个 MCP 服务器，供 Claude Code、Codex 和 Hermes 使用。它的 Gate 工具问 Jev：某个事件是否真的需要智能体，证据能关闭哪些审查发现，走哪条路线（choice），工作是否完成、是否要问主人（noul）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · King4s · `Py` · `choice` · `noul` · 调用点 [`jev_mcp.py`](https://github.com/King4s/Jev-AI-Skill/blob/HEAD/jev_mcp.py)，2026-11-14 模型阅读</sub>
 
@@ -341,6 +344,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Pi Jev Router (win4r)](https://github.com/win4r/pi-jev-router)** — 一个面向 Pi 编程智能体、在任务边界处工作的模型路由器：遇到新任务时，Jev 选出最低够用的能力档位，并以是非题判断上下文是否充分、后果如何，再由代码在用户配置的模型中挑选；“continue”沿用当前任务的模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · win4r · `TS` · `choice` · `noul` · 调用点 [`src/classifier.ts`](https://github.com/win4r/pi-jev-router/blob/HEAD/src/classifier.ts)，2026-11-27 模型阅读</sub>
+
+- **[pi-auto](https://github.com/ekil1100/pi-auto)** — 一个 Pi 扩展，在每个任务开始前为当前模型选定思考力度：选择器（在配置了凭据时默认是 Jev）针对回答模型支持的力度档位回答一道选择题，扩展再以该力度发送任务，不切换模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ekil1100 · `TS` · `choice` · 调用点 [`src/classifier.ts`](https://github.com/ekil1100/pi-auto/blob/HEAD/src/classifier.ts)，2026-12-01 模型阅读</sub>
 
 - **[pi-jev-router](https://github.com/philippdubach/pi-jev-router)** — 为 pi 打造的极简帕累托最优 OpenRouter 模型路由器，基于 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · philippdubach · `TS` · 调用点 [`src/classifier.ts`](https://github.com/philippdubach/pi-jev-router/blob/HEAD/src/classifier.ts)，2026-09-24 阅读</sub>

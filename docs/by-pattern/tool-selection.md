@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 313 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 315 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 302 · wire shape 7 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 304 · wire shape 7 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -621,6 +621,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[JEV Orchestrator](https://github.com/hiyoku/jev-orc)** — Claude Code plugin that sends every Agent spawn through Jev: two scores (how hard the task is, how much reasoning it needs) and nouls (does it edit files, run shell commands, need the web, library docs or a browser) pick the subagent's model, effort and tool profile. <sub>(written by a model)</sub>
   <sub>`Plugin` · hiyoku · `TS` · `score` · `noul` · call site [`src/jev/client.ts`](https://github.com/hiyoku/jev-orc/blob/HEAD/src/jev/client.ts), read by a model 2026-11-13</sub>
 
+- **[Jev Play Games](https://github.com/Ege-BULUT/jev-play-games)** — Web page where Jev plays browser games live: each turn the server lists the legal moves and what each leads to, asks Jev one choice through the AI SDK on Vercel AI Gateway, and shows the odds of every move beside the game, calling Jev only while someone watches. <sub>(written by a model)</sub>
+  <sub>`Project` · Ege-BULUT · `TS` · `choice` · call site [`src/lib/jev.ts`](https://github.com/Ege-BULUT/jev-play-games/blob/HEAD/src/lib/jev.ts), read by a model 2026-12-01 · ⚠ `no licence`</sub>
+
 - **[Jev plays Factorio](https://github.com/kgaspard/jev-factorio)** — Plays Factorio from screenshots to craft 10 red science packs. Each tick it sends Jev a screenshot or close-up and asks whether a resource or panel is visible (nouls), where it is (Box), which way it lies and which detour or side to take (choices); code then presses the keys. <sub>(written by a model)</sub>
   <sub>`Project` · kgaspard · `Py` · `noul` · `choice` · call site [`jev_factorio/brain.py`](https://github.com/kgaspard/jev-factorio/blob/HEAD/jev_factorio/brain.py), read by a model 2026-11-16 · ⚠ `no licence`</sub>
 
@@ -767,6 +770,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-plays-pokemon-red](https://github.com/valentynkit/jev-plays-pokemon-red)** — Pokemon Red on PyBoy: code owns the route and the arithmetic, Jev picks at branches in about 100 ms, calibration measured instead of assumed <sub>(upstream description)</sub>
   <sub>`Project` · valentynkit · `Py` · call site [`src/jpp/policy.py`](https://github.com/valentynkit/jev-plays-pokemon-red/blob/HEAD/src/jpp/policy.py), read 2026-09-24</sub>
+
+- **[jev-poke (Let Jev Play Pokemon)](https://github.com/fangzipei/let-jev-play-pokemon)** — Bot that plays Pokemon Showdown doubles: at team preview, each turn and each forced switch it asks Jev, through OpenRouter's decisions API, one choice per slot over the legal actions, with the battle so far and tactical notes in the state, and falls back to local rules when Jev fails. <sub>(written by a model)</sub>
+  <sub>`Project` · fangzipei · `TS` · `choice` · call site [`src/decide/turn.ts`](https://github.com/fangzipei/let-jev-play-pokemon/blob/HEAD/src/decide/turn.ts), read by a model 2026-12-01</sub>
 
 - **[jev-pong](https://github.com/ably-labs/jev-pong)** — Pong where the ball moves one step per model decision. Jev vs LLMs via Vercel AI Gateway, every player and agent on an Ably channel. <sub>(upstream description)</sub>
   <sub>`Project` · ably-labs · `TS` · call site [`lib/compare/compare-models.ts`](https://github.com/ably-labs/jev-pong/blob/HEAD/lib/compare/compare-models.ts), read 2026-09-24</sub>
