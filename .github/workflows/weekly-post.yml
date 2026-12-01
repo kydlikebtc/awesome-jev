@@ -1,0 +1,72 @@
+# Writes the week's post for the owner to publish (since 2026-12-01).
+#
+# The board had no launch from 2026-W47 to W49 and has never had a vote: it is
+# inside this repository, and nobody comes to it. On 2026-12-01 the owner chose
+# to post once a week themselves, wherever they choose, from a ready text
+# (docs/launches.md, "Decisions (2026-12-01)"). Every Monday this runs
+# scripts/weekly_post.py, which writes the post in Chinese and English from
+# main's files, and keeps it in an issue labelled `weekly-post` and assigned to
+# the owner, so GitHub tells them it is there. The issue is the hand-over: the
+# repository posts nothing outside itself. Last week's issue, if still open,
+# is closed when this week's opens. A rerun rewrites this week's issue only when
+# its text changed.
+#
+# Set for after the Monday board (launch-week.yml, 00:05) and the day's star
+# reading (board-daily.yml, 01:40), whose starts GitHub delays by hours; the
+# script names a week filed for this week whether or not it has opened yet.
+#
+# Injection review: no `github.event.*` value reaches a `run:` block, and the
+# workflow takes no inputs. The title is written by the script ("Weekly post:
+# <ISO week>"); the owner's login is github.repository_owner, passed in env.
+name: weekly-post
+
+on:
+  schedule:
+    # Mondays 08:00 UTC.
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    name: Write the week's post into an issue for the owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Write the post
+        run: python3 scripts/weekly_post.py --markdown /tmp/post.md --title-file /tmp/title.txt
+
+      - name: Open or rewrite this week's issue, and close last week's
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          title=$(cat /tmp/title.txt)
+          gh label create weekly-post --color 1D76DB --description "The week's post for the owner to publish" 2>/dev/null || true
+          this=$(gh issue list --state open --label weekly-post --json number,title --jq ".[] | select(.title == \"$title\") | .number")
+          if [ -n "$this" ]; then
+            # Compared without carriage returns, which an edit in the browser adds.
+            current=$(gh issue view "$this" --json body --jq .body | tr -d '\r')
+            if [ "$current" = "$(cat /tmp/post.md)" ]; then
+              echo "#$this already says this"
+            else
+              gh issue edit "$this" --body-file /tmp/post.md
+            fi
+          else
+            gh issue create --title "$title" --label weekly-post --assignee "$OWNER" --body-file /tmp/post.md
+          fi
+          for old in $(gh issue list --state open --label weekly-post --json number,title --jq ".[] | select(.title != \"$title\") | .number"); do
+            gh issue close "$old" --comment "This week's post is open: $title."
+          done
