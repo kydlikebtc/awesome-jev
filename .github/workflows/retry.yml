@@ -23,7 +23,7 @@ name: retry
 
 on:
   workflow_run:
-    workflows: [award, board-daily, claims, data-release, description, discover, launch-collect, launch-intake, launch-week, links, lint, metadata, new-entry, pages, watchdog]
+    workflows: [award, board-daily, claims, data-release, description, discover, launch-collect, launch-intake, launch-week, links, lint, metadata, new-entry, pages, watchdog, weekly-post]
     types: [completed]
 
 permissions:

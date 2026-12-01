@@ -149,6 +149,13 @@ Jev 在 2026-09-15 进入早期访问，所以发布榜的一年从 9 月 15 日
 - **年度奖**：每份名单的第一名，由 `award.yml` 写出。
 - **失败的运行**：`main` 上失败的运行会自己再跑一次（[`retry.yml`](../.github/workflows/retry.yml)），周五和周一的运行当天还会再各跑两次；周五或周一推送时如果 `main` 变了，就在新的 `main` 上重新排期或重新计票，不再留下一个分支等人合并。
 
+## 已定的事（2026-12-01）
+
+2026-W47、W48、W49 都没有人登记发布，也还没有哪一周有过计入的票：只有本仓库指向的榜单，Maker 和投票的人都不会来。仓库主人决定每周自己去把人带来。
+
+- **每周一条由仓库主人发出的帖子。** 每周一 `weekly-post.yml` 运行 [`scripts/weekly_post.py`](../scripts/weekly_post.py)，根据本周的文件写出一条中英文短帖：发布榜是什么、上周目录新收录了多少产品、本周上榜的产品和投票何时截止、上周有计入的票时的第一名、涨星最快的产品，以及怎样发布。帖子放在一个带 `weekly-post` 标签、指派给仓库主人的 issue 里，由仓库主人发到自己选的地方，再关掉 issue。
+- **仓库本身仍然不在别处发任何东西。** 2026-11-03 关于联系 Maker 的那条对发布榜本身依然成立：不开社交账号，不给本仓库以外的任何人发消息。issue 只是交接，发帖是仓库主人自己的事。和发布榜一样，帖子不请任何人投票，只说榜上有什么、投票何时截止。
+
 ## 绝不做的事
 
 - 不出售排名，不因为钱把一个 Launch 排到另一个前面。
@@ -171,6 +178,7 @@ Jev 在 2026-09-15 进入早期访问，所以发布榜的一年从 9 月 15 日
 | `history/<date>.json` | 每次每周刷新的计数和星标；月报的上升最快列表读它们，没有更近的每日读数时榜单也读 | `metadata.yml` |
 | `history/daily/<date>.json` | 每个产品每天的星标，保留两周；榜单的上升最快列表拿最新一次和最接近一周前的那次比较 | `board-daily.yml` |
 | `src/awesome_jev_mcp/query.py` | MCP 服务器的发布榜工具和 `api/v1/launches.json` 的内容 | |
+| `scripts/weekly_post.py` | 本周给仓库主人去发的中英文帖子 | |
 | `scripts/award.py` | 年度奖：每种模式一份候选名单，第一名即获奖者 | |
 | `docs/award/<year>.md` | 这一年结束后的年度奖 | `award.yml` |
 | [launch-engine.zh-CN.md](launch-engine.zh-CN.md) | 怎样为另一个目录运行这套发布榜 | |
@@ -179,6 +187,7 @@ Jev 在 2026-09-15 进入早期访问，所以发布榜的一年从 9 月 15 日
 | `.github/workflows/launch-week.yml` | 每周一：收上周的榜，开本周的榜，通知各 issue | |
 | `.github/workflows/launch-votes.yml` | 手动运行：读取一个 Discussion 的投票 | |
 | `.github/workflows/launch-probe.yml` | 手动运行：工作流能否在 `Launches` 分类发帖 | |
+| `.github/workflows/weekly-post.yml` | 每周一：把本周的帖子放进指派给仓库主人的 issue | |
 | `.github/workflows/award.yml` | 每月 15 日：到期时写出这一年的年度奖 | |
 | `.github/workflows/retry.yml` | `main` 上失败的运行，自动再跑一次 | |
 

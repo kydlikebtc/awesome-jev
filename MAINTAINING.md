@@ -25,6 +25,7 @@ needs it.
 | When | What runs | Reports through |
 | --- | --- | --- |
 | Monday 00:05 | `launch-week.yml`: closes last week's launch board, opens this week's, then tells each launch's issue (again at 06:05 and 12:05, and Tuesday 06:05, which do nothing when an earlier run did it all) | its commit, the vote posts, the launch issues |
+| Monday 08:00 | `weekly-post.yml`: writes the week's post for the owner to publish (`scripts/weekly_post.py`: Chinese and English, each short enough for one post on X), and closes last week's | an issue labelled `weekly-post`, assigned to the owner |
 | Monday 06:00 | `links.yml`: every row's link | an issue labelled `links`, only when a link is dead |
 | Tuesday 06:00 | `claims.yml`: every cited file still holds its `evidence.matched` | issue #28 |
 | Wednesday 06:00 | `metadata.yml`: stars, licences, repository dates, `.discover/facts.json`, history snapshots | its commit and issue #32 |

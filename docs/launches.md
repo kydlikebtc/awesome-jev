@@ -321,6 +321,26 @@ hand. Each case that used to wait for a maintainer now has a rule, in
   push, the run files or counts again from the new `main` instead of leaving
   a branch for someone to merge.
 
+## Decisions (2026-12-01)
+
+No launch was filed for 2026-W47, W48 or W49, and no week has had a counted
+vote: makers and voters do not come to a board that only this repository
+points at. The owner chose to bring them, once a week, themselves.
+
+- **A weekly post the owner publishes.** Every Monday `weekly-post.yml` runs
+  [`scripts/weekly_post.py`](../scripts/weekly_post.py), which writes a short
+  post in Chinese and English from the week's files: what the board is, how
+  many products entered the catalogue last week, this week's launches and
+  when voting closes, last week's first place when a vote counted, the
+  products rising fastest, and how to launch. It is kept in an issue labelled
+  `weekly-post` and assigned to the owner, who posts it where they choose and
+  closes the issue.
+- **The repository still posts nothing elsewhere.** The 2026-11-03 decision on
+  reaching makers stands for the board itself: no social account, no message
+  to anyone outside this repository. The issue is the hand-over; posting is
+  the owner's own act. Like the board, the post asks nobody to vote: it says
+  what is on the board and when voting closes.
+
 ## What is never done
 
 - No ranking is sold, and no launch is placed above another for money.
@@ -346,6 +366,7 @@ hand. Each case that used to wait for a maintainer now has a rule, in
 | `history/<date>.json` | each weekly refresh's counts and stars; the monthly report's rising list reads them, and the board's when no daily reading is closer | `metadata.yml` |
 | `history/daily/<date>.json` | every product's stars, read each day and kept two weeks; the board's rising list compares the newest with the one closest to a week before | `board-daily.yml` |
 | `src/awesome_jev_mcp/query.py` | what the MCP server's launch tools and `api/v1/launches.json` answer | |
+| `scripts/weekly_post.py` | the week's post for the owner to publish, Chinese and English | |
 | `scripts/award.py` | the year's award: one shortlist per pattern, and its first as the award | |
 | `docs/award/<year>.md` | the year's award, once the year has ended | `award.yml` |
 | [launch-engine.md](launch-engine.md) | how to run this board for another catalogue | |
@@ -354,6 +375,7 @@ hand. Each case that used to wait for a maintainer now has a rule, in
 | `.github/workflows/launch-week.yml` | Mondays: closes last week, opens this one, tells the issues | |
 | `.github/workflows/launch-votes.yml` | by hand: reads one Discussion's votes | |
 | `.github/workflows/launch-probe.yml` | by hand: whether the workflow may post in `Launches` | |
+| `.github/workflows/weekly-post.yml` | Mondays: keeps the week's post in an issue assigned to the owner | |
 | `.github/workflows/award.yml` | the 15th of each month: writes the year's award once it is due | |
 | `.github/workflows/retry.yml` | runs a failed run on `main` once more | |
 
