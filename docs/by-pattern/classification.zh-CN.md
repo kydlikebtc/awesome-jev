@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 274 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 278 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 262 · 接口形态 3 · 仅示例 0 · 独立报告 27 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 266 · 接口形态 3 · 仅示例 0 · 独立报告 27 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -398,6 +398,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Component Charades](https://github.com/southleft/component-charades)** — 一个面向设计系统的「禁词猜谜」游戏：你在不说禁用词的前提下描述一个 UI 组件，边输入边由 Jev 用一道选择题给全部 135 个组件排序，用是非题判断描述是否含糊、讲到了哪些方面，置信度超过 0.85 就抢答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · southleft · `TS` · `choice` · `noul` · `score` · 调用点 [`src/lib/jev/questions.ts`](https://github.com/southleft/component-charades/blob/HEAD/src/lib/jev/questions.ts)，2026-12-01 模型阅读 · ⚠ `无许可证`</sub>
 
+- **[Conjevture](https://github.com/nibzard/conjevture)** — 一个 TypeScript 和 Python 库，根据不确定的判断和声明的依赖关系计算某条布尔规则成立的概率。它附带的浏览器游戏就杂乱的维修报告向 Jev 提出是非题或一道状态选择题，再组合答案决定何时派出无人机。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · nibzard · `JS` · `noul` · `choice` · 调用点 [`examples/signal-workshop/provider.mjs`](https://github.com/nibzard/conjevture/blob/HEAD/examples/signal-workshop/provider.mjs)，2026-12-02 模型阅读</sub>
+
 - **[CourtVision](https://github.com/aiden-guan/courtvision)** — 仅凭画面，在 Mac 上把单机位篮球视频转成回合、球权和技术统计；可选的 Jev 比赛语境会问打法类型（choice）、球权摘要是否清楚、某次进攻是否算精彩（noul）以及当时局面有多关键（score），用来引导解说。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aiden-guan · `Py` · `choice` · `noul` · `score` · 调用点 [`courtvision/decision/client.py`](https://github.com/aiden-guan/courtvision/blob/HEAD/courtvision/decision/client.py)，2026-11-25 模型阅读 · ⚠ `厂商自报数据`</sub>
 
@@ -493,6 +496,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)** — 基于评分细则的零样本分类、链式决策树执行和考试评分基准。每份文档以一个 choice 发给 Jev，criteria 是细则中各文件夹的完整描述，并与两个 Claude 模型、OpenJev 和其他开源权重决策模型比较准确率、校准和价格。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · yididev · `Py` · `choice` · 调用点 [`arms/jev.py`](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py)，2026-11-18 模型阅读</sub>
+
+- **[JEV Book Tags](https://github.com/iamjonatha/jev-book-tags)** — 一个 calibre 插件，为书籍建议主题和体裁标签：它为每个启用的类别问 Jev 一道是非题，另问一道描述或 EPUB 摘录是否足以判断，超过阈值的标签先交给用户审阅再应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · iamjonatha · `Py` · `noul` · 调用点 [`plugin/core.py`](https://github.com/iamjonatha/jev-book-tags/blob/HEAD/plugin/core.py)，2026-12-02 模型阅读</sub>
 
 - **[Jev by Example](https://github.com/ReallyArtificial/jev-by-example)** — 十个可运行的 JavaScript 智能体决策，一个文件一个：新记忆与旧记忆冲突时该改还是该留、工具返回 200 是否真的完成了任务、写入超时后该重试还是该对账、上下文分块在预算内如何取舍、压缩后的交接是否丢掉了某条禁令。Jev 只回答带类型的问题，阈值和最终提案由普通代码决定。
   <sub>`开源项目` · Really Artificial · `JS` · `choice` · `score` · `noul` · 调用点 [`src/client.mjs`](https://github.com/ReallyArtificial/jev-by-example/blob/HEAD/src/client.mjs)，2026-09-22 阅读 · ⚠ `疑似 AI 生成`</sub>
@@ -767,6 +773,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[playwright-jev](https://github.com/AdriaanVE/playwright-jev)** — @playwright/test 的附加组件：在测试套件原本要全部重跑或花一轮 LLM 的地方，向 Jev 提小的类型化问题：用 choice 判断失败的根因并据此重试和修复，用 score 裁剪快照、排列测试顺序，用 noul 核验步骤和断言，再用 choice 修复定位器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · AdriaanVE · `TS` · `choice` · `noul` · `score` · 调用点 [`src/providers/openrouter.ts`](https://github.com/AdriaanVE/playwright-jev/blob/HEAD/src/providers/openrouter.ts)，2026-11-23 模型阅读</sub>
 
+- **[pm-decisions](https://github.com/geektuhin123/pm-decisions)** — 一个 Claude Code 插件兼 MCP 服务器，把九种产品管理决策作为工具交给 Claude：每种决策（如分拣反馈、查找重复的待办项、检查用户故事是否就绪）都拆成给 Jev 的选择题、评分题和是非题，低置信度的答案交还给产品经理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · geektuhin123 · `Py` · `choice` · `score` · `noul` · 调用点 [`src/pm_jev/engine.py`](https://github.com/geektuhin123/pm-decisions/blob/HEAD/src/pm_jev/engine.py)，2026-12-02 模型阅读</sub>
+
 - **[Practical Data](https://github.com/philrenaud/practical-data)** — 一个为网页 HTML 表格中可比较的列着色的 Chrome 扩展：对视口附近的每张表，Jev 判断某列是哪类数字、对一般读者来说数值越高越好还是越差、是否适合对数色阶，以及首尾几行是否为合计；解析和配色由代码完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · philrenaud · `TS` · `choice` · `noul` · 调用点 [`src/decide/model.ts`](https://github.com/philrenaud/practical-data/blob/HEAD/src/decide/model.ts)，2026-11-27 模型阅读</sub>
 
@@ -835,6 +844,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[VideoAdGuard](https://github.com/zerotang05/videoadguard)** — 浏览器扩展，根据 B 站视频的字幕找出植入广告片段并跳过；它的 System One 选项在一次请求里为每条字幕和每个关联商品各问 Jev 一个 noul，把高概率字幕连成广告区间，并为视频文案的“AI 感”打分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · zerotang05 · `TS` · `noul` · `score` · 调用点 [`src/services/llm/system-one.ts`](https://github.com/zerotang05/videoadguard/blob/HEAD/src/services/llm/system-one.ts)，2026-11-26 模型阅读</sub>
+
+- **[vigilant-heron](https://github.com/coo-quack/vigilant-heron)** — 一个反向代理路由器，在 Web 请求到达站点前进行筛查：明显的攻击由固定规则拦截，其余请求交给决策模型（默认是 Jev），问它经过清理的请求是不是攻击、是否在对 AI 下指令，以及属于哪类攻击。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · coo-quack · `Rs` · `noul` · `choice` · 调用点 [`src/backend/system_one.rs`](https://github.com/coo-quack/vigilant-heron/blob/HEAD/src/backend/system_one.rs)，2026-12-02 模型阅读</sub>
 
 - **[watfile](https://github.com/jexp/watfile)** — 用 Jev 或本地校准决策模型给文本与 PDF 分类归档。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jexp · `Py` · 调用点 [`src/watfile/classifier/jev.py`](https://github.com/jexp/watfile/blob/HEAD/src/watfile/classifier/jev.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>

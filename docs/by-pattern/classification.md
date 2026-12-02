@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 274 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 278 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 262 · wire shape 3 · example only 0 · independent reports 27 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 266 · wire shape 3 · example only 0 · independent reports 27 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -398,6 +398,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Component Charades](https://github.com/southleft/component-charades)** — Taboo-style game for design systems: you describe a UI component without its banned words, and as you type Jev ranks all 135 components with a choice, judges with yes/no questions whether the description is vague and what it covers, and buzzes in above 0.85 confidence. <sub>(written by a model)</sub>
   <sub>`Project` · southleft · `TS` · `choice` · `noul` · `score` · call site [`src/lib/jev/questions.ts`](https://github.com/southleft/component-charades/blob/HEAD/src/lib/jev/questions.ts), read by a model 2026-12-01 · ⚠ `no licence`</sub>
 
+- **[Conjevture](https://github.com/nibzard/conjevture)** — TypeScript and Python library that computes the probability that a Boolean rule holds from uncertain judgments and declared dependencies. Its browser game asks Jev noul questions, or one status choice, about messy repair reports and combines the answers to decide when to dispatch drones. <sub>(written by a model)</sub>
+  <sub>`Project` · nibzard · `JS` · `noul` · `choice` · call site [`examples/signal-workshop/provider.mjs`](https://github.com/nibzard/conjevture/blob/HEAD/examples/signal-workshop/provider.mjs), read by a model 2026-12-02</sub>
+
 - **[CourtVision](https://github.com/aiden-guan/courtvision)** — Turns single-camera basketball video into plays, possessions and box scores on a Mac from the pixels alone; optional Jev play context asks the play type (choice), whether a possession summary is clear and a play a highlight (nouls) and how much was at stake (score) to steer the commentary. <sub>(written by a model)</sub>
   <sub>`Project` · aiden-guan · `Py` · `choice` · `noul` · `score` · call site [`courtvision/decision/client.py`](https://github.com/aiden-guan/courtvision/blob/HEAD/courtvision/decision/client.py), read by a model 2026-11-25 · ⚠ `vendor numbers`</sub>
 
@@ -493,6 +496,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)** — Benchmark of rubric-based zero-shot classification, chained decision-tree execution and exam grading. Each document goes to Jev as one choice whose criteria are the rubric's folder descriptions, against two Claude models, OpenJev and open-weight decision models on accuracy, calibration and price. <sub>(written by a model)</sub>
   <sub>`Benchmark` · yididev · `Py` · `choice` · call site [`arms/jev.py`](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py), read by a model 2026-11-18</sub>
+
+- **[JEV Book Tags](https://github.com/iamjonatha/jev-book-tags)** — calibre plugin that suggests subject and genre tags for books: it asks Jev one noul question for each enabled category, and one on whether the description or EPUB excerpts are enough to judge, and proposes a tag above its threshold for the user to review before applying. <sub>(written by a model)</sub>
+  <sub>`Plugin` · iamjonatha · `Py` · `noul` · call site [`plugin/core.py`](https://github.com/iamjonatha/jev-book-tags/blob/HEAD/plugin/core.py), read by a model 2026-12-02</sub>
 
 - **[Jev by Example](https://github.com/ReallyArtificial/jev-by-example)** — Ten runnable JavaScript agent decisions, one file each: reconciling a new memory against a stored one, gating whether an HTTP 200 really satisfied the task, retry vs. reconcile after an uncertain write, scoring context against a budget, checking a handoff for dropped prohibitions.
   <sub>`Project` · Really Artificial · `JS` · `choice` · `score` · `noul` · call site [`src/client.mjs`](https://github.com/ReallyArtificial/jev-by-example/blob/HEAD/src/client.mjs), read 2026-09-22 · ⚠ `AI-written`</sub>
@@ -767,6 +773,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[playwright-jev](https://github.com/AdriaanVE/playwright-jev)** — Add-on for @playwright/test that asks Jev small typed questions where a suite would rerun everything or spend an LLM turn: a choice for a failure's root cause that drives retry and heal, scores to prune snapshots and order tests, nouls to verify steps and assertions, and a choice to heal locators. <sub>(written by a model)</sub>
   <sub>`Plugin` · AdriaanVE · `TS` · `choice` · `noul` · `score` · call site [`src/providers/openrouter.ts`](https://github.com/AdriaanVE/playwright-jev/blob/HEAD/src/providers/openrouter.ts), read by a model 2026-11-23</sub>
 
+- **[pm-decisions](https://github.com/geektuhin123/pm-decisions)** — Claude Code plugin and MCP server that gives Claude nine product-management decisions as tools: each, such as triaging feedback, finding backlog duplicates or checking a story is ready, becomes choice, score and noul questions for Jev, and low-confidence answers go back to the PM. <sub>(written by a model)</sub>
+  <sub>`Plugin` · geektuhin123 · `Py` · `choice` · `score` · `noul` · call site [`src/pm_jev/engine.py`](https://github.com/geektuhin123/pm-decisions/blob/HEAD/src/pm_jev/engine.py), read by a model 2026-12-02</sub>
+
 - **[Practical Data](https://github.com/philrenaud/practical-data)** — Chrome extension that shades the comparable columns of HTML tables: for each table near the viewport Jev decides what kind of numbers a column holds, whether a higher value is better or worse for a typical reader, whether a log scale fits and whether edge rows are totals; code does the rest. <sub>(written by a model)</sub>
   <sub>`Project` · philrenaud · `TS` · `choice` · `noul` · call site [`src/decide/model.ts`](https://github.com/philrenaud/practical-data/blob/HEAD/src/decide/model.ts), read by a model 2026-11-27</sub>
 
@@ -835,6 +844,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[VideoAdGuard](https://github.com/zerotang05/videoadguard)** — Browser extension that finds sponsored segments in Bilibili videos from their subtitles and skips them; its System One option asks Jev one noul per caption and per linked product in one request, joins high-probability captions into ad ranges, and scores how AI-written a video's copy reads. <sub>(written by a model)</sub>
   <sub>`Plugin` · zerotang05 · `TS` · `noul` · `score` · call site [`src/services/llm/system-one.ts`](https://github.com/zerotang05/videoadguard/blob/HEAD/src/services/llm/system-one.ts), read by a model 2026-11-26</sub>
+
+- **[vigilant-heron](https://github.com/coo-quack/vigilant-heron)** — Reverse-proxy router that screens web requests before they reach a site: fixed rules block obvious attacks, and for the rest it asks a decision model, Jev by default, whether the sanitized request is an attack, whether it addresses an AI and which kind of attack it is. <sub>(written by a model)</sub>
+  <sub>`Project` · coo-quack · `Rs` · `noul` · `choice` · call site [`src/backend/system_one.rs`](https://github.com/coo-quack/vigilant-heron/blob/HEAD/src/backend/system_one.rs), read by a model 2026-12-02</sub>
 
 - **[watfile](https://github.com/jexp/watfile)** — Text/PDF - File categorization and sorting with Typesafe AI Jev or local calibrated decision model <sub>(upstream description)</sub>
   <sub>`Project` · jexp · `Py` · call site [`src/watfile/classifier/jev.py`](https://github.com/jexp/watfile/blob/HEAD/src/watfile/classifier/jev.py), read 2026-09-22 · ⚠ `no licence`</sub>

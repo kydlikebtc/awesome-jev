@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 566 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 570 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 417 · 接口形态 109 · 仅示例 0 · 独立报告 35 · 负面结果 1 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 420 · 接口形态 110 · 仅示例 0 · 独立报告 35 · 负面结果 1 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -650,6 +650,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Decima](https://github.com/amyrmahdy/decima)** — 并非 Jev：在 CPU 上运行的小型本地判定模型，针对情境、问题和选项返回校准过的概率，架在 Jev 的 POST /v1/systemone 格式（以及 /v1/decisions）后面，官方 SDK 无需改动即可对接。预设涵盖分诊、智能体把关和提示注入检查。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · amyrmahdy · `Py` · 引用文件 [`decima/serve.py`](https://github.com/amyrmahdy/decima/blob/HEAD/decima/serve.py)，2026-11-22 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
+- **[Decision Engine for PHP](https://github.com/swisnl/decisionengine)** — 一个带 Laravel 桥接的 PHP 库，用于在应用代码中做类型化决策：通过链式 API 针对一组应用状态提出选择题、评分题和是非题，默认发送给 TypeSafe API 上的 Jev，支持并行请求、重试和测试用的假实现。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · swisnl · `PHP` · `choice` · `score` · `noul` · 调用点 [`src/Engines/Jev/JevEngine.php`](https://github.com/swisnl/decisionengine/blob/HEAD/src/Engines/Jev/JevEngine.php)，2026-12-02 模型阅读</sub>
+
 - **[Decision Models Under Pressure](https://github.com/gazelle93/decision-models-under-pressure)** — 研究八个决策系统（包括 Jev）在同一个 choice 任务变难时的表现：候选列表增加到 128 个、选项顺序被打乱、错误答案越来越难分辨。它通过 OpenRouter 的 /v1/systemone 向 Jev 提交每条用例，并保留可续跑的成本账本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · gazelle93 · `Py` · `choice` · 调用点 [`harness/models/jev.py`](https://github.com/gazelle93/decision-models-under-pressure/blob/HEAD/harness/models/jev.py)，2026-11-15 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -895,6 +898,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[ReflexBench](https://github.com/brida-ai/reflexbench)** — 面向 System One 决策引擎的开放基准：在冻结的 111 例困难集上，把同样的类型化 choice、score 和 noul 请求发给 Jev 和六个开源模型，分别报告准确率、校准、选项顺序稳定性和延迟；Jev 的原始准确率以 73% 领先。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · brida-ai · `Py` · `choice` · `score` · `noul` · 调用点 [`reflexbench/systemone_http.py`](https://github.com/brida-ai/reflexbench/blob/HEAD/reflexbench/systemone_http.py)，2026-11-10 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[Ru-Jev](https://github.com/beskvladimir-create/ru-jev)** — 一个以俄语为主的开源类型化决策模型，基于 3.07 亿参数的 mmBERT 编码器，可在 CPU 上运行，并附训练、评估和服务代码：服务端接受 Jev 的 POST /v1/systemone 请求（是非题、选择题和评分题）并在本地作答，文本不会离开主机。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · beskvladimir-create · `Py` · 引用文件 [`serve/app.py`](https://github.com/beskvladimir-create/ru-jev/blob/HEAD/serve/app.py)，2026-12-02 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — 把 S1 模型的“测量”（以及随之而来的坍缩）变成 Ruby 的一个基本操作。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · 调用点 [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>
@@ -1161,7 +1167,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 193 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 195 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1387,6 +1393,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Inspector](https://github.com/diegoag64/jev-inspector)** — 一个查看 Jev 流量的桌面检查工具：本地中继把后端的请求原样转发给 TypeSafe API 并保留有限的历史记录，Rust 应用展示每个请求、带概率的答案、每道题的示意图、与基准请求的差异对比以及估算费用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · diegoag64 · `Rs` · 调用点 [`crates/jev-bridge/src/main.rs`](https://github.com/diegoag64/jev-inspector/blob/HEAD/crates/jev-bridge/src/main.rs)，2026-11-29 模型阅读</sub>
+
+- **[Jev Lab](https://github.com/BrendanH18/jev-lab)** — 一个基于 TypeSafe Python SDK 的本地 Jev 工作台和演示集：包括试玩区、邮件筛查、命令分派、损坏照片理赔、评论分拣、客服对话、手册检索和二十问游戏，另有一个工作台，可在带标签的数据行上运行类型化问题来调校门槛。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · BrendanH18 · `Py` · `choice` · `score` · `noul` · 调用点 [`jev/client.py`](https://github.com/BrendanH18/jev-lab/blob/HEAD/jev/client.py)，2026-12-02 模型阅读</sub>
 
 - **[Jev Observer](https://github.com/LimePencil/jev-observer)** — 一个面向 Jev 的本地代理和仪表盘：应用经它把请求发往 TypeSafe 或其他提供方，它保存每个问题和回答，方便查看决定、把重复的问题归组，并在问题定义改变时比较前后统计。它自己不向 Jev 提问。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · LimePencil · `Rs` · 调用点 [`src/config.rs`](https://github.com/LimePencil/jev-observer/blob/HEAD/src/config.rs)，2026-11-25 模型阅读</sub>
@@ -1660,6 +1669,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[rust-sysone](https://github.com/zcoder-run/rust-sysone)** — 非官方的 System One Rust 客户端。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zcoder-run · `Rs` · 调用点 [`src/adapter/adapter_kind.rs`](https://github.com/zcoder-run/rust-sysone/blob/HEAD/src/adapter/adapter_kind.rs)，2026-11-05 模型阅读</sub>
+
+- **[s1 (s1-tui)](https://github.com/tnaftali/s1-tui)** — 一个面向 System One 类型化决策的终端界面：输入一段 state 和一道是非题、选择题或评分题，即可看到答案及其置信度和完整概率分布，作答方是 Apple Silicon 上的本地 Laya 模型（默认）或 TypeSafe API 上的 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · tnaftali · `Py` · `noul` · `choice` · `score` · 调用点 [`s1.py`](https://github.com/tnaftali/s1-tui/blob/HEAD/s1.py)，2026-12-02 模型阅读</sub>
 
 - **[scam-shield](https://github.com/ShupingR/scam-shield)** — 由 Jev 驱动的诈骗短信过滤器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · shupingr · `TS` · 调用点 [`src/server/check.ts`](https://github.com/ShupingR/scam-shield/blob/HEAD/src/server/check.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>

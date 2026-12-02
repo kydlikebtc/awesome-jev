@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 566 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 570 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 417 · wire shape 109 · example only 0 · independent reports 35 · negative results 1 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 420 · wire shape 110 · example only 0 · independent reports 35 · negative results 1 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -650,6 +650,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Decima](https://github.com/amyrmahdy/decima)** — Not Jev: small local judges that run on a CPU and return calibrated probabilities for a situation, a question and options, served behind Jev's POST /v1/systemone shape (and /v1/decisions) so the official SDK works against it unchanged. Presets cover triage, agent gating and prompt-injection checks. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · amyrmahdy · `Py` · cited file [`decima/serve.py`](https://github.com/amyrmahdy/decima/blob/HEAD/decima/serve.py), read by a model 2026-11-22 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
+- **[Decision Engine for PHP](https://github.com/swisnl/decisionengine)** — PHP library with a Laravel bridge for typed decisions in application code: a fluent API asks choice, score and noul questions about an array of application state and sends them to Jev on TypeSafe's API by default, with parallel requests, retries and fakes for tests. <sub>(written by a model)</sub>
+  <sub>`SDK` · swisnl · `PHP` · `choice` · `score` · `noul` · call site [`src/Engines/Jev/JevEngine.php`](https://github.com/swisnl/decisionengine/blob/HEAD/src/Engines/Jev/JevEngine.php), read by a model 2026-12-02</sub>
+
 - **[Decision Models Under Pressure](https://github.com/gazelle93/decision-models-under-pressure)** — Study of eight decision systems, Jev among them, on one choice task as it gets harder: the candidate list grows to 128, the option order is shuffled, and the wrong answers get harder. It asks Jev each case through OpenRouter's /v1/systemone and keeps a resumable cost ledger. <sub>(written by a model)</sub>
   <sub>`Benchmark` · gazelle93 · `Py` · `choice` · call site [`harness/models/jev.py`](https://github.com/gazelle93/decision-models-under-pressure/blob/HEAD/harness/models/jev.py), read by a model 2026-11-15 · ⚠ `no licence`</sub>
 
@@ -895,6 +898,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[ReflexBench](https://github.com/brida-ai/reflexbench)** — Open benchmark for System One decision engines that sends the same typed choice, score and noul requests to Jev and six open models on a frozen 111-case hard set, reporting accuracy, calibration, option-order stability and latency separately; Jev leads raw accuracy at 73%. <sub>(written by a model)</sub>
   <sub>`Benchmark` · brida-ai · `Py` · `choice` · `score` · `noul` · call site [`reflexbench/systemone_http.py`](https://github.com/brida-ai/reflexbench/blob/HEAD/reflexbench/systemone_http.py), read by a model 2026-11-10 · ⚠ `vendor numbers`</sub>
+
+- **[Ru-Jev](https://github.com/beskvladimir-create/ru-jev)** — Open Russian-first typed-decision model on a 307M mmBERT encoder that runs on CPU, with its training, evaluation and serving code: the server takes Jev's POST /v1/systemone request with noul, choice and score questions and answers locally, so the text never leaves the host. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · beskvladimir-create · `Py` · cited file [`serve/app.py`](https://github.com/beskvladimir-create/ru-jev/blob/HEAD/serve/app.py), read by a model 2026-12-02 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — Makes S1-model 'measurement' (and the collapse that follows it) a Ruby primitive. <sub>(upstream description)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · call site [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb), read 2026-09-24 · ⚠ `one commit`</sub>
@@ -1161,7 +1167,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 193 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 195 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1387,6 +1393,9 @@ Projects and plugins with code, 193 of them, whose only pattern is `overview` an
 
 - **[Jev Inspector](https://github.com/diegoag64/jev-inspector)** — Desktop inspector for Jev traffic: a local relay forwards your backend's requests to the TypeSafe API unchanged and keeps a bounded history, and the Rust app shows each request, its answers with probabilities, a diagram of every question, diffs against a baseline and estimated cost. <sub>(written by a model)</sub>
   <sub>`Project` · diegoag64 · `Rs` · call site [`crates/jev-bridge/src/main.rs`](https://github.com/diegoag64/jev-inspector/blob/HEAD/crates/jev-bridge/src/main.rs), read by a model 2026-11-29</sub>
+
+- **[Jev Lab](https://github.com/BrendanH18/jev-lab)** — Local workbench and demos for Jev on the TypeSafe Python SDK: a playground, email screening, command dispatch, damage-photo claims, review triage, a support chat, handbook search and 20 Questions, plus a Workbench that runs typed questions over labelled rows to tune a gate. <sub>(written by a model)</sub>
+  <sub>`Project` · BrendanH18 · `Py` · `choice` · `score` · `noul` · call site [`jev/client.py`](https://github.com/BrendanH18/jev-lab/blob/HEAD/jev/client.py), read by a model 2026-12-02</sub>
 
 - **[Jev Observer](https://github.com/LimePencil/jev-observer)** — Local proxy and dashboard for Jev: an application sends its requests through it to TypeSafe or another provider, and it saves each question and answer so you can inspect decisions, group repeated questions and compare their statistics when a question's definition changes. It asks Jev nothing itself. <sub>(written by a model)</sub>
   <sub>`Project` · LimePencil · `Rs` · call site [`src/config.rs`](https://github.com/LimePencil/jev-observer/blob/HEAD/src/config.rs), read by a model 2026-11-25</sub>
@@ -1660,6 +1669,9 @@ Projects and plugins with code, 193 of them, whose only pattern is `overview` an
 
 - **[rust-sysone](https://github.com/zcoder-run/rust-sysone)** — System One TypeSafe AI Rust Client (unofficial) <sub>(upstream description)</sub>
   <sub>`Project` · zcoder-run · `Rs` · call site [`src/adapter/adapter_kind.rs`](https://github.com/zcoder-run/rust-sysone/blob/HEAD/src/adapter/adapter_kind.rs), read by a model 2026-11-05</sub>
+
+- **[s1 (s1-tui)](https://github.com/tnaftali/s1-tui)** — Terminal UI for System One typed decisions: you type a state and one noul, choice or score question and see the answer with its confidence and full probability spread, from a local Laya model on Apple Silicon (the default) or from Jev on TypeSafe's API. <sub>(written by a model)</sub>
+  <sub>`Project` · tnaftali · `Py` · `noul` · `choice` · `score` · call site [`s1.py`](https://github.com/tnaftali/s1-tui/blob/HEAD/s1.py), read by a model 2026-12-02</sub>
 
 - **[scam-shield](https://github.com/ShupingR/scam-shield)** — Scam text message filter powered by TypeSafe's Jev model <sub>(upstream description)</sub>
   <sub>`Project` · shupingr · `TS` · call site [`src/server/check.ts`](https://github.com/ShupingR/scam-shield/blob/HEAD/src/server/check.ts), read 2026-09-22 · ⚠ `no licence`</sub>
