@@ -1,5 +1,63 @@
 [
   {
+    "slug": "ardana",
+    "title": "Ardana",
+    "summary": "Pulls and runs open decision models on your machine, the way Ollama runs chat models, and serves them behind Jev's POST /v1/systemone, so TypeSafe's SDK can point at it. Its command line and playground ask choice, score and noul questions.",
+    "summary_source": "model-written",
+    "summary_zh": "像 Ollama 运行聊天模型那样，在本机拉取并运行开源决策模型，并以 Jev 的 POST /v1/systemone 接口提供服务，TypeSafe 的 SDK 可以直接指向它。命令行和试验台都能提 choice、score、noul 问题。",
+    "url": "https://github.com/ardana-ai/ardana",
+    "kind": "alternative",
+    "patterns": [
+      "overview"
+    ],
+    "question_types": [
+      "noul",
+      "choice",
+      "score"
+    ],
+    "platforms": [
+      "self-hosted"
+    ],
+    "author": {
+      "name": "ardana-ai",
+      "url": "https://github.com/ardana-ai"
+    },
+    "repo_license": "Apache-2.0",
+    "languages": [
+      "rust"
+    ],
+    "flags": [
+      "not-jev"
+    ],
+    "evidence": {
+      "path": "crates/ardana-server/src/lib.rs",
+      "matched": [
+        ".route(\"/systemone\", post(systemone))",
+        "async fn systemone("
+      ],
+      "kind": "wire-shape",
+      "model_read_on": "2026-11-17"
+    },
+    "notes": "Retired 2026-12-03: the repository has not resolved in any weekly check since 2026-11-23 (last on 2026-12-03) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-03 退役：自 2026-11-23 起每周检查都无法访问该仓库（最近一次为 2026-12-03）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-11-17",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-03",
+    "link_status": 404
+  },
+  {
     "slug": "browserclaw",
     "title": "browserclaw",
     "summary": "BrowserClaw - High-efficiency Chrome browser automation MCP server",
@@ -315,6 +373,100 @@
     "checked": "2026-11-04",
     "notes": "Retired 2026-11-05: the TypeSafe service the row cited is gone, and no file on the default branch (develop) calls Jev or names TypeSafe any more (searched 2026-11-05); its claim had failed in every weekly check since 2026-10-06. Kept here so the reference stays searchable.",
     "notes_zh": "2026-11-05 退役：本条目所引的 TypeSafe 服务已删除，默认分支（develop）上已没有任何文件调用 Jev 或提到 TypeSafe（2026-11-05 搜索）；自 2026-10-06 起每周检查都未通过。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "grok-bot-jev",
+    "title": "grok-bot-jev",
+    "summary": "Router for Grok Bot that asks Jev, before research, browsing, retries or subagents, which action a request needs: reuse a cached artifact, stop a failing retry, run deterministic code, cap research, allow a subagent or ask a person. Shadow mode only logs; active mode relies on a pasted skill.",
+    "summary_source": "model-written",
+    "summary_zh": "Grok Bot 的路由器：在调研、浏览、重试或启动子智能体之前，先问 Jev 这个请求需要哪种动作：复用已缓存的产物、停止失败的重试、运行确定性代码、限制调研规模、允许子智能体，或请人决定。影子模式只记日志；主动模式要靠粘贴进去的技能来执行。",
+    "zh_machine": true,
+    "url": "https://github.com/Bodila51/grok-bot-jev",
+    "kind": "plugin",
+    "patterns": [
+      "safety-gating"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "bodila51",
+      "url": "https://github.com/bodila51"
+    },
+    "has_code": true,
+    "stars": 133,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-09-19T17:15:48Z",
+    "repo_pushed_at": "2026-09-28T17:32:37Z",
+    "repo_commits": 12,
+    "evidence": {
+      "path": "src/jev_client.py",
+      "matched": [
+        "typesafe_sdk",
+        "system_one",
+        "TypeSafeClient"
+      ],
+      "read_on": "2026-09-22"
+    },
+    "first_seen": "2026-09-22",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "AppitStudio/awesome-jev",
+        "url": "https://github.com/AppitStudio/awesome-jev"
+      },
+      {
+        "catalog": "BeatAPI/awesome-jev",
+        "url": "https://github.com/BeatAPI/awesome-jev"
+      },
+      {
+        "catalog": "Eurekaleo/awesome-jev-survey",
+        "url": "https://github.com/Eurekaleo/awesome-jev-survey"
+      },
+      {
+        "catalog": "heyjunpenn/awesome-jev",
+        "url": "https://github.com/heyjunpenn/awesome-jev"
+      },
+      {
+        "catalog": "jqueryscript/awesome-jev",
+        "url": "https://github.com/jqueryscript/awesome-jev"
+      },
+      {
+        "catalog": "logicrw/awesome-jev-projects",
+        "url": "https://github.com/logicrw/awesome-jev-projects"
+      },
+      {
+        "catalog": "OmniJev/awesome-jev-gallery",
+        "url": "https://github.com/OmniJev/awesome-jev-gallery"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      },
+      {
+        "catalog": "tanxarx/awesome-jev",
+        "url": "https://github.com/tanxarx/awesome-jev"
+      },
+      {
+        "catalog": "walidboulanouar/awesome-jev-use-cases",
+        "url": "https://github.com/walidboulanouar/awesome-jev-use-cases"
+      },
+      {
+        "catalog": "yibie/awesome-jev",
+        "url": "https://github.com/yibie/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "languages": [
+      "python"
+    ],
+    "checked": "2026-12-03",
+    "link_status": 404,
+    "notes": "Retired 2026-12-03: the repository has not resolved in any weekly check since 2026-11-23 (last on 2026-12-03) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-03 退役：自 2026-11-23 起每周检查都无法访问该仓库（最近一次为 2026-12-03）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
   },
   {
     "slug": "harnessjudge",
@@ -2034,6 +2186,66 @@
     "link_status": 404,
     "notes": "Retired 2026-11-12: the repository has not resolved in any weekly check since 2026-11-02 (last on 2026-11-11) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-11-12 退役：自 2026-11-02 起每周检查都无法访问该仓库（最近一次为 2026-11-11）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "muse-jev-playbook",
+    "title": "muse-jev-playbook",
+    "summary": "Jev decision layer for Muse: a fast, cheap TypeSafe AI gate before expensive agent work — confidence policy, recipes, reference router, honest measurement.",
+    "summary_source": "upstream-description",
+    "summary_zh": "为 Muse 提供的 Jev 决策层：在昂贵的智能体工作之前加一道快速、便宜的 TypeSafe AI 关卡——置信度策略与配方。",
+    "url": "https://github.com/Bodila51/muse-jev-playbook",
+    "kind": "plugin",
+    "patterns": [
+      "safety-gating",
+      "human-escalation"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "bodila51",
+      "url": "https://github.com/bodila51"
+    },
+    "has_code": true,
+    "official": false,
+    "stars": 25,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-09-22T13:56:38Z",
+    "repo_pushed_at": "2026-09-22T14:26:55Z",
+    "repo_commits": 1,
+    "published": "2026-09-22",
+    "first_seen": "2026-09-24",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "logicrw/awesome-jev-projects",
+        "url": "https://github.com/logicrw/awesome-jev-projects"
+      }
+    ],
+    "license": "CC0-1.0",
+    "evidence": {
+      "path": "src/jev_client.py",
+      "matched": [
+        "typesafe_sdk",
+        "system_one",
+        "TypeSafeClient"
+      ],
+      "read_on": "2026-09-24"
+    },
+    "zh_machine": true,
+    "languages": [
+      "python"
+    ],
+    "checked": "2026-12-03",
+    "link_status": 404,
+    "flags": [
+      "single-commit"
+    ],
+    "notes": "Retired 2026-12-03: the repository has not resolved in any weekly check since 2026-11-23 (last on 2026-12-03) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-03 退役：自 2026-11-23 起每周检查都无法访问该仓库（最近一次为 2026-12-03）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
   },
   {
     "slug": "omg-dev",

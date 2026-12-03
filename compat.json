@@ -114,17 +114,17 @@
     },
     {
       "id": "litellm",
-      "name": "LiteLLM pass-through",
-      "url": "https://docs.litellm.ai/docs/pass_through/typesafe",
-      "model": "jev-latest · jev-1.13.0 · jev-preview",
+      "name": "LiteLLM",
+      "url": "https://docs.litellm.ai/docs/decisions",
+      "model": "typesafe/jev-latest · typesafe/jev-1.14.0",
       "yesno": "noul",
       "answer_field": ".noul",
       "confidence": "on the answer",
       "envelope": "top level",
-      "endpoint": "POST /typesafe/v1/systemone",
+      "endpoint": "POST /v1/systemone",
       "env": "TYPESAFE_API_KEY",
-      "notes": "Exposes the native path, so the official SDK works by changing only the base URL.",
-      "notes_zh": "暴露的是原生路径，官方 SDK 只需改 base URL 即可使用。",
+      "notes": "The TypeSafe pass-through (/typesafe/...) was removed in v1.113.0. Jev is now on the proxy's own /v1/systemone, where state and questions are unchanged and model names a model_list entry, and on /v1/decisions, which calls a yes/no question a predicate. Clients use a LiteLLM key. Read in a model-assisted documentation check on 2026-12-03.",
+      "notes_zh": "TypeSafe 透传（/typesafe/...）已在 v1.113.0 移除。Jev 现在走代理自己的 /v1/systemone（state 和 questions 不变，model 填 model_list 里的条目名）和 /v1/decisions（是非题在那里叫 predicate）。客户端使用 LiteLLM 的密钥。2026-12-03 的模型辅助文档核对读到。",
       "catalog_platforms": [
         "litellm"
       ]

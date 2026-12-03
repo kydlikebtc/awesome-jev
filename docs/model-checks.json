@@ -3,5 +3,38 @@
     "A monthly check of rows only a model has read (T1, since 2026-12). Each month scripts/model_sample.py picks 20 such rows at random, and each is marked agree or disagree with what the model recorded (the summary, patterns and primitives against the cited file). Since 2026-11-05 the weekly upkeep makes the check with a second model reading, recorded as \"checker\": \"model\"; a person's check says \"checker\": \"person\".",
     "Agreeing is not reading the call site: evidence.read_on is set only when a person says they read the file, never from a model's check. docs/status.md prints the latest month's count and who checked it. Validated by python3 scripts/model_sample.py --check."
   ],
-  "checks": []
+  "checks": [
+    {
+      "month": "2026-12",
+      "by": "weekly upkeep",
+      "checker": "model",
+      "on": "2026-12-03",
+      "rows": {
+        "beebots": "agree",
+        "btx-skill-jev-judge": "agree",
+        "codex-router": "agree",
+        "dgui-hypermem": "agree",
+        "jeeves-posthog": "agree",
+        "jev-for-all": "agree",
+        "jev-mode-tiffygk": "agree",
+        "jev-research-mcp": "agree",
+        "jevemon": "agree",
+        "jevia": "agree",
+        "jevout": "agree",
+        "loadout": "agree",
+        "lus222-jev-challenge": "disagree",
+        "openjev-ejhshen": "agree",
+        "pi-jev-model-router": "agree",
+        "pi-jev-router-win4r": "agree",
+        "smithers": "disagree",
+        "truffler": "agree",
+        "typesafe-client-haileyok": "agree",
+        "vellum": "agree"
+      },
+      "notes": {
+        "lus222-jev-challenge": "The question sets it sends (lib/perguntas.mjs) include AI SDK boolean questions, which are nouls: whether the runway and the fuel suffice, whether to fly on, and whether the situation is outside the envelope. question_types lacked noul and the summary did not mention them; both fixed.",
+        "smithers": "The cited file is the Evaluator transport to Jev. The flows that use it ask one choice to route a TODO (implement, bug, feature or close) and one to decide what a GitHub issue needs before a coding agent takes it, leaving the rest for a person. Nothing there routes between models, so model-routing was wrong; the summary was the project's own description and said nothing about Jev, and question_types was missing. Fixed: a model-written summary, patterns intent-routing and human-escalation, question_types choice."
+      }
+    }
+  ]
 }
