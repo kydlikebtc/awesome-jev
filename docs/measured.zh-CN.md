@@ -178,6 +178,12 @@
   TypeSafe Jev 重排能否胜过向量检索？在 Agent Skills Hub 目录上做分级相关性评测（9,831 对、164 条中英文查询），并测量了“裁判循环”偏差。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · ★10+ · zhuyansen · `Py` · [调用点](https://github.com/zhuyansen/jev-search-rerank-eval/blob/HEAD/src/jse/openrouter.py)，2026-09-24 阅读 · 作者结论：好坏参半（作者自述，未经本仓库复现）</sub>
 
+- **[jevbench](https://github.com/dhruvmehra/jevbench)**<br>
+  一个把 Jev 当作文本分类器的小型可复现基准：在三个公开数据集上每个样本问一道选择题，与开源 Laya 模型、一个小型和一个前沿 LLM、微调的 DistilBERT 及零样本 BART 对比，报告准确率、macro-F1、校准、延迟、吞吐和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · ★10+ · dhruvmehra · `Py` · `choice` · [调用点](https://github.com/dhruvmehra/jevbench/blob/HEAD/src/jevbench/classifiers/jev.py)，2026-11-28 模型阅读</sub>
+
+  > 它只经 OpenRouter 的决策 API 调用 Jev；已发布的结果表每个数据集用 500 个样本。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-28 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[legalforecastbench](https://github.com/johnhughes3/LegalForecastBench)**<br>
   LegalForecast-MTD 基准 alpha 版与官方评测流程。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · ★10+ · johnhughes3 · `Py` · [调用点](https://github.com/johnhughes3/LegalForecastBench/blob/HEAD/legalforecast/jev/execution.py)，2026-09-22 阅读</sub>
@@ -519,12 +525,6 @@
 - **[jevarena](https://github.com/chenmingtang830/jevarena)**<br>
   开源的自带 key 竞技场，用来评测 Jev 与其他 AI 裁判：找出失败案例，比较质量、成本与延迟。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · chenmingtang830 · `TS` · [调用点](https://github.com/chenmingtang830/jevarena/blob/HEAD/jevjudge/providers.py)，2026-09-24 阅读</sub>
-
-- **[jevbench](https://github.com/dhruvmehra/jevbench)**<br>
-  一个把 Jev 当作文本分类器的小型可复现基准：在三个公开数据集上每个样本问一道选择题，与开源 Laya 模型、一个小型和一个前沿 LLM、微调的 DistilBERT 及零样本 BART 对比，报告准确率、macro-F1、校准、延迟、吞吐和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`基准测试` · dhruvmehra · `Py` · `choice` · [调用点](https://github.com/dhruvmehra/jevbench/blob/HEAD/src/jevbench/classifiers/jev.py)，2026-11-28 模型阅读</sub>
-
-  > 它只经 OpenRouter 的决策 API 调用 Jev；已发布的结果表每个数据集用 500 个样本。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-28 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[jevbench](https://github.com/GautamTalksDev/jevbench)**<br>
   对 TypeSafe Jev 在人类意见分歧下的校准进行预注册、经偏差校正的测试（ChaosNLI，每条 100 个人工标注） <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

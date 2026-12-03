@@ -178,6 +178,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   Does a TypeSafe Jev rerank beat embedding search? Graded relevance eval (9,831 pairs, 164 zh/en queries) over the Agent Skills Hub catalog, with the judge-circularity bias measured. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · ★10+ · zhuyansen · `Py` · [call site](https://github.com/zhuyansen/jev-search-rerank-eval/blob/HEAD/src/jse/openrouter.py), read 2026-09-24 · author's conclusion: mixed (author-stated, not reproduced here)</sub>
 
+- **[jevbench](https://github.com/dhruvmehra/jevbench)**<br>
+  Small reproducible benchmark of Jev as a text classifier: one choice question per example over three public datasets, against the open Laya model, a small and a frontier LLM, fine-tuned DistilBERT and zero-shot BART, reporting accuracy, macro-F1, calibration, latency, throughput and cost. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · ★10+ · dhruvmehra · `Py` · `choice` · [call site](https://github.com/dhruvmehra/jevbench/blob/HEAD/src/jevbench/classifiers/jev.py), read by a model 2026-11-28</sub>
+
+  > It reaches Jev only through OpenRouter's decisions API; the published tables use 500 examples per dataset. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-28; a maintainer has not yet read the call site.
+
 - **[legalforecastbench](https://github.com/johnhughes3/LegalForecastBench)**<br>
   LegalForecast-MTD benchmark alpha and official evaluation workflows <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · ★10+ · johnhughes3 · `Py` · [call site](https://github.com/johnhughes3/LegalForecastBench/blob/HEAD/legalforecast/jev/execution.py), read 2026-09-22</sub>
@@ -521,12 +527,6 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 - **[jevarena](https://github.com/chenmingtang830/jevarena)**<br>
   Open-source BYOK arena for Jev and other AI judges. Find failures, compare quality, cost, and latency. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · chenmingtang830 · `TS` · [call site](https://github.com/chenmingtang830/jevarena/blob/HEAD/jevjudge/providers.py), read 2026-09-24</sub>
-
-- **[jevbench](https://github.com/dhruvmehra/jevbench)**<br>
-  Small reproducible benchmark of Jev as a text classifier: one choice question per example over three public datasets, against the open Laya model, a small and a frontier LLM, fine-tuned DistilBERT and zero-shot BART, reporting accuracy, macro-F1, calibration, latency, throughput and cost. <sub>(written by a model)</sub><br>
-  <sub>`Benchmark` · dhruvmehra · `Py` · `choice` · [call site](https://github.com/dhruvmehra/jevbench/blob/HEAD/src/jevbench/classifiers/jev.py), read by a model 2026-11-28</sub>
-
-  > It reaches Jev only through OpenRouter's decisions API; the published tables use 500 examples per dataset. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-28; a maintainer has not yet read the call site.
 
 - **[jevbench](https://github.com/GautamTalksDev/jevbench)**<br>
   Preregistered, bias-corrected test of TypeSafe Jev's calibration under human disagreement (ChaosNLI, 100 labels per item) <sub>(upstream description)</sub><br>

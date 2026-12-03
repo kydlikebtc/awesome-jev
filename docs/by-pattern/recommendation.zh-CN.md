@@ -27,14 +27,14 @@ _选择下一步呈现什么，快到能用在实时会话里。_
 - **[call-coach-ai](https://github.com/ZeroGold/call-coach-ai)** — 由 Jev 驱动的通话教练。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · zerogold · `TS` · 调用点 [`lib/coach.mjs`](https://github.com/ZeroGold/call-coach-ai/blob/HEAD/lib/coach.mjs)，2026-11-05 模型阅读</sub>
 
+- **[Jev Internal Links](https://github.com/NicoSKOOL/jev-internal-links)** — 一个查找缺失内链的 Claude Code 技能：它抓取站点地图，用本地模型为每段挑出四个相关页面，再问 Jev 哪个页面是读者最有用的下一步（或都不是）、这段是否需要链接、有没有自然的短语可作锚文本，以及读者处于哪个阶段。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · NicoSKOOL · `Py` · `choice` · `noul` · 调用点 [`scripts/score.py`](https://github.com/NicoSKOOL/jev-internal-links/blob/HEAD/scripts/score.py)，2026-11-27 模型阅读</sub>
+
 - **[jev-linkmap](https://github.com/stas4000/jev-linkmap)** — 重建网站的内部链接：代码抓取整站，为每个页面挑出 15 个相似页面以及正文中现成可用作锚文本的短语，然后每个页面向 Jev 发一次请求，针对每个目标询问是否应该链接（是非题）以及用哪个短语作锚文本（choice）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · stas4000 · `Py` · `noul` · `choice` · 调用点 [`jev_linkmap/jev.py`](https://github.com/stas4000/jev-linkmap/blob/HEAD/jev_linkmap/jev.py)，2026-11-01 模型阅读</sub>
 
 - **[1 Million Emojis](https://github.com/cwdx/1-million-emojis)** — 一块 1,000 × 1,000 的共享表情画布，Jev 和人一起作画：每一笔之后发一次请求，用 choice 从“表情加位置”的选项里挑一个，再用 noul 判断这一笔是否还没画完；先走 Vercel AI Gateway，TypeSafe 直连作为后备。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · cwdx · `TS` · `choice` · `noul` · 调用点 [`packages/jev/src/index.ts`](https://github.com/cwdx/1-million-emojis/blob/HEAD/packages/jev/src/index.ts)，2026-10-24 模型阅读 · ⚠ `作者自荐`</sub>
-
-- **[Jev Internal Links](https://github.com/NicoSKOOL/jev-internal-links)** — 一个查找缺失内链的 Claude Code 技能：它抓取站点地图，用本地模型为每段挑出四个相关页面，再问 Jev 哪个页面是读者最有用的下一步（或都不是）、这段是否需要链接、有没有自然的短语可作锚文本，以及读者处于哪个阶段。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · NicoSKOOL · `Py` · `choice` · `noul` · 调用点 [`scripts/score.py`](https://github.com/NicoSKOOL/jev-internal-links/blob/HEAD/scripts/score.py)，2026-11-27 模型阅读</sub>
 
 - **[Jevflix](https://github.com/ArielBubis/Jevflix)** — 电影推荐器：FAISS 与 BM25 检索把 4,800 部电影缩成短名单，Jev 读出请求里的约束（片长、不要血腥画面）供代码过滤，再由一次覆盖最多 250 个候选的 Jev choice 选出一部影片。没有把握时，由 LLM 权衡前五名或追问一个问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arielbubis · `Py` · 调用点 [`movie_rec/jev_client.py`](https://github.com/ArielBubis/Jevflix/blob/HEAD/movie_rec/jev_client.py)，2026-09-24 阅读</sub>
