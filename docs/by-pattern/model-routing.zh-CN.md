@@ -84,9 +84,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Keel](https://github.com/codejunkie99/keel)** — 本地优先的 macOS 编程工作区（Rust），运行 Claude Code、Codex 等编程智能体。对新任务，可选的 Jev 选择器用一个 `choice` 在已安装的提供方与模型路线及 `escalate` 之间选择，并对每条路线问一个 `noul`（它是否直接有助于完成任务？）；宿主校验所选路线，不通过则回退。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · codejunkie99 · `Rs` · `choice` · `noul` · 调用点 [`crates/jev-core/src/lib.rs`](https://github.com/codejunkie99/keel/blob/HEAD/crates/jev-core/src/lib.rs)，2026-10-29 模型阅读</sub>
 
-- **[smithers](https://github.com/smithersai/smithers)** — Smithers：用简单 TypeScript 配置定义工作流的智能体工作流框架。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · ★100+ · smithersai · `TS` · 调用点 [`packages/smithers/agent/model/src/Evaluator.ts`](https://github.com/smithersai/smithers/blob/HEAD/packages/smithers/agent/model/src/Evaluator.ts)，2026-11-05 模型阅读</sub>
-
 - **[Yielded Agent](https://github.com/yielded-dev/agent)** — 基于 Effect 与 Effect AI 的 TypeScript 持久化智能体线程运行时。它的 AutoModel 在创建线程时通过 Decision.classify 询问决策模型：应用描述的哪个模型配置合适，并在之后的运行中沿用这一选择；文档示例使用 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · yielded-dev · `TS` · `choice` · 引用文件 [`docs/snippets/travel-planner/auto-model.ts`](https://github.com/yielded-dev/agent/blob/HEAD/docs/snippets/travel-planner/auto-model.ts)，2026-11-05 模型阅读</sub>
 
@@ -204,11 +201,11 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[stuntd](https://github.com/bladedevoff/stuntd)** — 本地代理：学习应用里带类型的 LLM 决策，并用一个 Laya 头来回答。兼容 Jev 与 OpenAI 接口。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · bladedevoff · `Py` · 调用点 [`stuntd/jev/answer.py`](https://github.com/bladedevoff/stuntd/blob/HEAD/stuntd/jev/answer.py)，2026-09-24 阅读</sub>
 
+- **[switchboard](https://github.com/ruban-24/switchboard)** — 开源、模型无关的决策路由器，面向 Claude Code 和 Codex。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · ruban-24 · `TS` · 调用点 [`src/jev.ts`](https://github.com/ruban-24/switchboard/blob/HEAD/src/jev.ts)，2026-09-22 阅读 · ⚠ `已归档`</sub>
+
 - **[understudy](https://github.com/Endgame-Labs/understudy)** — 面向 System One 模型、只用 CPU 的即插即用代理：把每个 /v1/systemone 请求转发给 Jev 等主模型，按问题用主模型的答案训练小型 CPU 模型；某个问题的学生模型接近主模型水平后就由它作答，并持续用主模型抽查它。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · Endgame-Labs · `Rs` · `choice` · `noul` · `score` · 调用点 [`src/serve.rs`](https://github.com/Endgame-Labs/understudy/blob/HEAD/src/serve.rs)，2026-11-13 模型阅读</sub>
-
-- **[agent-reflex](https://github.com/psygreg/agent-reflex)** — 面向八个编程智能体（以 OpenCode 为主）的插件：它向 System One 决策模型提出 noul 和 choice，用来拦截危险的 shell 命令、挑选提示需要的工具组和技能、按复杂度设置推理投入、引导历史压缩，并在智能体拿不定主意时选择工具。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · psygreg · `TS` · `noul` · `choice` · 调用点 [`plugins/opencode/index.ts`](https://github.com/psygreg/agent-reflex/blob/HEAD/plugins/opencode/index.ts)，2026-11-21 模型阅读</sub>
 
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain 的讲解兼集成实操：三种问题类型，加上模型路由、以及在高风险工具调用执行前拦截它。
   <sub>`文章` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `厂商自报数据`</sub>
@@ -329,6 +326,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev-Routed Temporal Granularity for Causal Video Generation](https://github.com/j1s4nn/jev-adaptive-granularity-WM)** — 一篇论文的代码和审计材料，研究如何让因果视频生成器在逐帧、分块和保持三种模式间切换：Jev 读取每个片段的上下文，判断粗粒度分块是否会漂移、接下来几帧有多难预测，以及属于哪种运动。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`落地案例` · j1s4nn · `Py` · `noul` · `score` · `choice` · 调用点 [`colab/a100_online_jev.py`](https://github.com/j1s4nn/jev-adaptive-granularity-WM/blob/HEAD/colab/a100_online_jev.py)，2026-11-29 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[jev-router](https://github.com/gargpratyush/jev-router)** — 为 Claude Code 和 OpenAI Codex 做逐轮模型路由：每当用户开始新的一轮，Jev 从账户可用的模型中选出档位，并为任务复杂度、所需推理和工具复杂度打分；启动器随后用选中的模型运行真正的 CLI，保留其登录、工具和会话。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · gargpratyush · `JS` · `choice` · `score` · 调用点 [`src/router.mjs`](https://github.com/gargpratyush/jev-router/blob/HEAD/src/router.mjs)，2026-12-03 模型阅读</sub>
 
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — 一个 Claude Code 模组：每条消息发出前，经 OpenRouter 问 Jev 这项任务需要多少推理力度（低、中或高，一个 choice 问题）。置信度达到 60% 时就在同一个模型上设定该力度，提示缓存得以保留；否则沿用应用自身的设置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · pyxl-dev · `TS` · `choice` · 调用点 [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx)，2026-11-24 模型阅读</sub>

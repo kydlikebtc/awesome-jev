@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 570 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 563 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 420 · wire shape 110 · example only 0 · independent reports 35 · negative results 1 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 410 · wire shape 113 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -377,6 +377,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[is-jeven](https://github.com/wobsoriano/is-jeven)** — Is it even? Ask Jev. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · wobsoriano · `JS` · call site [`index.js`](https://github.com/wobsoriano/is-jeven/blob/HEAD/index.js), read 2026-09-24</sub>
 
+- **[Jev](https://github.com/mayank953/Jev)** — Six live, side-by-side demos of Jev deciding while an LLM writes the words and code owns the control flow; the LLM side switches between Claude and Kimi models.
+  <sub>`Project` · ★10+ · mayank953 · `JS` · call site [`src/jev.ts`](https://github.com/mayank953/Jev/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
+
 - **[jev (Elixir/OTP)](https://github.com/dannote/jev)** — Jev as an OTP process: reply from a GenServer and pattern match on the answer.
   <sub>`SDK` · ★10+ · dannote · `Ex` · call site [`lib/jev/http.ex`](https://github.com/dannote/jev/blob/HEAD/lib/jev/http.ex), read 2026-09-22</sub>
 
@@ -385,6 +388,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Crash Course](https://github.com/aianytime/jev-crash-course)** — Eleven small runnable web demos teaching Jev, each with a whiteboard and a YouTube lesson: the three question types, where Jev fits, text analysis, Jev against an LLM and an agent, Jev in SQL, contract review, browser tests, prompt injection, a game and Jev against Laya. <sub>(written by a model)</sub>
   <sub>`Tutorial` · ★10+ · aianytime · `Py` · `noul` · `choice` · `score` · call site [`04-jev-vs-llm-vs-agents/app.py`](https://github.com/aianytime/jev-crash-course/blob/HEAD/04-jev-vs-llm-vs-agents/app.py), read by a model 2026-11-02 · ⚠ `3rd-party key`</sub>
+
+- **[Jev Mode](https://github.com/tiffygk/jev-mode)** — Plugin marketplace of Claude Code and Codex skills for building with Jev: Jevaluate has an LLM rate how well a project uses Jev, Jev Sources points an agent at TypeSafe's docs, a five-level study course, and the retired Jev Lens, whose check asks Jev nouls and choices about a finished state. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · tiffygk · `Py` · `noul` · `choice` · call site [`archive/jev-lens/scripts/jev_check.py`](https://github.com/tiffygk/jev-mode/blob/HEAD/archive/jev-lens/scripts/jev_check.py), read by a model 2026-11-03</sub>
 
 - **[Jev TypeScript demo (gopinav)](https://github.com/gopinav/jev-demo)** — Numbered TypeScript scenarios on Jev practice: shaping the state (objects over strings, facts not math), writing questions (Noul or Choice, when to Score, narrow questions, one call, picking a value) and using answers (Jev or code decides, trust, risk thresholds, combining answers). <sub>(written by a model)</sub>
   <sub>`Tutorial` · ★10+ · gopinav · `TS` · `noul` · `choice` · `score` · call site [`3-answers/01-jev-or-code/001-route-tickets.ts`](https://github.com/gopinav/jev-demo/blob/HEAD/3-answers/01-jev-or-code/001-route-tickets.ts), read by a model 2026-11-01 · ⚠ `no licence`</sub>
@@ -428,8 +434,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-spring-boot-starter](https://github.com/danvega/jev-spring-boot-starter)** — A simple Spring Boot 4 starter for TypeSafe Jev using Spring MVC and RestClient <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · danvega · `Java` · call site [`src/main/java/dev/danvega/jev/autoconfigure/JevProperties.java`](https://github.com/danvega/jev-spring-boot-starter/blob/HEAD/src/main/java/dev/danvega/jev/autoconfigure/JevProperties.java), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
 
+- **[jev-studio](https://github.com/utk2103/jev-studio)** — if you're experimenting with jev it will be easier from here <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · utk2103 · `Py` · call site [`jev_studio/cli/provider.py`](https://github.com/utk2103/jev-studio/blob/HEAD/jev_studio/cli/provider.py), read 2026-09-22</sub>
+
+- **[jev-to-answer](https://github.com/csskrtao/jev-to-answer)** — A Book of Answers toy: ask a question and Jev picks the answer.
+  <sub>`Project` · ★10+ · csskrtao · `JS` · call site [`src/jev.js`](https://github.com/csskrtao/jev-to-answer/blob/HEAD/src/jev.js), read 2026-09-24 · ⚠ `no licence`</sub>
+
 - **[jev-tree](https://github.com/Chuf-H/jev-tree)** — Jev-native probability tree and graph runtime for verifiable multi-step decision making. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · chuf-h · `Py` · call site [`src/jevtree/providers.py`](https://github.com/Chuf-H/jev-tree/blob/HEAD/src/jevtree/providers.py), read 2026-09-24</sub>
+
+- **[jev-vs-ml](https://github.com/QuicqDev/Jev-vs-ML)** — Jev-vs-ML <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · quicqdev · `Py` · call site [`jevbench_v4/providers.py`](https://github.com/QuicqDev/Jev-vs-ML/blob/HEAD/jevbench_v4/providers.py), read 2026-09-22 · ⚠ `no licence`</sub>
 
 - **[jev4k](https://github.com/pambrose/jev4k)** — A Kotlin DSL and client for TypeSafe's Jev model <sub>(earlier upstream description)</sub>
   <sub>`SDK` · ★10+ · pambrose · `Kt` · call site [`src/commonMain/kotlin/com/pambrose/jev4k/JevConfig.kt`](https://github.com/pambrose/jev4k/blob/HEAD/src/commonMain/kotlin/com/pambrose/jev4k/JevConfig.kt), read 2026-09-22</sub>
@@ -455,6 +470,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevper](https://github.com/zhulinchng/jevper)** — Jev-shaped (TypeSafe System One) classification wrapper over OpenAI-like clients: probabilities and confidence instead of prose
   <sub>`Jev-like alternative` · ★10+ · zhulinchng · `Py` · cited file [`src/jevper/types.py`](https://github.com/zhulinchng/jevper/blob/HEAD/src/jevper/types.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
 
+- **[jevthoven](https://github.com/cocktailpeanut/jevthoven)** — AI Music (MIDI) generator powered by Jev <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · cocktailpeanut · `TS` · call site [`app/scripts/live-smoke.mjs`](https://github.com/cocktailpeanut/jevthoven/blob/HEAD/app/scripts/live-smoke.mjs), read 2026-09-22</sub>
+
 - **[jevvy](https://github.com/PanAchy/jevvy)** — Jev-powered plugins for coding agents <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · panachy · `TS` · call site [`packages/core/src/typesafe.ts`](https://github.com/PanAchy/jevvy/blob/HEAD/packages/core/src/typesafe.ts), read 2026-09-22</sub>
 
@@ -469,6 +487,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Laya on Bun](https://github.com/ali-master/usejev)** — Runs Laya, an open decision model, locally with Bun and native ONNX inference behind TypeSafe's /v1/systemone API, so the official @typesafe-ai/sdk works with a changed base URL. Includes an English and Persian playground with 16 demos; Python is used once to export the model. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · ali-master · `TS` · cited file [`apps/server/src/app.ts`](https://github.com/ali-master/usejev/blob/HEAD/apps/server/src/app.ts), read by a model 2026-11-03 · ⚠ `not Jev itself` `no licence`</sub>
+
+- **[laya-jev-lab](https://github.com/yibie/laya-jev-lab)** — Independent measurements of typed-decision models: Jev (TypeSafe API) vs Laya (open weights), and a local-first cascade that matches Jev's accuracy at 1.8x the speed <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · yibie · `Py` · call site [`cascade/run2-jev.mjs`](https://github.com/yibie/laya-jev-lab/blob/HEAD/cascade/run2-jev.mjs), read 2026-09-22 · ⚠ `one commit`</sub>
 
 - **[laya-vs-jev-arena](https://github.com/PromptEngineer48/laya-vs-jev-arena)** — Laya (open source, local) vs TypeSafe Jev (API): two AI models race in Snake and fight in a Mortal-Kombat-style arena. Every move is a real model decision. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · promptengineer48 · `JS` · call site [`server.py`](https://github.com/PromptEngineer48/laya-vs-jev-arena/blob/HEAD/server.py), read 2026-09-22</sub>
@@ -511,6 +532,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Ollajev](https://github.com/nvkudva/ollajev)** — Ollama-style runner for open decision models from Hugging Face (Vega by default, also Clef and others) behind POST /v1/systemone, so typesafe-sdk works by changing the base URL: pull, list, run, serve, a terminal model manager and a browser playground, with image, audio and video input. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · nvkudva · `Py` · cited file [`src/ollajev/_vendor/kev/api.py`](https://github.com/nvkudva/ollajev/blob/HEAD/src/ollajev/_vendor/kev/api.py), read by a model 2026-11-02 · ⚠ `not Jev itself`</sub>
+
+- **[open-spark-jev](https://github.com/abhishek085/open-spark-jev)** — Open-source, local decision models inspired by TypeSafe’s Jev and System One - built on Qwen3 for NVIDIA DGX Spark. <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · abhishek085 · `Py` · call site [`open_spark_jev/eval/speed_vs_generation.py`](https://github.com/abhishek085/open-spark-jev/blob/HEAD/open_spark_jev/eval/speed_vs_generation.py), read 2026-09-22</sub>
 
 - **[OpenDecider](https://github.com/manjunathshiva/opendecider)** — Open System 1 decision models (nano to large, distilled onto Qwen3) answering choice, score and noul with calibrated probabilities, served behind a drop-in /v1/systemone so Jev clients and TypeSafe's SDK work by changing the base URL. The author reports 0.735 for small against 0.730 for Jev 1.13. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · manjunathshiva · `Py` · cited file [`opendecider/serve.py`](https://github.com/manjunathshiva/opendecider/blob/HEAD/opendecider/serve.py), read by a model 2026-10-31 · ⚠ `not Jev itself` `vendor numbers`</sub>
@@ -632,17 +656,20 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[werr](https://github.com/pCwOrM/werr)** — Zero-memory System-1 decision engine & TypeSafe Jev wire-compatible runtime powered by Mandelbrot wave dynamics (The Zero-VRAM Gauntlet). <sub>(earlier upstream description)</sub>
   <sub>`Jev-like alternative` · ★10+ · pcworm · `Py` · cited file [`werr/server.py`](https://github.com/pCwOrM/werr/blob/HEAD/werr/server.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
 
+- **[/v1/decisions and /v1/systemone on LiteLLM](https://docs.litellm.ai/docs/decisions)** — LiteLLM proxy routes for decision models, Jev among them: POST /v1/systemone takes Jev's own request and answers in its shape, and POST /v1/decisions takes OpenAI's Decisions format, where a yes/no question is a predicate. Clients use a LiteLLM key, and each request's cost is tracked. <sub>(written by a model)</sub>
+  <sub>`Integration` · `sh`</sub>
+
 - **[@ai-sdk/typesafe-ai provider](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai)** — The AI SDK provider package for calling TypeSafe directly, with a sample covering all three question types and nested criteria shapes.
   <sub>`SDK` · `TS` · `JS` · `choice` · `score` · `noul`</sub>
 
 - **[adk-go-typesafe](https://github.com/craigh33/adk-go-typesafe)** — Go integration of TypeSafe System One for Google's Agent Development Kit (adk-go): a typed HTTP client for choice, score, noul and image box questions, an ADK function tool, a classification and routing agent, assessment callbacks and dynamic context filtering. <sub>(written by a model)</sub>
   <sub>`Integration` · craigh33 · `Go` · `choice` · `score` · `noul` · call site [`typesafe/client.go`](https://github.com/craigh33/adk-go-typesafe/blob/HEAD/typesafe/client.go), read by a model 2026-11-22</sub>
 
+- **[ai-cli](https://github.com/vercel-labs/ai-cli)** — Vercel Labs' command-line tool for making text, images, video and audio through AI Gateway; its decide command asks typed boolean, choice and score questions about stdin and images, and its default evaluation model is TypeSafe's Jev (typesafe-ai/jev) through AI SDK. <sub>(written by a model)</sub>
+  <sub>`Project` · vercel-labs · `TS` · `noul` · `choice` · `score` · call site [`packages/ai-cli/src/commands/decide.ts`](https://github.com/vercel-labs/ai-cli/blob/HEAD/packages/ai-cli/src/commands/decide.ts), read by a model 2026-12-03 · ⚠ `no licence`</sub>
+
 - **[antigravity-mcp-semantic-search-with-typesafeai](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi)** — Fast semantic code search & diff sanity auditor for AI coding assistants (Antigravity, Cursor, Claude Code) powered by TypeSafe System One. <sub>(upstream description)</sub>
   <sub>`Benchmark` · greenyamao · `Py` · call site [`mcp_server.py`](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi/blob/HEAD/mcp_server.py), read 2026-09-22</sub>
-
-- **[Ardana](https://github.com/ardana-ai/ardana)** — Pulls and runs open decision models on your machine, the way Ollama runs chat models, and serves them behind Jev's POST /v1/systemone, so TypeSafe's SDK can point at it. Its command line and playground ask choice, score and noul questions. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · ardana-ai · `Rs` · `noul` · `choice` · `score` · cited file [`crates/ardana-server/src/lib.rs`](https://github.com/ardana-ai/ardana/blob/HEAD/crates/ardana-server/src/lib.rs), read by a model 2026-11-17 · ⚠ `not Jev itself`</sub>
 
 - **[audio-jevlike](https://github.com/alperiox/audio-jevlike)** — Prosodia: an audio-native Jev-shaped decision model — typed calibrated decisions from speech, no ASR <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · alperiox · `Py` · cited file [`space/prosodia/evaluation/baselines.py`](https://github.com/alperiox/audio-jevlike/blob/HEAD/space/prosodia/evaluation/baselines.py), read 2026-09-24 · ⚠ `not Jev itself` `no licence`</sub>
@@ -842,6 +869,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[JevApi](https://github.com/jawzod3th/jevapi)** — .NET tooling for Jev's System One API: an AOT-safe client with typed noul, choice and score answers, a fluent request builder, retries on rate limits and overload, and dependency injection, plus an MCP server that exposes evaluate, batch evaluate and question checks to agents. <sub>(written by a model)</sub>
   <sub>`SDK` · jawzod3th · `C#` · `noul` · `choice` · `score` · call site [`TypeSafe.Client/TypeSafeClient.cs`](https://github.com/jawzod3th/jevapi/blob/HEAD/TypeSafe.Client/TypeSafeClient.cs), read by a model 2026-12-01</sub>
 
+- **[JevBench](https://github.com/JevBench/jevbench)** — Metamorphic coherence benchmark for typed decision models: 50 laws of probability and choice (a question and its negation sum to one, removing an option keeps the others' proportions) frozen into 12,000 tests over noul, choice and score, run on 21 open models through POST /v1/systemone. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · JevBench · `Py` · cited file [`src/jevbench/backends.py`](https://github.com/JevBench/jevbench/blob/HEAD/src/jevbench/backends.py), read by a model 2026-12-03 · ⚠ `not Jev itself`</sub>
+
 - **[JevBench](https://github.com/Leanmcp/jevbench)** — Open framework and paper for benchmarking typed decision models: datasets in six clusters (science, tool calling, business, selection, ranking, judging) asked as choice, noul and score questions of 17 models, Jev among them, with one index per model and the data on Hugging Face. <sub>(written by a model)</sub>
   <sub>`Benchmark` · Leanmcp · `Py` · `choice` · `noul` · `score` · call site [`jev_bench/workspace/common.py`](https://github.com/Leanmcp/jevbench/blob/HEAD/jev_bench/workspace/common.py), read by a model 2026-11-15</sub>
 
@@ -884,8 +914,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[kunobi-jev](https://github.com/kunobi-ninja/kunobi-decision)** — Rust client for the TypeSafe System One API (Jev) <sub>(upstream description)</sub>
   <sub>`SDK` · kunobi-ninja · `Rs` · call site [`src/client/mod.rs`](https://github.com/kunobi-ninja/kunobi-decision/blob/HEAD/src/client/mod.rs), read 2026-09-22</sub>
 
+- **[Laravel AI SDK](https://github.com/laravel/ai)** — Laravel's official AI SDK for PHP: beside text, images, audio and embeddings, its classification API asks typed boolean, choice and score questions about a state, and its TypeSafe provider sends them to Jev (jev-latest by default) on POST /v1/systemone, with images through TypeSafe's image header. <sub>(written by a model)</sub>
+  <sub>`SDK` · laravel · `PHP` · `noul` · `choice` · `score` · call site [`src/Gateway/TypeSafeGateway.php`](https://github.com/laravel/ai/blob/HEAD/src/Gateway/TypeSafeGateway.php), read by a model 2026-12-03</sub>
+
 - **[laya-java](https://github.com/apscot/laya-java)** — Not Jev: runs Laya's open typed-decision models inside the JVM, with no Python or GPU, behind a JDK HTTP server that answers Jev's POST /v1/systemone and an OpenAI-style /v1/decisions, plus a small Java client and a Gradle plugin. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · apscot · `Java` · cited file [`laya-api/src/main/java/io/github/apscot/laya/api/LayaHttpServer.java`](https://github.com/apscot/laya-java/blob/HEAD/laya-api/src/main/java/io/github/apscot/laya/api/LayaHttpServer.java), read by a model 2026-11-19 · ⚠ `not Jev itself`</sub>
+
+- **[lev](https://github.com/franckverrot/lev)** — A clone of kev, Jared Palmer's open Jev-style decision model, with the Qwen backbone swapped for LiquidAI's LFM2.5-350M and its own 350M weights: its server answers Jev's POST /v1/systemone with noul, choice and score from one forward pass, and an x-ray page traces a request. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · franckverrot · `Py` · cited file [`lev/serve.py`](https://github.com/franckverrot/lev/blob/HEAD/lev/serve.py), read by a model 2026-12-03 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
+- **[LLM Router](https://github.com/autremachine/bosco)** — OpenAI-compatible load balancer for LLM and embedding servers spread over a LAN (llama.cpp, Ollama, vLLM, LM Studio) with an admin console; it added a POST /v1/systemone route that forwards Jev-shaped requests to whichever machine serves the requested local decision model. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · autremachine · `Py` · cited file [`llm_router/api.py`](https://github.com/autremachine/bosco/blob/HEAD/llm_router/api.py), read by a model 2026-12-03 · ⚠ `not Jev itself`</sub>
 
 - **[Minos.NET](https://github.com/MarcelRoozekrans/Minos.NET)** — Unofficial .NET client for Jev's /v1/systemone. You declare noul, choice and score questions as a C# type and a source generator writes the request and the answer parsing at compile time, so it runs under Native AOT; an IDecisionClient sends it to TypeSafe or through OpenRouter. <sub>(written by a model)</sub>
   <sub>`SDK` · MarcelRoozekrans · `C#` · `noul` · `choice` · `score` · call site [`src/Minos.NET.SystemOne/SystemOneDecisionClient.cs`](https://github.com/MarcelRoozekrans/Minos.NET/blob/HEAD/src/Minos.NET.SystemOne/SystemOneDecisionClient.cs), read by a model 2026-11-17</sub>
@@ -938,6 +977,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[system2](https://github.com/jhartquist/system2)** — Unofficial idiomatic Rust SDK for Jev's System One API: questions and states can be plain strings or built from your own enums, structs and images, and each answer returns the values you passed in with their probabilities. <sub>(written by a model)</sub>
   <sub>`SDK` · jhartquist · `Rs` · `noul` · `choice` · `score` · call site [`system2/src/client.rs`](https://github.com/jhartquist/system2/blob/HEAD/system2/src/client.rs), read by a model 2026-11-29</sub>
 
+- **[SystemOne Decisions](https://github.com/bartczernicki/SystemOneDecisionsConsole)** — A .NET console of 20 business-decision examples (ticket routing, claims triage, an Eisenhower matrix, binomial and Poisson-binomial conversion forecasts) that sends System One requests to Microsoft Foundry's Decision-1.1 or a local LM Studio model, and Decisions API requests to GPT-6-Luna. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · bartczernicki · `C#` · cited file [`SystemOneDecisionsConsole/Models/SystemOneModels.cs`](https://github.com/bartczernicki/SystemOneDecisionsConsole/blob/HEAD/SystemOneDecisionsConsole/Models/SystemOneModels.cs), read by a model 2026-12-03 · ⚠ `not Jev itself` `no licence`</sub>
+
 - **[SystemOneDotNet](https://github.com/daniel-nordstein/SystemOneDotNet)** — .NET client for TypeSafe System One (Jev) — typed questions in, typed answers with probabilities and confidence out. No prompt engineering, no output parsing. <sub>(upstream description)</sub>
   <sub>`SDK` · jabbakadabra · `C#` · call site [`samples/SystemOneDotNet.Sample/Program.cs`](https://github.com/daniel-nordstein/SystemOneDotNet/blob/HEAD/samples/SystemOneDotNet.Sample/Program.cs), read 2026-09-24</sub>
 
@@ -973,9 +1015,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[TypeSafe models in Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/)** — First-party Pydantic AI support: an Agent with output_type=bool over the typesafe:jev-latest model string.
   <sub>`Integration` · `Py`</sub>
-
-- **[TypeSafe pass-through on LiteLLM](https://docs.litellm.ai/docs/pass_through/typesafe)** — Proxy Jev through LiteLLM for unified keys and cost tracking, with any path under /typesafe/ passed straight through.
-  <sub>`Integration` · `sh`</sub>
 
 - **[typesafe-ai-go](https://github.com/kisshan13/typesafe-ai-go)** — Community-maintained Go SDK for the TypeSafe AI System One evaluation API, with typed questions, fluent builders, retries, and examples. <sub>(upstream description)</sub>
   <sub>`SDK` · kisshan13 · `Go` · call site [`types.go`](https://github.com/kisshan13/typesafe-ai-go/blob/HEAD/types.go), read 2026-09-24</sub>
@@ -1167,7 +1206,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 195 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 175 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1178,26 +1217,14 @@ Projects and plugins with code, 195 of them, whose only pattern is `overview` an
 - **[jeq](https://github.com/cristianoliveira/jeq)** — What happens when jev meets jq? Intelligence you can pipe for quick experimentation and scripts <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · cristianoliveira · `Go` · call site [`internal/infra/typesafeapi/client.go`](https://github.com/cristianoliveira/jeq/blob/HEAD/internal/infra/typesafeapi/client.go), read 2026-09-24</sub>
 
-- **[Jev](https://github.com/mayank953/Jev)** — Six live, side-by-side demos of Jev deciding while an LLM writes the words and code owns the control flow; the LLM side switches between Claude and Kimi models.
-  <sub>`Project` · ★10+ · mayank953 · `JS` · call site [`src/jev.ts`](https://github.com/mayank953/Jev/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
-
 - **[jev](https://github.com/okooo5km/jev)** — Typed decisions from the shell: an unofficial stdlib-Python CLI and Agent Skill for TypeSafe's Jev model, via the TypeSafe API (default) or OpenRouter. Yes/no, choice and ordinal scores with calibrated probabilities, semantic grep and batch mode. <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · okooo5km · `Py` · call site [`jev/scripts/jev`](https://github.com/okooo5km/jev/blob/HEAD/jev/scripts/jev), read 2026-09-24</sub>
-
-- **[Jev Mode](https://github.com/tiffygk/jev-mode)** — Plugin marketplace of Claude Code and Codex skills for building with Jev: Jevaluate has an LLM rate how well a project uses Jev, Jev Sources points an agent at TypeSafe's docs, a five-level study course, and the retired Jev Lens, whose check asks Jev nouls and choices about a finished state. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ★10+ · tiffygk · `Py` · `noul` · `choice` · call site [`archive/jev-lens/scripts/jev_check.py`](https://github.com/tiffygk/jev-mode/blob/HEAD/archive/jev-lens/scripts/jev_check.py), read by a model 2026-11-03</sub>
 
 - **[jev-blindspot](https://github.com/jsk4581/jev-blindspot)** — A side-panel assistant that finds the blind spots in your prompts. For Claude Code and Codex CLI. <sub>(earlier upstream description)</sub>
   <sub>`Plugin` · ★10+ · jsk4581 · `TS` · call site [`scripts/gate-tune.mjs`](https://github.com/jsk4581/jev-blindspot/blob/HEAD/scripts/gate-tune.mjs), read 2026-09-24</sub>
 
-- **[jev-canvas](https://github.com/gaborishka/jev-canvas)** — Draw on a tldraw canvas with your voice and a pointing finger. Jev (TypeSafe System One) decides action, target and place in ~350 ms per spoken word. <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · gaborishka · `JS` · call site [`server/decide.js`](https://github.com/gaborishka/jev-canvas/blob/HEAD/server/decide.js), read 2026-09-22 · ⚠ `one commit`</sub>
-
 - **[jev-chat-for-twitch](https://github.com/ethanplusai/jev-chat-for-twitch)** — Filter any live Twitch chat with Jev: a bring-your-own-key Chrome extension <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · ethanplusai · `JS` · call site [`extension/jev.mjs`](https://github.com/ethanplusai/jev-chat-for-twitch/blob/HEAD/extension/jev.mjs), read 2026-09-22</sub>
-
-- **[jev-chat-windows-deepseek-jev](https://github.com/Aimark-dai/jev-chat-windows-deepseek-jev)** — Windows 微信回复助手：DeepSeek 官方生成话术，TypeSafe JEV 官方判断排序，支持可取消的 3 秒自动发送。
-  <sub>`Project` · ★10+ · aimark-dai · `Py` · call site [`core/typesafe_client.py`](https://github.com/Aimark-dai/jev-chat-windows-deepseek-jev/blob/HEAD/core/typesafe_client.py), read 2026-09-22 · ⚠ `archived`</sub>
 
 - **[jev-realtime-trading](https://github.com/rthomas24/jev-realtime-trading)** — Paper trading agents on a live tape, decided every second by TypeSafe's Jev (System One). Electron desktop app. <sub>(earlier upstream description)</sub>
   <sub>`Project` · ★10+ · rthomas24 · `TS` · call site [`src/core/realtime/jev.ts`](https://github.com/rthomas24/jev-realtime-trading/blob/HEAD/src/core/realtime/jev.ts), read 2026-09-22</sub>
@@ -1205,62 +1232,17 @@ Projects and plugins with code, 195 of them, whose only pattern is `overview` an
 - **[jev-search](https://github.com/larguesa/jev-search)** — Experimental semantic line search with TypeSafe Jev via OpenRouter. Python CLI with no runtime dependencies. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · larguesa · `Py` · call site [`jev_search.py`](https://github.com/larguesa/jev-search/blob/HEAD/jev_search.py), read 2026-09-22</sub>
 
-- **[jev-skill-router](https://github.com/shimo4228/jev-skill-router)** — Claude Code hook asking Jev which installed skill fits each prompt: a choice ranks all skills beside three noul gates, then a choice and a noul per skill judge the top three, none suggested under 0.30. Shadow mode only logs; in the author's week, 28 of 539 suggestions were followed by that skill. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ★10+ · shimo4228 · `Py` · call site [`scripts/jev_client.py`](https://github.com/shimo4228/jev-skill-router/blob/HEAD/scripts/jev_client.py), read 2026-09-22 · ⚠ `measured, not adopted`</sub>
-
-- **[jev-studio](https://github.com/utk2103/jev-studio)** — if you're experimenting with jev it will be easier from here <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · utk2103 · `Py` · call site [`jev_studio/cli/provider.py`](https://github.com/utk2103/jev-studio/blob/HEAD/jev_studio/cli/provider.py), read 2026-09-22</sub>
-
-- **[jev-tetris](https://github.com/trungdq88/jev-tetris)** — Jev play Tetris in real-time against other AI models <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · trungdq88 · `JS` · call site [`lib/typesafe.mjs`](https://github.com/trungdq88/jev-tetris/blob/HEAD/lib/typesafe.mjs), read 2026-09-22 · ⚠ `no licence`</sub>
-
-- **[jev-to-answer](https://github.com/csskrtao/jev-to-answer)** — A Book of Answers toy: ask a question and Jev picks the answer.
-  <sub>`Project` · ★10+ · csskrtao · `JS` · call site [`src/jev.js`](https://github.com/csskrtao/jev-to-answer/blob/HEAD/src/jev.js), read 2026-09-24 · ⚠ `no licence`</sub>
-
-- **[jev-trip](https://github.com/liaoyuhua/jev-trip)** — Two Minds, One Trip. https://jev-trip.vercel.app/ <sub>(earlier upstream description)</sub>
-  <sub>`Project` · ★10+ · liaoyuhua · `TS` · call site [`lib/providers/jev.ts`](https://github.com/liaoyuhua/jev-trip/blob/HEAD/lib/providers/jev.ts), read 2026-09-24</sub>
-
-- **[jev-vs-ml](https://github.com/QuicqDev/Jev-vs-ML)** — Jev-vs-ML <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · quicqdev · `Py` · call site [`jevbench_v4/providers.py`](https://github.com/QuicqDev/Jev-vs-ML/blob/HEAD/jevbench_v4/providers.py), read 2026-09-22 · ⚠ `no licence`</sub>
-
 - **[Jev_Ontology](https://github.com/dagfinndybvig/Jev_Ontology)** — Trying to combine Jev with ontology <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · dagfinndybvig · `Py` · call site [`mvp_jev_ontology.py`](https://github.com/dagfinndybvig/Jev_Ontology/blob/HEAD/mvp_jev_ontology.py), read 2026-09-24 · ⚠ `no licence`</sub>
 
 - **[jev_project_context](https://github.com/poiuyjie/jev_project_context)** — Evidence-first long-term experiment memory skill for AI coding agents, with optional Jev decision-model layers <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · poiuyjie · `Py` · call site [`scripts/jev_client.py`](https://github.com/poiuyjie/jev_project_context/blob/HEAD/scripts/jev_client.py), read 2026-09-22</sub>
 
-- **[jev_stock](https://github.com/sosopop/jev_stock)** — An experimental JEV-powered framework for forecasting short-term stock price direction from structured market data. <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · sosopop · `Py` · call site [`jev_hk_predict.py`](https://github.com/sosopop/jev_stock/blob/HEAD/jev_hk_predict.py), read 2026-09-22 · ⚠ `no licence`</sub>
-
-- **[jevernetes](https://github.com/sunil-sadasivan/jevernetes)** — Live Kubernetes log analysis, contextual investigation, and agent handoff powered by Jev. <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · sunil-sadasivan · `Go` · call site [`internal/provider/provider.go`](https://github.com/sunil-sadasivan/jevernetes/blob/HEAD/internal/provider/provider.go), read by a model 2026-11-05</sub>
-
-- **[jevloop](https://github.com/zjunlp/JevLoop)** — The agent loop where decisions don't cost a large language model call. Zero deps, runs offline, no API key needed. <sub>(earlier upstream description)</sub>
-  <sub>`Project` · ★10+ · zjunlp · `TS` · call site [`bench/compare.ts`](https://github.com/zjunlp/JevLoop/blob/HEAD/bench/compare.ts), read 2026-09-22</sub>
-
 - **[jevplayspokemon](https://github.com/anxkhn/JevPlaysPokemon)** — Jev plays Generation 3 Pokémon via Showdown and a real FireRed ROM. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · anxkhn · `TS` · call site [`jev.js`](https://github.com/anxkhn/JevPlaysPokemon/blob/HEAD/jev.js), read 2026-09-22</sub>
 
-- **[jevthoven](https://github.com/cocktailpeanut/jevthoven)** — AI Music (MIDI) generator powered by Jev <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · cocktailpeanut · `TS` · call site [`app/scripts/live-smoke.mjs`](https://github.com/cocktailpeanut/jevthoven/blob/HEAD/app/scripts/live-smoke.mjs), read 2026-09-22</sub>
-
-- **[jevtown](https://github.com/gaborishka/jevtown)** — Jevtown: a social network where people write and 10,000 AI personas react <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · gaborishka · `JS` · call site [`public/shared/jev.js`](https://github.com/gaborishka/jevtown/blob/HEAD/public/shared/jev.js), read 2026-09-22</sub>
-
-- **[jot](https://github.com/runta-dev/jot)** — The first general-purpose System One agent for Jev <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · runta-dev · `TS` · call site [`packages/jev-core/src/typesafe.ts`](https://github.com/runta-dev/jot/blob/HEAD/packages/jev-core/src/typesafe.ts), read 2026-09-22 · ⚠ `no licence`</sub>
-
-- **[laya-jev-lab](https://github.com/yibie/laya-jev-lab)** — Independent measurements of typed-decision models: Jev (TypeSafe API) vs Laya (open weights), and a local-first cascade that matches Jev's accuracy at 1.8x the speed <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · yibie · `Py` · call site [`cascade/run2-jev.mjs`](https://github.com/yibie/laya-jev-lab/blob/HEAD/cascade/run2-jev.mjs), read 2026-09-22 · ⚠ `one commit`</sub>
-
-- **[open-spark-jev](https://github.com/abhishek085/open-spark-jev)** — Open-source, local decision models inspired by TypeSafe’s Jev and System One - built on Qwen3 for NVIDIA DGX Spark. <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · abhishek085 · `Py` · call site [`open_spark_jev/eval/speed_vs_generation.py`](https://github.com/abhishek085/open-spark-jev/blob/HEAD/open_spark_jev/eval/speed_vs_generation.py), read 2026-09-22</sub>
-
 - **[pi-quiet-ask](https://github.com/HyunjunJeon/pi-quiet-ask)** — TypeSafe Jev as the pi coding agent's quiet decision layer <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · hyunjunjeon · `TS` · call site [`bench/src/jev_bench/providers/jev.py`](https://github.com/HyunjunJeon/pi-quiet-ask/blob/HEAD/bench/src/jev_bench/providers/jev.py), read 2026-09-22</sub>
-
-- **[switchboard](https://github.com/ruban-24/switchboard)** — An open-source, model-agnostic decision router for Claude Code and Codex. <sub>(earlier upstream description)</sub>
-  <sub>`Plugin` · ★10+ · ruban-24 · `TS` · call site [`src/jev.ts`](https://github.com/ruban-24/switchboard/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `archived`</sub>
 
 - **[trade-jev](https://github.com/justinhe16/trade-jev)** — Backtest Jev (TypeSafe) as a BUY/SELL/HOLD trader on NQ L10 order-book data <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · justinhe16 · `Py` · call site [`src/trade_jev/policies.py`](https://github.com/justinhe16/trade-jev/blob/HEAD/src/trade_jev/policies.py), read 2026-09-22</sub>
@@ -1270,9 +1252,6 @@ Projects and plugins with code, 195 of them, whose only pattern is `overview` an
 
 - **[typesafe-playground](https://github.com/kavehmz/typesafe-playground)** — Interactive experiments with TypeSafe Jev, from support routing to 3D driving simulations with real AI decisions and visible sensor inputs. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · kavehmz · `JS` · call site [`demo01/server.mjs`](https://github.com/kavehmz/typesafe-playground/blob/HEAD/demo01/server.mjs), read 2026-09-22 · ⚠ `no licence`</sub>
-
-- **[typesafe-skill-router](https://github.com/DECRUX9812/typesafe-skill-router)** — TypeSafe (Jev) skill routing for Hermes Agent: names the one skill worth loading, before the model call. Opt-in, stdlib only, ~$0.001 per routed turn. <sub>(upstream description)</sub>
-  <sub>`Plugin` · ★10+ · decrux9812 · `Py` · call site [`typesafe_router/client.py`](https://github.com/DECRUX9812/typesafe-skill-router/blob/HEAD/typesafe_router/client.py), read 2026-09-22</sub>
 
 - **[xtags](https://github.com/manifoldor/xtags)** — 在 X 的时间线上，给每条帖子标出它想让你干什么。判断来自 Jev，一个只返回概率、不生成文本的模型。 <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · manifoldor · `JS` · call site [`extension/service.js`](https://github.com/manifoldor/xtags/blob/HEAD/extension/service.js), read 2026-09-22</sub>
@@ -1463,8 +1442,8 @@ Projects and plugins with code, 195 of them, whose only pattern is `overview` an
 - **[jev-eyes](https://github.com/LeddoEngano/jev-eyes)** — Give Jev eyes — honest, local image perception for TypeSafe's text-only System One model. OCR + spatial layout → Jev state. CLI, MCP server, agent skill. <sub>(upstream description)</sub>
   <sub>`Plugin` · leddoengano · `Py` · call site [`benchmarks/jev_accuracy.py`](https://github.com/LeddoEngano/jev-eyes/blob/HEAD/benchmarks/jev_accuracy.py), read 2026-09-22</sub>
 
-- **[jev-fabric](https://github.com/fabric-runtime/jev-fabric)** — Native process orchestrator for coding agents, written in Bend: one executable owns each process, its deadline and bounded logs, and asks Jev a typed choice, noul or score question only when the agent tells it to, so the answer feeds a branch the agent already wrote. <sub>(written by a model)</sub>
-  <sub>`Project` · fabric-runtime · `TS` · `sh` · `choice` · `noul` · `score` · call site [`native/JevCore.bend`](https://github.com/fabric-runtime/jev-fabric/blob/HEAD/native/JevCore.bend), read by a model 2026-11-21</sub>
+- **[jev-fabric](https://github.com/fabric-runtime/jev-fabric)** — Process orchestrator for coding agents, written in TypeScript and compiled into one executable: it owns each process, its deadline and bounded logs, and asks Jev a typed choice, noul or score question only when the agent tells it to, so the answer feeds a branch the agent already wrote. <sub>(written by a model)</sub>
+  <sub>`Project` · fabric-runtime · `TS` · `sh` · `choice` · `noul` · `score` · call site [`src/jev/jev-core.ts`](https://github.com/fabric-runtime/jev-fabric/blob/HEAD/src/jev/jev-core.ts), read by a model 2026-12-03</sub>
 
 - **[jev-freeform](https://github.com/kesku/jev-freeform)** — An observable raw-character chat experiment powered entirely by TypeSafe Jev Choice <sub>(upstream description)</sub>
   <sub>`Project` · kesku · `JS` · call site [`main.mjs`](https://github.com/kesku/jev-freeform/blob/HEAD/main.mjs), read 2026-09-22 · ⚠ `no licence`</sub>

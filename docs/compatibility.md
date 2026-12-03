@@ -34,6 +34,12 @@ and [Box](https://docs.typesafe.ai/primitives/box) docs adds Jev 1.14 and the na
 experimental opt-ins below. Other gateways were not rechecked for this update;
 the whole-matrix date above is unchanged.
 
+**LiteLLM update, 2026-12-03:** LiteLLM removed its TypeSafe pass-through in
+v1.113.0. A model-assisted reading of its
+[decision routes page](https://docs.litellm.ai/docs/decisions) moves the
+LiteLLM row to the proxy's own `/v1/systemone`; the whole-matrix date above is
+unchanged.
+
 [![The compatibility matrix on the site, with cells that differ from the native surface in red and matching cells in green](https://kydlikebtc.github.io/awesome-jev/img/site-compat.png)](https://kydlikebtc.github.io/awesome-jev/?view=compat)
 
 <sub>The same data [on the site](https://kydlikebtc.github.io/awesome-jev/?view=compat), where a cell is red when it
@@ -54,7 +60,7 @@ There is no portable model string. This is the most common porting bug.
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | `jev-latest` |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | `typesafe/jev` |
 | [OpenRouter](https://openrouter.ai/typesafe) | `typesafe/jev-1.13` · `~typesafe/jev-latest` |
-| [LiteLLM pass-through](https://docs.litellm.ai/docs/pass_through/typesafe) | `jev-latest` · `jev-1.13.0` · `jev-preview` |
+| [LiteLLM](https://docs.litellm.ai/docs/decisions) | `typesafe/jev-latest` · `typesafe/jev-1.14.0` |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | `jev-latest` |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | `typesafe/jev` |
 | [Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/) | `jev-latest (default)` |
@@ -92,7 +98,7 @@ This one silently changes your code, not just your config.
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | `boolean` | `.probability` |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | `noul` | `.noul` |
 | [OpenRouter](https://openrouter.ai/typesafe) | — | — |
-| [LiteLLM pass-through](https://docs.litellm.ai/docs/pass_through/typesafe) | `noul` | `.noul` |
+| [LiteLLM](https://docs.litellm.ai/docs/decisions) | `noul` | `.noul` |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | `noul` | `.noul` |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | `noul` | `.noul` |
 | [Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/) | `noul` | `.noul` |
@@ -121,7 +127,7 @@ one route and stay on it.
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | providerMetadata |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | on the answer |
 | [OpenRouter](https://openrouter.ai/typesafe) | — |
-| [LiteLLM pass-through](https://docs.litellm.ai/docs/pass_through/typesafe) | on the answer |
+| [LiteLLM](https://docs.litellm.ai/docs/decisions) | on the answer |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | on the answer |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | on the answer |
 | [Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/) | on the answer |
@@ -147,7 +153,7 @@ all three types will return nothing for a third of your questions.
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | evaluate() | — |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | wrapped in input | `env.AI.run()` |
 | [OpenRouter](https://openrouter.ai/typesafe) | — | `a decisions endpoint, separate from chat` |
-| [LiteLLM pass-through](https://docs.litellm.ai/docs/pass_through/typesafe) | top level | `POST /typesafe/v1/systemone` |
+| [LiteLLM](https://docs.litellm.ai/docs/decisions) | top level | `POST /v1/systemone` |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | top level | `POST /typesafe/v1/systemone` |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | top level | `POST /v1/decisions` |
 | [Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/) | top level | `official SDK, zero config` |
@@ -174,7 +180,7 @@ object, so a native client cannot be ported to it by swapping the URL alone.
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | `TYPESAFE_AI_API_KEY` |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | `Workers AI binding` |
 | [OpenRouter](https://openrouter.ai/typesafe) | `OPENROUTER_API_KEY` |
-| [LiteLLM pass-through](https://docs.litellm.ai/docs/pass_through/typesafe) | `TYPESAFE_API_KEY` |
+| [LiteLLM](https://docs.litellm.ai/docs/decisions) | `TYPESAFE_API_KEY` |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | `TYPESAFE_BASE_URL` |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | `AIMLAPI key` |
 | [Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/) | `none` |
@@ -193,17 +199,17 @@ but not in CI".
 <!-- notes:start -->
 | Surface | Worth knowing | Catalogued examples |
 | --- | --- | --- |
-| [TypeSafe API (direct) ⭐](https://docs.typesafe.ai/api) | The reference surface. A model-assisted documentation check on 2026-11-05 covered only the native API: jev-latest and jev-preview both point to jev-1.14.0, and there is no separate preview build. Other surfaces retain the matrix's 2026-09-22 reading date. | [1543](https://kydlikebtc.github.io/awesome-jev/?platform=typesafe-native&lang=en) · `typesafe-api` (coarse) |
-| [Vercel AI SDK evaluation API](https://vercel.com/kb/guide/typesafe-jev-and-ai-sdk) | The one surface that renames the primitive. Needs AI SDK 7.0.105 or newer. | [70](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-eval&lang=en) · `vercel-ai-gateway`, `vercel-ai-sdk` (coarse) |
-| [Vercel AI Gateway (TypeSafe-compatible)](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe) | Same gateway as the row above, different route, different spelling. Pick one and stay on it. | [67](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-compat&lang=en) · `vercel-ai-gateway` (coarse) |
-| [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | Note the env var: TYPESAFE_AI_API_KEY, not TYPESAFE_API_KEY. | [7](https://kydlikebtc.github.io/awesome-jev/?platform=ai-sdk-direct&lang=en) · `vercel-ai-sdk` (coarse) |
+| [TypeSafe API (direct) ⭐](https://docs.typesafe.ai/api) | The reference surface. A model-assisted documentation check on 2026-11-05 covered only the native API: jev-latest and jev-preview both point to jev-1.14.0, and there is no separate preview build. Other surfaces retain the matrix's 2026-09-22 reading date. | [1544](https://kydlikebtc.github.io/awesome-jev/?platform=typesafe-native&lang=en) · `typesafe-api` (coarse) |
+| [Vercel AI SDK evaluation API](https://vercel.com/kb/guide/typesafe-jev-and-ai-sdk) | The one surface that renames the primitive. Needs AI SDK 7.0.105 or newer. | [71](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-eval&lang=en) · `vercel-ai-gateway`, `vercel-ai-sdk` (coarse) |
+| [Vercel AI Gateway (TypeSafe-compatible)](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe) | Same gateway as the row above, different route, different spelling. Pick one and stay on it. | [68](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-compat&lang=en) · `vercel-ai-gateway` (coarse) |
+| [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | Note the env var: TYPESAFE_AI_API_KEY, not TYPESAFE_API_KEY. | [8](https://kydlikebtc.github.io/awesome-jev/?platform=ai-sdk-direct&lang=en) · `vercel-ai-sdk` (coarse) |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | The envelope differs: state and questions sit inside an `input` object. A native client cannot be ported by swapping the URL. | [14](https://kydlikebtc.github.io/awesome-jev/?platform=cloudflare&lang=en) · `cloudflare-workers-ai` |
-| [OpenRouter](https://openrouter.ai/typesafe) | Note the tilde on the alias. The listing page carries no code sample, so the request shape was left unrecorded rather than guessed. | [131](https://kydlikebtc.github.io/awesome-jev/?platform=openrouter&lang=en) · `openrouter` |
-| [LiteLLM pass-through](https://docs.litellm.ai/docs/pass_through/typesafe) | Exposes the native path, so the official SDK works by changing only the base URL. | [2](https://kydlikebtc.github.io/awesome-jev/?platform=litellm&lang=en) · `litellm` |
+| [OpenRouter](https://openrouter.ai/typesafe) | Note the tilde on the alias. The listing page carries no code sample, so the request shape was left unrecorded rather than guessed. | [133](https://kydlikebtc.github.io/awesome-jev/?platform=openrouter&lang=en) · `openrouter` |
+| [LiteLLM](https://docs.litellm.ai/docs/decisions) | The TypeSafe pass-through (/typesafe/...) was removed in v1.113.0. Jev is now on the proxy's own /v1/systemone, where state and questions are unchanged and model names a model_list entry, and on /v1/decisions, which calls a yes/no question a predicate. Clients use a LiteLLM key. Read in a model-assisted documentation check on 2026-12-03. | [2](https://kydlikebtc.github.io/awesome-jev/?platform=litellm&lang=en) · `litellm` |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | One-to-one pass-through of the native API. | [1](https://kydlikebtc.github.io/awesome-jev/?platform=bifrost&lang=en) · `bifrost` |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | A third endpoint path. Top-level envelope like native, but not at the native path. | [1](https://kydlikebtc.github.io/awesome-jev/?platform=aimlapi&lang=en) · `aimlapi` |
 | [Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/) | The lowest-friction route if you already deploy there: no key, no base URL, billed through the platform. Node.js 20+. | [1](https://kydlikebtc.github.io/awesome-jev/?platform=netlify&lang=en) · `netlify` |
-| [Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/) | Maps Python types onto primitives: bool becomes a noul, Literal becomes a choice, an ordered IntEnum becomes a score. | [2](https://kydlikebtc.github.io/awesome-jev/?platform=pydantic-ai&lang=en) · `pydantic-ai` |
+| [Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/) | Maps Python types onto primitives: bool becomes a noul, Literal becomes a choice, an ordered IntEnum becomes a score. | [3](https://kydlikebtc.github.io/awesome-jev/?platform=pydantic-ai&lang=en) · `pydantic-ai` |
 | [LangChain](https://docs.langchain.com/oss/python/integrations/providers/typesafe) | Accessor differs from the quickstart's: .nouls[key] rather than .answers[key]. Follow whichever your SDK version documents. | [7](https://kydlikebtc.github.io/awesome-jev/?platform=langchain&lang=en) · `langchain` |
 | [rig (Rust)](https://github.com/0xPlaygrounds/rig) | A third env var name, and the 255-option cap is enforced at compile time. | [1](https://kydlikebtc.github.io/awesome-jev/?platform=rig&lang=en) · `rig` |
 <!-- notes:end -->
@@ -268,7 +274,7 @@ has, the row is also listed in [review-queue.md](review-queue.md#wire-unread).
 | [von](https://kydlikebtc.github.io/awesome-jev/?lang=en#von) <sub>wfzyx/von</sub> ★100+ | open weights | `wfzyx/von` | `POST /v1/systemone` | top level | `noul` | `noul` | `confidence` | — | [link](https://github.com/wfzyx/von#empirical-benchmark) | [`src/von/server.py`](https://github.com/wfzyx/von/blob/HEAD/src/von/server.py) · [`src/von/types.py`](https://github.com/wfzyx/von/blob/HEAD/src/von/types.py) · [`src/von/backends/option_marker_backend.py`](https://github.com/wfzyx/von/blob/HEAD/src/von/backends/option_marker_backend.py) (not yet read by a person) | **not Jev itself**: A compatible API does not imply compatible calibration, so thresholds do not transfer. · archived |
 | [WaterSheep](https://kydlikebtc.github.io/awesome-jev/?lang=en#watersheep) <sub>SamratDuttaOfficial/WaterSheep</sub> ★10+ | open weights | `answerdotai/ModernBERT-base` | `POST /v1/systemone` | top level | `noul` | `noul` | `confidence` | — | — | [`watersheep/cli.py`](https://github.com/SamratDuttaOfficial/WaterSheep/blob/HEAD/watersheep/cli.py) · [`watersheep/infer.py`](https://github.com/SamratDuttaOfficial/WaterSheep/blob/HEAD/watersheep/infer.py) · [`README.md`](https://github.com/SamratDuttaOfficial/WaterSheep/blob/HEAD/README.md) (read by a person on 2026-10-03) | **not Jev itself**: A compatible API does not imply compatible calibration, so thresholds do not transfer. · self-submitted |
 
-117 more `alternative` rows carry no `wire` record: no one has recorded an interface from their files yet, or their files show none.
+120 more `alternative` rows carry no `wire` record: no one has recorded an interface from their files yet, or their files show none.
 <!-- alternatives:end -->
 
 ---
