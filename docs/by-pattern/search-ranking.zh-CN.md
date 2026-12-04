@@ -4,11 +4,11 @@
 
 _对来自廉价检索步骤的候选做打分或重排。_
 
-这个决策的全部已收录例子 —— 共 117 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 121 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#search-ranking)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#search-ranking)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 113 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 117 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -288,6 +288,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[genigrep](https://github.com/Cloudgeni-ai/genigrep)** — 面向编码智能体和人的代码搜索：ripgrep 根据问题和关键词找出候选文件，再由 Jev 用 noul 给文件排序并检查每段内容（是否相关、是否覆盖问题的这一部分），只输出能回答问题的段落。它有命令行、MCP 服务器、库和技能几种形式。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Cloudgeni-ai · `TS` · `noul` · 调用点 [`src/engine/client.ts`](https://github.com/Cloudgeni-ai/genigrep/blob/HEAD/src/engine/client.ts)，2026-11-18 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[hev reranker](https://github.com/hev/reranker)** — 一个出自讲座《Decision Models as Rerankers》的 Python 库：rerank() 用决策模型（默认 Jev）为文档打分，可逐篇或批量为每篇文档提一道相关性是非题，也可对全部文档提一道选择题，然后按得分从高到低返回。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · hev · `Py` · `noul` · `choice` · 调用点 [`hev_rerank/jev.py`](https://github.com/hev/reranker/blob/HEAD/hev_rerank/jev.py)，2026-12-04 模型阅读</sub>
+
 - **[Jev Codex Token Saver](https://github.com/jcressler/jev-codex-token-saver)** — Codex 插件：它的 MCP 服务器在本地搜索工作区或给大日志分组，然后对每段候选摘录问 Jev 一个 noul，判断其中是否有回答查询、满足每项需求的证据，只把选中的原文摘录返回给 Codex。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · jcressler · `JS` · `noul` · 调用点 [`src/investigator.mjs`](https://github.com/jcressler/jev-codex-token-saver/blob/HEAD/src/investigator.mjs)，2026-11-10 模型阅读</sub>
 
@@ -297,8 +300,14 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-assist](https://github.com/glud123/jev-assist)** — 别让昂贵的主模型干「grep 加猜」的粗活 —— 让 Jev 先把整个仓库排一遍序。 <sub>(机翻)</sub>
   <sub>`开源项目` · glud123 · `JS` · 调用点 [`scripts/jev.mjs`](https://github.com/glud123/jev-assist/blob/HEAD/scripts/jev.mjs)，2026-09-22 阅读</sub>
 
+- **[jev-axi](https://github.com/shiftynick/jev-axi)** — 一个把 Jev 放在编程代理之前的命令行工具：Claude Code 或 Codex 钩子询问每条命令是否具有破坏性、是否泄露密钥，据此拦截或请人确认；内置流程还能审查 diff、分析构建日志、把关提交和推送、为文件排序，并附 GitHub Action。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · shiftynick · `TS` · `noul` · `score` · `choice` · 调用点 [`src/recipes/questions.ts`](https://github.com/shiftynick/jev-axi/blob/HEAD/src/recipes/questions.ts)，2026-12-04 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[jev-bfs](https://github.com/komikat/jev-bfs)** — 用 Jev 直接排序来跑维基百科链接竞速，带实时终端显示。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · komikat · `Py` · 调用点 [`jev_bfs/core.py`](https://github.com/komikat/jev-bfs/blob/HEAD/jev_bfs/core.py)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
+
+- **[jev-cli (jevctl)](https://github.com/Nasrallah-AL/jev-cli)** — 一个用于类型化判断的命令行工具（npm 包 jevctl）：verify 命令问 Jev 证据是支持、反驳还是未涉及每条论断，以及论断依据哪条证据；其他命令可检测注入、分类、抽取、查找、重排序、匹配、路由、把关工具调用和压缩对话记录。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Nasrallah-AL · `TS` · `choice` · 调用点 [`src/core/verify.ts`](https://github.com/Nasrallah-AL/jev-cli/blob/HEAD/src/core/verify.ts)，2026-12-04 模型阅读</sub>
 
 - **[jev-nlgrep](https://github.com/yehui-tang/jev-nlgrep)** — 用自然语言 grep 按含义搜索代码与文本。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · yehuitang0316 · `TS` · 调用点 [`src/jev.ts`](https://github.com/yehui-tang/jev-nlgrep/blob/HEAD/src/jev.ts)，2026-09-22 阅读</sub>
@@ -371,6 +380,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[sift](https://github.com/tylergibbs1/sift)** — 用 TypeSafe Jev 重排 Google 搜索结果的 Chrome 扩展，并收起销售页面和 SEO 填充内容。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · tylergibbs1 · `TS` · 调用点 [`src/jev/client.ts`](https://github.com/tylergibbs1/sift/blob/HEAD/src/jev/client.ts)，2026-09-24 阅读</sub>
+
+- **[skillbox](https://github.com/kitze/skillbox)** — 一个自托管、带版本管理的 AI 代理技能库，支持 MCP 和按范围授权的客户端：可选的推荐功能为每个候选技能向 Jev 提一道评分题，按 0 到 4 评估它对当前任务有多大用处；没有密钥或调用失败时退回确定性搜索。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · kitze · `TS` · `score` · 调用点 [`src/server/recommendations.ts`](https://github.com/kitze/skillbox/blob/HEAD/src/server/recommendations.ts)，2026-12-04 模型阅读</sub>
 
 - **[typesafe-as-a-judge](https://github.com/E-FL/typesafe-as-a-judge)** — 给 Codex 与 Claude Code 的非官方社区 MCP 插件，用 Jev 做有界路由。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · e-fl · `JS` · 调用点 [`server/judge.mjs`](https://github.com/E-FL/typesafe-as-a-judge/blob/HEAD/server/judge.mjs)，2026-09-22 阅读</sub>
