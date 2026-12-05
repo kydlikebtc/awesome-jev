@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 216 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 218 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 208 · wire shape 4 · example only 0 · independent reports 15 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 210 · wire shape 4 · example only 0 · independent reports 15 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -422,6 +422,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-dev](https://github.com/n-yokomachi/jev-dev)** — 同じ発言を jev と LLM の両方に判定させ、感情の変動値のズレと応答速度を1画面で見比べるデモ（affectus + Vercel AI Gateway） <sub>(upstream description)</sub>
   <sub>`Project` · n-yokomachi · `TS` · call site [`scripts/probe-jev.ts`](https://github.com/n-yokomachi/jev-dev/blob/HEAD/scripts/probe-jev.ts), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[jev-edge](https://github.com/kiwi0719/jev-edge)** — Admission control at the traffic edge (OpenResty, APISIX, Envoy, a Cloudflare Worker, Node middleware or LiteLLM proxy): after cheap rules pass a request, it asks Jev noul questions such as whether the incoming text tries to inject instructions, and blocks, flags or lets it through. <sub>(written by a model)</sub>
+  <sub>`Plugin` · kiwi0719 · `Lua` · `noul` · call site [`adapters/openresty/lib/resty/jev/providers/jev.lua`](https://github.com/kiwi0719/jev-edge/blob/HEAD/adapters/openresty/lib/resty/jev/providers/jev.lua), read by a model 2026-12-05 · ⚠ `vendor numbers`</sub>
+
 - **[jev-gate](https://github.com/MongLong0214/jev-gate)** — Not every coding task needs your best model. Experimental Jev-powered model routing for Claude Code — V3 prototype runs today, V4 routes at the task boundary. <sub>(upstream description)</sub>
   <sub>`Plugin` · monglong0214 · `TS` · call site [`src/jev.ts`](https://github.com/MongLong0214/jev-gate/blob/HEAD/src/jev.ts), read 2026-09-22</sub>
 
@@ -628,6 +631,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Sael](https://github.com/cipherTing/sael)** — Text-review gateway in front of OpenAI- and Anthropic-format AI services: Jev answers a set of nouls and scores about each turn's user input, the gateway blocks or logs by the rules and thresholds you set in its console, and forwards the rest unchanged. <sub>(written by a model)</sub>
   <sub>`Project` · cipherTing · `Go` · `noul` · `score` · call site [`cli/internal/questions/moderation.go`](https://github.com/cipherTing/sael/blob/HEAD/cli/internal/questions/moderation.go), read by a model 2026-11-11</sub>
+
+- **[Safer with Jev](https://github.com/andrelandgraf/safer-with-jev)** — Public API and newspaper-style site showcasing Jev safety judgments: it asks Jev noul and score questions on whether a prompt tries to override instructions or extract hidden prompts, whether an image or a model's reply is unsafe and how severe the harm is, and can forward clean requests. <sub>(written by a model)</sub>
+  <sub>`Project` · andrelandgraf · `TS` · `noul` · `score` · call site [`src/lib/judge.ts`](https://github.com/andrelandgraf/safer-with-jev/blob/HEAD/src/lib/judge.ts), read by a model 2026-12-05 · ⚠ `no licence`</sub>
 
 - **[shade-arena-jev-monitor](https://github.com/nican2018/shade-arena-jev-monitor)** — Evaluating TypeSafe's Jev as a fast monitor and action gate for agent sabotage in SHADE-Arena, compared with Gemini 2.5 Flash/Pro. <sub>(upstream description)</sub>
   <sub>`Project` · nican2018 · `Py` · call site [`llms/typesafe_llm.py`](https://github.com/nican2018/shade-arena-jev-monitor/blob/HEAD/llms/typesafe_llm.py), read 2026-09-22</sub>

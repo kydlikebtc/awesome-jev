@@ -4,11 +4,11 @@
 
 _Score or re-rank candidates from a cheaper retrieval step._
 
-Every catalogued example of this decision — 121 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 122 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#search-ranking): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 117 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 118 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -290,6 +290,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[hev reranker](https://github.com/hev/reranker)** — Python library from the talk Decision Models as Rerankers: rerank() scores documents with a decision model, Jev by default, asking a noul relevance question per document, one at a time or in a batch, or one choice over all the documents, and returns them best first. <sub>(written by a model)</sub>
   <sub>`SDK` · hev · `Py` · `noul` · `choice` · call site [`hev_rerank/jev.py`](https://github.com/hev/reranker/blob/HEAD/hev_rerank/jev.py), read by a model 2026-12-04</sub>
+
+- **[Jetriever](https://github.com/imlrz/Jetriever)** — Agent-memory retrieval service that ranks by usefulness rather than similarity: for every stored chunk of a user it asks Jev, through OpenRouter's decisions API, a noul question on whether the chunk is useful for the current query, and returns the five highest. <sub>(written by a model)</sub>
+  <sub>`Project` · imlrz · `Py` · `noul` · call site [`app/jev.py`](https://github.com/imlrz/Jetriever/blob/HEAD/app/jev.py), read by a model 2026-12-05</sub>
 
 - **[Jev Codex Token Saver](https://github.com/jcressler/jev-codex-token-saver)** — Codex plugin whose MCP server searches the workspace or groups a large log locally, then asks Jev one noul per candidate excerpt on whether it holds evidence for the query and for each stated requirement, and returns only the selected exact excerpts to Codex. <sub>(written by a model)</sub>
   <sub>`Plugin` · jcressler · `JS` · `noul` · call site [`src/investigator.mjs`](https://github.com/jcressler/jev-codex-token-saver/blob/HEAD/src/investigator.mjs), read by a model 2026-11-10</sub>

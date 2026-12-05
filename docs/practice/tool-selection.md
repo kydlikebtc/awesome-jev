@@ -11,10 +11,10 @@ Apart from `overview`, tool selection has the most rows whose cited file a perso
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 326 |
-| Citing one file in their repository (`evidence`) | 322 |
+| Filed under this pattern | 328 |
+| Citing one file in their repository (`evidence`) | 324 |
 | Of those, the file read by a person (`evidence.read_on`) | 223 |
-| Of those, read only by a model (`evidence.model_read_on`) | 99 |
+| Of those, read only by a model (`evidence.model_read_on`) | 101 |
 | Of those, no reading recorded (a script's match only) | 0 |
 <!-- readings:end -->
 
@@ -37,11 +37,11 @@ Apart from `overview`, tool selection has the most rows whose cited file a perso
 <!-- primitives:start -->
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
-| `choice` | 26 | 84 | 110 |
+| `choice` | 26 | 86 | 110 |
 | `score` | 6 | 24 | 32 |
 | `noul` | 16 | 50 | 86 |
 
-Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` 48 · `choice` + `noul` 34 · `choice` + `score` + `noul` 26 · `noul` 5 · `choice` + `score` 2 · `score` 1 · `score` + `noul` 1.
+Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` 50 · `choice` + `noul` 34 · `choice` + `score` + `noul` 26 · `noul` 5 · `choice` + `score` 2 · `score` 1 · `score` + `noul` 1.
 <!-- primitives:end -->
 
 Choice dominates, as the pattern's design notes expect. Noul appears beside it for two separate questions: whether any candidate fits at all, and whether the chosen action needs the user's confirmation (jev-cu). Score is rare here; where it appears it usually rides beside the choice, such as the conviction [beebots](https://kydlikebtc.github.io/awesome-jev/?lang=en#beebots) asks for alongside each trading move.
