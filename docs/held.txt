@@ -13,3 +13,5 @@
 # the same pull request. Nobody else is waited for. A line whose candidate is
 # catalogued or declined is shown as settled until the upkeep deletes it.
 malevrigns/agent-jev  # an open 0.6B decision model with its own API (POST /api/evaluate, schema agentjev.decision.v1, questions as a list with a boolean type): no code calls Jev and its README only compares it with Jev, so it neither calls Jev nor takes its request shape (daily run 2026-12-04, rule 6)
+jamesward/zio-typesafe-ai  # superseded: its README says the library is deprecated and replaced by jamesward/zio-decisions, the same API made provider-neutral with Jev as one decision model, and that successor is not catalogued (daily run 2026-12-06, rule 2)
+nocoo/falcon  # a macOS proxy and observer for Jev calls, not a decision example: it forwards other tools' System One requests with per-source local keys to TypeSafe or the author's Cloudflare relay and records them for review, asking no questions of its own (daily run 2026-12-06)
