@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 328 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 330 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 317 · wire shape 7 · example only 0 · independent reports 14 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 319 · wire shape 7 · example only 0 · independent reports 14 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -705,6 +705,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-browser-pilot](https://github.com/aidil2105/jev-browser-pilot)** — A bounded decision layer for browser and desktop automation: a decision-only model picks one next step; the code owns perception, content, actuation and verification. <sub>(upstream description)</sub>
   <sub>`Project` · aidil2105 · `Py` · call site [`src/jev_pilot/providers/jev.py`](https://github.com/aidil2105/jev-browser-pilot/blob/HEAD/src/jev_pilot/providers/jev.py), read 2026-09-22</sub>
 
+- **[jev-browser-qa](https://github.com/jonymusky/jev-browser-qa)** — Browser QA where Playwright drives and Jev judges: natural-language assertions ask Jev whether the page shows the expected result, self-healing locators ask which control matches a description, and goal-driven loops ask which control to click next. <sub>(written by a model)</sub>
+  <sub>`Project` · jonymusky · `TS` · `noul` · `choice` · call site [`src/jev/client.ts`](https://github.com/jonymusky/jev-browser-qa/blob/HEAD/src/jev/client.ts), read by a model 2026-12-06</sub>
+
 - **[jev-browser-skill](https://github.com/zurfyx/jev-browser-skill)** — Let Jev, TypeSafe's ~100ms decision model, drive your browser. A plug-and-play skill for Claude Code and Codex. <sub>(upstream description)</sub>
   <sub>`Plugin` · zurfyx · `JS` · call site [`scripts/jev.mjs`](https://github.com/zurfyx/jev-browser-skill/blob/HEAD/scripts/jev.mjs), read 2026-09-22</sub>
 
@@ -833,6 +836,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-skills](https://github.com/eran-broder/jev-skills)** — Skills without the context tax. Claude Code and Codex plugin: TypeSafe's Jev decides on every turn which skills the model sees. Always-on context cost: 0 tokens. <sub>(upstream description)</sub>
   <sub>`Plugin` · eran-broder · `TS` · call site [`src/jev/client.ts`](https://github.com/eran-broder/jev-skills/blob/HEAD/src/jev/client.ts), read 2026-09-24</sub>
+
+- **[jev-snake](https://github.com/lalitsonawane/jev-snake)** — Snake autoplay where every move is a live System One choice: Jev picks the next direction from the legal moves, can score each move and pick a two-step foresight direction, and a Compare mode runs another System One provider side by side. <sub>(written by a model)</sub>
+  <sub>`Project` · lalitsonawane · `TS` · `choice` · `score` · call site [`src/lib/systemone.ts`](https://github.com/lalitsonawane/jev-snake/blob/HEAD/src/lib/systemone.ts), read by a model 2026-12-06 · ⚠ `no licence`</sub>
 
 - **[jev-starter](https://github.com/hamakyo/jev-starter)** — Typed, policy-driven decision workflows on top of TypeSafe AI Jev: confidence routing, fallbacks, evaluation, and RAG patterns for TypeScript apps. <sub>(upstream description)</sub>
   <sub>`Plugin` · hamakyo · `TS` · call site [`src/providers/jev-provider.ts`](https://github.com/hamakyo/jev-starter/blob/HEAD/src/providers/jev-provider.ts), read 2026-09-22</sub>
