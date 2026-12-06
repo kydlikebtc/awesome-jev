@@ -56,9 +56,19 @@
 
 No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is filed on Friday and opens the next Monday: [launch a product](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml), yours or one you found, such as those rising below.
 
-### ★ Rising: 2026-11-28 to 2026-12-05
+### ★ Rising: 2026-11-29 to 2026-12-06
 
 <table>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html"><img src="https://github.com/flaviomartil.png?size=96" width="48" height="48" alt="Herdr-Jev"></a></td>
+<td>
+
+**[Herdr-Jev](https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html)** — Plugin for Herdr and AI-Harness that routes coding-agent turns: Jev scores each task's difficulty and scope, picks its intent and the tool or skill to use, and other questions gate diffs and read agent panes, before work goes to a worker model with independent review. <sub>(written by a model)</sub><br>
+<sub>4 → 105 stars (+2525%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+101</b><br><sub>stars</sub></td>
+</tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/understudy.html"><img src="https://github.com/Endgame-Labs.png?size=96" width="48" height="48" alt="understudy"></a></td>
 <td>
@@ -74,7 +84,7 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 <td>
 
 **[Coding Agent Toolkit](https://kydlikebtc.github.io/awesome-jev/products/coding-agent-toolkit.html)** — Extensions for the Pi coding agent. In pi-web-search, Jev judges each search result: whether its excerpt answers the query, is off-topic or is self-contained, which safety category it falls in such as prompt injection, and whether the results together answer without another search. <sub>(written by a model)</sub><br>
-<sub>56 → 102 stars (+82%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=coding-agent-toolkit&title=Launch%3A%20Coding%20Agent%20Toolkit)</sub>
+<sub>58 → 104 stars (+79%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=coding-agent-toolkit&title=Launch%3A%20Coding%20Agent%20Toolkit)</sub>
 
 </td>
 <td align="center" width="80"><b>★&nbsp;+46</b><br><sub>stars</sub></td>
@@ -94,20 +104,10 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 <td>
 
 **[JevGPT: Thinking Fast and Slow in Autonomous Research](https://kydlikebtc.github.io/awesome-jev/products/jevgpt-sunyasheng.html)** — Research agent from arXiv 2610.18272. GPT-5.5 plans searches and writes the answer; in BrowseComp-Plus QA, Jev answers a Choice over numbered source lines (where is the answer) and a Noul (does the region address it) per document region and query, in parallel. GPT gets the original lines.<br>
-<sub>51 → 63 stars (+24%) · 🔍 text match only, nobody has read it · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jevgpt-sunyasheng&title=Launch%3A%20JevGPT%3A%20Thinking%20Fast%20and%20Slow%20in%20Autonomous%20Research)</sub>
+<sub>55 → 66 stars (+20%) · 🔍 text match only, nobody has read it · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jevgpt-sunyasheng&title=Launch%3A%20JevGPT%3A%20Thinking%20Fast%20and%20Slow%20in%20Autonomous%20Research)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+12</b><br><sub>stars</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html"><img src="https://github.com/native-bond-lab.png?size=96" width="48" height="48" alt="Jev-Interaction"></a></td>
-<td>
-
-**[Jev-Interaction](https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html)** — Full-duplex voice framework that writes turn-taking as questions for Jev: from the live transcript it asks whether the user has finished, what their words over the agent's line mean, which pace the call is in and whether to wait, yield, cut in or say "mm-hm"; any language model writes the words. <sub>(written by a model)</sub><br>
-<sub>195 → 221 stars (+13%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-interaction&title=Launch%3A%20Jev-Interaction)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+26</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+11</b><br><sub>stars</sub></td>
 </tr>
 </table>
 
@@ -229,7 +229,7 @@ Anything built on Jev with public code can launch: a project, plugin, SDK or int
 
 Every product has a badge that keeps itself up to date: *listed*, then *launching*, then *vote this week*, then its place in a top three. One line in your README, never changed again:
 
-[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/understudy.svg)](https://kydlikebtc.github.io/awesome-jev/products/understudy.html) <sub>← as it reads today for `understudy`</sub>
+[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/herdr-jev.svg)](https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html) <sub>← as it reads today for `herdr-jev`</sub>
 
 ```markdown
 [![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/your-slug.svg)](https://kydlikebtc.github.io/awesome-jev/products/your-slug.html)
