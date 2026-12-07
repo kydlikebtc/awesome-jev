@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 222 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 225 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 214 · wire shape 4 · example only 0 · independent reports 15 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 217 · wire shape 4 · example only 0 · independent reports 15 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -362,6 +362,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Hiep Paseo plugins](https://github.com/hieppp/hiep-paseo-plugin)** — Plugins for the Paseo agent app, three of them on Jev: a permission gate that asks a noul on whether a shell command is read-only and a choice to allow, deny or escalate it to you, an orchestrator that routes delegated tasks to a model and effort, and an MCP evaluation tool. <sub>(written by a model)</sub>
   <sub>`Plugin` · hieppp · `TS` · `noul` · `choice` · call site [`plugins/jev-permission-gate/server/jev-worker.ts`](https://github.com/hieppp/hiep-paseo-plugin/blob/HEAD/plugins/jev-permission-gate/server/jev-worker.ts), read by a model 2026-11-10 · ⚠ `no licence`</sub>
 
+- **[honest-jev](https://github.com/bitskc/honest-jev)** — Guard hooks and skills for coding agents: local rules block dangerous commands with no model call, and an optional self-hosted MCP toolbox asks Jev to judge commands, pick a model tier for a task and check whether claims of finished, tested work are backed by evidence. <sub>(written by a model)</sub>
+  <sub>`Plugin` · bitskc · `JS` · `noul` · `choice` · `score` · call site [`server/src/kit/jev.mjs`](https://github.com/bitskc/honest-jev/blob/HEAD/server/src/kit/jev.mjs), read by a model 2026-12-07</sub>
+
 - **[hsom](https://github.com/gi-dellav/hsom)** — Strict-allowlist harness that runs shell commands chosen by Jev: walking a decision tree from environment.toml, Jev picks the command, subcommand, flags and path slots (choice and yes/no questions); read actions run at once, and write or destructive ones ask for confirmation. <sub>(written by a model)</sub>
   <sub>`Project` · gi-dellav · `Py` · `choice` · `noul` · call site [`src/hsom/questions.py`](https://github.com/gi-dellav/hsom/blob/HEAD/src/hsom/questions.py), read by a model 2026-11-28 · ⚠ `vendor numbers`</sub>
 
@@ -382,6 +385,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[JEV Fuse](https://github.com/0xshikhar/jev-fuse)** — Proxy between coding agents and a decision model that turns probabilities into actions. Shell commands pass a denylist and an allowlist; the rest get four nouls (destroys data or history, leaks secrets, weakens security), and doubtful ones ask the user. Its MCP tools also route and prune context. <sub>(written by a model)</sub>
   <sub>`Project` · 0xshikhar · `Py` · `noul` · `choice` · call site [`src/jevfuse/provider/jev.py`](https://github.com/0xshikhar/jev-fuse/blob/HEAD/src/jevfuse/provider/jev.py), read by a model 2026-11-22</sub>
+
+- **[Jev Moderation for Laravel](https://github.com/phoenix1331/laravel-jev-moderation)** — Laravel package that moderates Eloquent models on save: it asks Jev a choice question over risky content categories, and each category's probability decides whether the content passes, waits for a human or is blocked, with an append-only history of every check and review. <sub>(written by a model)</sub>
+  <sub>`Integration` · phoenix1331 · `PHP` · `choice` · call site [`src/Drivers/JevDriver.php`](https://github.com/phoenix1331/laravel-jev-moderation/blob/HEAD/src/Drivers/JevDriver.php), read by a model 2026-12-07</sub>
 
 - **[Jev Paper Trader](https://github.com/MojoAI-King/jev-paper-trader)** — Paper-trades real Polymarket and Kalshi markets with a fake $100,000: Jev answers five yes/no questions per market (YES, NO, are the rules clear, is the information enough, is it already decided), and a fake bet is placed only if every gate in policy.json passes. <sub>(written by a model)</sub>
   <sub>`Project` · MojoAI-King · `Py` · `noul` · call site [`papertrade/judge.py`](https://github.com/MojoAI-King/jev-paper-trader/blob/HEAD/papertrade/judge.py), read by a model 2026-11-30 · ⚠ `no licence` `vendor numbers`</sub>
@@ -463,6 +469,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-logtriage](https://github.com/jyatesdotdev/jev-logtriage)** — Jev decides whether a batch of logs is worth acting on. Typed questions, confidence gates, nothing executed. <sub>(upstream description)</sub>
   <sub>`Project` · jyatesdotdev · `Py` · call site [`logtriage/cli.py`](https://github.com/jyatesdotdev/jev-logtriage/blob/HEAD/logtriage/cli.py), read 2026-09-22</sub>
+
+- **[jev-mcp](https://github.com/Afloat16/jev-mcp)** — MCP server that gives coding agents Jev as a read-only second opinion: four tools ask Jev to pick among predefined alternatives, route to a tool or subsystem, rate change risk from low to critical and answer a yes/no gate against a threshold, while the host model keeps the final say. <sub>(written by a model)</sub>
+  <sub>`Plugin` · Afloat16 · `TS` · `choice` · `score` · `noul` · call site [`src/index.ts`](https://github.com/Afloat16/jev-mcp/blob/HEAD/src/index.ts), read by a model 2026-12-07</sub>
 
 - **[jev-mcp](https://github.com/codaaiteam/jev-mcp)** — MCP server that gives Claude Code, Codex, Cursor and Pi agents Jev tools: classify (choice), score on a scale the agent defines, check a yes/no (noul), and gate a shell command or file edit before it runs with a risk score, a noul on touching production or data and an allow, confirm or block choice. <sub>(written by a model)</sub>
   <sub>`Plugin` · codaaiteam · `JS` · `choice` · `score` · `noul` · call site [`src/index.js`](https://github.com/codaaiteam/jev-mcp/blob/HEAD/src/index.js), read by a model 2026-11-20</sub>

@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 580 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 583 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 419 · wire shape 121 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 422 · wire shape 121 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -689,6 +689,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[chat2jev](https://github.com/Chandler-Sun/chat2jev)** — Convert legacy chat completion API request to Typesafe jev API <sub>(upstream description)</sub>
   <sub>`SDK` · chandler-sun · `TS` · call site [`src/lib/typesafe.ts`](https://github.com/Chandler-Sun/chat2jev/blob/HEAD/src/lib/typesafe.ts), read 2026-09-24</sub>
 
+- **[CMaintz.Jev.Client (.NET)](https://github.com/CMaintz/jev-dotnet)** — Small dependency-free .NET client for Jev: it sends a state and typed choice, score and noul questions to TypeSafe's System One API and returns typed answers with confidence, so code can act on confident answers and escalate the rest. <sub>(written by a model)</sub>
+  <sub>`SDK` · CMaintz · `C#` · `choice` · `score` · `noul` · call site [`src/Jev.Client/JevClient.cs`](https://github.com/CMaintz/jev-dotnet/blob/HEAD/src/Jev.Client/JevClient.cs), read by a model 2026-12-07</sub>
+
 - **[cu-Jev](https://github.com/dtunai/cu-Jev)** — cuda-Jev — a CUDA-native Jev System One decision inference engine. Jev compatible API, examples, and reproducible benchmarks. <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · dtunai · `C` · cited file [`python/cujev/systemone.py`](https://github.com/dtunai/cu-Jev/blob/HEAD/python/cujev/systemone.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
 
@@ -779,6 +782,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-bun1](https://github.com/heiwa4126/jev-bun1)** — TypeSafe の Jev を TypeScript SDK で使ってみる最初の 1 歩 <sub>(upstream description)</sub>
   <sub>`SDK` · heiwa4126 · `TS` · call site [`src/ex0.ts`](https://github.com/heiwa4126/jev-bun1/blob/HEAD/src/ex0.ts), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[jev-cli (gmaxxxie)](https://github.com/gmaxxxie/jev-cli)** — Command-line client for Jev: it sends a state and your noul, choice or score questions to TypeSafe's API by default, or through OpenRouter or a local router, and prints the structured answers, with an extension that adds it to the pi coding agent. <sub>(written by a model)</sub>
+  <sub>`SDK` · gmaxxxie · `Py` · call site [`bin/jev`](https://github.com/gmaxxxie/jev-cli/blob/HEAD/bin/jev), read by a model 2026-12-07</sub>
+
 - **[jev-client](https://github.com/darup67/jev-client)** — A personal, dependency-free Jev client in Python and Node that never throws (no key, a timeout or an outage return nothing), pins Jev 1.14, logs every call, and puts a shared answer cache in front of Jev that re-asks a few percent of hits to measure how far a reused answer drifts. <sub>(written by a model)</sub>
   <sub>`SDK` · darup67 · `Py` · `noul` · call site [`jev.py`](https://github.com/darup67/jev-client/blob/HEAD/jev.py), read by a model 2026-11-26 · ⚠ `shadow mode`</sub>
 
@@ -790,6 +796,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-driver](https://github.com/Shearerbeard/jev-driver)** — Typed Rust driver for Jev's System One API: derive macros turn a state struct, option sets, rubrics and yes/no statements into Rust types, and unknown option keys, unasked answers, missing criteria or unnormalised distributions come back as errors, not silent defaults. <sub>(written by a model)</sub>
   <sub>`SDK` · Shearerbeard · `Rs` · `choice` · `score` · `noul` · call site [`jev-driver/src/client.rs`](https://github.com/Shearerbeard/jev-driver/blob/HEAD/jev-driver/src/client.rs), read by a model 2026-11-30</sub>
+
+- **[Jev-Frame](https://github.com/chayan-bit/Jev-Frame)** — Python framework for typed Jev decision agents: you describe tools, judgments, candidate sets and completion contracts, and it compiles them into choice, noul and score questions for TypeSafe's API, tracks evidence with provenance and returns a typed result or an explicit unresolved outcome. <sub>(written by a model)</sub>
+  <sub>`SDK` · chayan-bit · `Py` · `choice` · `noul` · `score` · call site [`src/jev_frame/provider.py`](https://github.com/chayan-bit/Jev-Frame/blob/HEAD/src/jev_frame/provider.py), read by a model 2026-12-07</sub>
 
 - **[jev-go](https://github.com/guillemus/jev-go)** — Unofficial Go SDK for TypeSafe AI's Jev API <sub>(upstream description)</sub>
   <sub>`SDK` · guillemus · `Go` · call site [`jev.go`](https://github.com/guillemus/jev-go/blob/HEAD/jev.go), read 2026-09-22 · ⚠ `no licence`</sub>

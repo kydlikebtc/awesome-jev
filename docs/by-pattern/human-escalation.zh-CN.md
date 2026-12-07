@@ -4,11 +4,11 @@
 
 _用校准置信度决定哪些情况必须由人来看。_
 
-这个决策的全部已收录例子 —— 共 123 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 125 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#human-escalation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#human-escalation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 108 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 110 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -235,6 +235,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[JEV Fuse](https://github.com/0xshikhar/jev-fuse)** — 位于编码智能体和决策模型之间的代理，把概率变成动作。Shell 命令先过禁止名单和允许名单；其余命令要回答四个 noul（是否毁掉数据或历史、泄露密钥、削弱安全），落在不确定区间的就去问用户。它的 MCP 工具还能做路由和上下文裁剪。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 0xshikhar · `Py` · `noul` · `choice` · 调用点 [`src/jevfuse/provider/jev.py`](https://github.com/0xshikhar/jev-fuse/blob/HEAD/src/jevfuse/provider/jev.py)，2026-11-22 模型阅读</sub>
 
+- **[Jev Moderation for Laravel](https://github.com/phoenix1331/laravel-jev-moderation)** — 一个在保存时审核 Eloquent 模型内容的 Laravel 扩展包：它就一组风险内容类别向 Jev 提一个选择题，按各类别的概率决定内容放行、等待人工审核还是拦截，并以只追加的方式记录每次检查和复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · phoenix1331 · `PHP` · `choice` · 调用点 [`src/Drivers/JevDriver.php`](https://github.com/phoenix1331/laravel-jev-moderation/blob/HEAD/src/Drivers/JevDriver.php)，2026-12-07 模型阅读</sub>
+
 - **[Jev Onco Statistical Hierarchy (JOSH)](https://github.com/SampleBias/Jev_Onco_Statistical_Hierarchy)** — 一个用于原发灶不明癌症研究的 Rust 工作台：根据分子、表达和临床证据，向 Jev 询问可能的原发部位（在 22 个类别及无法判定的结果中选择），并用是非题判断证据是否充分、是否冲突，然后对结果进行把关、排序和绘图。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · SampleBias · `Rs` · `choice` · `noul` · 调用点 [`crates/josh-jev/src/lib.rs`](https://github.com/SampleBias/Jev_Onco_Statistical_Hierarchy/blob/HEAD/crates/josh-jev/src/lib.rs)，2026-11-29 模型阅读</sub>
 
@@ -360,6 +363,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[reflex](https://github.com/ursuciprian/reflex)** — 面向 Claude Code、Codex CLI、opencode 和 pi 的执行前钩子。工具运行前，它可以问 Jev：这次调用是否会改动、外泄或偏离任务（noul），影响范围多大（score），属于哪个环境（choice）；它还防范提示注入，并挑选 LiteLLM 模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ursuciprian · `JS` · `noul` · `score` · `choice` · 调用点 [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs)，2026-11-14 模型阅读</sub>
+
+- **[ResolveIQ-by-Jev](https://github.com/Tanish-o9/ResolveIQ-by-Jev)** — 一个客服工单分诊平台：对每张工单，它问 Jev 应由哪个团队负责、紧急程度如何、是否涉及退款，以及在自动处理前是否需要人工复核，同时配有敏感信息脱敏和 CRM 信息补充。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Tanish-o9 · `Py` · `choice` · `score` · `noul` · 调用点 [`services/jev_service.py`](https://github.com/Tanish-o9/ResolveIQ-by-Jev/blob/HEAD/services/jev_service.py)，2026-12-07 模型阅读</sub>
 
 - **[Snapif](https://github.com/snapif/snapif)** — Rust 库和命令行工具，把智能体的一次工具调用评为自动执行、复核或升级：它向 System One 后端（默认是 Jev）询问危害类别（choice）和一组关于该调用的 noul，套用内置策略，也可作为工具调用前的钩子运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · snapif · `Rs` · `choice` · `noul` · `score` · 调用点 [`src/backends/http.rs`](https://github.com/snapif/snapif/blob/HEAD/src/backends/http.rs)，2026-11-20 模型阅读</sub>

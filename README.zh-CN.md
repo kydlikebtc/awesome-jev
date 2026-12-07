@@ -12,7 +12,7 @@
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/readme-cover-zh-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/readme-cover-zh-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-cover-zh-dark.svg">
-  <img src="docs/assets/readme-cover-zh-light.svg" alt="awesome-jev — Jev 发布榜：1,460 个用 Jev 做的产品、1,272 位 Maker、1,589 条调用点引用记录。数字来自保存的记录，不代表当前链接可用或运行与性能测试通过。" width="100%">
+  <img src="docs/assets/readme-cover-zh-light.svg" alt="awesome-jev — Jev 发布榜：1,475 个用 Jev 做的产品、1,285 位 Maker、1,604 条调用点引用记录。数字来自保存的记录，不代表当前链接可用或运行与性能测试通过。" width="100%">
 </picture>
 </a>
 
@@ -113,62 +113,62 @@
 
 <sub>上面两个日期之间 GitHub 星标涨得最快的 10 个产品（每个产品的星标每天读一次，拿最新一次和最接近一周前的那次比较）：至少涨了 10 个，按涨幅占原有星标的比例排序，这里列前 5 个。星标是 GitHub 的计数，是热度信号，不是评价；上升不会得到任何奖励。[发布榜上的全部 10 个](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
 
-### 本周新收录：2026-W49
+### 本周新收录：2026-W50
 
 <table>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/abstract-sift.html"><img src="https://github.com/ValiusSciences.png?size=96" width="48" height="48" alt="Abstract Sift"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-dotnet.html"><img src="https://github.com/CMaintz.png?size=96" width="48" height="48" alt="CMaintz.Jev.Client (.NET)"></a></td>
 <td>
 
-**[Abstract Sift](https://kydlikebtc.github.io/awesome-jev/products/abstract-sift.html)** — 一个本地命令行工具，按研究兴趣文本筛选学术会议摘要：由 Jev、OpenAI 的决策 API 或二者同时，对每篇摘要的每条标准回答一道是非题；支持并发、断点续跑、费用统计和导出，两者同时运行时报告一致与分歧。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=abstract-sift&title=Launch%3A%20Abstract%20Sift)</sub>
+**[CMaintz.Jev.Client (.NET)](https://kydlikebtc.github.io/awesome-jev/products/jev-dotnet.html)** — 一个小巧、无依赖的 .NET 版 Jev 客户端：把一段 state 和类型化的选择题、评分题、是非题发送到 TypeSafe 的 System One API，返回带置信度的类型化答案，让代码对把握大的答案直接行动，其余的再升级处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-dotnet&title=Launch%3A%20CMaintz.Jev.Client%20%28.NET%29)</sub>
 
 </td>
-<td align="center" width="80"><b>12-01</b><br><sub>收录</sub></td>
+<td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/ai-cli.html"><img src="https://github.com/vercel-labs.png?size=96" width="48" height="48" alt="ai-cli"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/cribrix.html"><img src="https://github.com/david96182.png?size=96" width="48" height="48" alt="Cribrix"></a></td>
 <td>
 
-**[ai-cli](https://kydlikebtc.github.io/awesome-jev/products/ai-cli.html)** — Vercel Labs 的命令行工具，通过 AI Gateway 生成文本、图像、视频和音频；它的 decide 命令可以就标准输入和图片提出类型化的布尔、choice 和 score 问题，默认的评估模型是经 AI SDK 调用的 TypeSafe Jev（typesafe-ai/jev）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=ai-cli&title=Launch%3A%20ai-cli)</sub>
+**[Cribrix](https://kydlikebtc.github.io/awesome-jev/products/cribrix.html)** — 一个精确优先的 RAG 编排器，让流程可以拒答：Jev 为每个问题选择路由，为检索到的每个片段的相关性打分，判断它是否回答了问题或夹带注入指令，并在返回前逐条核查草拟答案中的论断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=cribrix&title=Launch%3A%20Cribrix)</sub>
 
 </td>
-<td align="center" width="80"><b>12-03</b><br><sub>收录</sub></td>
+<td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/aiwrangler.html"><img src="https://github.com/kodr-pro.png?size=96" width="48" height="48" alt="AiWrangler"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/decision-model-workbench.html"><img src="https://github.com/BatuhanYilmaz26.png?size=96" width="48" height="48" alt="Decision Model Workbench"></a></td>
 <td>
 
-**[AiWrangler](https://kydlikebtc.github.io/awesome-jev/products/aiwrangler.html)** — 一套护栏工具，依据项目自身的规范文档评判编程代理的计划和 diff：先运行确定性检查，再由 Jev 回答是非题、选择题和评分题，判断改动是否遵循协议规范、评审规则和已记录的裁决。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=aiwrangler&title=Launch%3A%20AiWrangler)</sub>
+**[Decision Model Workbench](https://kydlikebtc.github.io/awesome-jev/products/decision-model-workbench.html)** — 一个本地优先的决策模型工作台：先定义任务允许的结果并提供样例，然后直接或经 OpenRouter 调用 TypeSafe 的 Jev 等托管决策 API，或者训练并评估自己的模型，可在浏览器应用或 API 中使用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=decision-model-workbench&title=Launch%3A%20Decision%20Model%20Workbench)</sub>
 
 </td>
-<td align="center" width="80"><b>12-06</b><br><sub>收录</sub></td>
+<td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/ask-jev-kuhung.html"><img src="https://github.com/kuhung.png?size=96" width="48" height="48" alt="Ask Jev (问问 Jev)"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/honest-jev.html"><img src="https://github.com/bitskc.png?size=96" width="48" height="48" alt="honest-jev"></a></td>
 <td>
 
-**[Ask Jev (问问 Jev)](https://kydlikebtc.github.io/awesome-jev/products/ask-jev-kuhung.html)** — 一个复古风格的日常纠结决策网页应用：遇到“要不要”的问题向 Jev 提是非题，遇到“选哪个”的问题在你的选项中提选择题，并用评分题评估一个选择有多理性或冲动，然后展示结论及其置信度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=ask-jev-kuhung&title=Launch%3A%20Ask%20Jev%20%28%E9%97%AE%E9%97%AE%20Jev%29)</sub>
+**[honest-jev](https://kydlikebtc.github.io/awesome-jev/products/honest-jev.html)** — 一套面向编码代理的防护钩子和技能：本地规则直接拦截危险命令，不调用模型；可选的自托管 MCP 工具箱则让 Jev 判断命令风险、为任务选择模型档位，并检查“已完成、已测试”之类的说法是否有证据支撑。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=honest-jev&title=Launch%3A%20honest-jev)</sub>
 
 </td>
-<td align="center" width="80"><b>12-05</b><br><sub>收录</sub></td>
+<td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/minecraft-agent.html"><img src="https://github.com/rmalde.png?size=96" width="48" height="48" alt="Astra and JEV Minecraft agent"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-esketcher.html"><img src="https://github.com/faizullah9181.png?size=96" width="48" height="48" alt="Jev eSketcher"></a></td>
 <td>
 
-**[Astra and JEV Minecraft agent](https://kydlikebtc.github.io/awesome-jev/products/minecraft-agent.html)** — 一个从空背包开始打通原版 Minecraft Java 版的智能体：GPT-6 Astra 规划目标，Jev 经 OpenRouter 用一个 choice 从给出的选项中挑选每一步玩家动作，龙息逼近时优先选逃生动作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=minecraft-agent&title=Launch%3A%20Astra%20and%20JEV%20Minecraft%20agent)</sub>
+**[Jev eSketcher](https://kydlikebtc.github.io/awesome-jev/products/jev-esketcher.html)** — 一个生成式绘画工具：你在线稿上选中一部分，Jev 用选择题决定它采用哪套配色、哪种颜料材质和哪种处理方式，并在画面上显示概率分布，然后材质飞到画布上。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-esketcher&title=Launch%3A%20Jev%20eSketcher)</sub>
 
 </td>
-<td align="center" width="80"><b>12-03</b><br><sub>收录</sub></td>
+<td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 </table>
 
-<sub>2026-W49 至今新收录 79 个产品，这里列前 5 个：先列有人读过调用点的，再列模型读过的，然后按星标区间和名称排序。这是排序，不是排名，每个都可以发布。[发布榜上的全部](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
+<sub>2026-W50 至今新收录 15 个产品，这里列前 5 个：先列有人读过调用点的，再列模型读过的，然后按星标区间和名称排序。这是排序，不是排名，每个都可以发布。[发布榜上的全部](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
 
 ### 最近一期结果：2026-W46
 
@@ -314,15 +314,15 @@
 
 | 场景 | 场景 |
 | :--- | :--- |
-| [工具选择](#工具选择) · **330** | [意图路由](#意图路由) · **77** |
-| [上下文压缩](#上下文压缩) · **63** | [安全闸门](#安全闸门) · **222** |
-| [输出校验](#输出校验) · **212** | [重试控制](#重试控制) · **11** |
-| [人工升级](#人工升级) · **123** | [模型路由](#模型路由) · **126** |
-| [并行扇出](#并行扇出) · **60** | [检索与排序](#检索与排序) · **126** |
-| [结构化抽取](#结构化抽取) · **45** | [分类](#分类) · **284** |
+| [工具选择](#工具选择) · **332** | [意图路由](#意图路由) · **78** |
+| [上下文压缩](#上下文压缩) · **64** | [安全闸门](#安全闸门) · **225** |
+| [输出校验](#输出校验) · **214** | [重试控制](#重试控制) · **11** |
+| [人工升级](#人工升级) · **125** | [模型路由](#模型路由) · **128** |
+| [并行扇出](#并行扇出) · **60** | [检索与排序](#检索与排序) · **129** |
+| [结构化抽取](#结构化抽取) · **46** | [分类](#分类) · **287** |
 | [机器学习特征抽取](#机器学习特征抽取) · **11** | [文档分拣](#文档分拣) · **27** |
-| [工单分拣](#工单分拣) · **16** | [内容评分](#内容评分) · **234** |
-| [实时推荐](#实时推荐) · **8** | [总览](#总览) · **580** |
+| [工单分拣](#工单分拣) · **17** | [内容评分](#内容评分) · **235** |
+| [实时推荐](#实时推荐) · **8** | [总览](#总览) · **583** |
 
 ## 实测，而非宣称
 
@@ -465,7 +465,7 @@ _智能体下一步该调用哪个工具或动作。_
 
 </details>
 
-已显示 **10 / 330** 条 · [在单独页面查看全部 330 条 →](docs/by-pattern/tool-selection.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)
+已显示 **10 / 332** 条 · [在单独页面查看全部 332 条 →](docs/by-pattern/tool-selection.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -518,7 +518,7 @@ _判断用户意图，把请求分流到正确的分支。_
 
 </details>
 
-已显示 **10 / 77** 条 · [在单独页面查看全部 77 条 →](docs/by-pattern/intent-routing.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=zh)
+已显示 **10 / 78** 条 · [在单独页面查看全部 78 条 →](docs/by-pattern/intent-routing.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -577,7 +577,7 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
 </details>
 
-已显示 **10 / 63** 条 · [在单独页面查看全部 63 条 →](docs/by-pattern/context-compaction.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=zh)
+已显示 **10 / 64** 条 · [在单独页面查看全部 64 条 →](docs/by-pattern/context-compaction.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -632,7 +632,7 @@ _在执行前判断一个动作是否安全。属纵深防御，绝不是安全�
 
 </details>
 
-已显示 **10 / 222** 条 · [在单独页面查看全部 222 条 →](docs/by-pattern/safety-gating.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)
+已显示 **10 / 225** 条 · [在单独页面查看全部 225 条 →](docs/by-pattern/safety-gating.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -685,7 +685,7 @@ _在输出到达用户前，按评分标准检查模型产出。_
 
 </details>
 
-已显示 **10 / 212** 条 · [在单独页面查看全部 212 条 →](docs/by-pattern/output-validation.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)
+已显示 **10 / 214** 条 · [在单独页面查看全部 214 条 →](docs/by-pattern/output-validation.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -799,7 +799,7 @@ _用校准置信度决定哪些情况必须由人来看。_
 
 </details>
 
-已显示 **10 / 123** 条 · [在单独页面查看全部 123 条 →](docs/by-pattern/human-escalation.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)
+已显示 **10 / 125** 条 · [在单独页面查看全部 125 条 →](docs/by-pattern/human-escalation.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -854,7 +854,7 @@ _选择由哪个下游模型或档位处理请求。_
 
 </details>
 
-已显示 **10 / 126** 条 · [在单独页面查看全部 126 条 →](docs/by-pattern/model-routing.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)
+已显示 **10 / 128** 条 · [在单独页面查看全部 128 条 →](docs/by-pattern/model-routing.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -966,7 +966,7 @@ _对来自廉价检索步骤的候选做打分或重排。_
 
 </details>
 
-已显示 **10 / 126** 条 · [在单独页面查看全部 126 条 →](docs/by-pattern/search-ranking.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)
+已显示 **10 / 129** 条 · [在单独页面查看全部 129 条 →](docs/by-pattern/search-ranking.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -1023,7 +1023,7 @@ _从杂乱文本中取出类型化字段 —— 靠在候选中选择，而不�
 
 </details>
 
-已显示 **10 / 45** 条 · [在单独页面查看全部 45 条 →](docs/by-pattern/data-extraction.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=zh)
+已显示 **10 / 46** 条 · [在单独页面查看全部 46 条 →](docs/by-pattern/data-extraction.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -1080,7 +1080,7 @@ _把条目归入分类体系，包括用概率遍历的深层层级。_
 
 </details>
 
-已显示 **10 / 284** 条 · [在单独页面查看全部 284 条 →](docs/by-pattern/classification.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)
+已显示 **10 / 287** 条 · [在单独页面查看全部 287 条 →](docs/by-pattern/classification.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -1255,7 +1255,7 @@ _按意图和紧急度路由支持工单与会话。_
 
 </details>
 
-已显示 **10 / 16** 条 · [在单独页面查看全部 16 条 →](docs/by-pattern/support-triage.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)
+已显示 **10 / 17** 条 · [在单独页面查看全部 17 条 →](docs/by-pattern/support-triage.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -1310,7 +1310,7 @@ _在有序量表上给质量、风险或相关性打分。_
 
 </details>
 
-已显示 **10 / 234** 条 · [在单独页面查看全部 234 条 →](docs/by-pattern/content-scoring.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)
+已显示 **10 / 235** 条 · [在单独页面查看全部 235 条 →](docs/by-pattern/content-scoring.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)
 
 <sub>[↑ 场景索引](#pattern-index)</sub>
 
@@ -1412,7 +1412,7 @@ _介绍模型或整个领域，而非单一模式。_
 
 </details>
 
-已显示 **10 / 580** 条 · [在单独页面查看全部 580 条 →](docs/by-pattern/overview.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)
+已显示 **10 / 583** 条 · [在单独页面查看全部 583 条 →](docs/by-pattern/overview.zh-CN.md) · [在站点上筛选](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)
 
 #### 尚未按模式索引
 
@@ -1427,11 +1427,11 @@ _介绍模型或整个领域，而非单一模式。_
 | 形态 | 例子数 | 点开会看到 |
 | --- | ---: | --- |
 | **官方文档** | **31** | 厂商文档、cookbook 与模式页。 |
-| **SDK** | **147** | 客户端库，官方与社区。 |
-| **平台集成** | **45** | 接入模型的网关、框架或平台路径。 |
+| **SDK** | **150** | 客户端库，官方与社区。 |
+| **平台集成** | **46** | 接入模型的网关、框架或平台路径。 |
 | **代码片段** | **4** | 本仓库内的小型可运行样例。 |
-| **开源项目** | **894** | 真正在调用 Jev 的应用或库。 |
-| **插件** | **383** | 可安装的编辑器、智能体、MCP 集成。 |
+| **开源项目** | **901** | 真正在调用 Jev 的应用或库。 |
+| **插件** | **387** | 可安装的编辑器、智能体、MCP 集成。 |
 | **教程** | **26** | 带代码的分步教学材料。 |
 | **落地案例** | **1** | 在生产环境跑它的实录。 |
 | **基准测试** | **119** | 实测。注意区分独立实测与厂商自报。 |
@@ -1447,7 +1447,7 @@ _介绍模型或整个领域，而非单一模式。_
 <details>
 <summary><b>查看可搜索站点预览</b></summary>
 
-<a href="https://kydlikebtc.github.io/awesome-jev/?lang=zh"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-zh.png?v=69b05be81bf4b8d5" alt="可搜索的 Jev 目录：精选路径、筛选排序、带日期的来源证据与条目卡片" width="760"></a>
+<a href="https://kydlikebtc.github.io/awesome-jev/?lang=zh"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-zh.png?v=bb590aa45312aba4" alt="可搜索的 Jev 目录：精选路径、筛选排序、带日期的来源证据与条目卡片" width="760"></a>
 
 <sub>点击条形即可筛选。另有两个视图：<a href="https://kydlikebtc.github.io/awesome-jev/?view=prims&lang=zh">三个原语</a> · <a href="https://kydlikebtc.github.io/awesome-jev/?view=compat&lang=zh">兼容性矩阵</a>。每个筛选条件和每个条目都是可分享的 URL。也有静态页面：<a href="https://kydlikebtc.github.io/awesome-jev/patterns/">每个模式一页</a> · <a href="https://kydlikebtc.github.io/awesome-jev/new.zh.html">每周新增与退役</a>（<a href="https://kydlikebtc.github.io/awesome-jev/feed.zh.xml">Atom 订阅</a>）。有代码的产品还可以上<a href="https://kydlikebtc.github.io/awesome-jev/launches.zh.html">每周发布榜</a>（<a href="docs/launches.zh-CN.md">规则说明</a>）。</sub>
 
@@ -1474,17 +1474,17 @@ _介绍模型或整个领域，而非单一模式。_
 
 ## 哪些经过核实，哪些没有
 
-- **链接检查** —— 有 1757 行记录了 HTTP 2xx 响应和 `checked` 日期，另有 58 行没有带日期的成功记录。检查日期因条目而异，过去成功不保证今天仍可访问。star 数和许可证也是仓库元数据的快照。
+- **链接检查** —— 有 1757 行记录了 HTTP 2xx 响应和 `checked` 日期，另有 73 行没有带日期的成功记录。检查日期因条目而异，过去成功不保证今天仍可访问。star 数和许可证也是仓库元数据的快照。
 
 - **来源与代码阅读** —— `evidence.path` 指向所读文件，`evidence.read_on` 记录声明的阅读日期，`evidence.model_read_on` 记录模型的阅读、单独显示，`evidence_none` 解释缺少文件证据的原因。阅读调用点与运行代码是两件事。摘要包含源项目描述与机翻，详见[方法与局限](docs/method.md)。 <sub>(机翻)</sub>
 
-- **摘要是谁的文字** —— 724 条摘要的英文原文就是被链接项目自己在 GitHub 上的描述，逐字相同，这些行标为 *(项目自述)*；33 条标为 *(项目旧自述)*：英文取自项目描述，但两者已不再相同。这些文字出自项目作者，中文摘要是其译文。11 条摘要标明由人为本目录撰写，734 条由模型为本目录撰写并标为 *(模型撰写)*，313 条未作记录。每周刷新会把每条英文摘要与其仓库描述比对并标出相同者；只有人才能把摘要标为人写的。 <sub>(机翻)</sub>
+- **摘要是谁的文字** —— 724 条摘要的英文原文就是被链接项目自己在 GitHub 上的描述，逐字相同，这些行标为 *(项目自述)*；33 条标为 *(项目旧自述)*：英文取自项目描述，但两者已不再相同。这些文字出自项目作者，中文摘要是其译文。11 条摘要标明由人为本目录撰写，749 条由模型为本目录撰写并标为 *(模型撰写)*，313 条未作记录。每周刷新会把每条英文摘要与其仓库描述比对并标出相同者；只有人才能把摘要标为人写的。 <sub>(机翻)</sub>
 
-- **中文是谁写的** —— 1815 行中有 191 行的中文摘要由人撰写；其余 1624 行由模型翻译，带有 `zh_machine`，并在中文 README、中文模式页面和站点的中文视图中逐条标为 *(机翻)*。[翻译队列](docs/zh-queue.md)列出等待有人替换的机翻：先是星标最高各行的全部机翻，再按星标从高到低列出被脚本计算的三项文本信号（比英文短得多、缺少英文里的数字、大部分是 ASCII 字符）中至少一项标出的其他机翻。信号只是对照比较，不是对译文的结论，README、模式页面和站点上的各行都不显示信号。认领方法见[认领翻译](CONTRIBUTING.md#claim-a-translation)；只有你自己写的译文才能去掉 `zh_machine`。 <sub>(机翻)</sub>
+- **中文是谁写的** —— 1830 行中有 191 行的中文摘要由人撰写；其余 1639 行由模型翻译，带有 `zh_machine`，并在中文 README、中文模式页面和站点的中文视图中逐条标为 *(机翻)*。[翻译队列](docs/zh-queue.md)列出等待有人替换的机翻：先是星标最高各行的全部机翻，再按星标从高到低列出被脚本计算的三项文本信号（比英文短得多、缺少英文里的数字、大部分是 ASCII 字符）中至少一项标出的其他机翻。信号只是对照比较，不是对译文的结论，README、模式页面和站点上的各行都不显示信号。认领方法见[认领翻译](CONTRIBUTING.md#claim-a-translation)；只有你自己写的译文才能去掉 `zh_machine`。 <sub>(机翻)</sub>
 
-- **调用点文本复查** —— 有 1589 行通过 `evidence` 记录了项目调用 Jev 的文件及其中匹配的字符串。另有 139 行记录的文件只表明项目采用了 Jev 的请求结构、并非基于 Jev 构建（所有 `alternative`——无论是自己提供这种结构，还是向 Jev 发送同样的请求作对比——以及由其他模型支撑的适配器），2 行记录的只是项目附带的示例；`evidence.kind` 标明属于哪一种。每周 [claims 任务](https://github.com/kydlikebtc/awesome-jev/actions/workflows/claims.yml) 检查这些字符串是否仍在默认分支，发现文本或文件缺失时报告。这些数字是已记录的证据数量，**不是最新 CI 通过数**。文本匹配不能证明调用实际执行、API 兼容或结果正确。脚本标出、需要人重读的引用列在[复核队列](docs/review-queue.md)。 <sub>(机翻)</sub>
+- **调用点文本复查** —— 有 1604 行通过 `evidence` 记录了项目调用 Jev 的文件及其中匹配的字符串。另有 139 行记录的文件只表明项目采用了 Jev 的请求结构、并非基于 Jev 构建（所有 `alternative`——无论是自己提供这种结构，还是向 Jev 发送同样的请求作对比——以及由其他模型支撑的适配器），2 行记录的只是项目附带的示例；`evidence.kind` 标明属于哪一种。每周 [claims 任务](https://github.com/kydlikebtc/awesome-jev/actions/workflows/claims.yml) 检查这些字符串是否仍在默认分支，发现文本或文件缺失时报告。这些数字是已记录的证据数量，**不是最新 CI 通过数**。文本匹配不能证明调用实际执行、API 兼容或结果正确。脚本标出、需要人重读的引用列在[复核队列](docs/review-queue.md)。 <sub>(机翻)</sub>
 
-- **用了哪些原语** —— 有 108 行在 `question_types` 中记录了有人读代码时确认调用的原语；另有 534 行记录的是模型读代码时确认的原语，这些行的调用点只有模型读过（`evidence.model_read_on`）。此外还有 1017 行带 `primitives_seen`，这是机器文本信号：每周刷新在该行所引的那一个文件中找到了某个原语的请求或回答结构（`"type": "choice"`、`Noul(`、`.noul`）。文件里出现这种结构不等于调用；其中 648 行没有 `question_types`，这个信号就是关于它们所用原语的全部记录。本目录的筛选、计数和规则都不会把它当作原语声明。 <sub>(机翻)</sub>
+- **用了哪些原语** —— 有 108 行在 `question_types` 中记录了有人读代码时确认调用的原语；另有 546 行记录的是模型读代码时确认的原语，这些行的调用点只有模型读过（`evidence.model_read_on`）。此外还有 1017 行带 `primitives_seen`，这是机器文本信号：每周刷新在该行所引的那一个文件中找到了某个原语的请求或回答结构（`"type": "choice"`、`Noul(`、`.noul`）。文件里出现这种结构不等于调用；其中 648 行没有 `question_types`，这个信号就是关于它们所用原语的全部记录。本目录的筛选、计数和规则都不会把它当作原语声明。 <sub>(机翻)</sub>
 
 - **本仓库未独立验证运行与性能** —— 所有目录条目默认都未经本仓库实测，没有 `code-untested` 标签也不代表已测试。被收录的基准是原作者的测量，本目录没有独立复现。仓库构建检查与安装包冒烟测试不运行这些集成，也不调用 Jev 在线 API；收录亦不代表安全审计。
 
@@ -1566,7 +1566,7 @@ _介绍模型或整个领域，而非单一模式。_
 
 | 文件 | 是什么 |
 | --- | --- |
-| [`catalog.json`](https://raw.githubusercontent.com/kydlikebtc/awesome-jev/main/catalog.json) | 1815 条目 |
+| [`catalog.json`](https://raw.githubusercontent.com/kydlikebtc/awesome-jev/main/catalog.json) | 1830 条目 |
 | [`retired.json`](https://raw.githubusercontent.com/kydlikebtc/awesome-jev/main/retired.json) | 44 已退休 |
 | [`compat.json`](https://raw.githubusercontent.com/kydlikebtc/awesome-jev/main/compat.json) | `docs/compatibility.md` 使用的平台兼容性数据 |
 | [`patterns.json`](https://raw.githubusercontent.com/kydlikebtc/awesome-jev/main/patterns.json) | 生成器与 MCP server 共用的决策模式分类 |

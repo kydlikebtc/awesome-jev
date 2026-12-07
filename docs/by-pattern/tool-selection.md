@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 330 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 332 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 319 · wire shape 7 · example only 0 · independent reports 14 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 321 · wire shape 7 · example only 0 · independent reports 14 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -642,6 +642,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Doom](https://github.com/olivier-motium/jev-doom)** — Freedoom player driven by Jev: each decision asks choice questions over a menu of complete tactics (which makes progress, which avoids lethal exposure, which the evidence supports and which to take), plus a dodge when a projectile closes in, and a dashboard shows probabilities, latency and cost. <sub>(written by a model)</sub>
   <sub>`Project` · olivier-motium · `Py` · `choice` · call site [`jevdoom/core/tactics.py`](https://github.com/olivier-motium/jev-doom/blob/HEAD/jevdoom/core/tactics.py), read by a model 2026-12-02</sub>
 
+- **[Jev Filter](https://github.com/apixly-ai/jev-filter)** — Semantic filter for agent tool results: it asks Jev which search results, code symbols and log lines matter to the task so only compact, typed evidence enters the agent's context, and for short browser or desktop goals which observed control to use next. <sub>(written by a model)</sub>
+  <sub>`Plugin` · apixly-ai · `Py` · `choice` · `noul` · call site [`src/jev_context/provider.py`](https://github.com/apixly-ai/jev-filter/blob/HEAD/src/jev_context/provider.py), read by a model 2026-12-07 · ⚠ `vendor numbers`</sub>
+
 - **[Jev Harness (Apixly)](https://github.com/apixly-ai/jev-harness)** — Runs task scripts another AI writes for open goals: the script defines tools, parameter providers and completion checks, and at each step Jev reads the goal, new state and history and chooses the next tool and its arguments, or review when unsure. Code runs the step and checks completion. <sub>(written by a model)</sub>
   <sub>`Project` · apixly-ai · `Py` · `choice` · call site [`src/apixly_jev_harness/backend.py`](https://github.com/apixly-ai/jev-harness/blob/HEAD/src/apixly_jev_harness/backend.py), read by a model 2026-11-22</sub>
 
@@ -782,6 +785,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-max](https://github.com/saloni-garg/jev-max)** — Browser agent where one Jev request per step picks the operation (choice) and, in the same call, the target element for each possible operation from a table that reaches into shadow roots and iframes. A separate Jev noul checks that the goal is met before the agent stops. <sub>(written by a model)</sub>
   <sub>`Project` · saloni-garg · `Py` · `choice` · `noul` · call site [`jev_max/model.py`](https://github.com/saloni-garg/jev-max/blob/HEAD/jev_max/model.py), read by a model 2026-11-20</sub>
+
+- **[jev-mcp](https://github.com/Afloat16/jev-mcp)** — MCP server that gives coding agents Jev as a read-only second opinion: four tools ask Jev to pick among predefined alternatives, route to a tool or subsystem, rate change risk from low to critical and answer a yes/no gate against a threshold, while the host model keeps the final say. <sub>(written by a model)</sub>
+  <sub>`Plugin` · Afloat16 · `TS` · `choice` · `score` · `noul` · call site [`src/index.ts`](https://github.com/Afloat16/jev-mcp/blob/HEAD/src/index.ts), read by a model 2026-12-07</sub>
 
 - **[jev-mcp](https://github.com/legostin/jev-mcp)** — MCP server that lets Claude Code, Codex and other agents drive a real Chrome browser: Jev answers choices, nouls and scores, such as which element is the departure-city input or whether a click worked; it acts when sure, retries reversible steps and asks the agent before anything irreversible. <sub>(written by a model)</sub>
   <sub>`Plugin` · legostin · `TS` · `choice` · `noul` · `score` · call site [`src/core/jev/client.ts`](https://github.com/legostin/jev-mcp/blob/HEAD/src/core/jev/client.ts), read by a model 2026-11-09</sub>

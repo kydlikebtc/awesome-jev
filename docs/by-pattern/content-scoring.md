@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 234 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 235 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 225 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 226 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -436,6 +436,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)** — Benchmark of rubric-based zero-shot classification, chained decision-tree execution and exam grading. Each document goes to Jev as one choice whose criteria are the rubric's folder descriptions, against two Claude models, OpenJev and open-weight decision models on accuracy, calibration and price. <sub>(written by a model)</sub>
   <sub>`Benchmark` · yididev · `Py` · `choice` · call site [`arms/jev.py`](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py), read by a model 2026-11-18</sub>
+
+- **[Jev eSketcher](https://github.com/faizullah9181/jev-esketcher)** — Generative painting instrument: you select part of a line-art sketch and Jev decides, with choice questions, which palette, paint material and treatment it gets, drawing the probabilities on screen before the material flies onto the canvas. <sub>(written by a model)</sub>
+  <sub>`Project` · faizullah9181 · `Py` · `choice` · call site [`backend/app/services/jev.py`](https://github.com/faizullah9181/jev-esketcher/blob/HEAD/backend/app/services/jev.py), read by a model 2026-12-07</sub>
 
 - **[Jev for Marketers](https://github.com/brent-phillips/jev-for-marketers)** — Hands-on guide to Jev for marketing-ops decisions, with a Claude skill and four editable recipes: lead routing, asset tagging, reply triage and an on-message check, run over a CSV by a batch script that asks Jev each recipe's choice, score and yes/no questions per row. <sub>(written by a model)</sub>
   <sub>`Tutorial` · brent-phillips · `Py` · call site [`jev-marketing-decisions/scripts/jev_batch.py`](https://github.com/brent-phillips/jev-for-marketers/blob/HEAD/jev-marketing-decisions/scripts/jev_batch.py), read by a model 2026-12-01</sub>

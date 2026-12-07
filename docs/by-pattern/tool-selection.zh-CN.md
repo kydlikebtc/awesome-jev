@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 330 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 332 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 319 · 接口形态 7 · 仅示例 0 · 独立报告 14 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 321 · 接口形态 7 · 仅示例 0 · 独立报告 14 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -642,6 +642,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Doom](https://github.com/olivier-motium/jev-doom)** — 一个由 Jev 驱动的 Freedoom 玩家：每次决策都针对一份完整战术清单提出选择题（哪个能推进、哪个能避开致命危险、哪个有证据支持、最终选哪个），有弹丸逼近时还会问如何闪避；仪表盘显示概率、延迟和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · olivier-motium · `Py` · `choice` · 调用点 [`jevdoom/core/tactics.py`](https://github.com/olivier-motium/jev-doom/blob/HEAD/jevdoom/core/tactics.py)，2026-12-02 模型阅读</sub>
 
+- **[Jev Filter](https://github.com/apixly-ai/jev-filter)** — 一个面向代理工具结果的语义过滤器：它问 Jev 哪些搜索结果、代码符号和日志行与任务相关，只让精简的类型化证据进入代理上下文；对简短的浏览器或桌面目标，还问下一步该用哪个已观察到的控件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · apixly-ai · `Py` · `choice` · `noul` · 调用点 [`src/jev_context/provider.py`](https://github.com/apixly-ai/jev-filter/blob/HEAD/src/jev_context/provider.py)，2026-12-07 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[Jev Harness (Apixly)](https://github.com/apixly-ai/jev-harness)** — 运行由另一个 AI 为开放目标编写的任务脚本：脚本定义工具、参数提供方和完成检查，每一步 Jev 读取目标、新状态和历史，选出下一个工具及参数，拿不准时选择复核。由代码执行这一步并检查是否完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · apixly-ai · `Py` · `choice` · 调用点 [`src/apixly_jev_harness/backend.py`](https://github.com/apixly-ai/jev-harness/blob/HEAD/src/apixly_jev_harness/backend.py)，2026-11-22 模型阅读</sub>
 
@@ -782,6 +785,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-max](https://github.com/saloni-garg/jev-max)** — 浏览器智能体：每一步用一次 Jev 请求选出操作（choice），并在同一次调用中为每种可能的操作从元素表中选出目标，元素表可深入 shadow root 和 iframe。智能体停止前，另用一个 Jev noul 确认目标已经达成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · saloni-garg · `Py` · `choice` · `noul` · 调用点 [`jev_max/model.py`](https://github.com/saloni-garg/jev-max/blob/HEAD/jev_max/model.py)，2026-11-20 模型阅读</sub>
+
+- **[jev-mcp](https://github.com/Afloat16/jev-mcp)** — 一个 MCP 服务，把 Jev 作为只读的第二意见提供给编码代理：四个工具分别让 Jev 在预设方案中挑选、路由到某个工具或子系统、把变更风险从低到严重打分，以及按阈值回答是非题，最终决定仍由宿主模型做出。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · Afloat16 · `TS` · `choice` · `score` · `noul` · 调用点 [`src/index.ts`](https://github.com/Afloat16/jev-mcp/blob/HEAD/src/index.ts)，2026-12-07 模型阅读</sub>
 
 - **[jev-mcp](https://github.com/legostin/jev-mcp)** — 让 Claude Code、Codex 等智能体操作真实 Chrome 浏览器的 MCP 服务器：Jev 回答 choice、noul 和 score，例如哪个元素是出发城市输入框、一次点击是否生效；有把握时工具直接执行，可撤销的步骤会换个候选再试，任何不可撤销的操作之前都先问智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · legostin · `TS` · `choice` · `noul` · `score` · 调用点 [`src/core/jev/client.ts`](https://github.com/legostin/jev-mcp/blob/HEAD/src/core/jev/client.ts)，2026-11-09 模型阅读</sub>

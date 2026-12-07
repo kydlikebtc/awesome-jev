@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 580 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 583 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 419 · 接口形态 121 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 422 · 接口形态 121 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -689,6 +689,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[chat2jev](https://github.com/Chandler-Sun/chat2jev)** — 把传统的 chat completion API 请求转换为 TypeSafe Jev API 请求。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · chandler-sun · `TS` · 调用点 [`src/lib/typesafe.ts`](https://github.com/Chandler-Sun/chat2jev/blob/HEAD/src/lib/typesafe.ts)，2026-09-24 阅读</sub>
 
+- **[CMaintz.Jev.Client (.NET)](https://github.com/CMaintz/jev-dotnet)** — 一个小巧、无依赖的 .NET 版 Jev 客户端：把一段 state 和类型化的选择题、评分题、是非题发送到 TypeSafe 的 System One API，返回带置信度的类型化答案，让代码对把握大的答案直接行动，其余的再升级处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · CMaintz · `C#` · `choice` · `score` · `noul` · 调用点 [`src/Jev.Client/JevClient.cs`](https://github.com/CMaintz/jev-dotnet/blob/HEAD/src/Jev.Client/JevClient.cs)，2026-12-07 模型阅读</sub>
+
 - **[cu-Jev](https://github.com/dtunai/cu-Jev)** — cuda-Jev：原生 CUDA 的 Jev System One 决策推理引擎，提供 Jev 兼容 API、示例和可复现的基准。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · dtunai · `C` · 引用文件 [`python/cujev/systemone.py`](https://github.com/dtunai/cu-Jev/blob/HEAD/python/cujev/systemone.py)，2026-09-24 阅读 · ⚠ `并非 Jev 本身`</sub>
 
@@ -779,6 +782,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-bun1](https://github.com/heiwa4126/jev-bun1)** — 用 TypeScript SDK 上手 Jev 的第一步（日语）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · heiwa4126 · `TS` · 调用点 [`src/ex0.ts`](https://github.com/heiwa4126/jev-bun1/blob/HEAD/src/ex0.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
+- **[jev-cli (gmaxxxie)](https://github.com/gmaxxxie/jev-cli)** — 一个 Jev 命令行客户端：默认把 state 和你写的是非题、选择题或评分题发送到 TypeSafe API，也可经 OpenRouter 或本地路由发送，并输出结构化答案，另附一个把它接入 pi 编码代理的扩展。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · gmaxxxie · `Py` · 调用点 [`bin/jev`](https://github.com/gmaxxxie/jev-cli/blob/HEAD/bin/jev)，2026-12-07 模型阅读</sub>
+
 - **[jev-client](https://github.com/darup67/jev-client)** — 个人自用、无依赖的 Jev 客户端（Python 和 Node 各一份），从不抛出异常（没有密钥、超时或服务中断时都返回空），固定使用 Jev 1.14，记录每次调用，并在 Jev 前加一层共享答案缓存，对少量命中重新提问，测量复用答案偏离多少。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · darup67 · `Py` · `noul` · 调用点 [`jev.py`](https://github.com/darup67/jev-client/blob/HEAD/jev.py)，2026-11-26 模型阅读 · ⚠ `仅影子运行`</sub>
 
@@ -790,6 +796,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-driver](https://github.com/Shearerbeard/jev-driver)** — 一个 Jev System One API 的类型化 Rust 驱动：派生宏把状态结构体、选项集、评分细则和是非陈述变成 Rust 类型；未知选项键、未提问的答案、缺失的评分标准或未归一化的概率分布都作为错误返回，而不是悄悄用默认值。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · Shearerbeard · `Rs` · `choice` · `score` · `noul` · 调用点 [`jev-driver/src/client.rs`](https://github.com/Shearerbeard/jev-driver/blob/HEAD/jev-driver/src/client.rs)，2026-11-30 模型阅读</sub>
+
+- **[Jev-Frame](https://github.com/chayan-bit/Jev-Frame)** — 一个用于构建类型化 Jev 决策代理的 Python 框架：你描述工具、判断、候选集合和完成契约，它把这些编译成发往 TypeSafe API 的选择题、是非题和评分题，带来源追踪证据，并返回类型化结果或明确的未决结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · chayan-bit · `Py` · `choice` · `noul` · `score` · 调用点 [`src/jev_frame/provider.py`](https://github.com/chayan-bit/Jev-Frame/blob/HEAD/src/jev_frame/provider.py)，2026-12-07 模型阅读</sub>
 
 - **[jev-go](https://github.com/guillemus/jev-go)** — 非官方的 Jev Go SDK。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · guillemus · `Go` · 调用点 [`jev.go`](https://github.com/guillemus/jev-go/blob/HEAD/jev.go)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
