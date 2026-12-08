@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 128 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 131 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 118 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 121 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -225,6 +225,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Coding Router Jev](https://github.com/guanghuang/coding-router-jev)** — Codex 和 Claude Code 命令行的包装器以及一个 Pi 扩展：把每个用户回合发给 Jev，由它给任务复杂度、推理需求和工具需求打分，并选出模型档位、推理强度和敏感级别；包装器随后用这个模型启动智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · guanghuang · `TS` · `score` · `choice` · 调用点 [`src/router.ts`](https://github.com/guanghuang/coding-router-jev/blob/HEAD/src/router.ts)，2026-11-22 模型阅读</sub>
 
+- **[Decision Router](https://github.com/frankievalentine/claude-decision-router)** — 一个为每条消息挑选 Claude 模型的 Claude Code 插件：决策模型评估提示的难度、涉及多少代码以及是否触及安全问题，再据此选择模型，让订阅额度用得更久；TypeSafe API 上的 Jev 是四种后端之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · frankievalentine · `TS` · `score` · `choice` · `noul` · 调用点 [`plugin/src/classifier.ts`](https://github.com/frankievalentine/claude-decision-router/blob/HEAD/plugin/src/classifier.ts)，2026-12-08 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[DESIGN:OS Generative UI](https://github.com/jangtrinh/design-os-generative-ui)** — 面向 AI 智能体的流式 UI 运行时，可渲染实时 HTML、图表和 WebGL 组件。它的编排器先问本地 Laya 模型哪个组件和布局适合请求（choice）以及请求是否关于仪表盘、落地页或告警（noul），Laya 没有把握时再把同样的问题发给 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · jangtrinh · `TS` · `choice` · `noul` · 调用点 [`src/engine/jev-adapter.ts`](https://github.com/jangtrinh/design-os-generative-ui/blob/HEAD/src/engine/jev-adapter.ts)，2026-11-18 模型阅读</sub>
 
@@ -342,6 +345,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-synthetic-survey](https://github.com/jjd-lab/jev-synthetic-survey)** — 把 Jev 与 GPT-4.1 当作合成问卷受访者做对比 —— 怎么问比用哪个模型更重要。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jjd-lab · `Py` · 调用点 [`scripts/twin2k/jev_client.py`](https://github.com/jjd-lab/jev-synthetic-survey/blob/HEAD/scripts/twin2k/jev_client.py)，2026-09-22 阅读</sub>
 
+- **[jev-toolkit (Wrenik)](https://github.com/Wrenik/jev-toolkit)** — 一个把 Jev 放在生成式 LLM 旁边的学习项目：LLM 负责写，Jev 就其输出回答带概率的是非题、单选题和评分题，再由代码据此行动，另附一个问 Jev 某项任务需要哪个模型的 Claude Code 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Wrenik · `Py` · `noul` · `choice` · `score` · 调用点 [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py)，2026-12-08 模型阅读</sub>
+
 - **[jev_router](https://github.com/twilso24/jev_router)** — 一个 Agent Zero 插件，为每条聊天消息选择模型：一次 Jev 批量请求判断任务类别、复杂程度、是否需要视觉能力以及是否该交给专门代理，再据此从你的模型池中选出提供方和模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · twilso24 · `Py` · `choice` · `score` · `noul` · 调用点 [`helpers/signals.py`](https://github.com/twilso24/jev_router/blob/HEAD/helpers/signals.py)，2026-12-07 模型阅读</sub>
 
@@ -371,6 +377,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[pi-jev-router](https://github.com/philippdubach/pi-jev-router)** — 为 pi 打造的极简帕累托最优 OpenRouter 模型路由器，基于 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · philippdubach · `TS` · 调用点 [`src/classifier.ts`](https://github.com/philippdubach/pi-jev-router/blob/HEAD/src/classifier.ts)，2026-09-24 阅读</sub>
+
+- **[pi-jev-router (Caph-dev)](https://github.com/Caph-dev/pi-jev-router)** — 一个 pi 编码代理扩展，注册一个虚拟模型，把每个请求路由到配置好的模型：它问 Jev 该提示属于普通工作还是复杂工作，再结合执行阶段选择模型槽位，常规的后续请求则留在实现模型上。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · Caph-dev · `TS` · `choice` · 调用点 [`extensions/lib/classifier.ts`](https://github.com/Caph-dev/pi-jev-router/blob/HEAD/extensions/lib/classifier.ts)，2026-12-08 模型阅读</sub>
 
 - **[pi-typesafe-router](https://github.com/jekozyra/pi-typesafe-router)** — 一个 Pi 扩展：让 Jev 为每个请求分类并路由到合适的模型；在你配置好映射之前默认关闭。 <sub>(机翻)</sub>
   <sub>`插件` · jekozyra · `TS` · 调用点 [`src/config.ts`](https://github.com/jekozyra/pi-typesafe-router/blob/HEAD/src/config.ts)，2026-09-24 阅读</sub>

@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 128 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 131 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 118 · wire shape 2 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 121 · wire shape 2 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -225,6 +225,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Coding Router Jev](https://github.com/guanghuang/coding-router-jev)** — Wrappers for the Codex and Claude Code CLIs and a Pi extension that send each user turn to Jev, which scores task complexity, reasoning and tool needs and chooses a model tier, a reasoning effort and a sensitivity level; the wrapper then starts the agent with that model. <sub>(written by a model)</sub>
   <sub>`Plugin` · guanghuang · `TS` · `score` · `choice` · call site [`src/router.ts`](https://github.com/guanghuang/coding-router-jev/blob/HEAD/src/router.ts), read by a model 2026-11-22</sub>
 
+- **[Decision Router](https://github.com/frankievalentine/claude-decision-router)** — Claude Code plugin that picks the Claude model for each message: a decision model rates how hard the prompt is, how much code it involves and whether it touches security, and the answers choose the model so a subscription goes further; Jev on TypeSafe's API is one of four backends. <sub>(written by a model)</sub>
+  <sub>`Plugin` · frankievalentine · `TS` · `score` · `choice` · `noul` · call site [`plugin/src/classifier.ts`](https://github.com/frankievalentine/claude-decision-router/blob/HEAD/plugin/src/classifier.ts), read by a model 2026-12-08 · ⚠ `no licence`</sub>
+
 - **[DESIGN:OS Generative UI](https://github.com/jangtrinh/design-os-generative-ui)** — Streaming UI runtime for AI agents that renders live HTML, charts and WebGL widgets. Its composer first asks a local Laya model which widget and layout fit a request (choices) and whether it is about dashboards, landing pages or alerts (nouls), and asks Jev the same when Laya is unsure. <sub>(written by a model)</sub>
   <sub>`Plugin` · jangtrinh · `TS` · `choice` · `noul` · call site [`src/engine/jev-adapter.ts`](https://github.com/jangtrinh/design-os-generative-ui/blob/HEAD/src/engine/jev-adapter.ts), read by a model 2026-11-18</sub>
 
@@ -342,6 +345,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-synthetic-survey](https://github.com/jjd-lab/jev-synthetic-survey)** — Jev vs GPT-4.1 as synthetic survey respondents on Twin-2K-500. How you ask mattered more than which model you used. <sub>(upstream description)</sub>
   <sub>`Project` · jjd-lab · `Py` · call site [`scripts/twin2k/jev_client.py`](https://github.com/jjd-lab/jev-synthetic-survey/blob/HEAD/scripts/twin2k/jev_client.py), read 2026-09-22</sub>
 
+- **[jev-toolkit (Wrenik)](https://github.com/Wrenik/jev-toolkit)** — Learning project that puts Jev beside a generative LLM: the LLM writes, Jev answers yes/no, pick-one and rating questions about it with probabilities, and code acts on them, with a Claude Code mod that asks Jev which model a task needs. <sub>(written by a model)</sub>
+  <sub>`Project` · Wrenik · `Py` · `noul` · `choice` · `score` · call site [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py), read by a model 2026-12-08</sub>
+
 - **[jev_router](https://github.com/twilso24/jev_router)** — Agent Zero plugin that routes each chat message to a model: one Jev batch asks the task class, how complex it is, whether it needs vision and whether a specialist agent should take it, and the answers pick the provider and model from your pool. <sub>(written by a model)</sub>
   <sub>`Plugin` · twilso24 · `Py` · `choice` · `score` · `noul` · call site [`helpers/signals.py`](https://github.com/twilso24/jev_router/blob/HEAD/helpers/signals.py), read by a model 2026-12-07</sub>
 
@@ -371,6 +377,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-jev-router](https://github.com/philippdubach/pi-jev-router)** — A minimal Pareto-optimal OpenRouter model router for pi, based on Jev <sub>(upstream description)</sub>
   <sub>`Plugin` · philippdubach · `TS` · call site [`src/classifier.ts`](https://github.com/philippdubach/pi-jev-router/blob/HEAD/src/classifier.ts), read 2026-09-24</sub>
+
+- **[pi-jev-router (Caph-dev)](https://github.com/Caph-dev/pi-jev-router)** — Extension for the pi coding agent that registers one virtual model and routes each request to a configured model: Jev is asked whether the prompt is standard or complex work, and the answer, with the execution phase, picks the slot while routine follow-ups stay on the implementation model. <sub>(written by a model)</sub>
+  <sub>`Plugin` · Caph-dev · `TS` · `choice` · call site [`extensions/lib/classifier.ts`](https://github.com/Caph-dev/pi-jev-router/blob/HEAD/extensions/lib/classifier.ts), read by a model 2026-12-08</sub>
 
 - **[pi-typesafe-router](https://github.com/jekozyra/pi-typesafe-router)** — A Pi extension that has Jev classify each request and route it to the right model, off until you configure the mappings.
   <sub>`Plugin` · jekozyra · `TS` · call site [`src/config.ts`](https://github.com/jekozyra/pi-typesafe-router/blob/HEAD/src/config.ts), read 2026-09-24</sub>
