@@ -66390,9 +66390,9 @@
   {
     "slug": "jev-resilience",
     "title": "jev-resilience",
-    "summary": "Spring Boot starter for WebFlux: methods marked @SemanticCircuitBreaker send each response body to Jev with a noul on whether an HTTP 200 hides an error, a stack trace or a maintenance notice; above the threshold (0.85 in its example) it raises an exception a circuit breaker can count. Fails open.",
+    "summary": "Spring Boot starter for WebFlux: @SemanticCircuitBreaker methods send each emitted body to Jev by default (other decision models or a heuristic are opt-in) as a noul on whether an HTTP 200 hides an error; above the 0.85 default threshold it raises an exception circuit breakers count. Fails open.",
     "summary_source": "model-written",
-    "summary_zh": "面向 WebFlux 的 Spring Boot Starter：标注了 @SemanticCircuitBreaker 的方法会把每个响应体发给 Jev，用一个 noul 判断这个 HTTP 200 是否掩盖了错误、堆栈信息或维护通知；超过阈值（示例中为 0.85）就抛出熔断器可以计数的异常。失败即放行。",
+    "summary_zh": "面向 WebFlux 的 Spring Boot Starter：标注了 @SemanticCircuitBreaker 的方法默认把每个发出的响应体发给 Jev（也可改用其他决策模型或启发式规则），用一个 noul 判断这个 HTTP 200 是否掩盖了错误；超过默认阈值 0.85 就抛出熔断器可以计数的异常。失败即放行。",
     "zh_machine": true,
     "url": "https://github.com/Vicente-MD/jev-resilience",
     "kind": "plugin",
@@ -66400,6 +66400,9 @@
       "retry-control",
       "classification",
       "safety-gating"
+    ],
+    "question_types": [
+      "noul"
     ],
     "platforms": [
       "typesafe-api"
@@ -66415,12 +66418,12 @@
     "repo_pushed_at": "2026-09-17T23:53:45Z",
     "repo_commits": 7,
     "evidence": {
-      "path": "src/main/java/ai/jev/resilience/client/dto/JevRequest.java",
+      "path": "src/main/java/ai/jev/resilience/client/JevEvaluationService.java",
       "matched": [
-        "jev-latest",
-        "/v1/systemone"
+        "/** Non-blocking detector using TypeSafe Jev's System One API. */",
+        "new SystemOneDetector(client, \"/v1/systemone\", properties.getModel(),"
       ],
-      "read_on": "2026-09-22"
+      "model_read_on": "2026-12-09"
     },
     "first_seen": "2026-09-22",
     "sources": [
