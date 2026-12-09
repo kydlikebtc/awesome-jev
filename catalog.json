@@ -120509,13 +120509,13 @@
   },
   {
     "slug": "s1cogbench",
-    "title": "S1CogBench",
+    "title": "CogJev",
     "summary": "Benchmark of decision models on 24 established cognitive experiments. Jev 1.14 answers each trial as a choice, or a noul for probability reports, scored next to four open decision models, three language-model controls and uniform choice, separating acting in the task from predicting human choices.",
     "summary_source": "model-written",
     "summary_zh": "在 24 个经典认知实验上评测决策模型。Jev 1.14 逐试次作答，选择题用 choice，概率报告用 noul，与四个开源决策模型、三个语言模型对照和均匀随机选择一起计分，把在任务中行动和预测人类选择分开评估。",
     "zh_machine": true,
-    "url": "https://github.com/dengzhe-hou/S1CogBench",
-    "repo": "https://github.com/dengzhe-hou/S1CogBench",
+    "url": "https://github.com/dengzhe-hou/CogJev",
+    "repo": "https://github.com/dengzhe-hou/CogJev",
     "kind": "benchmark",
     "patterns": [
       "overview"
@@ -120574,7 +120574,7 @@
     "flags": [
       "self-submitted"
     ],
-    "notes": "Submitted by the first author. Paper arXiv:2611.00911 (v2, 14 Nov 2026). Jev answers in a median of 0.35 seconds over all 27 modes. The paper reports Jev task by task and does not state an overall verdict on it. Drafted with an AI coding assistant and reviewed by the author.",
+    "notes": "Submitted by the first author. Paper arXiv:2611.00911 (v3, 7 Dec 2026, renamed from S1CogBench). Jev answers in a median of 0.35 seconds over all 27 modes. The paper reports Jev task by task and does not state an overall verdict on it. Drafted with an AI coding assistant and reviewed by the author.",
     "sources": [
       {
         "catalog": "author submission",
