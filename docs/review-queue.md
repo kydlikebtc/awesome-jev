@@ -88,7 +88,7 @@ To take a row off, give it what it lacks. Write a summary that says what the pro
 | [agent-reflex](https://kydlikebtc.github.io/awesome-jev/?lang=en#agent-reflex) | [Retry control](../README.md#retry-control) 4 | `model-written` | `zh_machine` | [`model_read_on`](#model-read) 2026-12-03 |
 | [duomind](https://kydlikebtc.github.io/awesome-jev/?lang=en#duomind) | [Retry control](../README.md#retry-control) 5 | `model-written` | `zh_machine` | [`model_read_on`](#model-read) 2026-10-24 |
 | [jev-reasoning-navigator](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-reasoning-navigator) | [Retry control](../README.md#retry-control) 7 | — | `zh_machine` | — |
-| [jev-resilience](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-resilience) | [Retry control](../README.md#retry-control) 8 | `model-written` | `zh_machine` | — |
+| [jev-resilience](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-resilience) | [Retry control](../README.md#retry-control) 8 | `model-written` | `zh_machine` | [`model_read_on`](#model-read) 2026-12-09 |
 | [jevswiftsdk](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevswiftsdk) | [Retry control](../README.md#retry-control) 9 | `model-written` | `zh_machine` | — |
 | [playwright-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#playwright-jev) | [Retry control](../README.md#retry-control) 10 | `model-written` | `zh_machine` | [`model_read_on`](#model-read) 2026-11-23 |
 | [typesafe-confidence](https://kydlikebtc.github.io/awesome-jev/?lang=en#typesafe-confidence) | [Human escalation](../README.md#human-escalation) 8 | — | `zh_machine` | — |
@@ -1508,7 +1508,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [let-jev-play-pokemon](https://kydlikebtc.github.io/awesome-jev/?lang=en#let-jev-play-pokemon) |  | `call site` 2026-12-01 · `question_types` · `summary` |
 | [jev-quant](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-quant) |  | `call site` 2026-11-21 · `question_types` · `summary` |
 | [jev-ts-repl](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-ts-repl) |  | `call site` 2026-11-21 · `question_types` · `summary` |
-| [jev-resilience](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-resilience) |  | `summary` |
+| [jev-resilience](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-resilience) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-riffs](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-riffs) |  | `call site` 2026-11-16 · `question_types` · `summary` |
 | [jev-adaptive-granularity-wm](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-adaptive-granularity-wm) |  | `call site` 2026-11-29 · `question_types` · `summary` |
 | [jev-router-gargpratyush](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-router-gargpratyush) |  | `patterns` 2026-12-03 · `call site` 2026-12-03 · `question_types` · `summary` |
