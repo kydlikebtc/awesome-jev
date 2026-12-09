@@ -10,18 +10,18 @@ Rows a script has singled out for a person to read. Each entry is a machine sign
 
 | Signal · 信号 | Rows · 行数 |
 | --- | --- |
-| [Held for the weekly upkeep: read, not settled yet · 等每周维护：读过、未定](#needs-person) | 4 |
+| [Held for the weekly upkeep: read, not settled yet · 等每周维护：读过、未定](#needs-person) | 6 |
 | [Rows the README shows, still lacking a person's summary, Chinese or reading · README 展示、仍缺人写摘要、人写中文或人读所引文件的行](#front-page) | 84 |
 | [Evidence read from an examples directory · 证据取自 examples 目录](#examples-dir) | 28 |
 | [Evidence resting on one model name or the API host · 证据只靠一个模型名或 API 主机](#single-model-name) | 75 |
 | [Tool selection resting on words the keyword rules no longer count · 工具选择只靠关键词规则已不再计入的词](#tool-selection-broad-words) | 72 |
-| [Overview rows with code, not yet indexed by pattern · 带代码、尚未按模式索引的 overview 行](#unsorted-overview) | 179 |
+| [Overview rows with code, not yet indexed by pattern · 带代码、尚未按模式索引的 overview 行](#unsorted-overview) | 180 |
 | [Rows with code whose summary names nothing about Jev · 带代码、摘要没有提到 Jev 的行](#generic-summary) | 69 |
 | [Benchmark measurements nobody has read against the report · 人和模型都还没有对照报告读过的基准测试测量](#measurement-unread) | 27 |
 | [Interfaces of alternatives nobody has read in the cited files · 人和模型都还没有在所引文件中读过的替代实现接口](#wire-unread) | 14 |
 | [Thresholds nobody has read in the cited file · 人和模型都还没有在所引文件中读过的阈值](#thresholds-unread) | 30 |
 | [Cited file shows an experimental Jev feature · 所引文件出现 Jev 的实验性功能](#experimental) | 62 |
-| [Read or written by a model, not yet checked by a person · 模型读过或撰写、尚无人核对](#model-read) | 853 |
+| [Read or written by a model, not yet checked by a person · 模型读过或撰写、尚无人核对](#model-read) | 868 |
 
 <a id="needs-person"></a>
 
@@ -41,6 +41,8 @@ The weekly upkeep takes one off by deciding it: change or retire the row, add th
 | [jamesward/zio-typesafe-ai](https://github.com/jamesward/zio-typesafe-ai) | candidate · 候选 | superseded: its README says the library is deprecated and replaced by jamesward/zio-decisions, the same API made provider-neutral with Jev as one decision model, and that successor is not catalogued (daily run 2026-12-06, rule 2) |
 | [nocoo/falcon](https://github.com/nocoo/falcon) | candidate · 候选 | a macOS proxy and observer for Jev calls, not a decision example: it forwards other tools' System One requests with per-source local keys to TypeSafe or the author's Cloudflare relay and records them for review, asking no questions of its own (daily run 2026-12-06) |
 | [17671454333/jev-cognitive-mcp](https://github.com/17671454333/jev-cognitive-mcp) | candidate · 候选 | sends every Jev question through an external JevBridge runtime that the repository does not include or link, so the route from its request to Jev cannot be read; the rest is offline rules (daily run 2026-12-07) |
+| [vijaycinn/el-jev](https://github.com/vijaycinn/el-jev) | candidate · 候选 | a Copilot CLI gate whose default engine is Microsoft's md1 decision model through Azure AI Foundry's System One route, with Cohere Rerank as the other engine; neither is Jev, and nothing in it sends a request to Jev (daily run 2026-12-09) |
+| [hwong103/jevmail](https://github.com/hwong103/jevmail) | candidate · 候选 | builds on fazlerocks/jevmail, which is catalogued as jevmail; whether its changes make it a separate project or a fork for that row is for the upkeep to settle (daily run 2026-12-09) |
 
 <a id="front-page"></a>
 
@@ -430,6 +432,7 @@ To take a row off, read the project against [the patterns](patterns.md). Put the
 | [jcm-router](https://kydlikebtc.github.io/awesome-jev/?lang=en#jcm-router) | `project` |  | — |
 | [jeff-cli](https://kydlikebtc.github.io/awesome-jev/?lang=en#jeff-cli) | `project` |  | `search-ranking` `content-scoring` `human-escalation` |
 | [jev-ai](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-ai) | `project` |  | `tool-selection` `content-scoring` `context-compaction` |
+| [jev-broker](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-broker) | `plugin` |  | `output-validation` `content-scoring` |
 | [jev-laya-toolkit](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-laya-toolkit) | `project` |  | `content-scoring` |
 | [jev-devtools](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-devtools) | `project` |  | `retry-control` |
 | [jev-inspector](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-inspector) | `project` |  | `context-compaction` |
@@ -1293,6 +1296,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [call-coach](https://kydlikebtc.github.io/awesome-jev/?lang=en#call-coach) |  | `call site` 2026-11-22 · `question_types` · `summary` |
 | [callpoint](https://kydlikebtc.github.io/awesome-jev/?lang=en#callpoint) |  | `call site` 2026-12-08 · `question_types` · `summary` |
 | [candidate-experience-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#candidate-experience-benchmark) |  | `call site` 2026-11-14 · `question_types` · `summary` |
+| [chess-with-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#chess-with-jev) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [claujev](https://kydlikebtc.github.io/awesome-jev/?lang=en#claujev) |  | `call site` 2026-11-10 · `question_types` · `summary` |
 | [clean-code-review](https://kydlikebtc.github.io/awesome-jev/?lang=en#clean-code-review) |  | `call site` 2026-12-05 · `question_types` · `summary` |
 | [clefmail-gcloud](https://kydlikebtc.github.io/awesome-jev/?lang=en#clefmail-gcloud) |  | `call site` 2026-12-08 · `question_types` · `summary` |
@@ -1327,6 +1331,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [decision-models-lab](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-lab) |  | `call site` 2026-11-14 · `question_types` · `summary` |
 | [decisionforge](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionforge) |  | `call site` 2026-11-28 · `question_types` · `summary` |
 | [decisionkit](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionkit) |  | `call site` 2026-11-09 · `question_types` · `summary` |
+| [decisionkit-dotnet](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionkit-dotnet) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [decisium](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisium) |  | `call site` 2026-11-17 · `question_types` · `summary` |
 | [design-os-generative-ui](https://kydlikebtc.github.io/awesome-jev/?lang=en#design-os-generative-ui) |  | `call site` 2026-11-18 · `question_types` · `summary` |
 | [dgui-hypermem](https://kydlikebtc.github.io/awesome-jev/?lang=en#dgui-hypermem) |  | `call site` 2026-11-21 · `question_types` · `summary` |
@@ -1337,6 +1342,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [dsh-fact-check](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-fact-check) |  | `call site` 2026-11-11 · `question_types` · `summary` |
 | [dsh-jev-advisor](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-jev-advisor) |  | `call site` 2026-11-18 · `question_types` · `summary` |
 | [dsh-jev-guard](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-jev-guard) |  | `call site` 2026-11-29 · `question_types` · `summary` |
+| [dsh-memory-hybrid](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-memory-hybrid) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [dsh-session-prefix](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-session-prefix) |  | `call site` 2026-12-05 · `question_types` · `summary` |
 | [duckdb-dual-cognition](https://kydlikebtc.github.io/awesome-jev/?lang=en#duckdb-dual-cognition) |  | `call site` 2026-11-11 · `question_types` · `summary` |
 | [duomind](https://kydlikebtc.github.io/awesome-jev/?lang=en#duomind) |  | `call site` 2026-10-24 · `question_types` · `summary` |
@@ -1394,10 +1400,12 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [jev-attack-surface-analysis](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-attack-surface-analysis) |  | `call site` 2026-11-30 · `question_types` · `summary` |
 | [jev-benchmark-yididev](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-benchmark-yididev) |  | `call site` 2026-11-18 · `question_types` · `summary` |
 | [jev-book-tags](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-book-tags) |  | `call site` 2026-12-02 · `question_types` · `summary` |
+| [jev-broker](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-broker) |  | `call site` 2026-12-09 · `summary` |
 | [jevcards](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevcards) |  | `call site` 2026-11-20 · `question_types` · `summary` |
 | [jev-chat-gate](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-chat-gate) |  | `call site` 2026-11-18 · `question_types` · `summary` |
 | [jev-civilizations](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-civilizations) |  | `call site` 2026-10-24 · `question_types` · `summary` |
 | [jev-codex-token-saver](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-codex-token-saver) |  | `call site` 2026-11-10 · `question_types` · `summary` |
+| [jev-content-filter](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-content-filter) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-laya-toolkit](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-laya-toolkit) |  | `call site` 2026-11-30 · `question_types` · `summary` |
 | [jev-deterministic-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-deterministic-benchmark) |  | `call site` 2026-11-20 · `question_types` · `summary` |
 | [jev-devtools](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-devtools) |  | `call site` 2026-11-09 · `summary` |
@@ -1415,6 +1423,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [jev-inspector](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-inspector) |  | `call site` 2026-11-29 · `summary` |
 | [jev-job-matching](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-job-matching) |  | `call site` 2026-12-05 · `question_types` · `summary` |
 | [jev-lab-brendanh18](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-lab-brendanh18) |  | `call site` 2026-12-02 · `question_types` · `summary` |
+| [jev-linter-action](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-linter-action) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-mail-kirtanugreja](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-mail-kirtanugreja) |  | `call site` 2026-11-23 · `question_types` · `summary` |
 | [mcp-server-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#mcp-server-jev) |  | `call site` 2026-11-24 · `question_types` · `summary` |
 | [jev-model-router-zerone-agents](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-model-router-zerone-agents) |  | `call site` 2026-11-17 · `question_types` · `summary` |
@@ -1483,6 +1492,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [jev-helper](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-helper) |  | `call site` 2026-11-09 · `question_types` · `summary` |
 | [jev-ios-bridge](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-ios-bridge) |  | `call site` 2026-11-16 · `question_types` · `summary` |
 | [jev-it](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-it) |  | `call site` 2026-12-07 · `summary` |
+| [jev-kit-keiffff](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-kit-keiffff) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-laya-dsh](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-laya-dsh) |  | `patterns` 2026-11-19 · `call site` 2026-11-19 · `summary` |
 | [jev-map](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-map) |  | `call site` 2026-12-07 · `question_types` · `summary` |
 | [jev-max](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-max) |  | `call site` 2026-11-20 · `question_types` · `summary` |
@@ -1503,10 +1513,13 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [jev-adaptive-granularity-wm](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-adaptive-granularity-wm) |  | `call site` 2026-11-29 · `question_types` · `summary` |
 | [jev-router-gargpratyush](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-router-gargpratyush) |  | `patterns` 2026-12-03 · `call site` 2026-12-03 · `question_types` · `summary` |
 | [jev-router-pyxl-dev](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-router-pyxl-dev) |  | `call site` 2026-11-24 · `question_types` · `summary` |
+| [jev-router-hoppin-sorter](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-router-hoppin-sorter) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-samples](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-samples) |  | `call site` 2026-11-22 · `question_types` · `summary` |
 | [jev-shield-caiovicentino](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-shield-caiovicentino) |  | `call site` 2026-12-06 · `question_types` · `summary` |
 | [jev-skill](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-skill) |  | `call site` 2026-12-01 · `summary` |
+| [jev-skillbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-skillbench) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-snake-lalitsonawane](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-snake-lalitsonawane) |  | `call site` 2026-12-06 · `question_types` · `summary` |
+| [jev-state](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-state) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [jev-swap](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-swap) |  | `call site` 2026-11-22 · `question_types` · `summary` |
 | [jev-test-mity-prodgen](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-test-mity-prodgen) |  | `call site` 2026-11-11 · `question_types` · `summary` |
 | [jev-testing](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-testing) |  | `call site` 2026-11-18 · `question_types` · `summary` |
@@ -1574,6 +1587,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [laya-java](https://kydlikebtc.github.io/awesome-jev/?lang=en#laya-java) |  | `call site` 2026-11-19 · `summary` |
 | [legends-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#legends-jev) |  | `patterns` 2026-11-19 · `call site` 2026-11-19 · `question_types` · `summary` |
 | [lev-franckverrot](https://kydlikebtc.github.io/awesome-jev/?lang=en#lev-franckverrot) |  | `call site` 2026-12-03 · `summary` |
+| [lisa](https://kydlikebtc.github.io/awesome-jev/?lang=en#lisa) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [liuyao](https://kydlikebtc.github.io/awesome-jev/?lang=en#liuyao) |  | `call site` 2026-11-25 · `question_types` · `summary` |
 | [bosco](https://kydlikebtc.github.io/awesome-jev/?lang=en#bosco) |  | `call site` 2026-12-03 · `summary` |
 | [loadout](https://kydlikebtc.github.io/awesome-jev/?lang=en#loadout) |  | `call site` 2026-12-02 · `question_types` · `summary` |
@@ -1583,13 +1597,16 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [microllm](https://kydlikebtc.github.io/awesome-jev/?lang=en#microllm) |  | `call site` 2026-12-05 · `summary` |
 | [minos-net](https://kydlikebtc.github.io/awesome-jev/?lang=en#minos-net) |  | `call site` 2026-11-17 · `question_types` · `summary` |
 | [mnemon-memory-agent](https://kydlikebtc.github.io/awesome-jev/?lang=en#mnemon-memory-agent) |  | `call site` 2026-11-16 · `question_types` · `summary` |
+| [model-picker](https://kydlikebtc.github.io/awesome-jev/?lang=en#model-picker) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [model-router](https://kydlikebtc.github.io/awesome-jev/?lang=en#model-router) |  | `call site` 2026-12-02 · `question_types` · `summary` |
 | [model-router-python](https://kydlikebtc.github.io/awesome-jev/?lang=en#model-router-python) |  | `call site` 2026-11-11 · `question_types` · `summary` |
 | [modelrudder](https://kydlikebtc.github.io/awesome-jev/?lang=en#modelrudder) |  | `call site` 2026-11-21 · `question_types` · `summary` |
 | [kira-ai-plugin-multi-decision](https://kydlikebtc.github.io/awesome-jev/?lang=en#kira-ai-plugin-multi-decision) |  | `call site` 2026-11-30 · `question_types` · `summary` |
 | [jev-nethack](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-nethack) |  | `call site` 2026-11-16 · `question_types` · `summary` |
+| [node-decision-model](https://kydlikebtc.github.io/awesome-jev/?lang=en#node-decision-model) |  | `call site` 2026-12-09 · `summary` |
 | [nu-plugin-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#nu-plugin-jev) |  | `call site` 2026-11-22 · `question_types` · `summary` |
 | [jev-311-heatmap](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-311-heatmap) |  | `call site` 2026-11-20 · `question_types` · `summary` |
+| [omp-maestro](https://kydlikebtc.github.io/awesome-jev/?lang=en#omp-maestro) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [onesie](https://kydlikebtc.github.io/awesome-jev/?lang=en#onesie) |  | `call site` 2026-11-17 · `question_types` · `summary` |
 | [openai-scala-client](https://kydlikebtc.github.io/awesome-jev/?lang=en#openai-scala-client) |  | `call site` 2026-12-04 · `question_types` · `summary` |
 | [opencode-decisions](https://kydlikebtc.github.io/awesome-jev/?lang=en#opencode-decisions) |  | `call site` 2026-11-20 · `question_types` · `summary` |
@@ -1693,6 +1710,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [filament](https://kydlikebtc.github.io/awesome-jev/?lang=en#filament) |  | `call site` 2026-11-15 · `question_types` · `summary` |
 | [vigilant-heron](https://kydlikebtc.github.io/awesome-jev/?lang=en#vigilant-heron) |  | `call site` 2026-12-02 · `question_types` · `summary` |
 | [visual-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#visual-jev) |  | `call site` 2026-12-04 · `summary` |
+| [wagtail-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#wagtail-jev) |  | `call site` 2026-12-09 · `question_types` · `summary` |
 | [wald-4b](https://kydlikebtc.github.io/awesome-jev/?lang=en#wald-4b) |  | `call site` 2026-11-10 · `summary` |
 | [warped-sys1-lab](https://kydlikebtc.github.io/awesome-jev/?lang=en#warped-sys1-lab) |  | `call site` 2026-11-16 · `question_types` · `summary` |
 | [webjev](https://kydlikebtc.github.io/awesome-jev/?lang=en#webjev) |  | `call site` 2026-11-10 · `summary` |

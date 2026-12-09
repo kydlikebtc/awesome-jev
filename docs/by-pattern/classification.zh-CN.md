@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 290 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 293 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 278 · 接口形态 3 · 仅示例 0 · 独立报告 27 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 281 · 接口形态 3 · 仅示例 0 · 独立报告 27 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -473,6 +473,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[dsh-jev-decide](https://github.com/nanami-0713/dsh-jev-decide)** — DSH 插件：把 Jev 注册成一个智能体工具。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · nanami-0713 · `JS` · 调用点 [`lib/index.js`](https://github.com/nanami-0713/dsh-jev-decide/blob/HEAD/lib/index.js)，2026-09-22 阅读</sub>
 
+- **[dsh-memory-hybrid](https://github.com/dolou12388/dsh-memory-hybrid)** — 一个为 DeepSeek Harness 提供长期记忆的插件，记忆有轻重、会遗忘、可复活：开启后，它会问 Jev 每条候选记忆属于哪一类、值不值得长期保留，再据此决定是否以及如何存储。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · dolou12388 · `JS` · `choice` · 调用点 [`plugin/src/pipeline/extract.js`](https://github.com/dolou12388/dsh-memory-hybrid/blob/HEAD/plugin/src/pipeline/extract.js)，2026-12-09 模型阅读</sub>
+
 - **[dsh-session-prefix](https://github.com/john-walks-slow/dsh-session-prefix)** — 一个 DeepSeek Harness 插件，判断每个会话所处的状态并在会话标题前加上表情前缀：它默认经 OpenRouter 的决策 API 向 Jev 提一道选择题，从配置好的状态中选一个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · john-walks-slow · `TS` · `choice` · 调用点 [`src/jev.ts`](https://github.com/john-walks-slow/dsh-session-prefix/blob/HEAD/src/jev.ts)，2026-12-05 模型阅读</sub>
 
@@ -544,6 +547,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Chat Gate](https://github.com/pandore/jev-chat-gate)** — 让群聊智能体在有用时无需被 @ 也能加入对话。对每条未 @ 的消息，Jev 回答四个 noul（是否是开放的请求、是否针对他人或情绪激烈、是否已有人回答、智能体能否补充具体内容），再由阈值决定主模型是否可以回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · pandore · `JS` · `noul` · 调用点 [`src/jev.js`](https://github.com/pandore/jev-chat-gate/blob/HEAD/src/jev.js)，2026-11-18 模型阅读</sub>
+
+- **[Jev Content Filter](https://github.com/Aladincz/Jev-Content-Filter)** — 一个隐藏你不关心的分类广告和拍卖商品的浏览器扩展：你用平实的语言写下筛选条件，它就页面上的每条广告向 Jev 提一个是非题，不符合的广告会被折叠隐藏。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Aladincz · `JS` · `noul` · 调用点 [`src/api.js`](https://github.com/Aladincz/Jev-Content-Filter/blob/HEAD/src/api.js)，2026-12-09 模型阅读</sub>
 
 - **[Jev Deterministic Decision Benchmark](https://github.com/etsabary/jev-deterministic-benchmark)** — 包含 1,000 道确定性决策题的基准，涵盖 25 类推理，每题是一个五选一的 choice，经 TypeSafe、OpenRouter 和 Experiential Labs 发给 Jev，记录所选答案、各选项概率以及每条路由返回的模型。后续报告又加入 136 道配对的诊断题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · etsabary · `Py` · `choice` · 调用点 [`run_benchmark.py`](https://github.com/etsabary/jev-deterministic-benchmark/blob/HEAD/run_benchmark.py)，2026-11-20 模型阅读 · ⚠ `无许可证`</sub>
@@ -883,6 +889,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[vigilant-heron](https://github.com/coo-quack/vigilant-heron)** — 一个反向代理路由器，在 Web 请求到达站点前进行筛查：明显的攻击由固定规则拦截，其余请求交给决策模型（默认是 Jev），问它经过清理的请求是不是攻击、是否在对 AI 下指令，以及属于哪类攻击。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · coo-quack · `Rs` · `noul` · `choice` · 调用点 [`src/backend/system_one.rs`](https://github.com/coo-quack/vigilant-heron/blob/HEAD/src/backend/system_one.rs)，2026-12-02 模型阅读</sub>
+
+- **[wagtail-jev](https://github.com/rinti/wagtail-jev)** — 一个为 Wagtail CMS 编辑页添加两个按钮的扩展：一个逐个问 Jev 站点的每个标签是否适用于该页面并添加适用的标签，另一个按编辑自定义的品质（如可读性或情绪）为页面或某个字段打分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · rinti · `Py` · `noul` · `score` · 调用点 [`src/wagtail_jev/client.py`](https://github.com/rinti/wagtail-jev/blob/HEAD/src/wagtail_jev/client.py)，2026-12-09 模型阅读</sub>
 
 - **[watfile](https://github.com/jexp/watfile)** — 用 Jev 或本地校准决策模型给文本与 PDF 分类归档。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jexp · `Py` · 调用点 [`src/watfile/classifier/jev.py`](https://github.com/jexp/watfile/blob/HEAD/src/watfile/classifier/jev.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>

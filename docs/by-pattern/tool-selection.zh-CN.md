@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 333 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 335 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 322 · 接口形态 7 · 仅示例 0 · 独立报告 14 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 324 · 接口形态 7 · 仅示例 0 · 独立报告 14 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -561,6 +561,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[casse-brique-typesafe](https://github.com/Para-FR/casse-brique-typesafe)** — 一个 Next.js 打砖块游戏，球拍由 Jev 实时控制。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · para-fr · `TS` · 调用点 [`src/app/api/paddle/route.ts`](https://github.com/Para-FR/casse-brique-typesafe/blob/HEAD/src/app/api/paddle/route.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
+- **[Chess with Jev](https://github.com/cwdx/chess-with-jev)** — 一个浏览器象棋和 Chess960 游戏：由代码算出每步合法走法的相关事实，Jev 每回合在所有合法走法中用一个选择题挑出一步，并说明其计划，请求经 Vercel AI Gateway 发送，TypeSafe API 为备用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · cwdx · `TS` · `choice` · 调用点 [`packages/chess/src/jev-move.ts`](https://github.com/cwdx/chess-with-jev/blob/HEAD/packages/chess/src/jev-move.ts)，2026-12-09 模型阅读</sub>
+
 - **[CloakBrowser Agent](https://github.com/CloakHQ/CloakBrowser-Agent)** — 浏览器智能体：每一步都由 Jev 在一次请求里决定，用 choice 选择操作，并为每种可能的操作再用 choice 选出目标元素，由 CloakBrowser 隐身 Chromium 以类人的方式执行；可作为 MCP 服务器、CLI 或库使用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · CloakHQ · `Py` · `choice` · 调用点 [`cloak_agent/model.py`](https://github.com/CloakHQ/CloakBrowser-Agent/blob/HEAD/cloak_agent/model.py)，2026-11-11 模型阅读</sub>
 
@@ -830,6 +833,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-robotics-demo](https://github.com/FazalAAli/jev-robotics-demo)** — Jev 对比某大模型：在 MuJoCo 里驾驶仿真机械臂。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · fazalaali · `Py` · 调用点 [`jev_agent.py`](https://github.com/FazalAAli/jev-robotics-demo/blob/HEAD/jev_agent.py)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
+
+- **[jev-router (Hoppin-Sorter)](https://github.com/Hoppin-Sorter/jev-router)** — 一个提示钩子，在每次提示前问 Jev：任务有多难、涉及什么主题、需要什么输出，以及你的哪项技能适用，然后由代码选择模型（在有依据时选用主题专长模型），并可选地设定推理强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · Hoppin-Sorter · `TS` · `choice` · `noul` · 调用点 [`lib/jev-router.ts`](https://github.com/Hoppin-Sorter/jev-router/blob/HEAD/lib/jev-router.ts)，2026-12-09 模型阅读</sub>
 
 - **[jev-routing](https://github.com/nekowasabi/jev-routing)** — 给多个编程智能体的 Go 版 Jev harness，不依赖 npx，也不是 MCP server。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · nekowasabi · `Go` · 调用点 [`internal/jev/jev.go`](https://github.com/nekowasabi/jev-routing/blob/HEAD/internal/jev/jev.go)，2026-09-22 阅读 · ⚠ `已归档`</sub>

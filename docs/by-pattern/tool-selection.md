@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 333 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 335 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 322 · wire shape 7 · example only 0 · independent reports 14 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 324 · wire shape 7 · example only 0 · independent reports 14 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -561,6 +561,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[casse-brique-typesafe](https://github.com/Para-FR/casse-brique-typesafe)** — A Next.js brick breaker whose paddle is controlled in real time by TypeSafe AI's Jev model. Built with Claude Code. <sub>(upstream description)</sub>
   <sub>`Plugin` · para-fr · `TS` · call site [`src/app/api/paddle/route.ts`](https://github.com/Para-FR/casse-brique-typesafe/blob/HEAD/src/app/api/paddle/route.ts), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[Chess with Jev](https://github.com/cwdx/chess-with-jev)** — Browser chess and Chess960 where code works out every legal move's facts and Jev picks one move per turn as a single choice over the legal moves, also naming its plan, through Vercel AI Gateway with TypeSafe's API as the fallback. <sub>(written by a model)</sub>
+  <sub>`Project` · cwdx · `TS` · `choice` · call site [`packages/chess/src/jev-move.ts`](https://github.com/cwdx/chess-with-jev/blob/HEAD/packages/chess/src/jev-move.ts), read by a model 2026-12-09</sub>
+
 - **[CloakBrowser Agent](https://github.com/CloakHQ/CloakBrowser-Agent)** — Browser agent in which Jev decides every step in one request: a choice of operation plus a choice of target element for each possible operation, while the CloakBrowser stealth Chromium carries it out with human-like input; it runs as an MCP server, a CLI or a library. <sub>(written by a model)</sub>
   <sub>`Project` · CloakHQ · `Py` · `choice` · call site [`cloak_agent/model.py`](https://github.com/CloakHQ/CloakBrowser-Agent/blob/HEAD/cloak_agent/model.py), read by a model 2026-11-11</sub>
 
@@ -830,6 +833,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-robotics-demo](https://github.com/FazalAAli/jev-robotics-demo)** — Jev (TypeSafe System One) vs Claude Opus 5 driving a simulated robot arm in MuJoCo <sub>(upstream description)</sub>
   <sub>`Project` · fazalaali · `Py` · call site [`jev_agent.py`](https://github.com/FazalAAli/jev-robotics-demo/blob/HEAD/jev_agent.py), read 2026-09-22 · ⚠ `one commit`</sub>
+
+- **[jev-router (Hoppin-Sorter)](https://github.com/Hoppin-Sorter/jev-router)** — Prompt hook that asks Jev, before each prompt, how hard the task is, what subject and output it involves and which of your skills fits, then lets code pick the model, a subject specialist where evidence supports one, and optionally the reasoning effort. <sub>(written by a model)</sub>
+  <sub>`Plugin` · Hoppin-Sorter · `TS` · `choice` · `noul` · call site [`lib/jev-router.ts`](https://github.com/Hoppin-Sorter/jev-router/blob/HEAD/lib/jev-router.ts), read by a model 2026-12-09</sub>
 
 - **[jev-routing](https://github.com/nekowasabi/jev-routing)** — Go Jev harness for Claude Code, Codex, and Grok Build. No npx. Not an MCP server. <sub>(upstream description)</sub>
   <sub>`Plugin` · nekowasabi · `Go` · call site [`internal/jev/jev.go`](https://github.com/nekowasabi/jev-routing/blob/HEAD/internal/jev/jev.go), read 2026-09-22 · ⚠ `archived`</sub>

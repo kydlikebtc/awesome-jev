@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 131 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 134 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 121 · wire shape 2 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 124 · wire shape 2 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -339,6 +339,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — Mod for Claude Code that asks Jev, through OpenRouter, how much reasoning effort each message's task needs (low, medium or high, one choice question). At 60% confidence or more it sets that effort on the same model, so the prompt cache stays; otherwise the app's own setting applies. <sub>(written by a model)</sub>
   <sub>`Plugin` · pyxl-dev · `TS` · `choice` · call site [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx), read by a model 2026-11-24</sub>
 
+- **[jev-router (Hoppin-Sorter)](https://github.com/Hoppin-Sorter/jev-router)** — Prompt hook that asks Jev, before each prompt, how hard the task is, what subject and output it involves and which of your skills fits, then lets code pick the model, a subject specialist where evidence supports one, and optionally the reasoning effort. <sub>(written by a model)</sub>
+  <sub>`Plugin` · Hoppin-Sorter · `TS` · `choice` · `noul` · call site [`lib/jev-router.ts`](https://github.com/Hoppin-Sorter/jev-router/blob/HEAD/lib/jev-router.ts), read by a model 2026-12-09</sub>
+
 - **[jev-smart-router](https://github.com/rmosleydb/jev-smart-router)** — JEV Smart Router — a Databricks App that uses TypeSafe JEV to pick which model answers each message, then runs inference on the chosen Databricks Foundation Model API endpoint. <sub>(upstream description)</sub>
   <sub>`Project` · rmosleydb · `Py` · call site [`src/app.py`](https://github.com/rmosleydb/jev-smart-router/blob/HEAD/src/app.py), read 2026-09-24</sub>
 
@@ -360,6 +363,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[loadout](https://github.com/erik-hedstrom/loadout)** — Skill loader for Claude Code and Codex that keeps skills out of every request: a prompt hook asks Jev whether a skill is needed, how well each shortlisted skill fits and which one to load, and adds only that one; a launcher also asks for the cheapest model tier that can do the work. <sub>(written by a model)</sub>
   <sub>`Plugin` · erik-hedstrom · `TS` · `choice` · `noul` · `score` · call site [`src/route.ts`](https://github.com/erik-hedstrom/loadout/blob/HEAD/src/route.ts), read by a model 2026-12-02 · ⚠ `vendor numbers`</sub>
 
+- **[model-picker](https://github.com/Tatendaz/model-picker)** — Codex and Claude Code plugin that suggests a model and effort level as a task grows: when the work gets harder it asks Jev which of the host's models and effort levels fit, and shows the answer in chat without changing any setting. <sub>(written by a model)</sub>
+  <sub>`Plugin` · Tatendaz · `Py` · `choice` · call site [`plugins/codex-model-advisor/scripts/advisor.py`](https://github.com/Tatendaz/model-picker/blob/HEAD/plugins/codex-model-advisor/scripts/advisor.py), read by a model 2026-12-09</sub>
+
 - **[model-router](https://github.com/Akurganow/model-router)** — Plugin for Claude Code, Oh My Pi, OpenClaw and Hermes Agent that picks the model and effort for each subagent task: it asks a decision model, Jev by default, two score questions (how much judgment the task needs and how much work it takes) and maps the answers to a tier. <sub>(written by a model)</sub>
   <sub>`Plugin` · Akurganow · `TS` · `score` · call site [`src/core/scoring/makers/typesafe.ts`](https://github.com/Akurganow/model-router/blob/HEAD/src/core/scoring/makers/typesafe.ts), read by a model 2026-12-02</sub>
 
@@ -368,6 +374,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[ModelRudder](https://github.com/cybrking/modelrudder)** — Advisory launcher for Codex and Claude Code on macOS that asks Jev one choice per task: which of four model profiles, from a light GPT-6 Luna setting to GPT-6 Astra, is the lightest adequate one. It shows the advice as a note and leaves switching the model to you. <sub>(written by a model)</sub>
   <sub>`Plugin` · cybrking · `TS` · `choice` · call site [`src/adapters/jev.ts`](https://github.com/cybrking/modelrudder/blob/HEAD/src/adapters/jev.ts), read by a model 2026-11-21</sub>
+
+- **[omp-maestro](https://github.com/hsmoviich/omp-maestro)** — Plugin and skill bundle for the oh-my-pi coding agent whose own part is a Jev router: Jev picks the worker class for a task and whether to delegate it, and for each prompt the model tier, how complex it is and whether a cheaper model is safe. <sub>(written by a model)</sub>
+  <sub>`Plugin` · hsmoviich · `TS` · `choice` · `noul` · `score` · call site [`extensions/jev-router.ts`](https://github.com/hsmoviich/omp-maestro/blob/HEAD/extensions/jev-router.ts), read by a model 2026-12-09</sub>
 
 - **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
   <sub>`Plugin` · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>

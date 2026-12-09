@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 131 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 134 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 121 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 124 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -339,6 +339,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — 一个 Claude Code 模组：每条消息发出前，经 OpenRouter 问 Jev 这项任务需要多少推理力度（低、中或高，一个 choice 问题）。置信度达到 60% 时就在同一个模型上设定该力度，提示缓存得以保留；否则沿用应用自身的设置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · pyxl-dev · `TS` · `choice` · 调用点 [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx)，2026-11-24 模型阅读</sub>
 
+- **[jev-router (Hoppin-Sorter)](https://github.com/Hoppin-Sorter/jev-router)** — 一个提示钩子，在每次提示前问 Jev：任务有多难、涉及什么主题、需要什么输出，以及你的哪项技能适用，然后由代码选择模型（在有依据时选用主题专长模型），并可选地设定推理强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · Hoppin-Sorter · `TS` · `choice` · `noul` · 调用点 [`lib/jev-router.ts`](https://github.com/Hoppin-Sorter/jev-router/blob/HEAD/lib/jev-router.ts)，2026-12-09 模型阅读</sub>
+
 - **[jev-smart-router](https://github.com/rmosleydb/jev-smart-router)** — JEV Smart Router：一个 Databricks 应用，用 TypeSafe JEV 选择由哪个模型回答每条消息，再执行推理。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · rmosleydb · `Py` · 调用点 [`src/app.py`](https://github.com/rmosleydb/jev-smart-router/blob/HEAD/src/app.py)，2026-09-24 阅读</sub>
 
@@ -360,6 +363,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[loadout](https://github.com/erik-hedstrom/loadout)** — 一个用于 Claude Code 和 Codex 的技能加载器，让技能不必出现在每个请求里：提示钩子问 Jev 是否需要技能、候选技能各自有多契合、该加载哪一个，然后只加入那一个；启动器还会问能完成任务的最便宜模型档位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · erik-hedstrom · `TS` · `choice` · `noul` · `score` · 调用点 [`src/route.ts`](https://github.com/erik-hedstrom/loadout/blob/HEAD/src/route.ts)，2026-12-02 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[model-picker](https://github.com/Tatendaz/model-picker)** — 一个为 Codex 和 Claude Code 提供的插件，随着任务变复杂而推荐模型和推理强度：当工作变难时，它问 Jev 宿主的哪个模型和强度档位合适，并在对话中给出答案，但不会改动任何设置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · Tatendaz · `Py` · `choice` · 调用点 [`plugins/codex-model-advisor/scripts/advisor.py`](https://github.com/Tatendaz/model-picker/blob/HEAD/plugins/codex-model-advisor/scripts/advisor.py)，2026-12-09 模型阅读</sub>
+
 - **[model-router](https://github.com/Akurganow/model-router)** — 一个用于 Claude Code、Oh My Pi、OpenClaw 和 Hermes Agent 的插件，为每个子代理任务挑选模型和思考力度：它向决策模型（默认是 Jev）提出两道评分题，即任务需要多少判断、工作量有多大，再把答案映射到某一档。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Akurganow · `TS` · `score` · 调用点 [`src/core/scoring/makers/typesafe.ts`](https://github.com/Akurganow/model-router/blob/HEAD/src/core/scoring/makers/typesafe.ts)，2026-12-02 模型阅读</sub>
 
@@ -368,6 +374,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[ModelRudder](https://github.com/cybrking/modelrudder)** — 面向 macOS 上 Codex 和 Claude Code 的建议式启动器：每个任务向 Jev 提出一个 choice，在从轻量的 GPT-6 Luna 到 GPT-6 Astra 的四档模型配置中选出够用的最轻一档。它只以提示的形式给出建议，换不换模型由你决定。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · cybrking · `TS` · `choice` · 调用点 [`src/adapters/jev.ts`](https://github.com/cybrking/modelrudder/blob/HEAD/src/adapters/jev.ts)，2026-11-21 模型阅读</sub>
+
+- **[omp-maestro](https://github.com/hsmoviich/omp-maestro)** — 一个面向 oh-my-pi 编码代理的插件和技能合集，作者自己写的部分是一个 Jev 路由器：Jev 为任务选择执行者类别、判断是否委派，并针对每个提示选择模型档位、评估复杂度以及换用更便宜的模型是否稳妥。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · hsmoviich · `TS` · `choice` · `noul` · `score` · 调用点 [`extensions/jev-router.ts`](https://github.com/hsmoviich/omp-maestro/blob/HEAD/extensions/jev-router.ts)，2026-12-09 模型阅读</sub>
 
 - **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>

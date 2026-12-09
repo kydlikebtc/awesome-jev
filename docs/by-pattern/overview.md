@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 589 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 594 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 427 · wire shape 122 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 432 · wire shape 122 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -722,6 +722,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[decision-model-sdk-rust](https://github.com/zchee/decision-model-sdk-rust)** — Async Rust client for the System One API, ported from typesafe-sdk-python 0.7.2: typed choice, noul and score questions, a derive macro for question sets, HTTP/2, and no default base URL, so callers name TypeSafe's endpoint themselves. <sub>(written by a model)</sub>
   <sub>`SDK` · zchee · `Rs` · `choice` · `noul` · `score` · call site [`crates/sdk/src/client.rs`](https://github.com/zchee/decision-model-sdk-rust/blob/HEAD/crates/sdk/src/client.rs), read by a model 2026-11-14</sub>
 
+- **[DecisionKit (.NET)](https://github.com/iamjonatha/decisionkit-dotnet)** — Strongly typed, provider-independent decision engine for .NET: an application models a decision as typed noul, choice and score questions and runs it against a pluggable provider, with Jev on TypeSafe's API as the first production provider. <sub>(written by a model)</sub>
+  <sub>`SDK` · iamjonatha · `C#` · `noul` · `choice` · `score` · call site [`src/DecisionKit.Jev/Protocol/JevProtocol.cs`](https://github.com/iamjonatha/decisionkit-dotnet/blob/HEAD/src/DecisionKit.Jev/Protocol/JevProtocol.cs), read by a model 2026-12-09</sub>
+
 - **[e-jev](https://github.com/edamlabs/e-jev)** — Self-hosted server in Jev's request shape over a catalogue of decision backends: by default it reads option-letter logprobs from any vLLM-style LLM, and it can also use other open decision models or any native /v1/systemone server, falling down the list when one fails. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · edamlabs · `Py` · cited file [`src/e_jev/api/router/systemone.py`](https://github.com/edamlabs/e-jev/blob/HEAD/src/e_jev/api/router/systemone.py), read by a model 2026-12-06 · ⚠ `not Jev itself`</sub>
 
@@ -830,6 +833,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-jp-address](https://github.com/smasato/jev-jp-address)** — Jev (TypeSafe) 性能評価プロジェクト — 日本郵便 KEN_ALL をマスタに、AI SDK 経由の Jev が住所のあいまい一致にどこまで使えるかを検証 <sub>(upstream description)</sub>
   <sub>`SDK` · smasato · `TS` · call site [`src/jev.ts`](https://github.com/smasato/jev-jp-address/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
 
+- **[jev-kit (keiffff)](https://github.com/keiffff/jev-kit)** — Application boundary around Jev built on the official TypeScript SDK: versioned decision contracts fix which context is sent and what each choice, noul or score question means, reject malformed answers and keep decisions stable enough to drive control flow. <sub>(written by a model)</sub>
+  <sub>`SDK` · keiffff · `TS` · `choice` · `noul` · `score` · call site [`packages/decision-contract/src/index.ts`](https://github.com/keiffff/jev-kit/blob/HEAD/packages/decision-contract/src/index.ts), read by a model 2026-12-09</sub>
+
 - **[jev-korean-benchmark](https://github.com/mahlernim/jev-korean-benchmark)** — Reproducible early-access evaluation of Jev on Korean understanding and medical text, with runtime and cost evidence <sub>(upstream description)</sub>
   <sub>`Benchmark` · mahlernim · `Py` · call site [`jevbench/medqa_run.py`](https://github.com/mahlernim/jev-korean-benchmark/blob/HEAD/jevbench/medqa_run.py), read 2026-09-22 · author's conclusion: mixed (author-stated, not reproduced here) · ⚠ `no licence`</sub>
 
@@ -877,6 +883,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-sim](https://github.com/dashbi1/jev-sim)** — Jev-compatible /v1/systemone server reading typed decisions from LLM logits, benchmarked against TypeSafe's Jev on the same items via JevBench <sub>(upstream description)</sub>
   <sub>`Benchmark` · dashbi1 · `Py` · call site [`jev_sim/cli.py`](https://github.com/dashbi1/jev-sim/blob/HEAD/jev_sim/cli.py), read 2026-09-22</sub>
+
+- **[jev-state](https://github.com/suranjaychandra/jev-state)** — TypeScript library that turns raw app and game state into state Jev reads well, banding numbers, counting and pruning in code because Jev reads numbers as text, and a benchmark that asks Jev the same choice question about raw and projected state. <sub>(written by a model)</sub>
+  <sub>`SDK` · suranjaychandra · `TS` · `choice` · call site [`bench/run.ts`](https://github.com/suranjaychandra/jev-state/blob/HEAD/bench/run.ts), read by a model 2026-12-09</sub>
 
 - **[jev-symfony-bundle](https://github.com/vbcherepanov/jev-symfony-bundle)** — Unofficial Symfony bundle for TypeSafe AI's Jev: typed client, validator constraints, Messenger, Workflow guards and profiler panel <sub>(upstream description)</sub>
   <sub>`SDK` · vbcherepanov · `PHP` · call site [`src/Client/JevClientInterface.php`](https://github.com/vbcherepanov/jev-symfony-bundle/blob/HEAD/src/Client/JevClientInterface.php), read 2026-09-24</sub>
@@ -967,6 +976,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Minos.NET](https://github.com/MarcelRoozekrans/Minos.NET)** — Unofficial .NET client for Jev's /v1/systemone. You declare noul, choice and score questions as a C# type and a source generator writes the request and the answer parsing at compile time, so it runs under Native AOT; an IDecisionClient sends it to TypeSafe or through OpenRouter. <sub>(written by a model)</sub>
   <sub>`SDK` · MarcelRoozekrans · `C#` · `noul` · `choice` · `score` · call site [`src/Minos.NET.SystemOne/SystemOneDecisionClient.cs`](https://github.com/MarcelRoozekrans/Minos.NET/blob/HEAD/src/Minos.NET.SystemOne/SystemOneDecisionClient.cs), read by a model 2026-11-17</sub>
+
+- **[node-decision-model](https://github.com/fraserxu/node-decision-model)** — Decision-model interface for Node.js: one client sends typed questions about a state to a provider behind it, by default Jev through OpenRouter, or TypeSafe's native API, and returns calibrated answers, with a command-line tool. <sub>(written by a model)</sub>
+  <sub>`SDK` · fraserxu · `TS` · call site [`src/providers/open-router.ts`](https://github.com/fraserxu/node-decision-model/blob/HEAD/src/providers/open-router.ts), read by a model 2026-12-09</sub>
 
 - **[nu_plugin_jev](https://github.com/gleb-chipiga/nu_plugin_jev)** — Nushell plugin for Jev: jev ask sends several named questions about one state in one request, jev annotate asks them for every table row with bounded streaming, and constructors build noul, choice and score questions as ordinary Nu records, with a dry run that needs no key. <sub>(written by a model)</sub>
   <sub>`SDK` · gleb-chipiga · `Rs` · `noul` · `choice` · `score` · call site [`src/api/client.rs`](https://github.com/gleb-chipiga/nu_plugin_jev/blob/HEAD/src/api/client.rs), read by a model 2026-11-22</sub>
@@ -1272,7 +1284,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 179 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 180 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1438,6 +1450,9 @@ Projects and plugins with code, 179 of them, whose only pattern is `overview` an
 
 - **[Jev AI](https://github.com/alexsasha2750/jev-ai)** — Static browser app for structured decisions with Jev through Pollinations: you enter a context and questions with answer options or score levels, and it sends them as choice or score questions and shows each option's probability, with usage and cost history. <sub>(written by a model)</sub>
   <sub>`Project` · alexsasha2750 · `JS` · `choice` · `score` · call site [`app.js`](https://github.com/alexsasha2750/jev-ai/blob/HEAD/app.js), read by a model 2026-12-08</sub>
+
+- **[JEV Broker](https://github.com/AlekseiUL/jev-broker)** — Local HTTP MCP tool for agents on Hermes: the agent gathers its own evidence and defines named noul, choice or score questions, and the broker validates them, sends them to Jev through OpenRouter and returns audited typed answers. <sub>(written by a model)</sub>
+  <sub>`Plugin` · AlekseiUL · `Go` · call site [`internal/broker/config.go`](https://github.com/AlekseiUL/jev-broker/blob/HEAD/internal/broker/config.go), read by a model 2026-12-09</sub>
 
 - **[Jev Dashboard (jev-laya-toolkit)](https://github.com/codelivin/jev-laya-toolkit)** — Local web dashboard for trying Jev: write a state and at most eight choice, noul and score questions, send them through a small Python proxy to OpenCode Zen's free Jev route by default or another System One endpoint, and see each answer charted with latency and tokens. <sub>(written by a model)</sub>
   <sub>`Project` · codelivin · `JS` · `Py` · `choice` · `noul` · `score` · call site [`index.html`](https://github.com/codelivin/jev-laya-toolkit/blob/HEAD/index.html), read by a model 2026-11-30 · ⚠ `one commit` `no licence`</sub>
