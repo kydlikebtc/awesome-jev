@@ -36,7 +36,7 @@ What authors compared Jev with, as each names it, and the rows that did.
 
 | Comparator | Rows |
 | --- | --- |
-| Laya | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench), [jev-capability-atlas](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-capability-atlas), [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails), [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| Laya | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench), [jev-capability-atlas](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-capability-atlas), [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench), [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails) |
 | Clef | [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails), [Support-routing benchmark: 100 held-out cases](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionmodelhub-support-routing) |
 | Amazon Bedrock Guardrails | [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails) |
 | ash keyword ranker | [jev-search-rerank-eval](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-search-rerank-eval) |
@@ -49,12 +49,12 @@ What authors compared Jev with, as each names it, and the rows that did.
 | Claude Haiku 4.5 | [jev-phishing-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-phishing-bench) |
 | Claude Opus 5 | [windtunnel](https://kydlikebtc.github.io/awesome-jev/?lang=en#windtunnel) |
 | Clef Flash | [Support-routing benchmark: 100 held-out cases](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionmodelhub-support-routing) |
-| CLM-v0.1-8B | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| CLM-v0.1-8B | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | Cohere Rerank 3.5 | [jev-rag-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rag-benchmark) |
 | Cohere Rerank 4 Fast | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
 | Cohere Rerank 4 Pro | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
 | decider-4b v2 | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench) |
-| Decision-2.0-Nox-4B | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| Decision-2.0-Nox-4B | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | Decisions API | [Support-routing benchmark: 100 held-out cases](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionmodelhub-support-routing) |
 | DeepSeek Flash | [jev-arena](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-arena) |
 | DeepSeek V4.1 Flash | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
@@ -79,13 +79,13 @@ What authors compared Jev with, as each names it, and the rows that did.
 | Hermes summary compaction, closed-book | [Hermes Agent: Jev compaction evaluation](https://kydlikebtc.github.io/awesome-jev/?lang=en#hermes-agent-jev-evaluation) |
 | hybrid order without a reranker | [jev-rag-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rag-benchmark) |
 | Imajev-4B | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench) |
-| Intern-Decision-4B | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| Intern-Decision-4B | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | JevK5 v0.2.0 | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench) |
 | Kev | [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails) |
 | Laya 421M | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
-| Llama-3.1-8B-Instruct | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| Llama-3.1-8B-Instruct | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | local cross-encoder reranker | [hippo-memory](https://kydlikebtc.github.io/awesome-jev/?lang=en#hippo-memory) |
-| Minitaur-8B | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| Minitaur-8B | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | Needle 3, local | [typesafe-ai-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#typesafe-ai-benchmark) |
 | Open-Jev | [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails) |
 | Open-Jev 9B | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
@@ -94,7 +94,7 @@ What authors compared Jev with, as each names it, and the rows that did.
 | Plumb-4B | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench) |
 | Qwen 3.8 27B on Cerebras, structured output | [typesafe-ai-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#typesafe-ai-benchmark) |
 | Qwen3-Reranker-4B | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
-| Qwen3.5-4B | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| Qwen3.5-4B | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | random mover | [jev-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-benchmark) |
 | recency-ranked tool retention at the same budget | [Hermes Agent: Jev compaction evaluation](https://kydlikebtc.github.io/awesome-jev/?lang=en#hermes-agent-jev-evaluation) |
 | regex rule on link hosts | [jev-phishing-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-phishing-bench) |
@@ -103,7 +103,7 @@ What authors compared Jev with, as each names it, and the rows that did.
 | Strands Deciders | [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails) |
 | text-embedding-3-small | [jev-search-rerank-eval](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-search-rerank-eval) |
 | the same review without the pre-brief | [no-mistakes: Jev review pre-brief, measured and retired](https://kydlikebtc.github.io/awesome-jev/?lang=en#no-mistakes-review-context) |
-| uniform choice | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| uniform choice | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | ZeroEntropy zerank-2 | [jev-rerank-bench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-rerank-bench) |
 
 ## By dataset
@@ -112,7 +112,7 @@ Named datasets and benchmark suites the measurements used, as each author names 
 
 | Dataset | Rows |
 | --- | --- |
-| 24 published cognitive tasks listed in docs/DATA.md | [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
+| 24 published cognitive tasks listed in docs/DATA.md | [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) |
 | AG News | [jev-benchmarks](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-benchmarks) |
 | Banking77 | [jev-benchmarks](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-benchmarks) |
 | Belebele | [jev-korean-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-korean-benchmark) |
@@ -167,6 +167,7 @@ Rows by star band, then title. **Independent** is yes unless the row is flagged 
 | [smartmoney-cub](https://kydlikebtc.github.io/awesome-jev/?lang=en#smartmoney-cub) | ★10+ | yes | — | — | — | Answer typed finance judgements over trading logs, filings, industry news and central-bank text in a frozen offline suite · [report](https://github.com/myc0576/SmartMoney-Cub/blob/HEAD/assets/benchmark/run.json) | accuracy, F1, calibration, latency | 240 | `jev-1.13.0` | 2026-09-20 | mixed | — |
 | [typesafe-ai-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#typesafe-ai-benchmark) | ★10+ | yes | yes | — | — | Seven synthetic application workloads (ticket triage, routing, driving, guardrails, approvals, answer scoring, home control) with the same typed outputs · [report](https://github.com/iammrduncan/typesafe-ai-benchmark/blob/HEAD/docs/benchmarks/README.md) | accuracy, latency, cost, tokens | 480 | `jev-latest` | 2026-09-17 | mixed | — |
 | [windtunnel](https://kydlikebtc.github.io/awesome-jev/?lang=en#windtunnel) | ★10+ | yes | yes | — | — | Complete browser tasks on eight self-hosted web apps, Jev choosing each action while Mercury 2.5 writes arguments and answers · [report](https://github.com/nekuda-ai/WindTunnel/blob/HEAD/results/2026-09-18-jev-mercury/PROVENANCE.md) | task success, cost, latency, tokens | 49 | `jev-1.13.0` | 2026-09-18 | — | — |
+| [CogJev](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) | — | yes | — | — | `self-submitted` | Predict held-out human choices and act autonomously in 24 established cognitive experiments · [report](https://arxiv.org/abs/2611.00911) | accuracy, task success, calibration, latency | — | — | 2026-11-14 | — | 2026-11-20 *(model)* |
 | [Decision Models as Guardrails](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-models-as-guardrails) | — | yes | yes | — | `self-submitted` | Decide whether to block a guardrail check across six suites: content, prompt attacks, denied topics, profanity, PII and grounding | accuracy, recall, cost | 9975 | — | 2026-10-15 | — | — |
 | [jev-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-benchmark) | — | yes | yes | — | — | Choose chess moves among legal candidates, and tell which game characters a spoken line addresses | accuracy, F1, precision, latency | — | `jev-1.13.0` | 2026-09-16 | mixed | — |
 | [jev-code-review-benchmark](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-code-review-benchmark) | — | yes | yes | — | — | Check whether small Python programs follow four supplied rules · [report](https://github.com/gemanor/jev-code-review-benchmark/blob/HEAD/docs/results/README.md) | accuracy, cost, latency, robustness | 360 | `jev-1.13.0` | 2026-09-17 | mixed | — |
@@ -174,7 +175,6 @@ Rows by star band, then title. **Independent** is yes unless the row is flagged 
 | [jev-little-airways](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-little-airways) | — | yes | — | — | — | Make in-flight judgements for aircraft in a toy air-traffic simulation: divert, declare an emergency, give way, landing order | latency, cost | — | `jev-latest` | 2026-09-17 | — | — |
 | [jev-ood-calibration](https://kydlikebtc.github.io/awesome-jev/?lang=en#jev-ood-calibration) | — | yes | yes | — | — | Check whether Jev's probabilities stay calibrated on a rule-based ticket task it cannot have seen, beside three public benchmarks | accuracy, calibration | 4621 | `typesafe-ai/jev` | 2026-09-19 | mixed | — |
 | [jevbench](https://kydlikebtc.github.io/awesome-jev/?lang=en#jevbench-human-disagreement) | — | yes | no | yes | `AI-written` `self-submitted` | Whether Jev's stated confidence drops on natural language inference items where human annotators disagree · [report](https://doi.org/10.5281/zenodo.22971491) | calibration, ranking quality | 1500 | `jev-1.13.0` | 2026-09-26 | mixed | — |
-| [S1CogBench](https://kydlikebtc.github.io/awesome-jev/?lang=en#s1cogbench) | — | yes | — | — | `self-submitted` | Predict held-out human choices and act autonomously in 24 established cognitive experiments · [report](https://arxiv.org/abs/2611.00911) | accuracy, task success, calibration, latency | — | — | 2026-11-14 | — | 2026-11-20 *(model)* |
 | [Probing Jev's behaviour with repeated API calls](https://kydlikebtc.github.io/awesome-jev/?lang=en#ahastudio-til-jev-probing) | ★100+ | yes | — | — | `no licence` `unverified claims` | Probe how Jev is built from about 10,000 API calls, including reversing the order of options · [report](https://github.com/ahastudio/til/blob/HEAD/jev/architecture-unmasked.md) | robustness, latency, tokens | — | `jev-1.13.0` | 2026-09-17 | — | — |
 | [Support-routing benchmark: 100 held-out cases](https://kydlikebtc.github.io/awesome-jev/?lang=en#decisionmodelhub-support-routing) | — | yes | yes | — | `self-submitted` | Route a support message to one of five team labels: billing, technical, account, sales or needs_clarification | accuracy, F1, calibration, latency, cost | 100 | `jev-1.13.0` | 2026-10-09 | — | — |
 

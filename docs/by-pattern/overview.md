@@ -692,6 +692,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[CMaintz.Jev.Client (.NET)](https://github.com/CMaintz/jev-dotnet)** — Small dependency-free .NET client for Jev: it sends a state and typed choice, score and noul questions to TypeSafe's System One API and returns typed answers with confidence, so code can act on confident answers and escalate the rest. <sub>(written by a model)</sub>
   <sub>`SDK` · CMaintz · `C#` · `choice` · `score` · `noul` · call site [`src/Jev.Client/JevClient.cs`](https://github.com/CMaintz/jev-dotnet/blob/HEAD/src/Jev.Client/JevClient.cs), read by a model 2026-12-07</sub>
 
+- **[CogJev](https://github.com/dengzhe-hou/CogJev)** — Benchmark of decision models on 24 established cognitive experiments. Jev 1.14 answers each trial as a choice, or a noul for probability reports, scored next to four open decision models, three language-model controls and uniform choice, separating acting in the task from predicting human choices. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · Dengzhe Hou · `Py` · `choice` · `noul` · call site [`examples/templates/decision_api_choice.py`](https://github.com/dengzhe-hou/CogJev/blob/HEAD/examples/templates/decision_api_choice.py), read by a model 2026-11-20 · ⚠ `self-submitted`</sub>
+
 - **[cu-Jev](https://github.com/dtunai/cu-Jev)** — cuda-Jev — a CUDA-native Jev System One decision inference engine. Jev compatible API, examples, and reproducible benchmarks. <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · dtunai · `C` · cited file [`python/cujev/systemone.py`](https://github.com/dtunai/cu-Jev/blob/HEAD/python/cujev/systemone.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
 
@@ -1003,9 +1006,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — Makes S1-model 'measurement' (and the collapse that follows it) a Ruby primitive. <sub>(upstream description)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · call site [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb), read 2026-09-24 · ⚠ `one commit`</sub>
-
-- **[S1CogBench](https://github.com/dengzhe-hou/S1CogBench)** — Benchmark of decision models on 24 established cognitive experiments. Jev 1.14 answers each trial as a choice, or a noul for probability reports, scored next to four open decision models, three language-model controls and uniform choice, separating acting in the task from predicting human choices. <sub>(written by a model)</sub>
-  <sub>`Benchmark` · Dengzhe Hou · `Py` · `choice` · `noul` · call site [`examples/templates/decision_api_choice.py`](https://github.com/dengzhe-hou/S1CogBench/blob/HEAD/examples/templates/decision_api_choice.py), read by a model 2026-11-20 · ⚠ `self-submitted`</sub>
 
 - **[Sapho](https://github.com/agent-ix/sapho)** — Rust library and CLI for compound decisions: it splits a decision into simple noul, choice and score questions, asks a System One model such as Jev each one, and combines the answers with rules you write, recording every value; layered setups escalate unsure answers to a larger model. <sub>(written by a model)</sub>
   <sub>`SDK` · agent-ix · `Rs` · `noul` · `choice` · `score` · call site [`crates/sapho-jev/src/lib.rs`](https://github.com/agent-ix/sapho/blob/HEAD/crates/sapho-jev/src/lib.rs), read by a model 2026-12-06</sub>

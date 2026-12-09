@@ -244,6 +244,12 @@
 
   > 其他模型以及本地 razorback16/OpenJev 模式都不是 Jev。成绩是作者自己跑的。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-14 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[CogJev](https://github.com/dengzhe-hou/CogJev)**<br>
+  在 24 个经典认知实验上评测决策模型。Jev 1.14 逐试次作答，选择题用 choice，概率报告用 noul，与四个开源决策模型、三个语言模型对照和均匀随机选择一起计分，把在任务中行动和预测人类选择分开评估。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · Dengzhe Hou · `Py` · `choice` · `noul` · [调用点](https://github.com/dengzhe-hou/CogJev/blob/HEAD/examples/templates/decision_api_choice.py)，2026-11-20 模型阅读</sub>
+
+  **注意:** `作者自荐`
+
 - **[Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com)**<br>
   让 Jev 1.13.0、Jev 1.14.0 及其他 17 个系统（包括 Bedrock Guardrails）回答同样的 9,975 条带标注的护栏检查，分为六个套件。Jev 以 noul 回答每条检查，概率达到 0.5 或以上即拦截，不对任何模型单独调参。报告平衡准确率（含 95% 区间）以及按公开价格计算的每 1,000 次检查的美元成本。 <sub>(机翻)</sub><br>
   <sub>`基准测试` · raxIT Labs · `Py` · `noul` · `score` · [调用点](https://github.com/raxITlabs/decision-models-as-guardrails/blob/HEAD/benchmark/goldrails_bench/systemone.py)</sub>
@@ -569,12 +575,6 @@
 - **[padflow-jev-evals](https://github.com/zsavage8/padflow-jev-evals)**<br>
   来自某土地开发 SaaS 的类型化决策基准：schema、匿名标注数据与运行器。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · zsavage8 · `Py` · [调用点](https://github.com/zsavage8/padflow-jev-evals/blob/HEAD/scripts/run_baseline.py)，2026-09-22 阅读</sub>
-
-- **[S1CogBench](https://github.com/dengzhe-hou/S1CogBench)**<br>
-  在 24 个经典认知实验上评测决策模型。Jev 1.14 逐试次作答，选择题用 choice，概率报告用 noul，与四个开源决策模型、三个语言模型对照和均匀随机选择一起计分，把在任务中行动和预测人类选择分开评估。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`基准测试` · Dengzhe Hou · `Py` · `choice` · `noul` · [调用点](https://github.com/dengzhe-hou/S1CogBench/blob/HEAD/examples/templates/decision_api_choice.py)，2026-11-20 模型阅读</sub>
-
-  **注意:** `作者自荐`
 
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)**<br>
   论文《Jev for Scientific Decisions》的代码和数据：来自已发表研究的 10 个案例共 20 个 choice，每个问样本之间是哪种关系。它通过 OpenRouter 的 decisions API 向 Jev 提问，每个案例五次，并分别评估选项、计算结果和最终标签。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

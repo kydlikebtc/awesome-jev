@@ -244,6 +244,14 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > The other models, and the local razorback16/OpenJev mode, are not Jev. The figures are the author's runs. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-14; a maintainer has not yet read the call site.
 
+- **[CogJev](https://github.com/dengzhe-hou/CogJev)**<br>
+  Benchmark of decision models on 24 established cognitive experiments. Jev 1.14 answers each trial as a choice, or a noul for probability reports, scored next to four open decision models, three language-model controls and uniform choice, separating acting in the task from predicting human choices. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · Dengzhe Hou · `Py` · `choice` · `noul` · [call site](https://github.com/dengzhe-hou/CogJev/blob/HEAD/examples/templates/decision_api_choice.py), read by a model 2026-11-20</sub>
+
+  **Caveats:** `self-submitted`
+
+  > Submitted by the first author. Paper arXiv:2611.00911 (v3, 7 Dec 2026, renamed from S1CogBench). Jev answers in a median of 0.35 seconds over all 27 modes. The paper reports Jev task by task and does not state an overall verdict on it. Drafted with an AI coding assistant and reviewed by the author.
+
 - **[Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com)**<br>
   Asks Jev 1.13.0, Jev 1.14.0 and 17 other systems, Bedrock Guardrails among them, the same 9,975 labelled guardrail checks in six suites. Jev answers each as a noul; 0.5 or more blocks, nothing tuned per model. Reports balanced accuracy with 95% intervals and USD per 1,000 checks at list price.<br>
   <sub>`Benchmark` · raxIT Labs · `Py` · `noul` · `score` · [call site](https://github.com/raxITlabs/decision-models-as-guardrails/blob/HEAD/benchmark/goldrails_bench/systemone.py)</sub>
@@ -573,14 +581,6 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 - **[padflow-jev-evals](https://github.com/zsavage8/padflow-jev-evals)**<br>
   Typed-decision benchmark from PadFlow (land development SaaS): schemas, anonymized labeled rows, and a runner for confidence-calibrated models like TypeSafe Jev. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · zsavage8 · `Py` · [call site](https://github.com/zsavage8/padflow-jev-evals/blob/HEAD/scripts/run_baseline.py), read 2026-09-22</sub>
-
-- **[S1CogBench](https://github.com/dengzhe-hou/S1CogBench)**<br>
-  Benchmark of decision models on 24 established cognitive experiments. Jev 1.14 answers each trial as a choice, or a noul for probability reports, scored next to four open decision models, three language-model controls and uniform choice, separating acting in the task from predicting human choices. <sub>(written by a model)</sub><br>
-  <sub>`Benchmark` · Dengzhe Hou · `Py` · `choice` · `noul` · [call site](https://github.com/dengzhe-hou/S1CogBench/blob/HEAD/examples/templates/decision_api_choice.py), read by a model 2026-11-20</sub>
-
-  **Caveats:** `self-submitted`
-
-  > Submitted by the first author. Paper arXiv:2611.00911 (v2, 14 Nov 2026). Jev answers in a median of 0.35 seconds over all 27 modes. The paper reports Jev task by task and does not state an overall verdict on it. Drafted with an AI coding assistant and reviewed by the author.
 
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)**<br>
   Code and data for the paper "Jev for Scientific Decisions": 20 choices in 10 cases from published studies, each asking which relation holds between samples. It asks Jev through OpenRouter's decisions API, five times per case, and scores the choices, outputs and labels. <sub>(written by a model)</sub><br>
