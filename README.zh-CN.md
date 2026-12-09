@@ -157,18 +157,18 @@
 <td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/cribrix.html"><img src="https://github.com/david96182.png?size=96" width="48" height="48" alt="Cribrix"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/decision-model-workbench.html"><img src="https://github.com/BatuhanYilmaz26.png?size=96" width="48" height="48" alt="Decision Model Workbench"></a></td>
 <td>
 
-**[Cribrix](https://kydlikebtc.github.io/awesome-jev/products/cribrix.html)** — 一个精确优先的 RAG 编排器，让流程可以拒答：Jev 为每个问题选择路由，为检索到的每个片段的相关性打分，判断它是否回答了问题或夹带注入指令，并在返回前逐条核查草拟答案中的论断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=cribrix&title=Launch%3A%20Cribrix)</sub>
+**[Decision Model Workbench](https://kydlikebtc.github.io/awesome-jev/products/decision-model-workbench.html)** — 一个本地优先的决策模型工作台：先定义任务允许的结果并提供样例，然后直接或经 OpenRouter 调用 TypeSafe 的 Jev 等托管决策 API，或者训练并评估自己的模型，可在浏览器应用或 API 中使用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=decision-model-workbench&title=Launch%3A%20Decision%20Model%20Workbench)</sub>
 
 </td>
 <td align="center" width="80"><b>12-07</b><br><sub>收录</sub></td>
 </tr>
 </table>
 
-<sub>2026-W50 至今新收录 43 个产品，这里列前 5 个：先列有人读过调用点的，再列模型读过的，然后按星标区间和名称排序。这是排序，不是排名，每个都可以发布。[发布榜上的全部](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
+<sub>2026-W50 至今新收录 34 个产品，这里列前 5 个：先列有人读过调用点的，再列模型读过的，然后按星标区间和名称排序。这是排序，不是排名，每个都可以发布。[发布榜上的全部](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
 
 ### 最近一期结果：2026-W46
 
@@ -626,9 +626,9 @@ _在执行前判断一个动作是否安全。属纵深防御，绝不是安全�
 
   **注意:** `营销内容`
 
-- **[deepseek-harness-jev (luobosibing2)](https://github.com/luobosibing2/dsh-jev-plugin)**<br>
-  DeepSeek Harness 插件，提供 12 项需手动开启的功能，用 Jev 作为判断模型：技能选择和 glob 结果排序（每个候选一个 `noul`）、完成度与目标检查、偏离提醒、插话路由、工具输出和测试日志过滤，以及对单个工作区操作的审批。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`插件` · ★100+ · luobosibing2 · `TS` · `noul` · [调用点](https://github.com/luobosibing2/dsh-jev-plugin/blob/HEAD/packages/jev/src/selection.ts)，2026-10-28 模型阅读</sub>
+- **[Coding Agent Toolkit](https://github.com/GaganSD/coding-agent-toolkit)**<br>
+  一组 Pi 编程智能体扩展。在 pi-web-search 中，Jev 评判每条搜索结果：摘录是否回答了查询、是否跑题、是否自成一体、属于哪种安全类别（如提示注入），以及这些结果合起来是否无需再搜就能作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`插件` · ★100+ · GaganSD · `TS` · `noul` · `choice` · [调用点](https://github.com/GaganSD/coding-agent-toolkit/blob/HEAD/pi-web-search/src/classifier/judge.ts)，2026-11-27 模型阅读</sub>
 
 </details>
 
@@ -708,9 +708,9 @@ _判断失败的步骤是否值得重试。_
 <details>
 <summary>展开另外 7 条</summary>
 
-- **[agent-reflex](https://github.com/psygreg/agent-reflex)**<br>
+- **[agent-reflex](https://github.com/psygreg/cardinal)**<br>
   OpenCode 插件，只把 System One 决策模型用于两类判断：shell 防护先用 noul 判断是否拦截命令，拿不准时再用 choice 判断风险（safe、risky、destructive 或 exfiltration）；置信度工具询问智能体的计划是否在原地打转。其余功能由嵌入模型完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`插件` · psygreg · `TS` · `noul` · `choice` · [调用点](https://github.com/psygreg/agent-reflex/blob/HEAD/plugins/opencode/decision.ts)，2026-12-03 模型阅读</sub>
+  <sub>`插件` · psygreg · `TS` · `noul` · `choice` · [调用点](https://github.com/psygreg/cardinal/blob/HEAD/plugins/opencode/decision.ts)，2026-12-03 模型阅读</sub>
 
 - **[DuoMind](https://github.com/j1s4nn/duomind)**<br>
   一个 OpenAI 兼容的本地服务器，把 llama.cpp 上的小模型与 Jev 搭配：在生成之前、之中和之后共 18 个决策点（是否需要推理、是否安全、输出格式、是否该停、是否重试）引导本地模型。提示词会发送给 TypeSafe，生成过程留在本地。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
@@ -733,8 +733,6 @@ _判断失败的步骤是否值得重试。_
 - **[jev-resilience](https://github.com/Vicente-MD/jev-resilience)**<br>
   面向 WebFlux 的 Spring Boot Starter：标注了 @SemanticCircuitBreaker 的方法默认把每个发出的响应体发给 Jev（也可改用其他决策模型或启发式规则），用一个 noul 判断这个 HTTP 200 是否掩盖了错误；超过默认阈值 0.85 就抛出熔断器可以计数的异常。失败即放行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`插件` · vicente-md · `Java` · `noul` · [调用点](https://github.com/Vicente-MD/jev-resilience/blob/HEAD/src/main/java/ai/jev/resilience/client/JevEvaluationService.java)，2026-12-09 模型阅读</sub>
-
-  **注意:** `无许可证`
 
 - **[jevswiftsdk](https://github.com/NSStudent/JevSwiftSDK)**<br>
   独立、非官方、零依赖的 System One API Swift SDK：choice、noul 和 score 问题都映射为 Swift 类型（比如对枚举的 choice），具名批量问题一次调用作答并逐个校验答案，支持按策略重试和取消。支持 iOS 15+、macOS 12+ 和 Linux。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
@@ -1117,6 +1115,10 @@ _把自由文本转成数值特征，喂给下游的传统模型。_
   面向 Rails 应用的意图搜索：每当记录被保存，Truffler 就向 Jev 提出为它声明的是非题、choice 和 score 问题，并把每个答案存成数值，使记录形成按名称分维的嵌入，搜索时按意图加权。用户需要时，Jev 还会把靠前结果重排为“很可能”“可能”“不太可能”三档。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`平台集成` · ★10+ · kieranklaassen · `Rb` · `noul` · `choice` · `score` · [调用点](https://github.com/kieranklaassen/truffler/blob/HEAD/lib/truffler/questions.rb)，2026-10-30 模型阅读</sub>
 
+- **[Wisp](https://github.com/nomanjack/wisp)**<br>
+  一个把视频边缘柔和淡入网页的播放器：事先由 Jev 查看画面，询问是否有人、动物或文字以及位置（框选题），让淡出效果在边缘附近的人周围留出空间；一个质检工具还让 Jev 检查 Wisp 绘制的每一帧。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`开源项目` · ★10+ · nomanjack · `JS` · `noul` · [调用点](https://github.com/nomanjack/wisp/blob/HEAD/jev.mjs)，2026-11-28 模型阅读</sub>
+
 - **[jev-board-lab](https://github.com/WebGrga/jev-board-lab)**<br>
   带密码保护的浏览器工作台，把 CSV 行变成 Jev 的判断：你写最多 20 个 noul、choice 或 score 问题，在最多 25 行选中的数据上运行，每行作为一个 state，经由保管密钥的 Cloudflare Worker 发送。CSV 文件留在浏览器里。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`开源项目` · webgrga · `JS` · [调用点](https://github.com/WebGrga/jev-board-lab/blob/HEAD/worker/src/index.js)，2026-09-22 阅读</sub>
@@ -1130,10 +1132,6 @@ _把自由文本转成数值特征，喂给下游的传统模型。_
 - **[Photo Ferret](https://github.com/jonessteven/photo-ferret)**<br>
   照片图库，筛选条件来自 Jev：每上传一张照片，它在一次请求里问 Jev 画面中天空、水或雪占多少、有多壮观或多荒野（score），是否有人、野生动物或鸟（noul），主体是什么（choice），另外还有一个质量分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`开源项目` · jonessteven · `TS` · `score` · `noul` · `choice` · [调用点](https://github.com/jonessteven/photo-ferret/blob/HEAD/server/jev.ts)，2026-11-16 模型阅读</sub>
-
-- **[tiershift](https://github.com/iamvatsalpatel/tiershift)**<br>
-  模型路由器：每个请求都从最便宜的档位开始，只有当 Jev 给出的信号（多步推理、难度、风险高低、安全）越过 YAML 策略时才往上升。在作者的 120 条提示上，它以低 40% 的成本达到旗舰模型的质量；而单用快速模型也得到同样的分数，成本只有 3%。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`开源项目` · iamvatsalpatel · `TS` · [调用点](https://github.com/iamvatsalpatel/tiershift/blob/HEAD/bench/experiments/gate-experiment.ts)，2026-09-22 阅读</sub>
 
 </details>
 
@@ -1347,6 +1345,8 @@ _选择下一步呈现什么，快到能用在实时会话里。_
   一项用 Jev 把 400 条真实招聘信息与 30 份虚构简历匹配的实验：每条招聘信息一次请求，为每位候选人提一道评估匹配度的评分题，另有关于全职、远程、工作地点等岗位事实的是非题，结果与手工整理的标准答案对照。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · kaucap08 · `Py` · `score` · `noul` · [调用点](https://github.com/kaucap08/jev-job-matching/blob/HEAD/rodar_jev.py)，2026-12-05 模型阅读</sub>
 
+  **注意:** `仅一次提交`
+
 - **[Jevflix](https://github.com/ArielBubis/Jevflix)**<br>
   电影推荐器：FAISS 与 BM25 检索把 4,800 部电影缩成短名单，Jev 读出请求里的约束（片长、不要血腥画面）供代码过滤，再由一次覆盖最多 250 个候选的 Jev choice 选出一部影片。没有把握时，由 LLM 权衡前五名或追问一个问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`开源项目` · arielbubis · `Py` · [调用点](https://github.com/ArielBubis/Jevflix/blob/HEAD/movie_rec/jev_client.py)，2026-09-24 阅读</sub>
@@ -1447,7 +1447,7 @@ _介绍模型或整个领域，而非单一模式。_
 <details>
 <summary><b>查看可搜索站点预览</b></summary>
 
-<a href="https://kydlikebtc.github.io/awesome-jev/?lang=zh"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-zh.png?v=77561bc0149dfc0e" alt="可搜索的 Jev 目录：精选路径、筛选排序、带日期的来源证据与条目卡片" width="760"></a>
+<a href="https://kydlikebtc.github.io/awesome-jev/?lang=zh"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-zh.png?v=75ab142de6d59581" alt="可搜索的 Jev 目录：精选路径、筛选排序、带日期的来源证据与条目卡片" width="760"></a>
 
 <sub>点击条形即可筛选。另有两个视图：<a href="https://kydlikebtc.github.io/awesome-jev/?view=prims&lang=zh">三个原语</a> · <a href="https://kydlikebtc.github.io/awesome-jev/?view=compat&lang=zh">兼容性矩阵</a>。每个筛选条件和每个条目都是可分享的 URL。也有静态页面：<a href="https://kydlikebtc.github.io/awesome-jev/patterns/">每个模式一页</a> · <a href="https://kydlikebtc.github.io/awesome-jev/new.zh.html">每周新增与退役</a>（<a href="https://kydlikebtc.github.io/awesome-jev/feed.zh.xml">Atom 订阅</a>）。有代码的产品还可以上<a href="https://kydlikebtc.github.io/awesome-jev/launches.zh.html">每周发布榜</a>（<a href="docs/launches.zh-CN.md">规则说明</a>）。</sub>
 
@@ -1474,17 +1474,17 @@ _介绍模型或整个领域，而非单一模式。_
 
 ## 哪些经过核实，哪些没有
 
-- **链接检查** —— 有 1757 行记录了 HTTP 2xx 响应和 `checked` 日期，另有 103 行没有带日期的成功记录。检查日期因条目而异，过去成功不保证今天仍可访问。star 数和许可证也是仓库元数据的快照。
+- **链接检查** —— 有 1857 行记录了 HTTP 2xx 响应和 `checked` 日期，另有 3 行没有带日期的成功记录。检查日期因条目而异，过去成功不保证今天仍可访问。star 数和许可证也是仓库元数据的快照。
 
 - **来源与代码阅读** —— `evidence.path` 指向所读文件，`evidence.read_on` 记录声明的阅读日期，`evidence.model_read_on` 记录模型的阅读、单独显示，`evidence_none` 解释缺少文件证据的原因。阅读调用点与运行代码是两件事。摘要包含源项目描述与机翻，详见[方法与局限](docs/method.md)。 <sub>(机翻)</sub>
 
-- **摘要是谁的文字** —— 724 条摘要的英文原文就是被链接项目自己在 GitHub 上的描述，逐字相同，这些行标为 *(项目自述)*；33 条标为 *(项目旧自述)*：英文取自项目描述，但两者已不再相同。这些文字出自项目作者，中文摘要是其译文。11 条摘要标明由人为本目录撰写，779 条由模型为本目录撰写并标为 *(模型撰写)*，313 条未作记录。每周刷新会把每条英文摘要与其仓库描述比对并标出相同者；只有人才能把摘要标为人写的。 <sub>(机翻)</sub>
+- **摘要是谁的文字** —— 723 条摘要的英文原文就是被链接项目自己在 GitHub 上的描述，逐字相同，这些行标为 *(项目自述)*；34 条标为 *(项目旧自述)*：英文取自项目描述，但两者已不再相同。这些文字出自项目作者，中文摘要是其译文。11 条摘要标明由人为本目录撰写，779 条由模型为本目录撰写并标为 *(模型撰写)*，313 条未作记录。每周刷新会把每条英文摘要与其仓库描述比对并标出相同者；只有人才能把摘要标为人写的。 <sub>(机翻)</sub>
 
 - **中文是谁写的** —— 1860 行中有 191 行的中文摘要由人撰写；其余 1669 行由模型翻译，带有 `zh_machine`，并在中文 README、中文模式页面和站点的中文视图中逐条标为 *(机翻)*。[翻译队列](docs/zh-queue.md)列出等待有人替换的机翻：先是星标最高各行的全部机翻，再按星标从高到低列出被脚本计算的三项文本信号（比英文短得多、缺少英文里的数字、大部分是 ASCII 字符）中至少一项标出的其他机翻。信号只是对照比较，不是对译文的结论，README、模式页面和站点上的各行都不显示信号。认领方法见[认领翻译](CONTRIBUTING.md#claim-a-translation)；只有你自己写的译文才能去掉 `zh_machine`。 <sub>(机翻)</sub>
 
 - **调用点文本复查** —— 有 1633 行通过 `evidence` 记录了项目调用 Jev 的文件及其中匹配的字符串。另有 140 行记录的文件只表明项目采用了 Jev 的请求结构、并非基于 Jev 构建（所有 `alternative`——无论是自己提供这种结构，还是向 Jev 发送同样的请求作对比——以及由其他模型支撑的适配器），2 行记录的只是项目附带的示例；`evidence.kind` 标明属于哪一种。每周 [claims 任务](https://github.com/kydlikebtc/awesome-jev/actions/workflows/claims.yml) 检查这些字符串是否仍在默认分支，发现文本或文件缺失时报告。这些数字是已记录的证据数量，**不是最新 CI 通过数**。文本匹配不能证明调用实际执行、API 兼容或结果正确。脚本标出、需要人重读的引用列在[复核队列](docs/review-queue.md)。 <sub>(机翻)</sub>
 
-- **用了哪些原语** —— 有 108 行在 `question_types` 中记录了有人读代码时确认调用的原语；另有 572 行记录的是模型读代码时确认的原语，这些行的调用点只有模型读过（`evidence.model_read_on`）。此外还有 1017 行带 `primitives_seen`，这是机器文本信号：每周刷新在该行所引的那一个文件中找到了某个原语的请求或回答结构（`"type": "choice"`、`Noul(`、`.noul`）。文件里出现这种结构不等于调用；其中 648 行没有 `question_types`，这个信号就是关于它们所用原语的全部记录。本目录的筛选、计数和规则都不会把它当作原语声明。 <sub>(机翻)</sub>
+- **用了哪些原语** —— 有 108 行在 `question_types` 中记录了有人读代码时确认调用的原语；另有 572 行记录的是模型读代码时确认的原语，这些行的调用点只有模型读过（`evidence.model_read_on`）。此外还有 1077 行带 `primitives_seen`，这是机器文本信号：每周刷新在该行所引的那一个文件中找到了某个原语的请求或回答结构（`"type": "choice"`、`Noul(`、`.noul`）。文件里出现这种结构不等于调用；其中 649 行没有 `question_types`，这个信号就是关于它们所用原语的全部记录。本目录的筛选、计数和规则都不会把它当作原语声明。 <sub>(机翻)</sub>
 
 - **本仓库未独立验证运行与性能** —— 所有目录条目默认都未经本仓库实测，没有 `code-untested` 标签也不代表已测试。被收录的基准是原作者的测量，本目录没有独立复现。仓库构建检查与安装包冒烟测试不运行这些集成，也不调用 Jev 在线 API；收录亦不代表安全审计。
 

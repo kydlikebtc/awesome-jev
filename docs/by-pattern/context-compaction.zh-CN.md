@@ -92,6 +92,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 - **[optim-jev](https://github.com/Oqura-ai/optim-jev)** — Claude Code 插件（也支持 Codex），包含三个向 Jev 提问的工具：jev-compacter 在压缩上下文时判断哪些过期的工具调用和输出可以丢弃，jev-router 为每个子智能体选择模型和推理强度，jev-skills 为每条提示只发送一份简短且相关的技能列表，而不是整个目录。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · Oqura-ai · `Py` · `noul` · 调用点 [`src/optim_jev/tools/jev_compacter/jev.py`](https://github.com/Oqura-ai/optim-jev/blob/HEAD/src/optim_jev/tools/jev_compacter/jev.py)，2026-10-30 模型阅读</sub>
 
+- **[pi-fast-jev-compaction (joelhooks)](https://github.com/joelhooks/pi-fast-jev-compaction)** — 一个 Pi 扩展，在原样保留对话文本的同时清理过时的工具历史：对每个符合条件的工具调用，它向 Jev 提两道是非题（是否保留调用、是否保留结果），据此保留、截断或删除；不够时由 Pi 自带的摘要压缩接手。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · joelhooks · `TS` · `noul` · 调用点 [`src/core/request.ts`](https://github.com/joelhooks/pi-fast-jev-compaction/blob/HEAD/src/core/request.ts)，2026-12-05 模型阅读</sub>
+
 - **[pi-jev](https://github.com/iefnaf/pi-jev)** — 由 Jev 驱动的 Pi 扩展套件：选择性上下文压缩与模型路由。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · iefnaf · `TS` · 调用点 [`src/vendor/fast-jev-compaction/request.ts`](https://github.com/iefnaf/pi-jev/blob/HEAD/src/vendor/fast-jev-compaction/request.ts)，2026-09-24 阅读</sub>
 
@@ -193,9 +196,6 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
 - **[pi-fast-jev-compaction](https://github.com/QuentinDanblon/pi-fast-jev-compaction)** — 为 pi 编码智能体提供逐字的上下文修剪，由 TypeSafe Jev 打分：过期的工具调用和结果被丢弃或截短。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · quentindanblon · `TS` · 调用点 [`vendor/fast-jev-compaction/dist/request.d.ts`](https://github.com/QuentinDanblon/pi-fast-jev-compaction/blob/HEAD/vendor/fast-jev-compaction/dist/request.d.ts)，2026-09-24 阅读</sub>
-
-- **[pi-fast-jev-compaction (joelhooks)](https://github.com/joelhooks/pi-fast-jev-compaction)** — 一个 Pi 扩展，在原样保留对话文本的同时清理过时的工具历史：对每个符合条件的工具调用，它向 Jev 提两道是非题（是否保留调用、是否保留结果），据此保留、截断或删除；不够时由 Pi 自带的摘要压缩接手。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · joelhooks · `TS` · `noul` · 调用点 [`src/core/request.ts`](https://github.com/joelhooks/pi-fast-jev-compaction/blob/HEAD/src/core/request.ts)，2026-12-05 模型阅读</sub>
 
 - **[pi-jev-compact](https://github.com/ilkerulusoy/pi-jev-compact)** — 为 Pi 提供选择性的逐字上下文压缩：Jev 为每个工具调用及其结果打分，不再需要的被丢弃，其余原样保留，不让 LLM 写摘要。 <sub>(机翻)</sub>
   <sub>`插件` · ilkerulusoy · `TS` · 调用点 [`src/core/jev.ts`](https://github.com/ilkerulusoy/pi-jev-compact/blob/HEAD/src/core/jev.ts)，2026-09-24 阅读 · ⚠ `无许可证`</sub>

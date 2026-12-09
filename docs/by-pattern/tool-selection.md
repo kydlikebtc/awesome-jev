@@ -90,6 +90,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[arc-cua](https://github.com/shhivv/arc-cua)** — macOS action loop for computer-use agents: a planner hands off a bounded desktop subtask, and Jev picks each next UI operation and target from what the window exposes, as `choice` questions, with one more `choice` per success criterion; literal text only ever comes from the planner. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · shhivv · `Py` · `choice` · call site [`src/arc_cua/policies/typesafe.py`](https://github.com/shhivv/arc-cua/blob/HEAD/src/arc_cua/policies/typesafe.py), read by a model 2026-10-29</sub>
 
+- **[Astra and JEV Minecraft agent](https://github.com/rmalde/minecraft-agent)** — Minecraft Java agent that beat the game from an empty inventory: GPT-6 Astra plans the objective and Jev, through OpenRouter, picks each player action with one choice over the offered options, escape actions first when a dragon's breath threatens. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · rmalde · `JS` · `choice` · call site [`models.mjs`](https://github.com/rmalde/minecraft-agent/blob/HEAD/models.mjs), read by a model 2026-12-03 · ⚠ `one commit` `no licence` `unverified claims`</sub>
+
 - **[beebots](https://github.com/imikerussell/beebots)** — Three trading bots race on OKX perpetual futures, paper trading by default: Jev (or Gemini) picks each move as a choice from the legal actions plus a score for conviction, with a deterministic fallback, a plain-code risk layer and a live dashboard. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · imikerussell · `TS` · `choice` · `score` · call site [`src/jev.ts`](https://github.com/imikerussell/beebots/blob/HEAD/src/jev.ts), read by a model 2026-10-24</sub>
 
@@ -104,6 +107,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[foreman](https://github.com/thruwire/foreman)** — A software-factory foreman that uses Jev to decide what an agent pipeline should do next.
   <sub>`Project` · ★100+ · thruwire · `Py` · call site [`src/foreman/decision_models/jev.py`](https://github.com/thruwire/foreman/blob/HEAD/src/foreman/decision_models/jev.py), read by a model 2026-11-05</sub>
+
+- **[Herdr-Jev](https://github.com/flaviomartil/herdr-jev)** — Plugin for Herdr and AI-Harness that routes coding-agent turns: Jev scores each task's difficulty and scope, picks its intent and the tool or skill to use, and other questions gate diffs and read agent panes, before work goes to a worker model with independent review. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★100+ · flaviomartil · `TS` · `score` · `choice` · `noul` · call site [`src/routing/questions.ts`](https://github.com/flaviomartil/herdr-jev/blob/HEAD/src/routing/questions.ts), read by a model 2026-11-28</sub>
 
 - **[hyperedit](https://github.com/kevinbadi/hyperedit)** — An AI video editor routing an editing instruction to an operation, a target clip and a track, with a keyword router as fallback.
   <sub>`Project` · ★100+ · `TS` · `choice` · `noul` · call site [`scripts/jev.js`](https://github.com/kevinbadi/hyperedit/blob/HEAD/scripts/jev.js), read 2026-09-22 · ⚠ `no licence`</sub>
@@ -198,6 +204,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Roboglot](https://github.com/rokbenko/roboglot)** — One CLI for all your robots. Connect them, command them, and let them work together, each with an LLM for a brain, Jev for cheaper steps. Microduck, Open Duck Mini, LeRobot, XLeRobot, AlohaMini, ToddlerBot or any ROS base. Claude, OpenAI, Gemini, Grok, or local via Ollama or vLLM. Simulator, .d
   <sub>`Plugin` · ★100+ · rokbenko · `Py` · call site [`roboglot/agent/decision/systemone.py`](https://github.com/rokbenko/roboglot/blob/HEAD/roboglot/agent/decision/systemone.py), read 2026-09-24</sub>
 
+- **[skillbox](https://github.com/kitze/skillbox)** — Self-hosted, versioned skills library for AI agents with MCP and scoped clients: its optional recommendations ask Jev one score question per candidate skill, rating from 0 to 4 how useful it is for the task, and fall back to deterministic search without a key or on failure. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · kitze · `TS` · `score` · call site [`src/server/recommendations.ts`](https://github.com/kitze/skillbox/blob/HEAD/src/server/recommendations.ts), read by a model 2026-12-04</sub>
+
 - **[skillranker](https://github.com/Dicklesworthstone/skillranker)** — Ranks an agent's skills for the next step using live session context, with Claude Code hooks.
   <sub>`Plugin` · ★100+ · dicklesworthstone · `Rs` · call site [`src/jev/endpoint.rs`](https://github.com/Dicklesworthstone/skillranker/blob/HEAD/src/jev/endpoint.rs), read 2026-09-22</sub>
 
@@ -207,8 +216,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[systemoneharness](https://github.com/HarnessRouter/SystemOneHarness)** — The system one Harness for system one models
   <sub>`Project` · ★100+ · harnessrouter · `Py` · call site [`systemone_harness/provider.py`](https://github.com/HarnessRouter/SystemOneHarness/blob/HEAD/systemone_harness/provider.py), read 2026-09-22</sub>
 
-- **[third-hand](https://github.com/shhivv/third-hand)** — macOS assistant you chat with: tag an app, such as @Spotify, and it reads the app's accessible controls, clicks and types. ChatGPT plans the steps; a Jev choice resolves each step's label to one on-screen element, or none, and one request can also ask whether the task is done and the next operation. <sub>(written by a model)</sub>
-  <sub>`Project` · ★100+ · shhivv · `Swift` · call site [`Sources/ThirdHand/JevClient.swift`](https://github.com/shhivv/third-hand/blob/HEAD/Sources/ThirdHand/JevClient.swift), read 2026-09-22</sub>
+- **[third-hand](https://github.com/shhivv/hench)** — macOS assistant you chat with: tag an app, such as @Spotify, and it reads the app's accessible controls, clicks and types. ChatGPT plans the steps; a Jev choice resolves each step's label to one on-screen element, or none, and one request can also ask whether the task is done and the next operation. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · shhivv · `Swift` · call site [`Sources/ThirdHand/JevClient.swift`](https://github.com/shhivv/hench/blob/HEAD/Sources/ThirdHand/JevClient.swift), read 2026-09-22</sub>
 
 - **[tiptour-macos](https://github.com/milind-soni/tiptour-macos)** — macOS menu-bar assistant that clicks for you. In its default Jev mode you type a task; each step, a Jev choice picks one of the controls detected on screen and TipTour clicks it, with no confidence cutoff, until Jev picks none or reports the task done, or after 12 actions. Screenshots stay local. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · milind-soni · `Swift` · call site [`TipTour/Jev/JevClient.swift`](https://github.com/milind-soni/tiptour-macos/blob/HEAD/TipTour/Jev/JevClient.swift), read 2026-09-22</sub>
@@ -297,6 +306,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[JEV Jornada](https://github.com/caio-moliveira/workshop-jev)** — Workshop sales agent in LangGraph, in Portuguese, whose decisions (three guardrail nouls, a choice of which of seven queries answers the question, three nouls checking the reply is faithful) go to Jev, to an OpenAI or Anthropic LLM, or both, comparing accuracy, latency, tokens and cost. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · caio-moliveira · `Py` · `noul` · `choice` · call site [`backend/app/providers/jev.py`](https://github.com/caio-moliveira/workshop-jev/blob/HEAD/backend/app/providers/jev.py), read by a model 2026-11-03 · ⚠ `no licence` `3rd-party key`</sub>
 
+- **[jev plays snake](https://github.com/sorrycc/typesafe-snake)** — Snake played in real time by Jev: code works out the legal moves and exact facts about each (food distance, reachable cells by flood fill, dead ends), and Jev picks one with a single choice question per tick; a late answer keeps the snake going straight. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · sorrycc · `TS` · `choice` · call site [`server/index.ts`](https://github.com/sorrycc/typesafe-snake/blob/HEAD/server/index.ts), read by a model 2026-12-04 · ⚠ `one commit` `no licence`</sub>
+
 - **[Jev Workflows](https://github.com/integrate-your-mind/jev-codex-plugin)** — Codex and Claude Code plugin whose MCP tools put an agent's small judgements to Jev: classify a decision among the candidates it has, diagnose a failed command from its evidence, check whether evidence supports a completion claim and each acceptance criterion, or ask typed questions about one state. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · integrate-your-mind · `TS` · `choice` · `noul` · `score` · call site [`source/jev-workflows/src/contracts.ts`](https://github.com/integrate-your-mind/jev-codex-plugin/blob/HEAD/source/jev-workflows/src/contracts.ts), read by a model 2026-11-04</sub>
 
@@ -327,8 +339,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-browser-skill](https://github.com/hqman/jev-browser-skill)** — An isolated Playwright Chromium driven by Jev: a coding agent runs a narrowly scoped browser goal and Jev chooses the in-page actions, through the Vercel AI Gateway by default or TypeSafe's API directly.
   <sub>`Plugin` · ★10+ · hqman · `TS` · call site [`src/jev-model.ts`](https://github.com/hqman/jev-browser-skill/blob/HEAD/src/jev-model.ts), read 2026-09-24</sub>
 
-- **[jev-code](https://github.com/rhighs/jev-code)** — Interactive TypeScript coding CLI powered by Jev typed decisions and constrained AST generation. <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · rhighs · `TS` · call site [`src/bash-ast.ts`](https://github.com/rhighs/jev-code/blob/HEAD/src/bash-ast.ts), read 2026-09-24 · ⚠ `no licence`</sub>
+- **[jev-code](https://github.com/rhighs/jev-code)** — Interactive TypeScript coding CLI powered by Jev typed decisions and constrained AST generation. <sub>(earlier upstream description)</sub>
+  <sub>`Project` · ★10+ · rhighs · `TS` · call site [`src/bash-ast.ts`](https://github.com/rhighs/jev-code/blob/HEAD/src/bash-ast.ts), read 2026-09-24</sub>
 
 - **[jev-cua](https://github.com/ronadin2002/jev-cua)** — Voice and text control for macOS. One floating bar, live UI action selection with Jev, and a continuous observe–act–verify loop. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · ronadin2002 · `Swift` · call site [`Sources/Core.swift`](https://github.com/ronadin2002/jev-cua/blob/HEAD/Sources/Core.swift), read 2026-09-24 · ⚠ `no licence`</sub>
@@ -338,6 +350,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-doom-agent](https://github.com/lukaske/jev-doom-agent)** — A browser-native Doom agent experiment with structured spatial state, composable AI controls, live decision telemetry, and a Chocolate Doom WebAssembly runtime. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · lukaske · `TS` · call site [`server/typesafe.ts`](https://github.com/lukaske/jev-doom-agent/blob/HEAD/server/typesafe.ts), read 2026-09-22 · ⚠ `no licence`</sub>
+
+- **[jev-ego](https://github.com/romaluev/jev-ego)** — TypeScript browser agent for the ego lite browser with Jev Ultrafast's indexed action space: given a goal and a numbered table of page elements, it asks Jev with choice questions which operation to take (click, type or select) and on which element. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · romaluev · `TS` · `choice` · call site [`src/model.ts`](https://github.com/romaluev/jev-ego/blob/HEAD/src/model.ts), read by a model 2026-12-05</sub>
 
 - **[jev-for-all](https://github.com/emirbartu/jev-for-all)** — Connects Jev to OpenCode, Claude Code, Hermes and pi through one shared decision contract: Jev picks the model tier from the first prompt, which skill to load and which tools a step needs, and can start a lean session without skills or MCP servers. It does nothing when Jev is slow or unsure. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · emirbartu · `TS` · `choice` · `noul` · call site [`src/jev.ts`](https://github.com/emirbartu/jev-for-all/blob/HEAD/src/jev.ts), read by a model 2026-11-02</sub>
@@ -365,6 +380,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-mcp](https://github.com/burnigtm/jev-mcp)** — MCP server that puts TypeSafe Jev on the coding loop in Cursor, Codex, and any MCP client <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · burnigtm · `TS` · call site [`src/typesafe.ts`](https://github.com/burnigtm/jev-mcp/blob/HEAD/src/typesafe.ts), read 2026-09-24</sub>
+
+- **[jev-mcp](https://github.com/legostin/jev-mcp)** — MCP server that lets Claude Code, Codex and other agents drive a real Chrome browser: Jev answers choices, nouls and scores, such as which element is the departure-city input or whether a click worked; it acts when sure, retries reversible steps and asks the agent before anything irreversible. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · legostin · `TS` · `choice` · `noul` · `score` · call site [`src/core/jev/client.ts`](https://github.com/legostin/jev-mcp/blob/HEAD/src/core/jev/client.ts), read by a model 2026-11-09</sub>
 
 - **[jev-mobile](https://github.com/Friedjof/jev-mobile)** — Fast structured Android control loops with TypeSafe Jev and Mobile MCP <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · friedjof · `Py` · call site [`src/jev_mobile/cli.py`](https://github.com/Friedjof/jev-mobile/blob/HEAD/src/jev_mobile/cli.py), read 2026-09-22</sub>
@@ -549,9 +567,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Astra + Jev: Fallout: New Vegas](https://github.com/0mis/astra-jev-new-vegas)** — Supervised agent controller that played Fallout: New Vegas's main story to its ending with keyboard and mouse input: Jev made the frequent bounded gameplay choices (routes, dialogue, VATS, equipment, Pip-Boy) as choice questions, while Astra built the controller, planned routes and fixed loops. <sub>(written by a model)</sub>
   <sub>`Project` · 0mis · `Py` · `choice` · call site [`jev_bridge.py`](https://github.com/0mis/astra-jev-new-vegas/blob/HEAD/jev_bridge.py), read by a model 2026-11-23</sub>
 
-- **[Astra and JEV Minecraft agent](https://github.com/rmalde/minecraft-agent)** — Minecraft Java agent that beat the game from an empty inventory: GPT-6 Astra plans the objective and Jev, through OpenRouter, picks each player action with one choice over the offered options, escape actions first when a dragon's breath threatens. <sub>(written by a model)</sub>
-  <sub>`Project` · rmalde · `JS` · `choice` · call site [`models.mjs`](https://github.com/rmalde/minecraft-agent/blob/HEAD/models.mjs), read by a model 2026-12-03 · ⚠ `no licence` `unverified claims`</sub>
-
 - **[bicameral](https://github.com/AbdelStark/bicameral)** — Hybrid coding harness: System 2 writes, System 1 (Jev) runs reflexes. <sub>(upstream description)</sub>
   <sub>`Project` · abdelstark · `TS` · call site [`packages/s1-runtime/src/backends/typesafe.ts`](https://github.com/AbdelStark/bicameral/blob/HEAD/packages/s1-runtime/src/backends/typesafe.ts), read 2026-09-22</sub>
 
@@ -615,9 +630,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[heist-one](https://github.com/AbdelStark/heist-one)** — Observable browser stealth game: Jev makes typed guard judgments while deterministic code owns the world. <sub>(upstream description)</sub>
   <sub>`Project` · abdelstark · `TS` · call site [`apps/server/src/jev.ts`](https://github.com/AbdelStark/heist-one/blob/HEAD/apps/server/src/jev.ts), read 2026-09-22</sub>
 
-- **[Herdr-Jev](https://github.com/flaviomartil/herdr-jev)** — Plugin for Herdr and AI-Harness that routes coding-agent turns: Jev scores each task's difficulty and scope, picks its intent and the tool or skill to use, and other questions gate diffs and read agent panes, before work goes to a worker model with independent review. <sub>(written by a model)</sub>
-  <sub>`Plugin` · flaviomartil · `TS` · `score` · `choice` · `noul` · call site [`src/routing/questions.ts`](https://github.com/flaviomartil/herdr-jev/blob/HEAD/src/routing/questions.ts), read by a model 2026-11-28 · ⚠ `no licence`</sub>
-
 - **[hermes-jev](https://github.com/DoGMaTiiC/hermes-jev)** — Two Hermes Agent plugins: jev-judge gates terminal, write_file and patch calls by asking Jev whether a call is destructive or exfiltrates data (nouls) and how big its impact is (score), and jev-skill-router asks Jev which one skill is worth loading before the model call (choice). <sub>(written by a model)</sub>
   <sub>`Plugin` · DoGMaTiiC · `Py` · `noul` · `score` · `choice` · call site [`plugins/jev-judge/jev.py`](https://github.com/DoGMaTiiC/hermes-jev/blob/HEAD/plugins/jev-judge/jev.py), read by a model 2026-11-15 · ⚠ `no licence`</sub>
 
@@ -659,9 +671,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev plays Factorio](https://github.com/kgaspard/jev-factorio)** — Plays Factorio from screenshots to craft 10 red science packs. Each tick it sends Jev a screenshot or close-up and asks whether a resource or panel is visible (nouls), where it is (Box), which way it lies and which detour or side to take (choices); code then presses the keys. <sub>(written by a model)</sub>
   <sub>`Project` · kgaspard · `Py` · `noul` · `choice` · call site [`jev_factorio/brain.py`](https://github.com/kgaspard/jev-factorio/blob/HEAD/jev_factorio/brain.py), read by a model 2026-11-16 · ⚠ `no licence`</sub>
-
-- **[jev plays snake](https://github.com/sorrycc/typesafe-snake)** — Snake played in real time by Jev: code works out the legal moves and exact facts about each (food distance, reachable cells by flood fill, dead ends), and Jev picks one with a single choice question per tick; a late answer keeps the snake going straight. <sub>(written by a model)</sub>
-  <sub>`Project` · sorrycc · `TS` · `choice` · call site [`server/index.ts`](https://github.com/sorrycc/typesafe-snake/blob/HEAD/server/index.ts), read by a model 2026-12-04 · ⚠ `no licence`</sub>
 
 - **[Jev plays Vampire Survivors](https://github.com/oldmoldycake/jev_vampire_survivors)** — A BepInEx mod and a Python brain that let Jev play the real Steam game: each decision is a choice asked in plain English, for the character, the stage, every level-up and the walking direction four times a second, with a live dashboard of every answer. <sub>(written by a model)</sub>
   <sub>`Project` · oldmoldycake · `Py` · `choice` · call site [`brain/jev_vs/jev_client.py`](https://github.com/oldmoldycake/jev_vampire_survivors/blob/HEAD/brain/jev_vs/jev_client.py), read by a model 2026-11-11</sub>
@@ -747,9 +756,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-demos](https://github.com/mani-aiml/jev-demos)** — Demos behind the author's videos: in the cited one Jev decides, with a noul per candidate lookup, which records a support agent fetches, and Claude then writes the answer once; others grade 500 AI-written answers against Laya and test prompt injection on Jev as a review gate. <sub>(written by a model)</sub>
   <sub>`Tutorial` · mani-aiml · `Py` · `noul` · call site [`jev-fetches-claude-writes/agent_jev_first.py`](https://github.com/mani-aiml/jev-demos/blob/HEAD/jev-fetches-claude-writes/agent_jev_first.py), read by a model 2026-11-08</sub>
 
-- **[jev-ego](https://github.com/romaluev/jev-ego)** — TypeScript browser agent for the ego lite browser with Jev Ultrafast's indexed action space: given a goal and a numbered table of page elements, it asks Jev with choice questions which operation to take (click, type or select) and on which element. <sub>(written by a model)</sub>
-  <sub>`Project` · romaluev · `TS` · `choice` · call site [`src/model.ts`](https://github.com/romaluev/jev-ego/blob/HEAD/src/model.ts), read by a model 2026-12-05</sub>
-
 - **[jev-flappy-bird](https://github.com/hosseintoussi/jev-flappy-bird)** — A live demo of TypeSafe's Jev model playing Flappy Bird, one flap-or-wait decision at a time. <sub>(upstream description)</sub>
   <sub>`Project` · hosseintoussi · `TS` · call site [`server/jev.ts`](https://github.com/hosseintoussi/jev-flappy-bird/blob/HEAD/server/jev.ts), read 2026-09-24</sub>
 
@@ -760,7 +766,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · nainish-rai · `Py` · call site [`src/jev_frontend_qa/core/model_client.py`](https://github.com/Nainish-Rai/jev-frontend-qa/blob/HEAD/src/jev_frontend_qa/core/model_client.py), read 2026-09-22</sub>
 
 - **[jev-harness](https://github.com/Talya1412/jev-harness)** — Fourteen packages that put Jev into agent harnesses (Oh My Pi, Pi, Claude Code, any MCP client), GitHub Actions, CLIs and a VS Code extension, on a core of 23 patterns: a destructive-command gate, skill and effort routing, tool picks, ranking, injection checks and step verification. <sub>(written by a model)</sub>
-  <sub>`Plugin` · Talya1412 · `TS` · `choice` · `noul` · `score` · call site [`packages/core/src/patterns.ts`](https://github.com/Talya1412/jev-harness/blob/HEAD/packages/core/src/patterns.ts), read by a model 2026-12-02 · ⚠ `vendor numbers`</sub>
+  <sub>`Plugin` · Talya1412 · `TS` · `choice` · `noul` · `score` · call site [`packages/core/src/patterns.ts`](https://github.com/Talya1412/jev-harness/blob/HEAD/packages/core/src/patterns.ts), read by a model 2026-12-02 · ⚠ `vendor numbers` `archived`</sub>
 
 - **[jev-harness-router](https://github.com/JoacoMarc/jev-harness-router)** — Per-turn router for agent harnesses: one 350ms Jev call picks the model tier, effort, tools and skill, behind a hard deadline with a regex fallback. Claude Agent SDK adapter included. <sub>(upstream description)</sub>
   <sub>`SDK` · joacomarc · `TS` · call site [`src/jev.ts`](https://github.com/JoacoMarc/jev-harness-router/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
@@ -791,9 +797,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-mcp](https://github.com/Afloat16/jev-mcp)** — MCP server that gives coding agents Jev as a read-only second opinion: four tools ask Jev to pick among predefined alternatives, route to a tool or subsystem, rate change risk from low to critical and answer a yes/no gate against a threshold, while the host model keeps the final say. <sub>(written by a model)</sub>
   <sub>`Plugin` · Afloat16 · `TS` · `choice` · `score` · `noul` · call site [`src/index.ts`](https://github.com/Afloat16/jev-mcp/blob/HEAD/src/index.ts), read by a model 2026-12-07</sub>
-
-- **[jev-mcp](https://github.com/legostin/jev-mcp)** — MCP server that lets Claude Code, Codex and other agents drive a real Chrome browser: Jev answers choices, nouls and scores, such as which element is the departure-city input or whether a click worked; it acts when sure, retries reversible steps and asks the agent before anything irreversible. <sub>(written by a model)</sub>
-  <sub>`Plugin` · legostin · `TS` · `choice` · `noul` · `score` · call site [`src/core/jev/client.ts`](https://github.com/legostin/jev-mcp/blob/HEAD/src/core/jev/client.ts), read by a model 2026-11-09</sub>
 
 - **[jev-mcp-router](https://github.com/ini8labs/jev-mcp-router)** — MCP gateway between an agent and its MCP servers: for each request it asks Jev one noul per server and per tool, in one request, and the LLM sees only the handful of tools Jev said yes to, instead of every tool schema. <sub>(written by a model)</sub>
   <sub>`Project` · ini8labs · `Py` · `noul` · call site [`jevmcp/jev.py`](https://github.com/ini8labs/jev-mcp-router/blob/HEAD/jevmcp/jev.py), read by a model 2026-11-16 · ⚠ `one commit` `vendor numbers`</sub>
@@ -980,9 +983,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[s1s](https://github.com/cpaczek/s1s)** — System One Search: navigate and trace code with TypeSafe judgments and repository evidence <sub>(upstream description)</sub>
   <sub>`Project` · cpaczek · `TS` · call site [`src/client.ts`](https://github.com/cpaczek/s1s/blob/HEAD/src/client.ts), read 2026-09-22</sub>
-
-- **[skillbox](https://github.com/kitze/skillbox)** — Self-hosted, versioned skills library for AI agents with MCP and scoped clients: its optional recommendations ask Jev one score question per candidate skill, rating from 0 to 4 how useful it is for the task, and fall back to deterministic search without a key or on failure. <sub>(written by a model)</sub>
-  <sub>`Project` · kitze · `TS` · `score` · call site [`src/server/recommendations.ts`](https://github.com/kitze/skillbox/blob/HEAD/src/server/recommendations.ts), read by a model 2026-12-04</sub>
 
 - **[slidepilot](https://github.com/harshil1712/slidepilot)** — Voice-driven auto-advance for Slidev: at each pause a Cloudflare worker asks Cloudflare's own Clef models on Workers AI one Choice and three Nouls in Jev's request shape, and its own code decides whether to reveal the next click or slide. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · harshil1712 · `TS` · cited file [`apps/worker/src/decision.ts`](https://github.com/harshil1712/slidepilot/blob/HEAD/apps/worker/src/decision.ts), read by a model 2026-11-05 · ⚠ `not Jev itself`</sub>

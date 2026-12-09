@@ -44,6 +44,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Truffler](https://github.com/kieranklaassen/truffler)** — 面向 Rails 应用的意图搜索：每当记录被保存，Truffler 就向 Jev 提出为它声明的是非题、choice 和 score 问题，并把每个答案存成数值，使记录形成按名称分维的嵌入，搜索时按意图加权。用户需要时，Jev 还会把靠前结果重排为“很可能”“可能”“不太可能”三档。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · ★10+ · kieranklaassen · `Rb` · `noul` · `choice` · `score` · 调用点 [`lib/truffler/questions.rb`](https://github.com/kieranklaassen/truffler/blob/HEAD/lib/truffler/questions.rb)，2026-10-30 模型阅读</sub>
 
+- **[Wisp](https://github.com/nomanjack/wisp)** — 一个把视频边缘柔和淡入网页的播放器：事先由 Jev 查看画面，询问是否有人、动物或文字以及位置（框选题），让淡出效果在边缘附近的人周围留出空间；一个质检工具还让 Jev 检查 Wisp 绘制的每一帧。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · nomanjack · `JS` · `noul` · 调用点 [`jev.mjs`](https://github.com/nomanjack/wisp/blob/HEAD/jev.mjs)，2026-11-28 模型阅读</sub>
+
 - **[jev-board-lab](https://github.com/WebGrga/jev-board-lab)** — 带密码保护的浏览器工作台，把 CSV 行变成 Jev 的判断：你写最多 20 个 noul、choice 或 score 问题，在最多 25 行选中的数据上运行，每行作为一个 state，经由保管密钥的 Cloudflare Worker 发送。CSV 文件留在浏览器里。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · webgrga · `JS` · 调用点 [`worker/src/index.js`](https://github.com/WebGrga/jev-board-lab/blob/HEAD/worker/src/index.js)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
@@ -55,9 +58,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[tiershift](https://github.com/iamvatsalpatel/tiershift)** — 模型路由器：每个请求都从最便宜的档位开始，只有当 Jev 给出的信号（多步推理、难度、风险高低、安全）越过 YAML 策略时才往上升。在作者的 120 条提示上，它以低 40% 的成本达到旗舰模型的质量；而单用快速模型也得到同样的分数，成本只有 3%。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · iamvatsalpatel · `TS` · 调用点 [`bench/experiments/gate-experiment.ts`](https://github.com/iamvatsalpatel/tiershift/blob/HEAD/bench/experiments/gate-experiment.ts)，2026-09-22 阅读</sub>
-
-- **[Wisp](https://github.com/nomanjack/wisp)** — 一个把视频边缘柔和淡入网页的播放器：事先由 Jev 查看画面，询问是否有人、动物或文字以及位置（框选题），让淡出效果在边缘附近的人周围留出空间；一个质检工具还让 Jev 检查 Wisp 绘制的每一帧。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · nomanjack · `JS` · `noul` · 调用点 [`jev.mjs`](https://github.com/nomanjack/wisp/blob/HEAD/jev.mjs)，2026-11-28 模型阅读</sub>
 
 ---
 

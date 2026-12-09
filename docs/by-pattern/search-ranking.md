@@ -87,6 +87,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Blink](https://github.com/ellipsis-dev/blink)** — Uses Jev as a codebase navigator: at each directory level it decides which files are most relevant to the question, then descends.
   <sub>`Project` · ★100+ · `TS` · `choice` · call site [`src/search.ts`](https://github.com/ellipsis-dev/blink/blob/HEAD/src/search.ts), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[Coding Agent Toolkit](https://github.com/GaganSD/coding-agent-toolkit)** — Extensions for the Pi coding agent. In pi-web-search, Jev judges each search result: whether its excerpt answers the query, is off-topic or is self-contained, which safety category it falls in such as prompt injection, and whether the results together answer without another search. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★100+ · GaganSD · `TS` · `noul` · `choice` · call site [`pi-web-search/src/classifier/judge.ts`](https://github.com/GaganSD/coding-agent-toolkit/blob/HEAD/pi-web-search/src/classifier/judge.ts), read by a model 2026-11-27</sub>
+
 - **[deepseek-harness-jev (luobosibing2)](https://github.com/luobosibing2/dsh-jev-plugin)** — DeepSeek Harness plugin with twelve opt-in features using Jev as the judgment model: skill selection and glob-result ranking (one `noul` per candidate), completion and goal checks, drift reminders, interjection routing, tool-output and test-log filtering, and approval of single workspace operations. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★100+ · luobosibing2 · `TS` · `noul` · call site [`packages/jev/src/selection.ts`](https://github.com/luobosibing2/dsh-jev-plugin/blob/HEAD/packages/jev/src/selection.ts), read by a model 2026-10-28</sub>
 
@@ -135,6 +138,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[SiftRank](https://github.com/noperator/siftrank)** — Go CLI and library that ranks large collections of text against a prompt over repeated randomized batches. With `--provider jev`, each batch becomes one Jev request with a `noul` per pair of items (should this one rank ahead of that one?), and the summed probabilities order the batch. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · noperator · `Go` · `noul` · call site [`pkg/siftrank/jev_provider.go`](https://github.com/noperator/siftrank/blob/HEAD/pkg/siftrank/jev_provider.go), read by a model 2026-10-29</sub>
 
+- **[skillbox](https://github.com/kitze/skillbox)** — Self-hosted, versioned skills library for AI agents with MCP and scoped clients: its optional recommendations ask Jev one score question per candidate skill, rating from 0 to 4 how useful it is for the task, and fall back to deterministic search without a key or on failure. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · kitze · `TS` · `score` · call site [`src/server/recommendations.ts`](https://github.com/kitze/skillbox/blob/HEAD/src/server/recommendations.ts), read by a model 2026-12-04</sub>
+
 - **[skillranker](https://github.com/Dicklesworthstone/skillranker)** — Ranks an agent's skills for the next step using live session context, with Claude Code hooks.
   <sub>`Plugin` · ★100+ · dicklesworthstone · `Rs` · call site [`src/jev/endpoint.rs`](https://github.com/Dicklesworthstone/skillranker/blob/HEAD/src/jev/endpoint.rs), read 2026-09-22</sub>
 
@@ -153,9 +159,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[狗头军师 Jev Chat](https://github.com/shengjidaguai-china/goutoujunshi-chat)** — Chat-reply assistant (desktop overlay, Android floating assistant, iOS keyboard) built on Jev Android. From the visible chat or a screenshot it asks Jev the literal question, the other person's intent, a danger level, whether to reply now and the best action, then has Jev pick among drafted replies. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · shengjidaguai-china · `Kt` · `choice` · `score` · `noul` · call site [`integrations/jev_android/app/src/main/java/com/jev/probe/jev/JevQuestions.kt`](https://github.com/shengjidaguai-china/goutoujunshi-chat/blob/HEAD/integrations/jev_android/app/src/main/java/com/jev/probe/jev/JevQuestions.kt), read by a model 2026-10-26 · ⚠ `3rd-party key`</sub>
 
-- **[Coding Agent Toolkit](https://github.com/GaganSD/coding-agent-toolkit)** — Extensions for the Pi coding agent. In pi-web-search, Jev judges each search result: whether its excerpt answers the query, is off-topic or is self-contained, which safety category it falls in such as prompt injection, and whether the results together answer without another search. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ★10+ · GaganSD · `TS` · `noul` · `choice` · call site [`pi-web-search/src/classifier/judge.ts`](https://github.com/GaganSD/coding-agent-toolkit/blob/HEAD/pi-web-search/src/classifier/judge.ts), read by a model 2026-11-27</sub>
-
 - **[every](https://github.com/sufianetaouil/every)** — Ask a yes/no question of every function in a codebase. Ranked answers in seconds, for cents. Grep whose pattern is a question, powered by TypeSafe Jev. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · sufianetaouil · `Py` · call site [`reference/probe_jev.py`](https://github.com/sufianetaouil/every/blob/HEAD/reference/probe_jev.py), read 2026-09-22</sub>
 
@@ -167,6 +170,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[hermes-jev](https://github.com/keeltrace/hermes-nerve)** — Typed System One decisions, ranking, verification, and an opt-in Hermes tool gate using TypeSafe Jev.
   <sub>`Project` · ★10+ · keeltrace · `Py` · call site [`hermes_nerve/client.py`](https://github.com/keeltrace/hermes-nerve/blob/HEAD/hermes_nerve/client.py), read 2026-09-22</sub>
+
+- **[hev reranker](https://github.com/hev/reranker)** — Python library from the talk Decision Models as Rerankers: rerank() scores documents with a decision model, Jev by default, asking a noul relevance question per document, one at a time or in a batch, or one choice over all the documents, and returns them best first. <sub>(written by a model)</sub>
+  <sub>`SDK` · ★10+ · hev · `Py` · `noul` · `choice` · call site [`hev_rerank/jev.py`](https://github.com/hev/reranker/blob/HEAD/hev_rerank/jev.py), read by a model 2026-12-04</sub>
 
 - **[jev](https://github.com/BorisLeMeec/jev)** — A claude code plugin for jev <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · borislemeec · `Go` · call site [`internal/typesafe/client.go`](https://github.com/BorisLeMeec/jev/blob/HEAD/internal/typesafe/client.go), read 2026-09-22</sub>
@@ -185,6 +191,12 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[JEV Reranking Comparisons](https://github.com/carlaiau/jev-reranking)** — Benchmark of Jev as a zero-shot reranker: one noul per query and candidate asks whether it is relevant, and the probabilities reorder BM25 runs on MS MARCO passage and document sets (TREC DL 2019) and TREC-1 WSJ, against published BERT rerankers, with time and cost. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ★10+ · carlaiau · `Py` · `noul` · call site [`reranking/jev.py`](https://github.com/carlaiau/jev-reranking/blob/HEAD/reranking/jev.py), read by a model 2026-11-07</sub>
+
+- **[jev-axi](https://github.com/shiftynick/jev-axi)** — CLI that puts Jev in front of coding agents: a Claude Code or Codex hook asks whether each command is destructive or leaks secrets and blocks it or asks, and recipes review diffs, triage build logs, gate commits and pushes, and rank files; a GitHub Action is included. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · shiftynick · `TS` · `noul` · `score` · `choice` · call site [`src/recipes/questions.ts`](https://github.com/shiftynick/jev-axi/blob/HEAD/src/recipes/questions.ts), read by a model 2026-12-04 · ⚠ `vendor numbers`</sub>
+
+- **[jev-cli (jevctl)](https://github.com/Nasrallah-AL/jev-cli)** — Command-line tool (npm jevctl) for typed judgments: verify asks Jev whether evidence supports, contradicts or says nothing about each claim and which item it rests on, and other commands screen for injection, classify, extract, find, rerank, match, route, gate tool calls and compact transcripts. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · Nasrallah-AL · `TS` · `choice` · call site [`src/core/verify.ts`](https://github.com/Nasrallah-AL/jev-cli/blob/HEAD/src/core/verify.ts), read by a model 2026-12-04</sub>
 
 - **[jev-judge-mcp](https://github.com/PyModel/jev-judge-mcp)** — Typed judgment tools for MCP agents. TypeSafe's Jev model as verify, screen, find, classify, rerank, decide, compare, extract, review, gate, and score: the model judges, policy decides auto, review, or escalate. <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · pymodel · `Py` · call site [`src/jev_judge_mcp/domain/questions.py`](https://github.com/PyModel/jev-judge-mcp/blob/HEAD/src/jev_judge_mcp/domain/questions.py), read 2026-09-24</sub>
@@ -291,9 +303,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[genigrep](https://github.com/Cloudgeni-ai/genigrep)** — Code search for coding agents and people: ripgrep finds candidate files from a question and keywords, then Jev ranks the files and checks each passage with nouls (relevant? covers this part?), and only the passages that answer are printed. It is a CLI, an MCP server, a library and a skill. <sub>(written by a model)</sub>
   <sub>`Project` · Cloudgeni-ai · `TS` · `noul` · call site [`src/engine/client.ts`](https://github.com/Cloudgeni-ai/genigrep/blob/HEAD/src/engine/client.ts), read by a model 2026-11-18 · ⚠ `vendor numbers`</sub>
 
-- **[hev reranker](https://github.com/hev/reranker)** — Python library from the talk Decision Models as Rerankers: rerank() scores documents with a decision model, Jev by default, asking a noul relevance question per document, one at a time or in a batch, or one choice over all the documents, and returns them best first. <sub>(written by a model)</sub>
-  <sub>`SDK` · hev · `Py` · `noul` · `choice` · call site [`hev_rerank/jev.py`](https://github.com/hev/reranker/blob/HEAD/hev_rerank/jev.py), read by a model 2026-12-04</sub>
-
 - **[Jetriever](https://github.com/imlrz/Jetriever)** — Agent-memory retrieval service that ranks by usefulness rather than similarity: for every stored chunk of a user it asks Jev, through OpenRouter's decisions API, a noul question on whether the chunk is useful for the current query, and returns the five highest. <sub>(written by a model)</sub>
   <sub>`Project` · imlrz · `Py` · `noul` · call site [`app/jev.py`](https://github.com/imlrz/Jetriever/blob/HEAD/app/jev.py), read by a model 2026-12-05</sub>
 
@@ -309,17 +318,11 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-assist](https://github.com/glud123/jev-assist)** — Don't burn your expensive main model on grep-and-guess grunt work — let jev rank the whole repo, and save the main model for reading the right files and writing the right code.
   <sub>`Project` · glud123 · `JS` · call site [`scripts/jev.mjs`](https://github.com/glud123/jev-assist/blob/HEAD/scripts/jev.mjs), read 2026-09-22</sub>
 
-- **[jev-axi](https://github.com/shiftynick/jev-axi)** — CLI that puts Jev in front of coding agents: a Claude Code or Codex hook asks whether each command is destructive or leaks secrets and blocks it or asks, and recipes review diffs, triage build logs, gate commits and pushes, and rank files; a GitHub Action is included. <sub>(written by a model)</sub>
-  <sub>`Plugin` · shiftynick · `TS` · `noul` · `score` · `choice` · call site [`src/recipes/questions.ts`](https://github.com/shiftynick/jev-axi/blob/HEAD/src/recipes/questions.ts), read by a model 2026-12-04 · ⚠ `vendor numbers`</sub>
-
 - **[jev-bfs](https://github.com/komikat/jev-bfs)** — Wikipedia link races with direct Jev ranking and a live terminal display. <sub>(upstream description)</sub>
   <sub>`Project` · komikat · `Py` · call site [`jev_bfs/core.py`](https://github.com/komikat/jev-bfs/blob/HEAD/jev_bfs/core.py), read 2026-09-22 · ⚠ `one commit`</sub>
 
-- **[jev-cli (jevctl)](https://github.com/Nasrallah-AL/jev-cli)** — Command-line tool (npm jevctl) for typed judgments: verify asks Jev whether evidence supports, contradicts or says nothing about each claim and which item it rests on, and other commands screen for injection, classify, extract, find, rerank, match, route, gate tool calls and compact transcripts. <sub>(written by a model)</sub>
-  <sub>`Project` · Nasrallah-AL · `TS` · `choice` · call site [`src/core/verify.ts`](https://github.com/Nasrallah-AL/jev-cli/blob/HEAD/src/core/verify.ts), read by a model 2026-12-04</sub>
-
-- **[jev-dev-harness](https://github.com/celolopes/jev-dev-harness)** — Developer harness that puts Jev into coding-agent workflows: its tool guard asks which category a shell command falls in, whether it needs human confirmation and how destructive it is, and other modules rank context and review patches. <sub>(written by a model)</sub>
-  <sub>`Plugin` · celolopes · `TS` · `choice` · `noul` · `score` · call site [`src/tool-guard/evaluator.ts`](https://github.com/celolopes/jev-dev-harness/blob/HEAD/src/tool-guard/evaluator.ts), read by a model 2026-12-06</sub>
+- **[jev-dev-harness](https://github.com/jev-merge-queue-lab/jev-dev-harness)** — Developer harness that puts Jev into coding-agent workflows: its tool guard asks which category a shell command falls in, whether it needs human confirmation and how destructive it is, and other modules rank context and review patches. <sub>(written by a model)</sub>
+  <sub>`Plugin` · celolopes · `TS` · `choice` · `noul` · `score` · call site [`src/tool-guard/evaluator.ts`](https://github.com/jev-merge-queue-lab/jev-dev-harness/blob/HEAD/src/tool-guard/evaluator.ts), read by a model 2026-12-06</sub>
 
 - **[jev-map](https://github.com/krishhgg/jev-map)** — Test map for Python repositories that links each function to the tests that call it: static analysis builds the map, and when turned on, Jev is asked a noul question per candidate test on whether it exercises the function, to add links the code reading missed. <sub>(written by a model)</sub>
   <sub>`Project` · krishhgg · `Py` · `noul` · call site [`src/jev_map/enrich.py`](https://github.com/krishhgg/jev-map/blob/HEAD/src/jev_map/enrich.py), read by a model 2026-12-07 · ⚠ `vendor numbers`</sub>
@@ -404,9 +407,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[sift](https://github.com/tylergibbs1/sift)** — Chrome extension that re-ranks Google results with TypeSafe Jev and folds away sales pages and SEO filler. <sub>(upstream description)</sub>
   <sub>`Plugin` · tylergibbs1 · `TS` · call site [`src/jev/client.ts`](https://github.com/tylergibbs1/sift/blob/HEAD/src/jev/client.ts), read 2026-09-24</sub>
-
-- **[skillbox](https://github.com/kitze/skillbox)** — Self-hosted, versioned skills library for AI agents with MCP and scoped clients: its optional recommendations ask Jev one score question per candidate skill, rating from 0 to 4 how useful it is for the task, and fall back to deterministic search without a key or on failure. <sub>(written by a model)</sub>
-  <sub>`Project` · kitze · `TS` · `score` · call site [`src/server/recommendations.ts`](https://github.com/kitze/skillbox/blob/HEAD/src/server/recommendations.ts), read by a model 2026-12-04</sub>
 
 - **[typesafe-as-a-judge](https://github.com/E-FL/typesafe-as-a-judge)** — Unofficial community MCP plugin for Codex and Claude Code using TypeSafe Jev for bounded routing, ranking, extraction, verification, and escalation <sub>(upstream description)</sub>
   <sub>`Plugin` · e-fl · `JS` · call site [`server/judge.mjs`](https://github.com/E-FL/typesafe-as-a-judge/blob/HEAD/server/judge.mjs), read 2026-09-22</sub>

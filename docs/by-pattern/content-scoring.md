@@ -107,6 +107,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[neurolink](https://github.com/juspay/neurolink)** — The pipe layer of an AI nervous system: one interface connecting provider neurons to an application, across three inference types — generate, stream, and decide. Decide returns typed, calibrated judgments (boolean/choice/score) via TypeSafe Jev or the open-weights Laya, not text.
   <sub>`Plugin` · ★100+ · juspay · `TS` · call site [`src/lib/providers/typesafe.ts`](https://github.com/juspay/neurolink/blob/HEAD/src/lib/providers/typesafe.ts), read 2026-09-22</sub>
 
+- **[OS1](https://github.com/nickvasilescu/os1-her)** — Realtime voice assistant with a calm on-screen presence: its director asks Jev whether a visual surface would help and which one to show, scores the warmth, pace and overwhelm of the user's latest words, and asks whether they request an irreversible action or are worth remembering. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · nickvasilescu · `Py` · `noul` · `choice` · `score` · call site [`services/orchestrator/os1_orchestrator/director.py`](https://github.com/nickvasilescu/os1-her/blob/HEAD/services/orchestrator/os1_orchestrator/director.py), read by a model 2026-12-04 · ⚠ `one commit`</sub>
+
 - **[perch: semantic code linting](https://github.com/lakeday-org/perch)** — Tree-sitter finds and ranks methods, then user-authored YAML rules compile into nouls, with severity read as the rubric's expected value rather than the top band.
   <sub>`Project` · ★100+ · `JS` · `choice` · `score` · `noul` · call site [`src/cli.js`](https://github.com/lakeday-org/perch/blob/HEAD/src/cli.js), read 2026-09-22</sub>
 
@@ -133,6 +136,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[citation-verifier](https://github.com/MarissaFamularo/citation-verifier)** — Check whether each cited paper supports the sentence citing it. Claude proves the quote, TypeSafe's Jev scores it, a human decides. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · marissafamularo · `JS` · call site [`src/lib/typesafe.js`](https://github.com/MarissaFamularo/citation-verifier/blob/HEAD/src/lib/typesafe.js), read 2026-09-22</sub>
+
+- **[Clean Code Review](https://github.com/frostney/clean-code-review)** — Reviewer for a public GitHub pull request, a diff or a file: for every code file it asks Jev, through Vercel AI Gateway, a question set drawn from Robert C. Martin's Clean Code (score and noul questions on naming, functions, comments and smells), and a writing model drafts the review. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · frostney · `TS` · `noul` · `score` · call site [`agent/lib/judging/judge.ts`](https://github.com/frostney/clean-code-review/blob/HEAD/agent/lib/judging/judge.ts), read by a model 2026-12-05</sub>
 
 - **[dbt_decisions](https://github.com/dbt-labs/dbt-decisions)** — dbt package from dbt Labs that puts Jev-class decision models inside SQL: macros ask a yes/no, choice or ordered-scale question about a column, such as whether a support ticket's customer is likely to churn or which kind of problem it is, and return the probability, choice or level. <sub>(written by a model)</sub>
   <sub>`Integration` · ★10+ · dbt-labs · `Py` · `noul` · `choice` · `score` · call site [`functions/snowflake/decisions_ask_json.py`](https://github.com/dbt-labs/dbt-decisions/blob/HEAD/functions/snowflake/decisions_ask_json.py), read by a model 2026-11-28</sub>
@@ -352,9 +358,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[claude-jev](https://github.com/buchmark/claude-jev)** — Claude Code plugin that scores review findings, debug hypotheses and design options with TypeSafe's Jev — calibrated probabilities instead of one more opinion. <sub>(upstream description)</sub>
   <sub>`Plugin` · buchmark · `TS` · call site [`src/infrastructure/typesafe-jev.ts`](https://github.com/buchmark/claude-jev/blob/HEAD/src/infrastructure/typesafe-jev.ts), read 2026-09-24</sub>
-
-- **[Clean Code Review](https://github.com/frostney/clean-code-review)** — Reviewer for a public GitHub pull request, a diff or a file: for every code file it asks Jev, through Vercel AI Gateway, a question set drawn from Robert C. Martin's Clean Code (score and noul questions on naming, functions, comments and smells), and a writing model drafts the review. <sub>(written by a model)</sub>
-  <sub>`Project` · frostney · `TS` · `noul` · `score` · call site [`agent/lib/judging/judge.ts`](https://github.com/frostney/clean-code-review/blob/HEAD/agent/lib/judging/judge.ts), read by a model 2026-12-05</sub>
 
 - **[clear-head](https://github.com/VladyslavHontar/clear-head)** — Claude Code Stop hook that checks an AI assistant's claims against what it actually read this session, using TypeSafe's Jev as the judge <sub>(upstream description)</sub>
   <sub>`Plugin` · vladyslavhontar · `Py` · call site [`stop_verify.py`](https://github.com/VladyslavHontar/clear-head/blob/HEAD/stop_verify.py), read 2026-09-22</sub>
@@ -631,9 +634,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — Jev-powered model-judged permission gate for OMP (TypeSafe System One) <sub>(upstream description)</sub>
   <sub>`Project` · strml · `TS` · call site [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts), read 2026-09-22 · ⚠ `archived`</sub>
-
-- **[OS1](https://github.com/nickvasilescu/os1-her)** — Realtime voice assistant with a calm on-screen presence: its director asks Jev whether a visual surface would help and which one to show, scores the warmth, pace and overwhelm of the user's latest words, and asks whether they request an irreversible action or are worth remembering. <sub>(written by a model)</sub>
-  <sub>`Project` · nickvasilescu · `Py` · `noul` · `choice` · `score` · call site [`services/orchestrator/os1_orchestrator/director.py`](https://github.com/nickvasilescu/os1-her/blob/HEAD/services/orchestrator/os1_orchestrator/director.py), read by a model 2026-12-04</sub>
 
 - **[padflow-jev-evals](https://github.com/zsavage8/padflow-jev-evals)** — Typed-decision benchmark from PadFlow (land development SaaS): schemas, anonymized labeled rows, and a runner for confidence-calibrated models like TypeSafe Jev. <sub>(upstream description)</sub>
   <sub>`Benchmark` · zsavage8 · `Py` · call site [`scripts/run_baseline.py`](https://github.com/zsavage8/padflow-jev-evals/blob/HEAD/scripts/run_baseline.py), read 2026-09-22</sub>

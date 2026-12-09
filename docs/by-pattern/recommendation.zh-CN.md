@@ -40,7 +40,7 @@ _选择下一步呈现什么，快到能用在实时会话里。_
   <sub>`开源项目` · cwdx · `TS` · `choice` · `noul` · 调用点 [`packages/jev/src/index.ts`](https://github.com/cwdx/1-million-emojis/blob/HEAD/packages/jev/src/index.ts)，2026-10-24 模型阅读 · ⚠ `作者自荐`</sub>
 
 - **[Jev job-matching experiment](https://github.com/kaucap08/jev-job-matching)** — 一项用 Jev 把 400 条真实招聘信息与 30 份虚构简历匹配的实验：每条招聘信息一次请求，为每位候选人提一道评估匹配度的评分题，另有关于全职、远程、工作地点等岗位事实的是非题，结果与手工整理的标准答案对照。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`基准测试` · kaucap08 · `Py` · `score` · `noul` · 调用点 [`rodar_jev.py`](https://github.com/kaucap08/jev-job-matching/blob/HEAD/rodar_jev.py)，2026-12-05 模型阅读</sub>
+  <sub>`基准测试` · kaucap08 · `Py` · `score` · `noul` · 调用点 [`rodar_jev.py`](https://github.com/kaucap08/jev-job-matching/blob/HEAD/rodar_jev.py)，2026-12-05 模型阅读 · ⚠ `仅一次提交`</sub>
 
 - **[Jevflix](https://github.com/ArielBubis/Jevflix)** — 电影推荐器：FAISS 与 BM25 检索把 4,800 部电影缩成短名单，Jev 读出请求里的约束（片长、不要血腥画面）供代码过滤，再由一次覆盖最多 250 个候选的 Jev choice 选出一部影片。没有把握时，由 LLM 权衡前五名或追问一个问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arielbubis · `Py` · 调用点 [`movie_rec/jev_client.py`](https://github.com/ArielBubis/Jevflix/blob/HEAD/movie_rec/jev_client.py)，2026-09-24 阅读</sub>

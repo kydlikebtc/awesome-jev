@@ -37,7 +37,7 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 <!-- primitives:start -->
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
-| `choice` | 14 | 49 | 55 |
+| `choice` | 14 | 49 | 56 |
 | `score` | 12 | 55 | 45 |
 | `noul` | 11 | 59 | 66 |
 

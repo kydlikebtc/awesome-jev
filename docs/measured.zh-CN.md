@@ -320,6 +320,8 @@
   一项用 Jev 把 400 条真实招聘信息与 30 份虚构简历匹配的实验：每条招聘信息一次请求，为每位候选人提一道评估匹配度的评分题，另有关于全职、远程、工作地点等岗位事实的是非题，结果与手工整理的标准答案对照。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · kaucap08 · `Py` · `score` · `noul` · [调用点](https://github.com/kaucap08/jev-job-matching/blob/HEAD/rodar_jev.py)，2026-12-05 模型阅读</sub>
 
+  **注意:** `仅一次提交`
+
   > 它报告在标准答案下 100 条招聘中有 96 条的正确人选进入前三。LICENSE 只覆盖代码，数据另有许可。README 说明作者与 TypeSafe 无关联。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-05 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[Jev Persian Benchmark](https://github.com/armanjr/jev-persian-benchmark)**<br>

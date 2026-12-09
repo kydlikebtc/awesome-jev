@@ -324,6 +324,8 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   Experiment that matches 400 real job postings to 30 fictional résumés with Jev: each posting is one request with a score question per candidate on how well they fit and noul questions on job facts such as full-time, remote or location, checked against a hand-made answer key. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · kaucap08 · `Py` · `score` · `noul` · [call site](https://github.com/kaucap08/jev-job-matching/blob/HEAD/rodar_jev.py), read by a model 2026-12-05</sub>
 
+  **Caveats:** `one commit`
+
   > It reports 96 of 100 postings right in the top three against its answer key. Its LICENSE covers the code only; the data has its own licence. Its README says it has no affiliation with TypeSafe. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-05; a maintainer has not yet read the call site.
 
 - **[Jev Persian Benchmark](https://github.com/armanjr/jev-persian-benchmark)**<br>

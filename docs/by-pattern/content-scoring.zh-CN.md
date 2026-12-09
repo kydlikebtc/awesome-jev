@@ -107,6 +107,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[neurolink](https://github.com/juspay/neurolink)** — 用一套 TypeScript 接口对接多家 AI 供应商，覆盖生成、流式与决策三种推理形态；决策由 TypeSafe Jev 或开源权重的 Laya 返回类型化、经过校准的判断，而非文本。 <sub>(机翻)</sub>
   <sub>`插件` · ★100+ · juspay · `TS` · 调用点 [`src/lib/providers/typesafe.ts`](https://github.com/juspay/neurolink/blob/HEAD/src/lib/providers/typesafe.ts)，2026-09-22 阅读</sub>
 
+- **[OS1](https://github.com/nickvasilescu/os1-her)** — 一个屏幕呈现克制的实时语音助手：其调度器问 Jev 是否需要显示可视界面、显示哪一个，为用户最新一句话的温度、节奏和压迫感打分，并判断它是否要求不可撤销的操作、是否值得记住。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★100+ · nickvasilescu · `Py` · `noul` · `choice` · `score` · 调用点 [`services/orchestrator/os1_orchestrator/director.py`](https://github.com/nickvasilescu/os1-her/blob/HEAD/services/orchestrator/os1_orchestrator/director.py)，2026-12-04 模型阅读 · ⚠ `仅一次提交`</sub>
+
 - **[perch: semantic code linting](https://github.com/lakeday-org/perch)** — 先用 tree-sitter 找出并排序方法，再把用户自写的 YAML 规则编译成 noul；严重度取评分量表的期望值，而不是概率最高的那一档。
   <sub>`开源项目` · ★100+ · `JS` · `choice` · `score` · `noul` · 调用点 [`src/cli.js`](https://github.com/lakeday-org/perch/blob/HEAD/src/cli.js)，2026-09-22 阅读</sub>
 
@@ -133,6 +136,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[citation-verifier](https://github.com/MarissaFamularo/citation-verifier)** — 核查每篇被引论文是否支持引用它的那句话：一个模型证明引文，Jev 打分，人来裁定。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · marissafamularo · `JS` · 调用点 [`src/lib/typesafe.js`](https://github.com/MarissaFamularo/citation-verifier/blob/HEAD/src/lib/typesafe.js)，2026-09-22 阅读</sub>
+
+- **[Clean Code Review](https://github.com/frostney/clean-code-review)** — 一个代码审查工具，可审查公开的 GitHub PR、diff 或单个文件：对每个代码文件，它经 Vercel AI Gateway 向 Jev 提一组取自 Robert C. Martin《代码整洁之道》的问题（关于命名、函数、注释和坏味道的评分题和是非题），再由一个写作模型把答案写成审查意见。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · frostney · `TS` · `noul` · `score` · 调用点 [`agent/lib/judging/judge.ts`](https://github.com/frostney/clean-code-review/blob/HEAD/agent/lib/judging/judge.ts)，2026-12-05 模型阅读</sub>
 
 - **[dbt_decisions](https://github.com/dbt-labs/dbt-decisions)** — dbt Labs 推出的 dbt 包，把 Jev 这类决策模型放进 SQL：宏针对某一列提出是非题、选择题或有序等级题，例如支持工单的客户是否可能流失、属于哪类问题，并返回概率、所选项或等级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · ★10+ · dbt-labs · `Py` · `noul` · `choice` · `score` · 调用点 [`functions/snowflake/decisions_ask_json.py`](https://github.com/dbt-labs/dbt-decisions/blob/HEAD/functions/snowflake/decisions_ask_json.py)，2026-11-28 模型阅读</sub>
@@ -352,9 +358,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[claude-jev](https://github.com/buchmark/claude-jev)** — Claude Code 插件：用 TypeSafe Jev 为审查发现、调试假设和设计方案打分，给出校准概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · buchmark · `TS` · 调用点 [`src/infrastructure/typesafe-jev.ts`](https://github.com/buchmark/claude-jev/blob/HEAD/src/infrastructure/typesafe-jev.ts)，2026-09-24 阅读</sub>
-
-- **[Clean Code Review](https://github.com/frostney/clean-code-review)** — 一个代码审查工具，可审查公开的 GitHub PR、diff 或单个文件：对每个代码文件，它经 Vercel AI Gateway 向 Jev 提一组取自 Robert C. Martin《代码整洁之道》的问题（关于命名、函数、注释和坏味道的评分题和是非题），再由一个写作模型把答案写成审查意见。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · frostney · `TS` · `noul` · `score` · 调用点 [`agent/lib/judging/judge.ts`](https://github.com/frostney/clean-code-review/blob/HEAD/agent/lib/judging/judge.ts)，2026-12-05 模型阅读</sub>
 
 - **[clear-head](https://github.com/VladyslavHontar/clear-head)** — Claude Code Stop 钩子：核对 AI 助手的声明与它这轮实际读过的内容是否相符。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · vladyslavhontar · `Py` · 调用点 [`stop_verify.py`](https://github.com/VladyslavHontar/clear-head/blob/HEAD/stop_verify.py)，2026-09-22 阅读</sub>
@@ -631,9 +634,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — 给 OMP 的模型裁决式权限闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · strml · `TS` · 调用点 [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts)，2026-09-22 阅读 · ⚠ `已归档`</sub>
-
-- **[OS1](https://github.com/nickvasilescu/os1-her)** — 一个屏幕呈现克制的实时语音助手：其调度器问 Jev 是否需要显示可视界面、显示哪一个，为用户最新一句话的温度、节奏和压迫感打分，并判断它是否要求不可撤销的操作、是否值得记住。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · nickvasilescu · `Py` · `noul` · `choice` · `score` · 调用点 [`services/orchestrator/os1_orchestrator/director.py`](https://github.com/nickvasilescu/os1-her/blob/HEAD/services/orchestrator/os1_orchestrator/director.py)，2026-12-04 模型阅读</sub>
 
 - **[padflow-jev-evals](https://github.com/zsavage8/padflow-jev-evals)** — 来自某土地开发 SaaS 的类型化决策基准：schema、匿名标注数据与运行器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · zsavage8 · `Py` · 调用点 [`scripts/run_baseline.py`](https://github.com/zsavage8/padflow-jev-evals/blob/HEAD/scripts/run_baseline.py)，2026-09-22 阅读</sub>

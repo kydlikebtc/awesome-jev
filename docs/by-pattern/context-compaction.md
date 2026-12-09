@@ -92,6 +92,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[optim-jev](https://github.com/Oqura-ai/optim-jev)** — Claude Code plugin (Codex too) with three Jev tools: jev-compacter asks which stale tool calls and outputs can be dropped when context is compacted, jev-router picks a model and effort for each subagent, and jev-skills sends a short relevant skill list per prompt instead of the whole catalog. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · Oqura-ai · `Py` · `noul` · call site [`src/optim_jev/tools/jev_compacter/jev.py`](https://github.com/Oqura-ai/optim-jev/blob/HEAD/src/optim_jev/tools/jev_compacter/jev.py), read by a model 2026-10-30</sub>
 
+- **[pi-fast-jev-compaction (joelhooks)](https://github.com/joelhooks/pi-fast-jev-compaction)** — Pi extension that prunes stale tool history while keeping conversation text verbatim: for each eligible tool call it asks Jev two noul questions, whether to keep the call and whether to keep its result, and keeps, trims or drops them; Pi's own summary compaction takes over when that is not enough. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · joelhooks · `TS` · `noul` · call site [`src/core/request.ts`](https://github.com/joelhooks/pi-fast-jev-compaction/blob/HEAD/src/core/request.ts), read by a model 2026-12-05</sub>
+
 - **[pi-jev](https://github.com/iefnaf/pi-jev)** — Pi extension suite powered by Jev: selective context compaction and model routing <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · iefnaf · `TS` · call site [`src/vendor/fast-jev-compaction/request.ts`](https://github.com/iefnaf/pi-jev/blob/HEAD/src/vendor/fast-jev-compaction/request.ts), read 2026-09-24</sub>
 
@@ -193,9 +196,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-fast-jev-compaction](https://github.com/QuentinDanblon/pi-fast-jev-compaction)** — Verbatim context pruning for the pi coding agent, scored by TypeSafe Jev: stale tool calls and results are dropped or truncated, everything kept stays verbatim. <sub>(upstream description)</sub>
   <sub>`Plugin` · quentindanblon · `TS` · call site [`vendor/fast-jev-compaction/dist/request.d.ts`](https://github.com/QuentinDanblon/pi-fast-jev-compaction/blob/HEAD/vendor/fast-jev-compaction/dist/request.d.ts), read 2026-09-24</sub>
-
-- **[pi-fast-jev-compaction (joelhooks)](https://github.com/joelhooks/pi-fast-jev-compaction)** — Pi extension that prunes stale tool history while keeping conversation text verbatim: for each eligible tool call it asks Jev two noul questions, whether to keep the call and whether to keep its result, and keeps, trims or drops them; Pi's own summary compaction takes over when that is not enough. <sub>(written by a model)</sub>
-  <sub>`Plugin` · joelhooks · `TS` · `noul` · call site [`src/core/request.ts`](https://github.com/joelhooks/pi-fast-jev-compaction/blob/HEAD/src/core/request.ts), read by a model 2026-12-05</sub>
 
 - **[pi-jev-compact](https://github.com/ilkerulusoy/pi-jev-compact)** — Selective, verbatim context compaction for Pi: Jev scores every tool call and result, unneeded calls are dropped and the rest stays verbatim, with no LLM-written summary.
   <sub>`Plugin` · ilkerulusoy · `TS` · call site [`src/core/jev.ts`](https://github.com/ilkerulusoy/pi-jev-compact/blob/HEAD/src/core/jev.ts), read 2026-09-24 · ⚠ `no licence`</sub>

@@ -37,9 +37,9 @@ Apart from `overview`, tool selection has the most rows whose cited file a perso
 <!-- primitives:start -->
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
-| `choice` | 26 | 93 | 110 |
-| `score` | 6 | 26 | 32 |
-| `noul` | 16 | 55 | 86 |
+| `choice` | 26 | 93 | 108 |
+| `score` | 6 | 26 | 34 |
+| `noul` | 16 | 55 | 88 |
 
 Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` 51 · `choice` + `noul` 38 · `choice` + `score` + `noul` 27 · `noul` 5 · `choice` + `score` 3 · `score` 1 · `score` + `noul` 1.
 <!-- primitives:end -->

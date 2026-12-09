@@ -128,6 +128,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Kiln: Jev adapter](https://github.com/Kiln-AI/Kiln)** — A JSON-Schema-to-question compiler wired into the adapter registry, with an honest note on what it cannot serve.
   <sub>`Integration` · ★1k+ · `Py` · `choice` · `score` · `noul` · call site [`libs/core/kiln_ai/adapters/jev/jev_client.py`](https://github.com/Kiln-AI/Kiln/blob/HEAD/libs/core/kiln_ai/adapters/jev/jev_client.py), read 2026-09-22</sub>
 
+- **[Laravel AI SDK](https://github.com/laravel/ai)** — Laravel's official AI SDK for PHP: beside text, images, audio and embeddings, its classification API asks typed boolean, choice and score questions about a state, and its TypeSafe provider sends them to Jev (jev-latest by default) on POST /v1/systemone, with images through TypeSafe's image header. <sub>(written by a model)</sub>
+  <sub>`SDK` · ★1k+ · laravel · `PHP` · `noul` · `choice` · `score` · call site [`src/Gateway/TypeSafeGateway.php`](https://github.com/laravel/ai/blob/HEAD/src/Gateway/TypeSafeGateway.php), read by a model 2026-12-03</sub>
+
 - **[laya](https://github.com/receptron/laya)** — Node.js and TypeScript runner, via ONNX Runtime, for Laya, an open-weight model that copies Jev's System One interface: one forward pass answers choice, score and noul questions about a state, matching the Python reference to four decimals, about 140 ms for three questions on a warm Apple CPU. <sub>(written by a model)</sub>
   <sub>`Project` · ★1k+ · receptron · `TS` · call site [`src/laya.ts`](https://github.com/receptron/laya/blob/HEAD/src/laya.ts), read 2026-09-22</sub>
 
@@ -169,6 +172,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[advocaat](https://github.com/pithings/advocaat)** — A small typed client for asking questions about your own data.
   <sub>`SDK` · ★100+ · pithings · `TS` · call site [`src/api.ts`](https://github.com/pithings/advocaat/blob/HEAD/src/api.ts), read 2026-09-22</sub>
+
+- **[ai-cli](https://github.com/vercel-labs/ai-cli)** — Vercel Labs' command-line tool for making text, images, video and audio through AI Gateway; its decide command asks typed boolean, choice and score questions about stdin and images, and its default evaluation model is TypeSafe's Jev (typesafe-ai/jev) through AI SDK. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · vercel-labs · `TS` · `noul` · `choice` · `score` · call site [`packages/ai-cli/src/commands/decide.ts`](https://github.com/vercel-labs/ai-cli/blob/HEAD/packages/ai-cli/src/commands/decide.ts), read by a model 2026-12-03 · ⚠ `no licence`</sub>
 
 - **[awesome-jev (fatwang2)](https://github.com/fatwang2/awesome-jev)** — A sibling directory whose submissions are reviewed by Jev itself, with a notably thorough list of multi-language community clients.
   <sub>`Project` · ★100+ · fatwang2 · `JS` · call site [`.github/workflows/jev-review.yml`](https://github.com/fatwang2/awesome-jev/blob/HEAD/.github/workflows/jev-review.yml)</sub>
@@ -272,6 +278,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Open-Jev](https://github.com/Zefan-Cai/Open-Jev)** — Open-Jev-27B, an open-weight model that returns typed probabilities for a context, questions and candidates without generating an answer — a Jev-style decision model you can run yourself.
   <sub>`Jev-like alternative` · ★100+ · zefan-cai · `Py` · cited file [`jev/eval_frontier.py`](https://github.com/Zefan-Cai/Open-Jev/blob/HEAD/jev/eval_frontier.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
 
+- **[OpenAI Scala Client](https://github.com/cequence-io/openai-scala-client)** — Async Scala client for OpenAI and many other providers: its typesafe-client module sends System One requests with noul, choice, score and box questions to Jev on TypeSafe's API, or through OpenRouter or Vercel AI Gateway, with routines for typed decisions and re-ranking. <sub>(written by a model)</sub>
+  <sub>`SDK` · ★100+ · cequence-io · `Scala` · `noul` · `choice` · `score` · call site [`typesafe-client/src/main/scala/io/cequence/openaiscala/typesafe/service/impl/TypeSafeServiceImpl.scala`](https://github.com/cequence-io/openai-scala-client/blob/HEAD/typesafe-client/src/main/scala/io/cequence/openaiscala/typesafe/service/impl/TypeSafeServiceImpl.scala), read by a model 2026-12-04</sub>
+
 - **[OpenDecision](https://github.com/deepanwadhwa/OpenDecision)** — An open-source semantic decision engine running a local zero-shot model, with a FastAPI server proven wire-compatible with the official SDK.
   <sub>`Jev-like alternative` · ★100+ · deepanwadhwa · `Py` · `choice` · `score` · `noul` · cited file [`examples/m3_typesafe_sdk_demo.py`](https://github.com/deepanwadhwa/OpenDecision/blob/HEAD/examples/m3_typesafe_sdk_demo.py), read 2026-09-22 · ⚠ `not Jev itself`</sub>
 
@@ -289,6 +298,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-fabric](https://github.com/fabric-runtime/pi-fabric)** — Runtime that gives the Pi coding agent one programmable tool for tools, MCP servers, agents and workflows, run as checked TypeScript or sandboxed Python. Its Jev skills add typed judgments: a foreman that watches coding work each turn and flags blockers, and bounded loops such as ticket triage. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · monotykamary · `TS` · call site [`src/jev/routes.ts`](https://github.com/fabric-runtime/pi-fabric/blob/HEAD/src/jev/routes.ts), read 2026-09-22</sub>
+
+- **[reflex](https://github.com/kshetrajna12/reflex)** — Open re-creation of Jev on a frozen open-weights model (Qwen3.5-4B by default): a FastAPI server answers Jev's POST /v1/systemone request with a probability for every option in one forward pass on your own GPU, in about 200 ms, and a WebGPU demo runs in the browser. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★100+ · kshetrajna12 · `Py` · cited file [`src/reflex/server.py`](https://github.com/kshetrajna12/reflex/blob/HEAD/src/reflex/server.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[req_llm](https://github.com/agentjido/req_llm)** — Elixir library that gives LLM providers one request and response shape, built on Req and Finch. Its evaluate/4 sends named choice, boolean and score questions about a text or JSON state to Jev, directly or through OpenRouter, and returns each answer's probabilities; TypeSafe serves no chat. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · agentjido · `Ex` · call site [`lib/req_llm/providers/typesafe.ex`](https://github.com/agentjido/req_llm/blob/HEAD/lib/req_llm/providers/typesafe.ex), read 2026-09-22</sub>
@@ -455,6 +467,12 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[JevalKit](https://github.com/valen-team/jevalkit)** — Evaluation toolkit for Jev-like decision models: one command runs any of 20 model families, hosted Jev among them, over eight prepared benchmarks (JevBench, Decision Index, JevAlt-Bench and others) as typed choice, noul and score questions, and builds a leaderboard with probability metrics. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ★10+ · valen-team · `Py` · `choice` · `noul` · `score` · call site [`jevalkit/models/jev.py`](https://github.com/valen-team/jevalkit/blob/HEAD/jevalkit/models/jev.py), read by a model 2026-11-08 · ⚠ `vendor numbers`</sub>
 
+- **[JevAlt](https://github.com/mertkayacs/jevalt)** — Open 4B decision models for English, Turkish and German (Deem-4B, Karar-4B, Wähler-4B) that run on a CPU in about 3 GB of RAM and serve Jev's POST /v1/systemone shape with choice, score and noul questions, plus optional reasoning and abstain fields. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · mertkayacs · `Py` · cited file [`src/jevalt/server.py`](https://github.com/mertkayacs/jevalt/blob/HEAD/src/jevalt/server.py), read by a model 2026-11-10 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
+- **[JevBench](https://github.com/JevBench/jevbench)** — Metamorphic coherence benchmark for typed decision models: 50 laws of probability and choice (a question and its negation sum to one, removing an option keeps the others' proportions) frozen into 12,000 tests over noul, choice and score, run on 21 open models through POST /v1/systemone. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · JevBench · `Py` · cited file [`src/jevbench/backends.py`](https://github.com/JevBench/jevbench/blob/HEAD/src/jevbench/backends.py), read by a model 2026-12-03 · ⚠ `not Jev itself`</sub>
+
 - **[JevEmbed](https://github.com/HITsz-TMG/JevEmbed)** — Toolkit that turns embedding models into choice, score and noul answerers: data synthesis, fine-tuning, a /v1/systemone server, a benchmark module and a playground. Released fine-tuned Qwen3-Embedding and KaLM checkpoints and a 1.67M-question dataset on Hugging Face. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · hitsz-tmg · `Py` · cited file [`src/jevembed/server.py`](https://github.com/HITsz-TMG/JevEmbed/blob/HEAD/src/jevembed/server.py), read by a model 2026-10-24 · ⚠ `not Jev itself`</sub>
 
@@ -466,6 +484,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevify](https://github.com/fidecastro/jevify)** — Supersimple way to serve LLMs as a Jev-like endpoint <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · ★10+ · fidecastro · `Py` · cited file [`jevify/api/app.py`](https://github.com/fidecastro/jevify/blob/HEAD/jevify/api/app.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
+
+- **[jevmlx](https://github.com/bnsd55/jevmlx)** — Local typed-decision engine for Apple Silicon: it scores every allowed option of every field from the logits of one MLX forward pass on an open model (Qwen2.5-7B by default), and its server also answers Jev's POST /v1/systemone request, with a TypeScript client. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · bnsd55 · `Py` · cited file [`jevmlx/serve.py`](https://github.com/bnsd55/jevmlx/blob/HEAD/jevmlx/serve.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[jevper](https://github.com/zhulinchng/jevper)** — Jev-shaped (TypeSafe System One) classification wrapper over OpenAI-like clients: probabilities and confidence instead of prose
   <sub>`Jev-like alternative` · ★10+ · zhulinchng · `Py` · cited file [`src/jevper/types.py`](https://github.com/zhulinchng/jevper/blob/HEAD/src/jevper/types.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
@@ -503,6 +524,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[lev](https://github.com/Abhinavexists/lev)** — Interfaze's open System One model (Qwen3.5-4B, LoRA) and its levbench harness: one forward pass answers yes/no, choice and score from logits, served behind /v1/systemone for TypeSafe clients. The authors report 74.3% macro accuracy on 13 S1Bench subsets, against 76.1% for Jev in the same harness. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · Abhinavexists · `Py` · cited file [`packages/lev/src/lev/server.py`](https://github.com/Abhinavexists/lev/blob/HEAD/packages/lev/src/lev/server.py), read by a model 2026-10-30 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
+- **[lev](https://github.com/franckverrot/lev)** — A clone of kev, Jared Palmer's open Jev-style decision model, with the Qwen backbone swapped for LiquidAI's LFM2.5-350M and its own 350M weights: its server answers Jev's POST /v1/systemone with noul, choice and score from one forward pass, and an x-ray page traces a request. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · franckverrot · `Py` · cited file [`lev/serve.py`](https://github.com/franckverrot/lev/blob/HEAD/lev/serve.py), read by a model 2026-12-03 · ⚠ `not Jev itself` `one commit` `vendor numbers`</sub>
+
 - **[Lev (OpenLAIR)](https://github.com/OpenLAIR/lev)** — Recurrent language models adapted into typed decision models: a pointer head gives a probability for each option after every recurrent step, so one checkpoint answers at several depths, and a server takes TypeSafe's /v1/systemone request shape. Code, three checkpoints and datasets are public. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · OpenLAIR · `Py` · cited file [`kev/api.py`](https://github.com/OpenLAIR/lev/blob/HEAD/kev/api.py), read by a model 2026-11-27 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
@@ -517,6 +541,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Mica](https://github.com/akivet/mica)** — HTTP server for Mica v0.5 4B, an open decision model that answers noul, choice and score with a probability per answer behind /v1/systemone, on INT8 CUDA or llama.cpp GGUF, with an abstain threshold for unsure cases. The author reports 97.3% of answers unchanged when options are shuffled. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · akivet · `Py` · cited file [`mica/server.py`](https://github.com/akivet/mica/blob/HEAD/mica/server.py), read by a model 2026-10-30 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
+- **[MicroLLM](https://github.com/jmrenouard/MicroLLM)** — Tiny CPU decision engine (pip micro-jev) that answers yes/no, choice, rating, multi-tag and tool-safety checks in under a millisecond with a calibrated probability, and serves Jev's POST /v1/systemone request; it escalates uncertain cases to an LLM. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · jmrenouard · `Py` · cited file [`src/microllm/server.py`](https://github.com/jmrenouard/MicroLLM/blob/HEAD/src/microllm/server.py), read by a model 2026-12-05 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[midscene-jev-runner](https://github.com/KiritoKing/midscene-jev-runner)** — Community-maintained JEV runner integration for Midscene Test <sub>(upstream description)</sub>
   <sub>`Integration` · ★10+ · kiritoking · `TS` · call site [`src/constants.ts`](https://github.com/KiritoKing/midscene-jev-runner/blob/HEAD/src/constants.ts), read 2026-09-22</sub>
@@ -560,8 +587,14 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[openthai-systemone](https://github.com/iapp-technology/openthai-systemone)** — OpenThai-SystemOne: open Thai + English System One decision model (0.8B, 256-way slot head, Apache-2.0) <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · iapp-technology · `Py` · call site [`openthai_systemone/server.py`](https://github.com/iapp-technology/openthai-systemone/blob/HEAD/openthai_systemone/server.py), read 2026-09-22</sub>
 
+- **[openvons (open-Jev)](https://github.com/genai-craft/openvons)** — Decision layer that makes language, vision and speech models answer finite options with calibrated probabilities, always with a none-of-the-above option: its language server puts a trained head on a frozen LLM and also answers Jev's POST /v1/systemone request with noul, choice and score questions. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · genai-craft · `Py` · cited file [`openvons/lm/api/server.py`](https://github.com/genai-craft/openvons/blob/HEAD/openvons/lm/api/server.py), read by a model 2026-12-05 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
 - **[pijev](https://github.com/TypeLLM/pijev)** — Averages Jev's answers over option orderings — all permutations in one request — with Brier score and log loss guaranteed no worse than the average across the orderings included. A one-line import change.
   <sub>`SDK` · ★10+ · typellm · `Py` · call site [`pijev/__init__.py`](https://github.com/TypeLLM/pijev/blob/HEAD/pijev/__init__.py), read 2026-09-24</sub>
+
+- **[PlayJev](https://github.com/OmniJev/PlayJev)** — Qwen3.5-0.8B fine-tuned to play ten browser games from raw pixels: its server takes Jev's POST /v1/systemone request with game frames in the state and one choice question over the moves, and answers in one forward pass, about 43 ms on an H200. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · OmniJev · `Py` · cited file [`playjev/serve.py`](https://github.com/OmniJev/PlayJev/blob/HEAD/playjev/serve.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[ProbabilityBench](https://github.com/ishida-lab/probabilitybench)** — Benchmark of reported probabilities against exact ground truth: simulated text worlds (peer review, covert transfer, credit risk) whose positive-outcome probability is known. Its example asks Jev 1.13 and other decision models a noul over OpenRouter and scores KL divergence against cost. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ★10+ · ishida-lab · `Py` · `noul` · call site [`examples/decision_models.py`](https://github.com/ishida-lab/probabilitybench/blob/HEAD/examples/decision_models.py), read by a model 2026-11-04 · ⚠ `one commit`</sub>
@@ -580,6 +613,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[S1MB (System One Mosaic Benchmark)](https://github.com/hotchpotch/S1MB)** — Benchmark that puts System One decision models, Jev among them, through the same 100+ English, Japanese and vision tasks as choice, noul and score questions, with a public leaderboard. Its TypeSafe adapter sends each case to Jev's /v1/systemone; other adapters cover open and hosted rivals. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ★10+ · hotchpotch · `Py` · `choice` · `noul` · `score` · call site [`evaluator/src/s1mb/adapters/typesafe.py`](https://github.com/hotchpotch/S1MB/blob/HEAD/evaluator/src/s1mb/adapters/typesafe.py), read by a model 2026-11-13</sub>
+
+- **[scala-jev-sdk](https://github.com/ticofab/scala-jev-sdk)** — Scala 3 client for Jev with no effect system of its own: it sends noul, choice, score and box questions about a state to TypeSafe's System One API through any sttp backend (Future, blocking, cats-effect, ZIO, Monix or Pekko), with typed answers and retries. <sub>(written by a model)</sub>
+  <sub>`SDK` · ★10+ · ticofab · `Scala` · `noul` · `choice` · `score` · call site [`core/src/main/scala/io/github/ticofab/jev/JevClient.scala`](https://github.com/ticofab/scala-jev-sdk/blob/HEAD/core/src/main/scala/io/github/ticofab/jev/JevClient.scala), read by a model 2026-12-05</sub>
 
 - **[SelfJev](https://github.com/jwuthri-cloud/selfjev)** — Self-hosted decision server: its own 4B vision model (selfjev-4b-vision) runs on your GPU behind Jev's request and answer shape at /v1/systemone, /api/alpha/decisions and /v1/decisions, so Jev clients keep their model name. It adds a multi type for select-all questions and a Python SDK. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · jwuthri-cloud · `Py` · cited file [`src/selfjev/server/app.py`](https://github.com/jwuthri-cloud/selfjev/blob/HEAD/src/selfjev/server/app.py), read by a model 2026-11-06 · ⚠ `not Jev itself` `vendor numbers`</sub>
@@ -620,6 +656,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[SystemOne Client](https://github.com/schainks/system_one_client)** — Elixir client for System One decision models that returns typed answers with their full probability distributions (top-k over a choice, a threshold on a noul, a level cut on a score), with providers for TypeSafe's Jev, OpenRouter's decisions endpoint and models that are not Jev. <sub>(written by a model)</sub>
   <sub>`SDK` · ★10+ · schainks · `Ex` · `noul` · `choice` · `score` · call site [`lib/system_one_client/provider.ex`](https://github.com/schainks/system_one_client/blob/HEAD/lib/system_one_client/provider.ex), read by a model 2026-11-08</sub>
 
+- **[this-that-model](https://github.com/flock-io/this-that-model)** — 1.9B typed-decision model from FLock.io and the University of Oxford that returns an option index and a probability in one forward pass (31.4 ms); its server also answers Jev's POST /v1/systemone request, and the model is free on the FLock API. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · flock-io · `Py` · cited file [`thisthat/server.py`](https://github.com/flock-io/this-that-model/blob/HEAD/thisthat/server.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
 - **[tinyjev](https://github.com/ankit-aglawe/tinyjev)** — A tiny jev-like model that answers Choice, Score and Noul questions in one forward pass and returns calibrated probabilities. MLX or PyTorch, fully offline, System One compatible. <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · ★10+ · ankit-aglawe · `Py` · cited file [`tinyjev/cli.py`](https://github.com/ankit-aglawe/tinyjev/blob/HEAD/tinyjev/cli.py), read 2026-09-24 · ⚠ `not Jev itself`</sub>
 
@@ -650,6 +689,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Vev](https://github.com/Xiaooolong/vev)** — Open decision models (vev-4b and vev-9b, fine-tuned from Qwen3.5) served behind POST /v1/systemone that also take images: yes/no, choice and graded questions about text, JSON or screenshots, with a probability for every answer in about 40 ms on your own GPU. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★10+ · Xiaooolong · `Py` · cited file [`conformance/conftest.py`](https://github.com/Xiaooolong/vev/blob/HEAD/conformance/conftest.py), read by a model 2026-11-01 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
+- **[Visual Jev](https://github.com/guanxuyu-sv/Visual-Jev)** — Vision decision model, a LoRA on Qwen3-VL-4B: it takes Jev's request shape (a state and named choice questions) with an image, encodes the image and context once and returns probabilities over each question's choices; its benchmark sends the same questions to TypeSafe's Jev. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · guanxuyu-sv · `Py` · cited file [`code/examples/quickstart.py`](https://github.com/guanxuyu-sv/Visual-Jev/blob/HEAD/code/examples/quickstart.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
 - **[WaterSheep](https://github.com/SamratDuttaOfficial/WaterSheep)** — Open, Apache-2.0 alternative to Jev: a ModernBERT fine-tune served locally on POST /v1/systemone that answers noul, choice and score questions, plus multi-label ones, with a probability for every option.
   <sub>`Jev-like alternative` · ★10+ · SamratDuttaOfficial · `Py` · cited file [`watersheep/cli.py`](https://github.com/SamratDuttaOfficial/WaterSheep/blob/HEAD/watersheep/cli.py), read 2026-10-03 · ⚠ `not Jev itself` `self-submitted`</sub>
 
@@ -664,9 +706,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[adk-go-typesafe](https://github.com/craigh33/adk-go-typesafe)** — Go integration of TypeSafe System One for Google's Agent Development Kit (adk-go): a typed HTTP client for choice, score, noul and image box questions, an ADK function tool, a classification and routing agent, assessment callbacks and dynamic context filtering. <sub>(written by a model)</sub>
   <sub>`Integration` · craigh33 · `Go` · `choice` · `score` · `noul` · call site [`typesafe/client.go`](https://github.com/craigh33/adk-go-typesafe/blob/HEAD/typesafe/client.go), read by a model 2026-11-22</sub>
-
-- **[ai-cli](https://github.com/vercel-labs/ai-cli)** — Vercel Labs' command-line tool for making text, images, video and audio through AI Gateway; its decide command asks typed boolean, choice and score questions about stdin and images, and its default evaluation model is TypeSafe's Jev (typesafe-ai/jev) through AI SDK. <sub>(written by a model)</sub>
-  <sub>`Project` · vercel-labs · `TS` · `noul` · `choice` · `score` · call site [`packages/ai-cli/src/commands/decide.ts`](https://github.com/vercel-labs/ai-cli/blob/HEAD/packages/ai-cli/src/commands/decide.ts), read by a model 2026-12-03 · ⚠ `no licence`</sub>
 
 - **[antigravity-mcp-semantic-search-with-typesafeai](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi)** — Fast semantic code search & diff sanity auditor for AI coding assistants (Antigravity, Cursor, Claude Code) powered by TypeSafe System One. <sub>(upstream description)</sub>
   <sub>`Benchmark` · greenyamao · `Py` · call site [`mcp_server.py`](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi/blob/HEAD/mcp_server.py), read 2026-09-22</sub>
@@ -899,14 +938,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev4s](https://github.com/maxtrezzi/jev4s)** — Unofficial Scala client for Jev, for Scala 3 and 2.13: questions and answers are typed (a named tuple of Choice, Noul, Score and Box questions, enums derived as options and levels), so a wrong name or type is a compile error, and the 2.13 build asks Jev about each row of a Spark 4 Dataset. <sub>(written by a model)</sub>
   <sub>`SDK` · maxtrezzi · `Scala` · `choice` · `noul` · `score` · call site [`scala3/src/main/scala/io/github/maxtrezzi/jev4s/JdkTransport.scala`](https://github.com/maxtrezzi/jev4s/blob/HEAD/scala3/src/main/scala/io/github/maxtrezzi/jev4s/JdkTransport.scala), read by a model 2026-11-26</sub>
 
-- **[JevAlt](https://github.com/mertkayacs/jevalt)** — Open 4B decision models for English, Turkish and German (Deem-4B, Karar-4B, Wähler-4B) that run on a CPU in about 3 GB of RAM and serve Jev's POST /v1/systemone shape with choice, score and noul questions, plus optional reasoning and abstain fields. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · mertkayacs · `Py` · cited file [`src/jevalt/server.py`](https://github.com/mertkayacs/jevalt/blob/HEAD/src/jevalt/server.py), read by a model 2026-11-10 · ⚠ `not Jev itself` `vendor numbers`</sub>
-
 - **[JevApi](https://github.com/jawzod3th/jevapi)** — .NET tooling for Jev's System One API: an AOT-safe client with typed noul, choice and score answers, a fluent request builder, retries on rate limits and overload, and dependency injection, plus an MCP server that exposes evaluate, batch evaluate and question checks to agents. <sub>(written by a model)</sub>
   <sub>`SDK` · jawzod3th · `C#` · `noul` · `choice` · `score` · call site [`TypeSafe.Client/TypeSafeClient.cs`](https://github.com/jawzod3th/jevapi/blob/HEAD/TypeSafe.Client/TypeSafeClient.cs), read by a model 2026-12-01</sub>
-
-- **[JevBench](https://github.com/JevBench/jevbench)** — Metamorphic coherence benchmark for typed decision models: 50 laws of probability and choice (a question and its negation sum to one, removing an option keeps the others' proportions) frozen into 12,000 tests over noul, choice and score, run on 21 open models through POST /v1/systemone. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · JevBench · `Py` · cited file [`src/jevbench/backends.py`](https://github.com/JevBench/jevbench/blob/HEAD/src/jevbench/backends.py), read by a model 2026-12-03 · ⚠ `not Jev itself`</sub>
 
 - **[JevBench](https://github.com/Leanmcp/jevbench)** — Open framework and paper for benchmarking typed decision models: datasets in six clusters (science, tool calling, business, selection, ranking, judging) asked as choice, noul and score questions of 17 models, Jev among them, with one index per model and the data on Hugging Face. <sub>(written by a model)</sub>
   <sub>`Benchmark` · Leanmcp · `Py` · `choice` · `noul` · `score` · call site [`jev_bench/workspace/common.py`](https://github.com/Leanmcp/jevbench/blob/HEAD/jev_bench/workspace/common.py), read by a model 2026-11-15</sub>
@@ -928,9 +961,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevlang](https://github.com/sumanmichael/jevlang)** — The simplest way to write decision workflows in Python. Python with a smart if. <sub>(upstream description)</sub>
   <sub>`SDK` · sumanmichael · `Py` · call site [`jevlang/backend.py`](https://github.com/sumanmichael/jevlang/blob/HEAD/jevlang/backend.py), read 2026-09-24 · ⚠ `one commit`</sub>
-
-- **[jevmlx](https://github.com/bnsd55/jevmlx)** — Local typed-decision engine for Apple Silicon: it scores every allowed option of every field from the logits of one MLX forward pass on an open model (Qwen2.5-7B by default), and its server also answers Jev's POST /v1/systemone request, with a TypeScript client. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · bnsd55 · `Py` · cited file [`jevmlx/serve.py`](https://github.com/bnsd55/jevmlx/blob/HEAD/jevmlx/serve.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[jevoss](https://github.com/mertkayacs/jevoss)** — Evaluation toolkit for any server that speaks Jev's /v1/systemone: 16 suites of choice, noul and score cases, five probes, a calibration report and a side-by-side compare. Its endpoint defaults to localhost, and the FAQ says to point --endpoint at hosted Jev with your own key. <sub>(written by a model)</sub>
   <sub>`Benchmark` · mertkayacs · `Py` · `choice` · `noul` · `score` · call site [`src/jevoss/runner.py`](https://github.com/mertkayacs/jevoss/blob/HEAD/src/jevoss/runner.py), read by a model 2026-11-14 · ⚠ `vendor numbers`</sub>
@@ -956,23 +986,14 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[kunobi-jev](https://github.com/kunobi-ninja/kunobi-decision)** — Rust client for the TypeSafe System One API (Jev) <sub>(upstream description)</sub>
   <sub>`SDK` · kunobi-ninja · `Rs` · call site [`src/client/mod.rs`](https://github.com/kunobi-ninja/kunobi-decision/blob/HEAD/src/client/mod.rs), read 2026-09-22</sub>
 
-- **[Laravel AI SDK](https://github.com/laravel/ai)** — Laravel's official AI SDK for PHP: beside text, images, audio and embeddings, its classification API asks typed boolean, choice and score questions about a state, and its TypeSafe provider sends them to Jev (jev-latest by default) on POST /v1/systemone, with images through TypeSafe's image header. <sub>(written by a model)</sub>
-  <sub>`SDK` · laravel · `PHP` · `noul` · `choice` · `score` · call site [`src/Gateway/TypeSafeGateway.php`](https://github.com/laravel/ai/blob/HEAD/src/Gateway/TypeSafeGateway.php), read by a model 2026-12-03</sub>
-
 - **[Laravel TypeSafe Jev](https://github.com/Butochnikov/laravel-typesafe-jev)** — Unofficial Laravel integration for a community TypeSafe PHP SDK: package discovery, configuration, a facade and a recording fake for tests around the SDK's client, which sends noul, choice and score questions to Jev on TypeSafe's API. <sub>(written by a model)</sub>
-  <sub>`Integration` · Butochnikov · `PHP` · `noul` · `choice` · `score` · call site [`config/jev.php`](https://github.com/Butochnikov/laravel-typesafe-jev/blob/HEAD/config/jev.php), read by a model 2026-12-06</sub>
+  <sub>`Integration` · Butochnikov · `PHP` · `noul` · `choice` · `score` · call site [`config/jev.php`](https://github.com/Butochnikov/laravel-typesafe-jev/blob/HEAD/config/jev.php), read by a model 2026-12-06 · ⚠ `one commit`</sub>
 
 - **[laya-java](https://github.com/apscot/laya-java)** — Not Jev: runs Laya's open typed-decision models inside the JVM, with no Python or GPU, behind a JDK HTTP server that answers Jev's POST /v1/systemone and an OpenAI-style /v1/decisions, plus a small Java client and a Gradle plugin. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · apscot · `Java` · cited file [`laya-api/src/main/java/io/github/apscot/laya/api/LayaHttpServer.java`](https://github.com/apscot/laya-java/blob/HEAD/laya-api/src/main/java/io/github/apscot/laya/api/LayaHttpServer.java), read by a model 2026-11-19 · ⚠ `not Jev itself`</sub>
 
-- **[lev](https://github.com/franckverrot/lev)** — A clone of kev, Jared Palmer's open Jev-style decision model, with the Qwen backbone swapped for LiquidAI's LFM2.5-350M and its own 350M weights: its server answers Jev's POST /v1/systemone with noul, choice and score from one forward pass, and an x-ray page traces a request. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · franckverrot · `Py` · cited file [`lev/serve.py`](https://github.com/franckverrot/lev/blob/HEAD/lev/serve.py), read by a model 2026-12-03 · ⚠ `not Jev itself` `vendor numbers`</sub>
-
 - **[LLM Router](https://github.com/autremachine/bosco)** — OpenAI-compatible load balancer for LLM and embedding servers spread over a LAN (llama.cpp, Ollama, vLLM, LM Studio) with an admin console; it added a POST /v1/systemone route that forwards Jev-shaped requests to whichever machine serves the requested local decision model. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · autremachine · `Py` · cited file [`llm_router/api.py`](https://github.com/autremachine/bosco/blob/HEAD/llm_router/api.py), read by a model 2026-12-03 · ⚠ `not Jev itself`</sub>
-
-- **[MicroLLM](https://github.com/jmrenouard/MicroLLM)** — Tiny CPU decision engine (pip micro-jev) that answers yes/no, choice, rating, multi-tag and tool-safety checks in under a millisecond with a calibrated probability, and serves Jev's POST /v1/systemone request; it escalates uncertain cases to an LLM. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · jmrenouard · `Py` · cited file [`src/microllm/server.py`](https://github.com/jmrenouard/MicroLLM/blob/HEAD/src/microllm/server.py), read by a model 2026-12-05 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[Minos.NET](https://github.com/MarcelRoozekrans/Minos.NET)** — Unofficial .NET client for Jev's /v1/systemone. You declare noul, choice and score questions as a C# type and a source generator writes the request and the answer parsing at compile time, so it runs under Native AOT; an IDecisionClient sends it to TypeSafe or through OpenRouter. <sub>(written by a model)</sub>
   <sub>`SDK` · MarcelRoozekrans · `C#` · `noul` · `choice` · `score` · call site [`src/Minos.NET.SystemOne/SystemOneDecisionClient.cs`](https://github.com/MarcelRoozekrans/Minos.NET/blob/HEAD/src/Minos.NET.SystemOne/SystemOneDecisionClient.cs), read by a model 2026-11-17</sub>
@@ -983,32 +1004,20 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[nu_plugin_jev](https://github.com/gleb-chipiga/nu_plugin_jev)** — Nushell plugin for Jev: jev ask sends several named questions about one state in one request, jev annotate asks them for every table row with bounded streaming, and constructors build noul, choice and score questions as ordinary Nu records, with a dry run that needs no key. <sub>(written by a model)</sub>
   <sub>`SDK` · gleb-chipiga · `Rs` · `noul` · `choice` · `score` · call site [`src/api/client.rs`](https://github.com/gleb-chipiga/nu_plugin_jev/blob/HEAD/src/api/client.rs), read by a model 2026-11-22</sub>
 
-- **[OpenAI Scala Client](https://github.com/cequence-io/openai-scala-client)** — Async Scala client for OpenAI and many other providers: its typesafe-client module sends System One requests with noul, choice, score and box questions to Jev on TypeSafe's API, or through OpenRouter or Vercel AI Gateway, with routines for typed decisions and re-ranking. <sub>(written by a model)</sub>
-  <sub>`SDK` · cequence-io · `Scala` · `noul` · `choice` · `score` · call site [`typesafe-client/src/main/scala/io/cequence/openaiscala/typesafe/service/impl/TypeSafeServiceImpl.scala`](https://github.com/cequence-io/openai-scala-client/blob/HEAD/typesafe-client/src/main/scala/io/cequence/openaiscala/typesafe/service/impl/TypeSafeServiceImpl.scala), read by a model 2026-12-04</sub>
-
 - **[OpenJev](https://github.com/lookski/openjev)** — Turns a local LLM into a Jev-style decision engine by masked-logit softmax over the answer tokens, behind the same system_one call and a local POST /v1/systemone server; the same interface can point at an OpenAI-compatible API or at TypeSafe's hosted Jev. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · lookski · `Py` · cited file [`openjev/server.py`](https://github.com/lookski/openjev/blob/HEAD/openjev/server.py), read by a model 2026-11-10 · ⚠ `not Jev itself`</sub>
 
 - **[OpenJev](https://github.com/xingwudao/OpenJev)** — OpenJev: an independent Jev-inspired System One decision API based on TypeSafe.ai concepts. Choice, score and noul primitives, local mock server, Python and TypeScript SDKs. Real inference planned; not affiliated with TypeSafe AI. <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · xingwudao · `Py` · cited file [`sdk/python/openjev/__init__.py`](https://github.com/xingwudao/OpenJev/blob/HEAD/sdk/python/openjev/__init__.py), read 2026-09-24 · ⚠ `not Jev itself` `no licence`</sub>
 
-- **[openvons (open-Jev)](https://github.com/genai-craft/openvons)** — Decision layer that makes language, vision and speech models answer finite options with calibrated probabilities, always with a none-of-the-above option: its language server puts a trained head on a frozen LLM and also answers Jev's POST /v1/systemone request with noul, choice and score questions. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · genai-craft · `Py` · cited file [`openvons/lm/api/server.py`](https://github.com/genai-craft/openvons/blob/HEAD/openvons/lm/api/server.py), read by a model 2026-12-05 · ⚠ `not Jev itself` `vendor numbers`</sub>
-
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)** — AI life-and-civilization simulation: TypeSafe Jev makes every decision (typed, probabilistic, auditable); LLMs plan — OpenAI-compatible APIs, local models (Ollama, LM Studio), Claude Code, Codex. <sub>(upstream description)</sub>
   <sub>`Benchmark` · jacquesgariepy · `TS` · call site [`legacy/source/providers.js`](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION/blob/HEAD/legacy/source/providers.js), read 2026-09-22</sub>
-
-- **[PlayJev](https://github.com/OmniJev/PlayJev)** — Qwen3.5-0.8B fine-tuned to play ten browser games from raw pixels: its server takes Jev's POST /v1/systemone request with game frames in the state and one choice question over the moves, and answers in one forward pass, about 43 ms on an H200. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · OmniJev · `Py` · cited file [`playjev/serve.py`](https://github.com/OmniJev/PlayJev/blob/HEAD/playjev/serve.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[protoc-gen-jev](https://github.com/bufbuild/protoc-gen-jev)** — Protobuf plugin that turns decisions defined in .proto files into typed Jev clients for Go, TypeScript and Python: bool fields become nouls, numeric fields scores on a rubric, and enums, strings or routing oneofs choices, with thresholds set in schema options. <sub>(written by a model)</sub>
   <sub>`SDK` · bufbuild · `Go` · `TS` · `Py` · `choice` · `noul` · `score` · call site [`pkg/jev/client.go`](https://github.com/bufbuild/protoc-gen-jev/blob/HEAD/pkg/jev/client.go), read by a model 2026-11-16</sub>
 
 - **[Reading Jev](https://github.com/kuhung/understanding-jev)** — Bilingual deep dive on Jev's latency, calibration and limits from more than 10,000 API probes, with a local reproduction and production advice; its live demo asks Jev, through OpenRouter's decisions API, a noul, a choice and a score question about the text you enter. <sub>(written by a model)</sub>
   <sub>`Article` · kuhung · `JS` · `noul` · `choice` · `score` · call site [`api/decide.js`](https://github.com/kuhung/understanding-jev/blob/HEAD/api/decide.js), read by a model 2026-12-05 · ⚠ `no licence`</sub>
-
-- **[reflex](https://github.com/kshetrajna12/reflex)** — Open re-creation of Jev on a frozen open-weights model (Qwen3.5-4B by default): a FastAPI server answers Jev's POST /v1/systemone request with a probability for every option in one forward pass on your own GPU, in about 200 ms, and a WebGPU demo runs in the browser. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · kshetrajna12 · `Py` · cited file [`src/reflex/server.py`](https://github.com/kshetrajna12/reflex/blob/HEAD/src/reflex/server.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[ReflexBench](https://github.com/brida-ai/reflexbench)** — Open benchmark for System One decision engines that sends the same typed choice, score and noul requests to Jev and six open models on a frozen 111-case hard set, reporting accuracy, calibration, option-order stability and latency separately; Jev leads raw accuracy at 73%. <sub>(written by a model)</sub>
   <sub>`Benchmark` · brida-ai · `Py` · `choice` · `score` · `noul` · call site [`reflexbench/systemone_http.py`](https://github.com/brida-ai/reflexbench/blob/HEAD/reflexbench/systemone_http.py), read by a model 2026-11-10 · ⚠ `vendor numbers`</sub>
@@ -1021,9 +1030,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Sapho](https://github.com/agent-ix/sapho)** — Rust library and CLI for compound decisions: it splits a decision into simple noul, choice and score questions, asks a System One model such as Jev each one, and combines the answers with rules you write, recording every value; layered setups escalate unsure answers to a larger model. <sub>(written by a model)</sub>
   <sub>`SDK` · agent-ix · `Rs` · `noul` · `choice` · `score` · call site [`crates/sapho-jev/src/lib.rs`](https://github.com/agent-ix/sapho/blob/HEAD/crates/sapho-jev/src/lib.rs), read by a model 2026-12-06</sub>
-
-- **[scala-jev-sdk](https://github.com/ticofab/scala-jev-sdk)** — Scala 3 client for Jev with no effect system of its own: it sends noul, choice, score and box questions about a state to TypeSafe's System One API through any sttp backend (Future, blocking, cats-effect, ZIO, Monix or Pekko), with typed answers and retries. <sub>(written by a model)</sub>
-  <sub>`SDK` · ticofab · `Scala` · `noul` · `choice` · `score` · call site [`core/src/main/scala/io/github/ticofab/jev/JevClient.scala`](https://github.com/ticofab/scala-jev-sdk/blob/HEAD/core/src/main/scala/io/github/ticofab/jev/JevClient.scala), read by a model 2026-12-05</sub>
 
 - **[sysone-bench](https://github.com/instax-dutta/sysone-bench)** — First independent head-to-head benchmark of System One decision models (Laya vs Jev) on byte-identical inputs <sub>(upstream description)</sub>
   <sub>`Benchmark` · instax-dutta · `Py` · call site [`runners/jev_runner.py`](https://github.com/instax-dutta/sysone-bench/blob/HEAD/runners/jev_runner.py), read 2026-09-22</sub>
@@ -1057,9 +1063,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[ThinkThen](https://github.com/botassembly/thinkthen)** — Command line tool with SDKs for 13 languages and DuckDB, SQLite and PostgreSQL extensions, offering ten functions over text, such as decide, choose, tag, score, rank and find, each sent to Jev as nouls, choices or scores; decide prints true, false, or unsure between two bars. <sub>(written by a model)</sub>
   <sub>`SDK` · botassembly · `Rs` · `noul` · `choice` · `score` · call site [`crates/thinkthen/src/core/adapter/systemone.rs`](https://github.com/botassembly/thinkthen/blob/HEAD/crates/thinkthen/src/core/adapter/systemone.rs), read by a model 2026-11-09</sub>
-
-- **[this-that-model](https://github.com/flock-io/this-that-model)** — 1.9B typed-decision model from FLock.io and the University of Oxford that returns an option index and a probability in one forward pass (31.4 ms); its server also answers Jev's POST /v1/systemone request, and the model is free on the FLock API. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · flock-io · `Py` · cited file [`thisthat/server.py`](https://github.com/flock-io/this-that-model/blob/HEAD/thisthat/server.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[tinyjevclient](https://github.com/tinyhumansai/tinydecisionmodels)** — An integration with jev by typesafe.ai in Rust
   <sub>`Integration` · tinyhumansai · `Rs` · call site [`crates/tinyjevclient/src/client/test.rs`](https://github.com/tinyhumansai/tinydecisionmodels/blob/HEAD/crates/tinyjevclient/src/client/test.rs), read 2026-09-22 · ⚠ `archived`</sub>
@@ -1211,9 +1214,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Verdict](https://github.com/Manavarya09/verdict)** — Small multilingual decision models (the default has 118M parameters and runs on a CPU) with choose, score and check calls, a server that takes Jev's POST /v1/systemone shape so existing integrations can switch by base URL, and training on your own labels. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · Manavarya09 · `Py` · cited file [`src/verdict/server.py`](https://github.com/Manavarya09/verdict/blob/HEAD/src/verdict/server.py), read by a model 2026-11-11 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
-- **[Visual Jev](https://github.com/guanxuyu-sv/Visual-Jev)** — Vision decision model, a LoRA on Qwen3-VL-4B: it takes Jev's request shape (a state and named choice questions) with an image, encodes the image and context once and returns probabilities over each question's choices; its benchmark sends the same questions to TypeSafe's Jev. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · guanxuyu-sv · `Py` · cited file [`code/examples/quickstart.py`](https://github.com/guanxuyu-sv/Visual-Jev/blob/HEAD/code/examples/quickstart.py), read by a model 2026-12-04 · ⚠ `not Jev itself` `vendor numbers`</sub>
-
 - **[Wald-4B](https://github.com/org2AI/wald-4b)** — Open 4B decision model fine-tuned from Qwen that reads a probability for every option from its option-letter logits, thinks briefly only when unsure, reads images, and serves Jev's POST /v1/systemone shape on your own GPU, with GGUF builds for llama.cpp. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · org2AI · `Py` · cited file [`server/src/wald_serve/native.py`](https://github.com/org2AI/wald-4b/blob/HEAD/server/src/wald_serve/native.py), read by a model 2026-11-10 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
@@ -1289,6 +1289,9 @@ Projects and plugins with code, 180 of them, whose only pattern is `overview` an
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
 
+- **[Ask Jev (问问 Jev)](https://github.com/kuhung/ask-jev)** — Retro web app for everyday dilemmas: it asks Jev a noul question for should-I questions, a choice among your options for pick-one questions, and a score for how rational or impulsive a choice is, and shows the verdict with its confidence. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · kuhung · `TS` · `noul` · `choice` · `score` · call site [`app/api/jev/route.ts`](https://github.com/kuhung/ask-jev/blob/HEAD/app/api/jev/route.ts), read by a model 2026-12-05 · ⚠ `no licence`</sub>
+
 - **[awesome-jev](https://github.com/daftAI2026/awesome-jev)** — TypeSafe System One / Jev community directory — GitHub projects & posts around typed decisions (typesafe.ai)
   <sub>`Project` · ★10+ · daftai2026 · `TS` · call site [`scripts/jev-client.ts`](https://github.com/daftAI2026/awesome-jev/blob/HEAD/scripts/jev-client.ts), read 2026-09-22 · ⚠ `no licence`</sub>
 
@@ -1349,9 +1352,6 @@ Projects and plugins with code, 180 of them, whose only pattern is `overview` an
 - **[alphaoptimizer](https://github.com/alpha-tales/alphaoptimizer)** — Jev-powered output optimization for Codex, built to keep large tool results concise and usable. <sub>(upstream description)</sub>
   <sub>`Plugin` · alpha-tales · `TS` · call site [`dist/src/providers/jev.js`](https://github.com/alpha-tales/alphaoptimizer/blob/HEAD/dist/src/providers/jev.js), read 2026-09-22</sub>
 
-- **[Ask Jev (问问 Jev)](https://github.com/kuhung/ask-jev)** — Retro web app for everyday dilemmas: it asks Jev a noul question for should-I questions, a choice among your options for pick-one questions, and a score for how rational or impulsive a choice is, and shows the verdict with its confidence. <sub>(written by a model)</sub>
-  <sub>`Project` · kuhung · `TS` · `noul` · `choice` · `score` · call site [`app/api/jev/route.ts`](https://github.com/kuhung/ask-jev/blob/HEAD/app/api/jev/route.ts), read by a model 2026-12-05 · ⚠ `no licence`</sub>
-
 - **[askjev](https://github.com/pZacca/askjev)** — Unofficial MCP server for Jev (Typesafe AI) <sub>(upstream description)</sub>
   <sub>`Plugin` · pzacca · `TS` · call site [`src/jev.ts`](https://github.com/pZacca/askjev/blob/HEAD/src/jev.ts), read 2026-09-22</sub>
 
@@ -1407,7 +1407,7 @@ Projects and plugins with code, 180 of them, whose only pattern is `overview` an
   <sub>`Plugin` · clouatre-labs · `JS` · call site [`providers/typesafe-api.mjs`](https://github.com/clouatre-labs/decisions-judge-mcp/blob/HEAD/providers/typesafe-api.mjs), read 2026-09-24</sub>
 
 - **[dgp](https://github.com/numerous-com/dgp)** — Decision Graph Protocol (DGP) by Numerous ApS: open-source contracts for decision-based AI agents, TypeSafe Jev orchestration, guarded actions, and assessment batching. <sub>(upstream description)</sub>
-  <sub>`Project` · numerous-com · `Py` · call site [`dgp_demo/providers.py`](https://github.com/numerous-com/dgp/blob/HEAD/dgp_demo/providers.py), read 2026-09-24</sub>
+  <sub>`Project` · numerous-com · `Py` · call site [`dgp_demo/providers.py`](https://github.com/numerous-com/dgp/blob/HEAD/dgp_demo/providers.py), read 2026-09-24 · ⚠ `archived`</sub>
 
 - **[emoji-jev](https://github.com/colinmcdermott/emoji-jev)** — Emoji autocomplete at the speed of typing. TypeSafe AI Jev on a Whop-hosted TanStack Start app. <sub>(upstream description)</sub>
   <sub>`Project` · colinmcdermott · `TS` · call site [`src/jev.ts`](https://github.com/colinmcdermott/emoji-jev/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `no licence`</sub>
