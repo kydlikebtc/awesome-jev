@@ -16,8 +16,8 @@ list by list below.
 <!-- sources:start -->
 | Source | URL | Rows |
 | --- | --- | --- |
-| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1770 |
-| sibling-list aggregate (docs/sibling-lists.txt) | <https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt> | 1685 |
+| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1767 |
+| sibling-list aggregate (docs/sibling-lists.txt) | <https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt> | 1691 |
 | GitHub code search | <https://github.com/search> | 51 |
 | TypeSafe AI docs index | <https://docs.typesafe.ai/llms.txt> | 36 |
 | author submission | various | 28 |
@@ -71,12 +71,12 @@ same README under each, and it is counted once, under the name listed first.
 <!-- citations:start -->
 | Sibling directory | Catalogued rows whose repository its README links |
 | --- | --- |
-| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1372 |
+| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1370 |
 | [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1144 |
 | [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1025 |
-| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 797 |
-| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 726 |
-| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 647 |
+| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 796 |
+| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 724 |
+| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 646 |
 | [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | 598 |
 | [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 534 |
 | [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 402 |
@@ -142,9 +142,9 @@ repository established.
 | `docs/`, `README*.md`                     | CC0-1.0, quoted summaries aside (below)                   |
 
 <!-- row-licences:start -->
-723 of the 1860 summaries in `catalog.json` are the linked project's own GitHub description, word for word apart from letter case, spacing and a final full stop (`summary_source: upstream-description`), and 34 more were taken from such a description and no longer match it (`upstream-description-stale`). The projects' authors wrote those words and the copyright in them is theirs: this repository does not dedicate them under `CC0-1.0`. 757 of their Chinese counterparts are machine translations of them (`zh_machine`); the Chinese of such a row translates the project's words, and this repository does not dedicate it under `CC0-1.0` either. The READMEs, the pattern pages and the site mark each such summary *(upstream description)* or *(earlier upstream description)*.
+722 of the 1866 summaries in `catalog.json` are the linked project's own GitHub description, word for word apart from letter case, spacing and a final full stop (`summary_source: upstream-description`), and 33 more were taken from such a description and no longer match it (`upstream-description-stale`). The projects' authors wrote those words and the copyright in them is theirs: this repository does not dedicate them under `CC0-1.0`. 755 of their Chinese counterparts are machine translations of them (`zh_machine`); the Chinese of such a row translates the project's words, and this repository does not dedicate it under `CC0-1.0` either. The READMEs, the pattern pages and the site mark each such summary *(upstream description)* or *(earlier upstream description)*.
 
-11 summaries are marked `curated`: written for this catalogue by a person. 779 are marked `model-written`: written for it by a model, and marked *(written by a model)* wherever they are shown. The other 313 carry no `summary_source`, so where their words come from is not recorded row by row.
+11 summaries are marked `curated`: written for this catalogue by a person. 787 are marked `model-written`: written for it by a model, and marked *(written by a model)* wherever they are shown. The other 313 carry no `summary_source`, so where their words come from is not recorded row by row.
 
 Every row's `license` field is `CC0-1.0`. It covers the row's structured metadata (slug, kind, patterns, flags, dates, counts, evidence records and the rest) and any text written for this catalogue, not a summary labelled as the project's own description or the Chinese translation of one.
 <!-- row-licences:end -->
@@ -162,10 +162,10 @@ Declared licences across the catalog's linked repositories:
 <!-- licences:start -->
 | Licence | Repositories |
 | --- | --- |
-| MIT | 1161 |
-| Apache-2.0 | 259 |
-| None declared | 246 |
-| NOASSERTION (non-standard terms) | 73 |
+| MIT | 1165 |
+| Apache-2.0 | 261 |
+| None declared | 247 |
+| NOASSERTION (non-standard terms) | 72 |
 | AGPL-3.0 | 21 |
 | GPL-3.0 | 10 |
 | GPL-2.0 | 4 |
@@ -177,7 +177,7 @@ Declared licences across the catalog's linked repositories:
 | LGPL-3.0 | 1 |
 <!-- licences:end -->
 
-In all, <!--n:no_licence-->246<!--/n--> linked projects declare no licence. If you
+In all, <!--n:no_licence-->247<!--/n--> linked projects declare no licence. If you
 plan to reuse code from one, that is a blocker, not a detail — check before you
 copy.
 

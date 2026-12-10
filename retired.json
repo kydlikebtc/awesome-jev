@@ -1,5 +1,130 @@
 [
   {
+    "slug": "a3m-router",
+    "title": "a3m-router",
+    "summary": "⚡ Adaptive multi-model LLM router — 80+ providers, Jev System One single-pass routing (model=jev-auto), pheromone-trail failover, parallel ensemble merge. npm: adaptive-memory-multi-model-router",
+    "summary_source": "upstream-description-stale",
+    "summary_zh": "自适应的多模型 LLM 路由器——覆盖 80 多个提供方，用 Jev System One 单次完成路由决策。",
+    "url": "https://github.com/Das-rebel/a3m-router",
+    "kind": "project",
+    "patterns": [
+      "model-routing"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "das-rebel",
+      "url": "https://github.com/das-rebel"
+    },
+    "has_code": true,
+    "official": false,
+    "stars": 18,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-05-15T04:43:40Z",
+    "repo_pushed_at": "2026-12-06T20:42:23Z",
+    "repo_commits": 565,
+    "published": "2026-05-15",
+    "first_seen": "2026-09-24",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "heyjunpenn/awesome-jev",
+        "url": "https://github.com/heyjunpenn/awesome-jev"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      },
+      {
+        "catalog": "RadRebelSam/awesome-jev",
+        "url": "https://github.com/RadRebelSam/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "evidence": {
+      "path": "dist/routing/jev/remote.d.ts",
+      "matched": [
+        "api.typesafe.ai"
+      ],
+      "read_on": "2026-09-24"
+    },
+    "zh_machine": true,
+    "languages": [
+      "typescript"
+    ],
+    "checked": "2026-12-09",
+    "notes": "Retired 2026-12-10: the file the row cited (dist/routing/jev/remote.d.ts) went with its dist build; the remote backend in src/routing/jev/remote.ts now posts to a /v1/decide route that is not Jev's and, by its own router's comment, has no production call sites, routing runs on its own small local model, and no code file calls Jev (searched 2026-12-10). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-10 退役：所引文件（dist/routing/jev/remote.d.ts）已随 dist 构建一起删除；src/routing/jev/remote.ts 中的远程后端现在请求的 /v1/decide 不是 Jev 的路由，而且按其路由器代码里的注释，它没有生产调用点；路由改由项目自己的小型本地模型完成，已没有任何代码文件调用 Jev（2026-12-10 检索）。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "agentnetwork-jev",
+    "title": "JEV AgentNetwork",
+    "summary": "Event-driven network of general-purpose agents: whenever an agent finishes, the router sends Jev the pending work, recent results and which agents are idle, and asks one choice of next action: assign the work to a named agent, finish, or ask a person.",
+    "summary_source": "model-written",
+    "summary_zh": "事件驱动的通用智能体网络：每当一个智能体完成任务，路由器就把待办工作、最近结果和空闲的智能体发给 Jev，问一个 choice 决定下一步：分配给某个智能体、结束，或者交给人处理。",
+    "url": "https://github.com/Kelly-Leeee/AgentNetwork-jev",
+    "kind": "project",
+    "patterns": [
+      "tool-selection",
+      "human-escalation"
+    ],
+    "question_types": [
+      "choice"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "Kelly-Leeee",
+      "url": "https://github.com/Kelly-Leeee"
+    },
+    "repo_license": "Apache-2.0",
+    "repo_created_at": "2026-10-09T04:45:36Z",
+    "repo_pushed_at": "2026-10-13T06:12:32Z",
+    "repo_commits": 16,
+    "languages": [
+      "python"
+    ],
+    "flags": [
+      "third-party-api-key"
+    ],
+    "evidence": {
+      "path": "agentrouter/team.py",
+      "matched": [
+        "from typesafe_sdk import Choice, TypeSafeClient",
+        "questions={\"next_action\": Choice("
+      ],
+      "model_read_on": "2026-11-16"
+    },
+    "notes": "Retired 2026-12-10: the repository has not resolved in any weekly check since 2026-11-30 (last on 2026-12-09) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-10 退役：自 2026-11-30 起每周检查都无法访问该仓库（最近一次为 2026-12-09）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "AppitStudio/awesome-jev",
+        "url": "https://github.com/AppitStudio/awesome-jev"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-11-16",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-09",
+    "link_status": 404,
+    "stars": 4
+  },
+  {
     "slug": "ardana",
     "title": "Ardana",
     "summary": "Pulls and runs open decision models on your machine, the way Ollama runs chat models, and serves them behind Jev's POST /v1/systemone, so TypeSafe's SDK can point at it. Its command line and playground ask choice, score and noul questions.",
@@ -2305,6 +2430,62 @@
     "notes_zh": "2026-11-12 退役：其移动端端到端测试中的 Jev 决策层已随 mobile/ 文件夹一并删除，默认分支上也已没有任何代码文件提到 Jev、TypeSafe 或 /v1/systemone（2026-11-12 搜索）。保留于此，以便这条引用仍可检索。"
   },
   {
+    "slug": "pi-fast-jev-compaction-quentindanblon",
+    "title": "pi-fast-jev-compaction",
+    "summary": "Verbatim context pruning for the pi coding agent, scored by TypeSafe Jev: stale tool calls and results are dropped or truncated, everything kept stays verbatim.",
+    "summary_source": "upstream-description",
+    "summary_zh": "为 pi 编码智能体提供逐字的上下文修剪，由 TypeSafe Jev 打分：过期的工具调用和结果被丢弃或截短。",
+    "url": "https://github.com/QuentinDanblon/pi-fast-jev-compaction",
+    "kind": "plugin",
+    "patterns": [
+      "context-compaction"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "quentindanblon",
+      "url": "https://github.com/quentindanblon"
+    },
+    "has_code": true,
+    "official": false,
+    "stars": 3,
+    "repo_license": "NOASSERTION",
+    "repo_created_at": "2026-09-18T10:11:34Z",
+    "repo_pushed_at": "2026-09-18T12:02:53Z",
+    "repo_commits": 6,
+    "published": "2026-09-18",
+    "first_seen": "2026-09-24",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "heyjunpenn/awesome-jev",
+        "url": "https://github.com/heyjunpenn/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "evidence": {
+      "path": "vendor/fast-jev-compaction/dist/request.d.ts",
+      "matched": [
+        "api.typesafe.ai",
+        "jev-latest",
+        "/v1/systemone"
+      ],
+      "read_on": "2026-09-24"
+    },
+    "zh_machine": true,
+    "languages": [
+      "typescript"
+    ],
+    "checked": "2026-12-09",
+    "link_status": 404,
+    "notes": "Retired 2026-12-10: the repository has not resolved in any weekly check since 2026-11-30 (last on 2026-12-09) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-10 退役：自 2026-11-30 起每周检查都无法访问该仓库（最近一次为 2026-12-09）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
     "slug": "pulselane",
     "title": "pulselane",
     "summary": "PulseLane — clinic triage decisions via TypeSafe Jev",
@@ -2551,6 +2732,66 @@
     "link_status": 404,
     "notes": "Retired 2026-11-12: the repository has not resolved in any weekly check since 2026-11-02 (last on 2026-11-11) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-11-12 退役：自 2026-11-02 起每周检查都无法访问该仓库（最近一次为 2026-11-11）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "third-hand",
+    "title": "third-hand",
+    "summary": "macOS assistant you chat with: tag an app, such as @Spotify, and it reads the app's accessible controls, clicks and types. ChatGPT plans the steps; a Jev choice resolves each step's label to one on-screen element, or none, and one request can also ask whether the task is done and the next operation.",
+    "summary_source": "model-written",
+    "summary_zh": "可以聊天的 macOS 助手：用 @ 标记一个应用（如 @Spotify），它会读取该应用的无障碍控件，替你点击和输入。ChatGPT 规划步骤；Jev 用一个 choice 把每一步的标签对应到屏幕上的一个元素（或判定都不是），同一次请求还可以判断任务是否完成以及下一步操作。",
+    "zh_machine": true,
+    "url": "https://github.com/shhivv/hench",
+    "kind": "project",
+    "patterns": [
+      "tool-selection"
+    ],
+    "patterns_model_read_on": "2026-11-12",
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "shhivv",
+      "url": "https://github.com/shhivv"
+    },
+    "has_code": true,
+    "stars": 406,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-09-19T13:29:41Z",
+    "repo_pushed_at": "2026-12-06T11:46:31Z",
+    "repo_commits": 360,
+    "evidence": {
+      "path": "Sources/ThirdHand/JevClient.swift",
+      "matched": [
+        "api.typesafe.ai",
+        "jev-latest",
+        "/v1/systemone",
+        "doneThreshold = 0.7"
+      ],
+      "read_on": "2026-09-22"
+    },
+    "observed_thresholds": [
+      {
+        "question_type": "noul",
+        "compares": "probability",
+        "value": 0.7,
+        "decision": "at or above: treat the task as done",
+        "source": "doneThreshold = 0.7"
+      }
+    ],
+    "first_seen": "2026-09-22",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "languages": [
+      "swift"
+    ],
+    "checked": "2026-12-09",
+    "notes": "Retired 2026-12-10: the repository is now shhivv/hench, a concierge that thinks with Claude; the Jev client the row cited (Sources/ThirdHand/JevClient.swift) is gone, and no file on its default branch names Jev or TypeSafe any more (searched 2026-12-10). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-10 退役：该仓库现为 shhivv/hench，一个用 Claude 思考的私人助理；所引的 Jev 客户端（Sources/ThirdHand/JevClient.swift）已删除，默认分支上已没有任何文件提及 Jev 或 TypeSafe（2026-12-10 检索）。保留于此，以便这条引用仍可检索。"
   },
   {
     "slug": "toolgate-ndolinschi",
