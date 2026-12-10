@@ -4,11 +4,11 @@
 
 _对来自廉价检索步骤的候选做打分或重排。_
 
-这个决策的全部已收录例子 —— 共 130 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 134 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#search-ranking)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#search-ranking)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 126 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 130 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -216,6 +216,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-retrieval](https://github.com/romeromarcelo/jev-retrieval)** — 语义化的代码与文档检索 CLI：BM25 负责召回，TypeSafe Jev 负责校准后的精确筛选。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · romeromarcelo · `Rs` · 调用点 [`src/jev/client.rs`](https://github.com/romeromarcelo/jev-retrieval/blob/HEAD/src/jev/client.rs)，2026-09-24 阅读</sub>
 
+- **[jev-search](https://github.com/larguesa/jev-search)** — 通过 OpenRouter 用 Jev 做实验性语义行检索的 Python CLI。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · larguesa · `Py` · 调用点 [`jev_search.py`](https://github.com/larguesa/jev-search/blob/HEAD/jev_search.py)，2026-09-22 阅读</sub>
+
 - **[jev-search-rerank-eval](https://github.com/zhuyansen/jev-search-rerank-eval)** — TypeSafe Jev 重排能否胜过向量检索？在 Agent Skills Hub 目录上做分级相关性评测（9,831 对、164 条中英文查询），并测量了“裁判循环”偏差。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · ★10+ · zhuyansen · `Py` · 调用点 [`src/jse/openrouter.py`](https://github.com/zhuyansen/jev-search-rerank-eval/blob/HEAD/src/jse/openrouter.py)，2026-09-24 阅读 · 作者结论：好坏参半（作者自述，未经本仓库复现）</sub>
 
@@ -279,6 +282,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[agent-seek](https://github.com/Gitmaxd/agent-seek)** — Agent Seek——为智能体提供精准的网页召回：You.com 负责发现，TypeSafe Jev 负责排序。提供 MCP 与 REST。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · gitmaxd · `Py` · 调用点 [`packages/core/rank/jev.py`](https://github.com/Gitmaxd/agent-seek/blob/HEAD/packages/core/rank/jev.py)，2026-09-24 阅读</sub>
 
+- **[App Store Indexor](https://github.com/soloiaros/archies-appstore-lookup)** — 根据一句模糊的描述查找 App Store 应用：先用嵌入和关键词筛出至多 120 个，再经 OpenRouter 向 Jev 发一次请求，对每个应用问一个 noul，判断它是否符合描述；概率低于 30% 的应用会被剔除；最高概率低于 65% 时，再发一次请求，加入与命中应用标签相同的应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · soloiaros · `TS` · `noul` · 调用点 [`lib/jev/score.ts`](https://github.com/soloiaros/archies-appstore-lookup/blob/HEAD/lib/jev/score.ts)，2026-12-10 模型阅读</sub>
+
 - **[askgrep](https://github.com/fajarhide/askgrep)** — 为那些写不成正则的问题而生的 grep：逐个读取每个函数而不是抽样，由 TypeSafe Jev 驱动。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · fajarhide · `Rs` · 调用点 [`src/jev.rs`](https://github.com/fajarhide/askgrep/blob/HEAD/src/jev.rs)，2026-09-24 阅读</sub>
 
@@ -296,6 +302,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Cribrix](https://github.com/david96182/cribrix)** — 一个精确优先的 RAG 编排器，让流程可以拒答：Jev 为每个问题选择路由，为检索到的每个片段的相关性打分，判断它是否回答了问题或夹带注入指令，并在返回前逐条核查草拟答案中的论断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · david96182 · `Py` · `choice` · `score` · `noul` · 调用点 [`cribrix/clients/jev.py`](https://github.com/david96182/cribrix/blob/HEAD/cribrix/clients/jev.py)，2026-12-07 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[deepdoc](https://github.com/oqura-ai/deepdoc)** — 本地深度研究工具，把你自己的文件整理成 Markdown 报告：Jev 对 Qdrant 返回的每个段落回答四个 noul（是否相关、能否作为证据、是否与查询前提矛盾、是否含提示注入），据此过滤并重排；再对每个必需小节回答一个 noul，决定是否再研究一轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · oqura-ai · `Py` · `noul` · 调用点 [`deepresearch/jev_integration.py`](https://github.com/oqura-ai/deepdoc/blob/HEAD/deepresearch/jev_integration.py)，2026-12-10 模型阅读 · ⚠ `需第三方密钥`</sub>
 
 - **[DGUI-HyperMem](https://github.com/ctaxnagomi/dgui-hypermem)** — 运行在 Cloudflare Workers 上的自托管长期记忆 MCP 服务器。Jev 给每条新记忆标注类型（choice）、判断它是否值得长期保留（noul）并给重要性打分；召回时用每个候选一个 noul 对向量和全文检索的候选重新排序，还会判断新记忆是否取代旧记忆。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ctaxnagomi · `TS` · `choice` · `noul` · `score` · 调用点 [`src/jev.ts`](https://github.com/ctaxnagomi/dgui-hypermem/blob/HEAD/src/jev.ts)，2026-11-21 模型阅读</sub>
@@ -320,6 +329,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-bfs](https://github.com/komikat/jev-bfs)** — 用 Jev 直接排序来跑维基百科链接竞速，带实时终端显示。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · komikat · `Py` · 调用点 [`jev_bfs/core.py`](https://github.com/komikat/jev-bfs/blob/HEAD/jev_bfs/core.py)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
+
+- **[jev-cognitive-mcp](https://github.com/zhand333/jev-cognitive-mcp)** — 为编程智能体提供建议性检查的 MCP 服务器：先用正则规则筛查命令和密钥，再由 Jev 以 noul 判断命令是否具破坏性、是否外泄数据或泄露密钥，为任务选择模型档位，审查声称已完成的工作并重排候选；由离线代码权衡是否上报。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · zhand333 · `Py` · `noul` · `choice` · `score` · 调用点 [`jev_kit/core.py`](https://github.com/zhand333/jev-cognitive-mcp/blob/HEAD/jev_kit/core.py)，2026-12-10 模型阅读 · ⚠ `营销内容`</sub>
 
 - **[jev-dev-harness](https://github.com/jev-merge-queue-lab/jev-dev-harness)** — 一个把 Jev 接入编程代理工作流的开发者工具集：其工具守卫询问一条 shell 命令属于哪一类、是否需要人工确认以及破坏性有多大，其他模块还负责为上下文排序和审查补丁。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · celolopes · `TS` · `choice` · `noul` · `score` · 调用点 [`src/tool-guard/evaluator.ts`](https://github.com/jev-merge-queue-lab/jev-dev-harness/blob/HEAD/src/tool-guard/evaluator.ts)，2026-12-06 模型阅读</sub>

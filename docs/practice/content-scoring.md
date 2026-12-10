@@ -11,9 +11,9 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 237 |
-| Citing one file in their repository (`evidence`) | 233 |
-| Of those, the file read by a person (`evidence.read_on`) | 161 |
+| Filed under this pattern | 238 |
+| Citing one file in their repository (`evidence`) | 234 |
+| Of those, the file read by a person (`evidence.read_on`) | 162 |
 | Of those, read only by a model (`evidence.model_read_on`) | 72 |
 | Of those, no reading recorded (a script's match only) | 0 |
 <!-- readings:end -->
@@ -38,8 +38,8 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
 | `choice` | 14 | 49 | 56 |
-| `score` | 12 | 55 | 45 |
-| `noul` | 11 | 59 | 66 |
+| `score` | 12 | 55 | 46 |
+| `noul` | 11 | 59 | 67 |
 
 Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 52 · `score` + `noul` 8 · `noul` 7 · `choice` 5 · `score` 4 · `choice` + `noul` 3 · `choice` + `score` 3.
 <!-- primitives:end -->
