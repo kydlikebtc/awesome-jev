@@ -54,7 +54,61 @@
 
 ## 本周发布榜
 
-本周榜上没有 Launch。周四 23:59 UTC 前提交的 Launch 周五登记、下周一开榜：[发布一个产品](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml)，自己做的或你发现的都行，比如下面上升最快的这些。 <sub>(机翻)</sub>
+### 下周：2026-W51
+
+已登记、下周上榜的 Launch，不分先后。投票帖在 2026-12-14（周一）开放。 <sub>(机翻)</sub>
+
+<table>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html"><img src="https://github.com/Vicente-MD.png?size=96" width="48" height="48" alt="jev-resilience"></a></td>
+<td>
+
+**[jev-resilience](https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html)** — Detect silent HTTP 200 failures in Spring WebFlux with decision models.<br>
+<sub>Maker [Vicente-MD](https://github.com/Vicente-MD) 发布 · 🤖 模型读过调用点，尚无人复核</sub>
+
+</td>
+<td align="center" width="80"><b>▲</b><br><sub>12-14<br>开榜</sub></td>
+</tr>
+</table>
+
+### 最近一期结果：2026-W46
+
+<table>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/agent-desktop.html"><img src="https://github.com/vercel-labs.png?size=96" width="48" height="48" alt="agent-desktop"></a></td>
+<td>
+
+**[agent-desktop](https://kydlikebtc.github.io/awesome-jev/products/agent-desktop.html)** — 桌面自动化：由 Jev 选出下一步要操作的按钮、菜单或输入框<br>
+<sub>▲ 0 票，计 0.0 票 · [kydlikebtc](https://github.com/kydlikebtc) 推荐 · 👤 有人读过调用点</sub>
+
+</td>
+<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>票</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/anydecisionmodel.html"><img src="https://github.com/mattt.png?size=96" width="48" height="48" alt="anydecisionmodel"></a></td>
+<td>
+
+**[anydecisionmodel](https://kydlikebtc.github.io/awesome-jev/products/anydecisionmodel.html)** — Swift 包：从 Jev 或本地 MLX 模型取得选择、分数和概率<br>
+<sub>▲ 0 票，计 0.0 票 · [kydlikebtc](https://github.com/kydlikebtc) 推荐 · 👤 有人读过调用点</sub>
+
+</td>
+<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>票</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-guard.html"><img src="https://github.com/leepokai.png?size=96" width="48" height="48" alt="jev-guard"></a></td>
+<td>
+
+**[jev-guard](https://kydlikebtc.github.io/awesome-jev/products/jev-guard.html)** — 编程智能体的安全钩子：每次工具调用前由 Jev 判断风险<br>
+<sub>▲ 0 票，计 0.0 票 · [kydlikebtc](https://github.com/kydlikebtc) 推荐 · 👤 有人读过调用点</sub>
+
+</td>
+<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>票</sub></td>
+</tr>
+</table>
+
+2026-W46 的全部 Launch、被折算的票和原因：[当周页面](https://kydlikebtc.github.io/awesome-jev/weeks/2026-W46.zh.html) · [结果订阅](https://kydlikebtc.github.io/awesome-jev/launches.zh.xml) <sub>(机翻)</sub>
+
+用 Jev 做出来的产品，由 Maker 每周发布一次，任何人也可以推荐（hunt）自己发现的产品。大家在每个 Launch 的 [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches) 帖子上点赞投票，每周日 23:59 UTC 收榜、排名。票数说明有多少人关心；每个 Launch 旁边的证据说明谁读过它调用 Jev 的代码。两者从不相加，名次也不是本目录的推荐。[发布榜](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)上有每一周、每个产品和每位 Maker 的页面，以及上升榜。 <sub>(机翻)</sub>
 
 ### ★ 上升最快：2026-12-03 至 2026-12-10
 
@@ -113,102 +167,6 @@
 
 <sub>上面两个日期之间 GitHub 星标涨得最快的 10 个产品（每个产品的星标每天读一次，拿最新一次和最接近一周前的那次比较）：至少涨了 10 个，按涨幅占原有星标的比例排序，这里列前 5 个。星标是 GitHub 的计数，是热度信号，不是评价；上升不会得到任何奖励。[发布榜上的全部 10 个](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
 
-### 本周新收录：2026-W50
-
-<table>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/ai-python.html"><img src="https://github.com/vercel-labs.png?size=96" width="48" height="48" alt="AI SDK for Python"></a></td>
-<td>
-
-**[AI SDK for Python](https://kydlikebtc.github.io/awesome-jev/products/ai-python.html)** — Vercel 的 Python 版 AI SDK（公开测试版）：其实验性的 decide() 可以就一个状态提出类型化的 predicate、choice 和 score 问题；TypeSafe 提供方经 POST /v1/systemone 把问题发给 Jev（predicate 以 noul 形式发送），AI Gateway 提供方则经 Vercel 的网关调用 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=ai-python&title=Launch%3A%20AI%20SDK%20for%20Python)</sub>
-
-</td>
-<td align="center" width="80"><b>12-10</b><br><sub>收录</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/archies-appstore-lookup.html"><img src="https://github.com/soloiaros.png?size=96" width="48" height="48" alt="App Store Indexor"></a></td>
-<td>
-
-**[App Store Indexor](https://kydlikebtc.github.io/awesome-jev/products/archies-appstore-lookup.html)** — 根据一句模糊的描述查找 App Store 应用：先用嵌入和关键词筛出至多 120 个，再经 OpenRouter 向 Jev 发一次请求，对每个应用问一个 noul，判断它是否符合描述；概率低于 30% 的应用会被剔除；最高概率低于 65% 时，再发一次请求，加入与命中应用标签相同的应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=archies-appstore-lookup&title=Launch%3A%20App%20Store%20Indexor)</sub>
-
-</td>
-<td align="center" width="80"><b>12-10</b><br><sub>收录</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/callpoint.html"><img src="https://github.com/rcmeadow.png?size=96" width="48" height="48" alt="Callpoint"></a></td>
-<td>
-
-**[Callpoint](https://kydlikebtc.github.io/awesome-jev/products/callpoint.html)** — 一个事故决策支持演示，模型负责判断、代码负责决定：Jev 针对每个加权目标给每个应对方案打分并检查硬性规则，普通代码对方案排序；每有新事实就重新提问，直到结论明确或差距过小无法决断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=callpoint&title=Launch%3A%20Callpoint)</sub>
-
-</td>
-<td align="center" width="80"><b>12-08</b><br><sub>收录</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/chess-with-jev.html"><img src="https://github.com/cwdx.png?size=96" width="48" height="48" alt="Chess with Jev"></a></td>
-<td>
-
-**[Chess with Jev](https://kydlikebtc.github.io/awesome-jev/products/chess-with-jev.html)** — 一个浏览器象棋和 Chess960 游戏：由代码算出每步合法走法的相关事实，Jev 每回合在所有合法走法中用一个选择题挑出一步，并说明其计划，请求经 Vercel AI Gateway 发送，TypeSafe API 为备用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=chess-with-jev&title=Launch%3A%20Chess%20with%20Jev)</sub>
-
-</td>
-<td align="center" width="80"><b>12-09</b><br><sub>收录</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/clefmail-gcloud.html"><img src="https://github.com/dctanner.png?size=96" width="48" height="48" alt="Clefmail for Google Cloud"></a></td>
-<td>
-
-**[Clefmail for Google Cloud](https://kydlikebtc.github.io/awesome-jev/products/clefmail-gcloud.html)** — 一个部署在 Google Cloud 上的 Gmail 自动分拣工具：每来一封新邮件，就就你设定的去向向决策模型提一个选择题，比如归档标签、留在收件箱、疑似钓鱼或核验发件人，然后归档、存档或暂扣邮件；Jev 是三种可选模型之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=clefmail-gcloud&title=Launch%3A%20Clefmail%20for%20Google%20Cloud)</sub>
-
-</td>
-<td align="center" width="80"><b>12-08</b><br><sub>收录</sub></td>
-</tr>
-</table>
-
-<sub>2026-W50 至今新收录 50 个产品，这里列前 5 个：先列有人读过调用点的，再列模型读过的，然后按星标区间和名称排序。这是排序，不是排名，每个都可以发布。[发布榜上的全部](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)。 <sub>(机翻)</sub></sub>
-
-### 最近一期结果：2026-W46
-
-<table>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/agent-desktop.html"><img src="https://github.com/vercel-labs.png?size=96" width="48" height="48" alt="agent-desktop"></a></td>
-<td>
-
-**[agent-desktop](https://kydlikebtc.github.io/awesome-jev/products/agent-desktop.html)** — 桌面自动化：由 Jev 选出下一步要操作的按钮、菜单或输入框<br>
-<sub>▲ 0 票，计 0.0 票 · [kydlikebtc](https://github.com/kydlikebtc) 推荐 · 👤 有人读过调用点</sub>
-
-</td>
-<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>票</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/anydecisionmodel.html"><img src="https://github.com/mattt.png?size=96" width="48" height="48" alt="anydecisionmodel"></a></td>
-<td>
-
-**[anydecisionmodel](https://kydlikebtc.github.io/awesome-jev/products/anydecisionmodel.html)** — Swift 包：从 Jev 或本地 MLX 模型取得选择、分数和概率<br>
-<sub>▲ 0 票，计 0.0 票 · [kydlikebtc](https://github.com/kydlikebtc) 推荐 · 👤 有人读过调用点</sub>
-
-</td>
-<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>票</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-guard.html"><img src="https://github.com/leepokai.png?size=96" width="48" height="48" alt="jev-guard"></a></td>
-<td>
-
-**[jev-guard](https://kydlikebtc.github.io/awesome-jev/products/jev-guard.html)** — 编程智能体的安全钩子：每次工具调用前由 Jev 判断风险<br>
-<sub>▲ 0 票，计 0.0 票 · [kydlikebtc](https://github.com/kydlikebtc) 推荐 · 👤 有人读过调用点</sub>
-
-</td>
-<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>票</sub></td>
-</tr>
-</table>
-
-2026-W46 的全部 Launch、被折算的票和原因：[当周页面](https://kydlikebtc.github.io/awesome-jev/weeks/2026-W46.zh.html) · [结果订阅](https://kydlikebtc.github.io/awesome-jev/launches.zh.xml) <sub>(机翻)</sub>
-
-用 Jev 做出来的产品，由 Maker 每周发布一次，任何人也可以推荐（hunt）自己发现的产品。大家在每个 Launch 的 [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches) 帖子上点赞投票，每周日 23:59 UTC 收榜、排名。票数说明有多少人关心；每个 Launch 旁边的证据说明谁读过它调用 Jev 的代码。两者从不相加，名次也不是本目录的推荐。[发布榜](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)上有每一周、每个产品和每位 Maker 的页面，以及上升榜。 <sub>(机翻)</sub>
-
 ## 发布你的产品
 
 任何用 Jev 做的、代码公开的东西都可以发布：项目、插件、SDK 或集成，只要它的条目在目录里（没有就先[添加条目](https://github.com/kydlikebtc/awesome-jev/issues/new?template=new-entry.yml)）。Maker 发布自己的产品；任何人都可以推荐自己发现的产品。没有一步需要等维护者：每种情况都有规则，issue 上的检查会告诉你它的判定。 <sub>(机翻)</sub>
@@ -218,7 +176,7 @@
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/launch-week-zh-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/launch-week-zh-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/launch-week-zh-dark.svg">
-  <img src="docs/assets/launch-week-zh-light.svg" alt="一周发布流程：周四 23:59 UTC 前发布，周五登记，周一到周日投票，下周一出结果。现在：正在接受下周的 Launch。" width="100%">
+  <img src="docs/assets/launch-week-zh-light.svg" alt="一周发布流程：周四 23:59 UTC 前发布，周五登记，周一到周日投票，下周一出结果。现在：2026-W51 已登记 · 2026-12-14（周一）开榜。" width="100%">
 </picture>
 
 | 步骤 | 时间 | 会发生什么 |
@@ -230,7 +188,7 @@
 
 每个产品都有一枚自动更新的徽章：已收录，然后是发布中、本周投票，再到前三名的名次。在你的 README 里放一行，之后不用再改： <sub>(机翻)</sub>
 
-[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/herdr-jev.svg)](https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html) <sub>← `herdr-jev` 今天的样子</sub>
+[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/jev-resilience.svg)](https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html) <sub>← `jev-resilience` 今天的样子</sub>
 
 ```markdown
 [![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/your-slug.svg)](https://kydlikebtc.github.io/awesome-jev/products/your-slug.html)
@@ -1449,7 +1407,7 @@ _介绍模型或整个领域，而非单一模式。_
 <details>
 <summary><b>查看可搜索站点预览</b></summary>
 
-<a href="https://kydlikebtc.github.io/awesome-jev/?lang=zh"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-zh.png?v=89d028a549be0e22" alt="可搜索的 Jev 目录：精选路径、筛选排序、带日期的来源证据与条目卡片" width="760"></a>
+<a href="https://kydlikebtc.github.io/awesome-jev/?lang=zh"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-zh.png?v=63521dd5fb5e403f" alt="可搜索的 Jev 目录：精选路径、筛选排序、带日期的来源证据与条目卡片" width="760"></a>
 
 <sub>点击条形即可筛选。另有两个视图：<a href="https://kydlikebtc.github.io/awesome-jev/?view=prims&lang=zh">三个原语</a> · <a href="https://kydlikebtc.github.io/awesome-jev/?view=compat&lang=zh">兼容性矩阵</a>。每个筛选条件和每个条目都是可分享的 URL。也有静态页面：<a href="https://kydlikebtc.github.io/awesome-jev/patterns/">每个模式一页</a> · <a href="https://kydlikebtc.github.io/awesome-jev/new.zh.html">每周新增与退役</a>（<a href="https://kydlikebtc.github.io/awesome-jev/feed.zh.xml">Atom 订阅</a>）。有代码的产品还可以上<a href="https://kydlikebtc.github.io/awesome-jev/launches.zh.html">每周发布榜</a>（<a href="docs/launches.zh-CN.md">规则说明</a>）。</sub>
 

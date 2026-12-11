@@ -1,0 +1,15 @@
+{
+  "week": "2026-W51",
+  "status": "scheduled",
+  "launches": [
+    {
+      "product": "jev-resilience",
+      "issue": 158,
+      "submitted_by": "Vicente-MD",
+      "role": "maker",
+      "submitted_on": "2026-12-09",
+      "tagline": "Detect silent HTTP 200 failures in Spring WebFlux with decision models.",
+      "status": "scheduled"
+    }
+  ]
+}

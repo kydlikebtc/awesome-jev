@@ -69007,6 +69007,7 @@
     "summary_source": "model-written",
     "summary_zh": "面向 WebFlux 的 Spring Boot Starter：标注了 @SemanticCircuitBreaker 的方法默认把每个发出的响应体发给 Jev（也可改用其他决策模型或启发式规则），用一个 noul 判断这个 HTTP 200 是否掩盖了错误；超过默认阈值 0.85 就抛出熔断器可以计数的异常。失败即放行。",
     "zh_machine": true,
+    "tagline": "Detect silent HTTP 200 failures in Spring WebFlux with decision models.",
     "url": "https://github.com/Vicente-MD/jev-resilience",
     "kind": "plugin",
     "patterns": [
