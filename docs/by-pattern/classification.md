@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 299 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 303 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 287 · wire shape 3 · example only 0 · independent reports 27 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 291 · wire shape 3 · example only 0 · independent reports 27 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -455,8 +455,14 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Conjevture](https://github.com/nibzard/conjevture)** — TypeScript and Python library that computes the probability that a Boolean rule holds from uncertain judgments and declared dependencies. Its browser game asks Jev noul questions, or one status choice, about messy repair reports and combines the answers to decide when to dispatch drones. <sub>(written by a model)</sub>
   <sub>`Project` · nibzard · `JS` · `noul` · `choice` · call site [`examples/signal-workshop/provider.mjs`](https://github.com/nibzard/conjevture/blob/HEAD/examples/signal-workshop/provider.mjs), read by a model 2026-12-02</sub>
 
+- **[Connect Tycoon](https://github.com/wonseokjung/connect-tycoon)** — Korean company simulator for training a decision model by reinforcement learning: every department decision (refunds, stock, support, fraud) is a choice question in Jev's request shape, and OpenRouterJev can seat the real Jev in the boss's chair to compare or log training data. <sub>(written by a model)</sub>
+  <sub>`Project` · wonseokjung · `Py` · `choice` · call site [`connect_tycoon/jev.py`](https://github.com/wonseokjung/connect-tycoon/blob/HEAD/connect_tycoon/jev.py), read by a model 2026-12-11</sub>
+
 - **[CourtVision](https://github.com/aiden-guan/courtvision)** — Turns single-camera basketball video into plays, possessions and box scores on a Mac from the pixels alone; optional Jev play context asks the play type (choice), whether a possession summary is clear and a play a highlight (nouls) and how much was at stake (score) to steer the commentary. <sub>(written by a model)</sub>
   <sub>`Project` · aiden-guan · `Py` · `choice` · `noul` · `score` · call site [`courtvision/decision/client.py`](https://github.com/aiden-guan/courtvision/blob/HEAD/courtvision/decision/client.py), read by a model 2026-11-25 · ⚠ `vendor numbers`</sub>
+
+- **[datafusion-jev](https://github.com/hotdata-dev/datafusion-jev)** — Rust crate that adds a prompt_jev function to DataFusion 56 SQL: each text row goes to Jev with a question written in the query and comes back as a probability, a choice from a list, or a score on a scale. The crate handles batching, retries and result types. <sub>(written by a model)</sub>
+  <sub>`SDK` · hotdata-dev · `Rs` · call site [`src/udf.rs`](https://github.com/hotdata-dev/datafusion-jev/blob/HEAD/src/udf.rs), read by a model 2026-12-11 · ⚠ `no licence`</sub>
 
 - **[decidekit](https://github.com/debuffjp/decidekit)** — A decision model that runs in the browser or Node: it picks one of your labels for a text with a confidence, learns from an LLM when unsure, and offers the shape of TypeSafe's SDK (client.systemOne({ state, questions })) for choice questions, so code written for Jev can run locally. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · debuffjp · `TS` · cited file [`src/typesafe.ts`](https://github.com/debuffjp/decidekit/blob/HEAD/src/typesafe.ts), read by a model 2026-11-13 · ⚠ `not Jev itself` `vendor numbers`</sub>
@@ -547,6 +553,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jeff](https://github.com/saembit/jeff-bot)** — Discord bot in which every feature is a Jev question: /settle picks the better of two answers, /rank scores items on each criterion, forum posts get the fitting tag or none, help channels check whether a message is a question a FAQ entry answers, and tabletop oracle and odds games use nouls. <sub>(written by a model)</sub>
   <sub>`Project` · saembit · `Py` · `choice` · `noul` · `score` · call site [`src/utils/jev.py`](https://github.com/saembit/jeff-bot/blob/HEAD/src/utils/jev.py), read by a model 2026-11-24</sub>
+
+- **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — Example that classifies support tickets from SQL: a BigQuery remote function sends ticket batches to a private Cloud Run adapter, which asks Jev which team owns each ticket, whether it is urgent or blocked, and whether its resolution is supported, then returns one JSON result per ticket. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · jeffonelson · `Py` · `choice` · `noul` · call site [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>
 
 - **[Jev Active Reply (AstrBot plugin)](https://github.com/muyouzhi6/astrbot_plugin_jev_active_reply)** — AstrBot plugin that decides when a bot joins a group chat: Jev answers yes/no questions on whether the latest message addresses the bot, continues its exchange, would welcome a short reply or would be intruded on, and only then the bot's main model writes the reply. <sub>(written by a model)</sub>
   <sub>`Plugin` · muyouzhi6 · `Py` · `noul` · call site [`policy.py`](https://github.com/muyouzhi6/astrbot_plugin_jev_active_reply/blob/HEAD/policy.py), read by a model 2026-11-30 · ⚠ `no licence`</sub>
@@ -823,6 +832,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[onesie](https://github.com/frodi-karlsson/onesie)** — Command line tool that gates scripts and CI on Jev: --pick asks a choice, --rate a score and a plain question a noul, and thresholds turn each answer into an exit code (0 pass, 1 block, 7 unsure: hand off to a person). It ships a shell-safety gate, a GitHub Action and a Claude Code plugin. <sub>(written by a model)</sub>
   <sub>`Project` · frodi-karlsson · `Go` · `choice` · `score` · `noul` · call site [`internal/plan/wire.go`](https://github.com/frodi-karlsson/onesie/blob/HEAD/internal/plan/wire.go), read by a model 2026-11-17</sub>
+
+- **[Onion or Not?](https://github.com/andrisgauracs/onion-or-not)** — Web demo that asks whether a headline is satire from The Onion or real news, and shows three answers side by side with their confidence: Jev through the official Python SDK, Qwen3-8B read out by AnyJev, and the same Qwen3-8B without correction. <sub>(written by a model)</sub>
+  <sub>`Project` · andrisgauracs · `Py` · `choice` · call site [`onion_or_not/models.py`](https://github.com/andrisgauracs/onion-or-not/blob/HEAD/onion_or_not/models.py), read by a model 2026-12-11</sub>
 
 - **[Photo Ferret](https://github.com/jonessteven/photo-ferret)** — Photo gallery whose filters come from Jev: for each uploaded photo it asks Jev in one request how much sky, water or snow it shows, how dramatic or wild it is (scores), whether it shows people, wildlife or birds (nouls) and its primary subject (choice), plus a quality score. <sub>(written by a model)</sub>
   <sub>`Project` · jonessteven · `TS` · `score` · `noul` · `choice` · call site [`server/jev.ts`](https://github.com/jonessteven/photo-ferret/blob/HEAD/server/jev.ts), read by a model 2026-11-16</sub>

@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 299 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 303 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 287 · 接口形态 3 · 仅示例 0 · 独立报告 27 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 291 · 接口形态 3 · 仅示例 0 · 独立报告 27 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -455,8 +455,14 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Conjevture](https://github.com/nibzard/conjevture)** — 一个 TypeScript 和 Python 库，根据不确定的判断和声明的依赖关系计算某条布尔规则成立的概率。它附带的浏览器游戏就杂乱的维修报告向 Jev 提出是非题或一道状态选择题，再组合答案决定何时派出无人机。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · nibzard · `JS` · `noul` · `choice` · 调用点 [`examples/signal-workshop/provider.mjs`](https://github.com/nibzard/conjevture/blob/HEAD/examples/signal-workshop/provider.mjs)，2026-12-02 模型阅读</sub>
 
+- **[Connect Tycoon](https://github.com/wonseokjung/connect-tycoon)** — 一个韩语公司模拟器，用强化学习训练决策模型：每个部门的决定（退款、库存、客服、欺诈）都是 Jev 请求格式的选择题，OpenRouterJev 还可以让真正的 Jev 坐上老板的位置，用来对比或记录训练数据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · wonseokjung · `Py` · `choice` · 调用点 [`connect_tycoon/jev.py`](https://github.com/wonseokjung/connect-tycoon/blob/HEAD/connect_tycoon/jev.py)，2026-12-11 模型阅读</sub>
+
 - **[CourtVision](https://github.com/aiden-guan/courtvision)** — 仅凭画面，在 Mac 上把单机位篮球视频转成回合、球权和技术统计；可选的 Jev 比赛语境会问打法类型（choice）、球权摘要是否清楚、某次进攻是否算精彩（noul）以及当时局面有多关键（score），用来引导解说。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aiden-guan · `Py` · `choice` · `noul` · `score` · 调用点 [`courtvision/decision/client.py`](https://github.com/aiden-guan/courtvision/blob/HEAD/courtvision/decision/client.py)，2026-11-25 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[datafusion-jev](https://github.com/hotdata-dev/datafusion-jev)** — 一个 Rust crate，为 DataFusion 56 的 SQL 增加 prompt_jev 函数：每行文本连同查询里写的问题发给 Jev，返回一个概率、列表中的一个选项或量表上的分数。批处理、重试和结果类型都由 crate 处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · hotdata-dev · `Rs` · 调用点 [`src/udf.rs`](https://github.com/hotdata-dev/datafusion-jev/blob/HEAD/src/udf.rs)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[decidekit](https://github.com/debuffjp/decidekit)** — 可在浏览器或 Node 中运行的决策模型：为一段文本从你给的标签里选一个并给出置信度，没把握时向 LLM 学习；它还为 choice 问题提供 TypeSafe SDK 的调用形式（client.systemOne({ state, questions })），让为 Jev 写的代码能在本地运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · debuffjp · `TS` · 引用文件 [`src/typesafe.ts`](https://github.com/debuffjp/decidekit/blob/HEAD/src/typesafe.ts)，2026-11-13 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
@@ -547,6 +553,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jeff](https://github.com/saembit/jeff-bot)** — 一个 Discord 机器人，每项功能都是一个 Jev 问题：/settle 从两个答案中选出更好的，/rank 按每条标准给条目打分，论坛帖子会被打上合适的标签或不打，帮助频道会判断一条消息是不是某条 FAQ 能回答的问题，桌游的神谕和赔率游戏则用 noul。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · saembit · `Py` · `choice` · `noul` · `score` · 调用点 [`src/utils/jev.py`](https://github.com/saembit/jeff-bot/blob/HEAD/src/utils/jev.py)，2026-11-24 模型阅读</sub>
+
+- **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — 一个从 SQL 里给客服工单分类的示例：BigQuery 远程函数把工单批量发给私有的 Cloud Run 适配器，适配器询问 Jev 每张工单归哪个团队、是否紧急或受阻、处理结果是否有依据，再为每张工单返回一条 JSON 结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · jeffonelson · `Py` · `choice` · `noul` · 调用点 [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Jev Active Reply (AstrBot plugin)](https://github.com/muyouzhi6/astrbot_plugin_jev_active_reply)** — 一个 AstrBot 插件，决定机器人何时加入群聊：由 Jev 回答一组是非题，判断最新消息是否在对机器人说话、是否延续了它参与的对话、是否欢迎一句简短回复、插话是否会打扰别人；之后才由机器人的主模型写回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · muyouzhi6 · `Py` · `noul` · 调用点 [`policy.py`](https://github.com/muyouzhi6/astrbot_plugin_jev_active_reply/blob/HEAD/policy.py)，2026-11-30 模型阅读 · ⚠ `无许可证`</sub>
@@ -823,6 +832,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[onesie](https://github.com/frodi-karlsson/onesie)** — 用 Jev 给脚本和 CI 把关的命令行工具：--pick 提 choice，--rate 提 score，普通问题提 noul，再由阈值把每个回答变成退出码（0 通过，1 拦下，7 不确定、交给人处理）。附带 shell 安全闸门、GitHub Action 和 Claude Code 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · frodi-karlsson · `Go` · `choice` · `score` · `noul` · 调用点 [`internal/plan/wire.go`](https://github.com/frodi-karlsson/onesie/blob/HEAD/internal/plan/wire.go)，2026-11-17 模型阅读</sub>
+
+- **[Onion or Not?](https://github.com/andrisgauracs/onion-or-not)** — 一个网页演示，判断一条标题是 The Onion 的讽刺新闻还是真实新闻，并并排展示三个答案及其置信度：通过官方 Python SDK 调用的 Jev、经 AnyJev 读出的 Qwen3-8B，以及未经校正的同一个 Qwen3-8B。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · andrisgauracs · `Py` · `choice` · 调用点 [`onion_or_not/models.py`](https://github.com/andrisgauracs/onion-or-not/blob/HEAD/onion_or_not/models.py)，2026-12-11 模型阅读</sub>
 
 - **[Photo Ferret](https://github.com/jonessteven/photo-ferret)** — 照片图库，筛选条件来自 Jev：每上传一张照片，它在一次请求里问 Jev 画面中天空、水或雪占多少、有多壮观或多荒野（score），是否有人、野生动物或鸟（noul），主体是什么（choice），另外还有一个质量分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jonessteven · `TS` · `score` · `noul` · `choice` · 调用点 [`server/jev.ts`](https://github.com/jonessteven/photo-ferret/blob/HEAD/server/jev.ts)，2026-11-16 模型阅读</sub>

@@ -4,11 +4,11 @@
 
 _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
-这个决策的全部已收录例子 —— 共 65 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#上下文压缩)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 68 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#上下文压缩)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#context-compaction)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#context-compaction)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 65 · 接口形态 0 · 仅示例 0 · 独立报告 2 · 负面结果 2 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 68 · 接口形态 0 · 仅示例 0 · 独立报告 2 · 负面结果 2 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -131,6 +131,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 - **[dsh-memory-hybrid](https://github.com/dolou12388/dsh-memory-hybrid)** — 一个为 DeepSeek Harness 提供长期记忆的插件，记忆有轻重、会遗忘、可复活：开启后，它会问 Jev 每条候选记忆属于哪一类、值不值得长期保留，再据此决定是否以及如何存储。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · dolou12388 · `JS` · `choice` · 调用点 [`plugin/src/pipeline/extract.js`](https://github.com/dolou12388/dsh-memory-hybrid/blob/HEAD/plugin/src/pipeline/extract.js)，2026-12-09 模型阅读</sub>
 
+- **[DSPy System One agent patterns](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns)** — 一个分六步的 DSPy 教程，逐步搭出一个编程智能体：前沿模型在 dspy.RLM 沙箱里写代码，Jev 则通过 DSPy 的 TypeSafe LM 回答智能体的封闭式问题：命令能否直接运行、哪个工具合适、某段历史有多重要、某一步能否委托出去。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · cmpnd-ai · `Py` · `noul` · `choice` · `score` · 调用点 [`config.py`](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns/blob/HEAD/config.py)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[fast-compaction-dsh](https://github.com/kolawong/fast-compaction-dsh)** — 给 DeepSeek Harness 的判定式上下文压缩，取代有损的 LLM 摘要。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kolawong · `TS` · 调用点 [`src/jev.ts`](https://github.com/kolawong/fast-compaction-dsh/blob/HEAD/src/jev.ts)，2026-09-22 阅读</sub>
 
@@ -191,6 +194,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 - **[Mnemon](https://github.com/grivn/mnemon-memory-agent)** — 长期记忆智能体：保存原始、带日期的记录，等问题到来时再判断。对检索返回的每条记录，它在一次请求里问 Jev 下一条回复是否应该用它、以及后来的消息是否让它不再有效（每条两个 noul）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · grivn · `TS` · `noul` · 调用点 [`plugins/dsh-mnemon-strategy-jev-optmem/src/judge.ts`](https://github.com/grivn/mnemon-memory-agent/blob/HEAD/plugins/dsh-mnemon-strategy-jev-optmem/src/judge.ts)，2026-11-16 模型阅读 · ⚠ `需第三方密钥` `厂商自报数据`</sub>
 
+- **[OpenCode Jev Compaction](https://github.com/christian-taillon/opencode-jev-compactor)** — 一个接入 OpenCode 原生会话压缩的插件：它读取对话记录，就其中的工具证据向 Jev 提几个范围很窄的问题，并可能在 OpenCode 自己的压缩提示后追加简短指引。摘要本身从不由 Jev 撰写。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · christian-taillon · `TS` · `choice` · `score` · `noul` · 调用点 [`src/plugin/options.ts`](https://github.com/christian-taillon/opencode-jev-compactor/blob/HEAD/src/plugin/options.ts)，2026-12-11 模型阅读</sub>
+
 - **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>
 
@@ -208,6 +214,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
 - **[pi-jev-context-curator](https://github.com/Shashank-H/pi-jev-context-curator)** — 基于 Jev 的 pi 上下文整理器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · shashank-h · `TS` · 调用点 [`extensions/curator-jev/config.ts`](https://github.com/Shashank-H/pi-jev-context-curator/blob/HEAD/extensions/curator-jev/config.ts)，2026-09-24 阅读</sub>
+
+- **[pi-jewter](https://github.com/bobuk/pi-jewter)** — 一个 Pi 扩展，为智能体的每一步挑选模型：选中 jewter/auto 后，每一步之前它都会问 Jev 这是什么任务、需要多强的能力，再从你配置的模型中选一个并设定思考强度。它还提供可选的上下文压缩。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · bobuk · `TS` · `choice` · `score` · 调用点 [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts)，2026-12-11 模型阅读</sub>
 
 - **[pi-skimmer](https://github.com/jon-devlapaz/pi-skimmer)** — Pi 编程智能体的一个扩展，提供 skim_text 和 filter_items 两个工具：把给定的文本或 JSON 记录拆成单元，就每个单元问 Jev 一个 noul（它是否有助于达成既定目标），保留相关片段及其行号范围，Jev 未判断的内容一律不丢。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · jon-devlapaz · `TS` · `noul` · 调用点 [`extensions/skimmer/core.ts`](https://github.com/jon-devlapaz/pi-skimmer/blob/HEAD/extensions/skimmer/core.ts)，2026-11-24 模型阅读 · ⚠ `已归档`</sub>

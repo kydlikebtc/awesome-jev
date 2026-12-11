@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 136 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 137 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 126 · wire shape 2 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 127 · wire shape 2 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -395,6 +395,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-jev-router (Caph-dev)](https://github.com/Caph-dev/pi-jev-router)** — Extension for the pi coding agent that registers one virtual model and routes each request to a configured model: Jev is asked whether the prompt is standard or complex work, and the answer, with the execution phase, picks the slot while routine follow-ups stay on the implementation model. <sub>(written by a model)</sub>
   <sub>`Plugin` · Caph-dev · `TS` · `choice` · call site [`extensions/lib/classifier.ts`](https://github.com/Caph-dev/pi-jev-router/blob/HEAD/extensions/lib/classifier.ts), read by a model 2026-12-08</sub>
+
+- **[pi-jewter](https://github.com/bobuk/pi-jewter)** — Pi extension that picks a model for each agent step: with jewter/auto selected, before each step it asks Jev what kind of task it is and how much capability it needs, then chooses one of your configured models and a thinking level. It also offers optional context compaction. <sub>(written by a model)</sub>
+  <sub>`Plugin` · bobuk · `TS` · `choice` · `score` · call site [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts), read by a model 2026-12-11</sub>
 
 - **[pi-typesafe-router](https://github.com/jekozyra/pi-typesafe-router)** — A Pi extension that has Jev classify each request and route it to the right model, off until you configure the mappings.
   <sub>`Plugin` · jekozyra · `TS` · call site [`src/config.ts`](https://github.com/jekozyra/pi-typesafe-router/blob/HEAD/src/config.ts), read 2026-09-24</sub>

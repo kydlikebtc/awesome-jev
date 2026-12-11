@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 233 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 236 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 225 · wire shape 4 · example only 0 · independent reports 16 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 228 · wire shape 4 · example only 0 · independent reports 16 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -326,6 +326,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Clefmail for Google Cloud](https://github.com/dctanner/clefmail-gcloud)** — Self-hosted Gmail sorter on Google Cloud: for each new message it asks a decision model a choice question over your routes, such as a filing label, keep in inbox, suspected phishing or a sender check, and files, archives or holds the mail; Jev is one of three models you can pick. <sub>(written by a model)</sub>
   <sub>`Project` · dctanner · `TS` · `choice` · call site [`src/classifier.ts`](https://github.com/dctanner/clefmail-gcloud/blob/HEAD/src/classifier.ts), read by a model 2026-12-08 · ⚠ `no licence`</sub>
 
+- **[CodeOtter](https://github.com/dharmeshgurnani/CodeOtter)** — Self-hosted AI code review that scores every pull request: when a System One model is set up it owns the six 0-100 scores and the nine yes/no merge gates, and a language model writes the review text. Jev is the default System One provider when TYPESAFE_API_KEY is set. <sub>(written by a model)</sub>
+  <sub>`Project` · dharmeshgurnani · `TS` · call site [`core/models.ts`](https://github.com/dharmeshgurnani/CodeOtter/blob/HEAD/core/models.ts), read by a model 2026-12-11</sub>
+
 - **[ComfyUI System One](https://github.com/dante01yoon/ComfyUI-SystemOne)** — ComfyUI custom nodes that branch a workflow on a typed judgement, such as which style a prompt wants, whether it is too graphic for children or whether it names a real person, with one dropdown switching the backend between Jev, Laya and Cloudflare's Clef. <sub>(written by a model)</sub>
   <sub>`Plugin` · dante01yoon · `Py` · `choice` · `noul` · `score` · call site [`systemone/backends.py`](https://github.com/dante01yoon/ComfyUI-SystemOne/blob/HEAD/systemone/backends.py), read by a model 2026-11-11</sub>
 
@@ -355,6 +358,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[dsh-jev-guard](https://github.com/7starsseeker/dsh-jev-guard)** — Pre-execution safety valve for DeepSeek Harness: before a command runs, static rules and a read-only pre-screen go first, then Jev answers one yes/no question, whether the command will irreversibly delete or overwrite real data, and two thresholds allow, revise or block it. <sub>(written by a model)</sub>
   <sub>`Plugin` · 7starsseeker · `JS` · `noul` · call site [`lib/gate.js`](https://github.com/7starsseeker/dsh-jev-guard/blob/HEAD/lib/gate.js), read by a model 2026-11-29</sub>
+
+- **[DSPy System One agent patterns](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns)** — Six-step DSPy tutorial that builds one coding agent: a frontier model writes code in a dspy.RLM sandbox while Jev, through DSPy's TypeSafe LM, answers the agent's closed questions: is a command safe to run, which tool fits, how much of a past turn matters, and can a step be delegated. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · cmpnd-ai · `Py` · `noul` · `choice` · `score` · call site [`config.py`](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns/blob/HEAD/config.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>
 
 - **[Edward](https://github.com/VeridicalTech/Edward)** — Supervisor for coding agents that run unattended: rules watch the event stream, and a probe battery asks Jev, in one batched request of choices, whether the agent's trajectory still looks right; code then lets it go on, pauses, cancels or blocks it, with a signed receipt for each decision. <sub>(written by a model)</sub>
   <sub>`Project` · VeridicalTech · `Py` · `choice` · `noul` · call site [`edward/backends.py`](https://github.com/VeridicalTech/Edward/blob/HEAD/edward/backends.py), read by a model 2026-11-09</sub>
@@ -415,6 +421,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Router](https://github.com/AIAnytime/Jev-Router)** — OpenAI-compatible router that asks Jev, in one call, which eligible model fits a request (choice), how demanding it is (score), whether it needs a frontier model (noul) and the task kind (choice), optionally with guardrail nouls and which tools are relevant; a policy engine then picks the model. <sub>(written by a model)</sub>
   <sub>`Project` · AIAnytime · `Py` · `choice` · `score` · `noul` · call site [`jev_router/engine/jev_client.py`](https://github.com/AIAnytime/Jev-Router/blob/HEAD/jev_router/engine/jev_client.py), read by a model 2026-11-13</sub>
+
+- **[Jev tutorial (FastCampus)](https://github.com/teddylee777/fastcampus-jev)** — Korean course that attaches Jev to a DeepAgents (LangGraph) agent through OpenRouter, with 13 notebooks and a sample app: Jev picks tools, acts as a guardrail and gates risky actions, while the LLM does the talking. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · teddylee777 · `Py` · `choice` · `noul` · `score` · call site [`jev_agent/jev.py`](https://github.com/teddylee777/fastcampus-jev/blob/HEAD/jev_agent/jev.py), read by a model 2026-12-11</sub>
 
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)** — Two pre-registered studies: Jev classifies customer intents on CLINC150 and Banking77 as a choice, as the gate of an escalation cascade, against LLMs and a supervised encoder; the second asks whether, under prompt injection, Jev's confidence separates hijacked decisions from resisted ones. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ickma2311 · `Py` · `choice` · `noul` · call site [`code/common.py`](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py), read by a model 2026-11-10</sub>

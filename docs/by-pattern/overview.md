@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 585 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 588 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 421 · wire shape 124 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 422 · wire shape 126 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -800,6 +800,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[gojev](https://github.com/taigrr/gojev)** — Go harness and CLI for System One decision models: typed yes/no, choice and score helpers send a state and questions to Jev through Vercel AI Gateway (the CLI's default) or TypeSafe's API, or to Kev or Cloudflare's Clef, built on the author's forks of the fantasy and catwalk libraries. <sub>(written by a model)</sub>
   <sub>`SDK` · taigrr · `Go` · `noul` · `choice` · `score` · call site [`cmd/gojev/main.go`](https://github.com/taigrr/gojev/blob/HEAD/cmd/gojev/main.go), read by a model 2026-12-01</sub>
 
+- **[GS1 (General System One)](https://github.com/bigai-nlco/GS1)** — Family of open decision models from BIGAI that answer choice, noul and score questions with probabilities and no generated tokens, served by a FastAPI app on Jev's POST /v1/systemone path so Jev clients can point at it. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · bigai-nlco · `Py` · cited file [`gs1/api/app.py`](https://github.com/bigai-nlco/GS1/blob/HEAD/gs1/api/app.py), read by a model 2026-12-11 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
 - **[gut](https://github.com/Kungie/gut)** — Python library (gutfeel on PyPI) that makes a judgement call one line: likely asks Jev a noul, classify a choice over an Enum and rate a score over your levels, and with ask_human it returns UNSURE between thresholds; a CLI and an MCP server wrap the same calls. <sub>(written by a model)</sub>
   <sub>`SDK` · Kungie · `Py` · `noul` · `choice` · `score` · call site [`src/gut/_backends/jev.py`](https://github.com/Kungie/gut/blob/HEAD/src/gut/_backends/jev.py), read by a model 2026-11-09</sub>
 
@@ -1057,6 +1060,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Sapho](https://github.com/agent-ix/sapho)** — Rust library and CLI for compound decisions: it splits a decision into simple noul, choice and score questions, asks a System One model such as Jev each one, and combines the answers with rules you write, recording every value; layered setups escalate unsure answers to a larger model. <sub>(written by a model)</sub>
   <sub>`SDK` · agent-ix · `Rs` · `noul` · `choice` · `score` · call site [`crates/sapho-jev/src/lib.rs`](https://github.com/agent-ix/sapho/blob/HEAD/crates/sapho-jev/src/lib.rs), read by a model 2026-12-06</sub>
+
+- **[sokudan](https://github.com/hiroki-abe-58/sokudan)** — Japanese System One decision model on a ModernBERT backbone (314.6M parameters, runs on a CPU) that reads typed answers with probabilities off a decision head, and serves them on a /v1/systemone-compatible endpoint so Jev clients can point at it. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · hiroki-abe-58 · `Py` · cited file [`sokudan/serve/app.py`](https://github.com/hiroki-abe-58/sokudan/blob/HEAD/sokudan/serve/app.py), read by a model 2026-12-11 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[soupbase](https://github.com/spoonnotfound/soupbase)** — Jev x 海龟汤 <sub>(upstream description)</sub>
   <sub>`Project` · spoonnotfound · `TS` · call site [`src/server/providers.ts`](https://github.com/spoonnotfound/soupbase/blob/HEAD/src/server/providers.ts), read 2026-09-24</sub>
@@ -1317,7 +1323,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 160 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 161 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1690,6 +1696,9 @@ Projects and plugins with code, 160 of them, whose only pattern is `overview` an
 
 - **[pi-typesafe](https://github.com/twilwa/pi-typesafe)** — Pi coding-agent extension built on the TypeSafe AI System One API (Jev) <sub>(upstream description)</sub>
   <sub>`Plugin` · twilwa · `TS` · call site [`scripts/jev-bench.ts`](https://github.com/twilwa/pi-typesafe/blob/HEAD/scripts/jev-bench.ts), read 2026-09-24</sub>
+
+- **[PlayJev (MoeclubM)](https://github.com/MoeclubM/PlayJev)** — Visual IDE for Jev requests: compose state and typed questions with image assets, preview and validate the request JSON, send it through a same-origin proxy, and read the answers as visual cards. An LLM can draft a whole request from one sentence. <sub>(written by a model)</sub>
+  <sub>`Project` · MoeclubM · `JS` · call site [`server/proxy.mjs`](https://github.com/MoeclubM/PlayJev/blob/HEAD/server/proxy.mjs), read by a model 2026-12-11</sub>
 
 - **[pong-jev](https://github.com/safzanpirani/pong-jev)** — TypeSafe's Jev plays Atari Pong. One typed Choice question per frame, no coordinates sent to the model. <sub>(upstream description)</sub>
   <sub>`Project` · safzanpirani · `TS` · call site [`src/jev.ts`](https://github.com/safzanpirani/pong-jev/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
