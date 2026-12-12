@@ -12,3 +12,5 @@
 # or changed, a line in declined.txt, or nothing to do, and deletes its line in
 # the same pull request. Nobody else is waited for. A line whose candidate is
 # catalogued or declined is shown as settled until the upkeep deletes it.
+punk2898/awesome-jev-verified  # a curated list of Jev projects with a verify script; its Jev snippets are README text its build script writes, and no script asks Jev anything. A sibling list (rule 8, as hdjekuue/awesome-jev was)
+imrishit98/jev.aitools.fyi  # a directory website of Jev projects (Astro site and data files); nothing in it calls Jev. A sibling list or directory (rule 8, as hdjekuue/awesome-jev was)
