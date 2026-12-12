@@ -4,11 +4,11 @@
 
 _Route support tickets and conversations by intent and urgency._
 
-Every catalogued example of this decision — 19 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 21 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#support-triage): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 14 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 16 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -56,11 +56,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[typesafe-playground](https://github.com/kavehmz/typesafe-playground)** — Interactive experiments with TypeSafe Jev, from support routing to 3D driving simulations with real AI decisions and visible sensor inputs. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · kavehmz · `JS` · call site [`demo01/server.mjs`](https://github.com/kavehmz/typesafe-playground/blob/HEAD/demo01/server.mjs), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[Decision model cookbook](https://github.com/cobusgreyling/decision-model-cookbook)** — Cookbook that runs a support desk end to end: each of ten messages goes to Jev as one call with eight typed questions, and a short gate in code turns the answers into route, split, block or close, with the recorded run kept in the repository. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · cobusgreyling · `Py` · `choice` · `noul` · `score` · call site [`cookbook/client.py`](https://github.com/cobusgreyling/decision-model-cookbook/blob/HEAD/cookbook/client.py), read by a model 2026-12-12</sub>
+
 - **[Example: three primitives in one request](https://github.com/kydlikebtc/awesome-jev/blob/main/examples/01-three-primitives/main.py)** — A minimal first call asking a choice, a score and a noul together, annotated with the asymmetries that catch people out.
   <sub>`Snippet` · `Py` · `choice` · `score` · `noul` · call site [`examples/01-three-primitives/main.py`](https://github.com/kydlikebtc/awesome-jev/blob/HEAD/examples/01-three-primitives/main.py), read 2026-09-22 · ⚠ `code untested`</sub>
 
 - **[Fast decisions with Jev, slow thinking with an LLM](https://github.com/emiroberti77/jev-py-integration)** — Small support-ticket triage pipeline that explains System One and System Two: one Jev call per ticket asks three nouls (urgent, angry, needs a human) and an intent choice; plain if statements drop spam and send only urgent, angry or human-needed tickets to an LLM for a written reply. <sub>(written by a model)</sub>
   <sub>`Tutorial` · emiroberti77 · `Py` · `noul` · `choice` · call site [`code_2/app.py`](https://github.com/emiroberti77/jev-py-integration/blob/HEAD/code_2/app.py), read by a model 2026-11-24 · ⚠ `no licence`</sub>
+
+- **[Intent Routing with TypeSafe's JEV Model](https://github.com/viniciusfinger/jev-intent-classification)** — Intent classifier for customer support conversations: it asks Jev, through the TypeSafe Python SDK pointed at OpenRouter, which primary intent a customer's message has, and returns the intent with its probabilities so routing stays configurable. <sub>(written by a model)</sub>
+  <sub>`Project` · viniciusfinger · `Py` · `choice` · call site [`main.py`](https://github.com/viniciusfinger/jev-intent-classification/blob/HEAD/main.py), read by a model 2026-12-12 · ⚠ `no licence`</sub>
 
 - **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — Example that classifies support tickets from SQL: a BigQuery remote function sends ticket batches to a private Cloud Run adapter, which asks Jev which team owns each ticket, whether it is urgent or blocked, and whether its resolution is supported, then returns one JSON result per ticket. <sub>(written by a model)</sub>
   <sub>`Tutorial` · jeffonelson · `Py` · `choice` · `noul` · call site [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>

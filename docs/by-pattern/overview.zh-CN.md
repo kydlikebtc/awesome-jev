@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 588 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 590 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 422 · 接口形态 126 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 424 · 接口形态 126 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -1223,6 +1223,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[typesafe-sdk-swift](https://github.com/marandaneto/typesafe-sdk-swift)** — typesafe-sdk-js 与 typesafe-sdk-python 的 Swift 移植版。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · marandaneto · `Swift` · 调用点 [`Sources/TypeSafe/TypeSafeClient.swift`](https://github.com/marandaneto/typesafe-sdk-swift/blob/HEAD/Sources/TypeSafe/TypeSafeClient.swift)，2026-09-24 阅读</sub>
 
+- **[typesafe4s](https://github.com/gruggiero/typesafe4s)** — 一个面向 TypeSafe System One API 的 Scala 3 SDK：发送 state 和类型化问题，取回带概率的类型化答案，内含线路编解码、重试、批处理、JSON 适配器，以及适配多种效果系统后端的门面。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · gruggiero · `Scala` · 调用点 [`typesafe4s-client/shared/src/main/scala/typesafe4s/client/TypesafeConfig.scala`](https://github.com/gruggiero/typesafe4s/blob/HEAD/typesafe4s-client/shared/src/main/scala/typesafe4s/client/TypesafeConfig.scala)，2026-12-12 模型阅读</sub>
+
 - **[typesafe_ai](https://github.com/hfiguera/typesafe_ai)** — TypeSafe AI 的 Elixir 客户端，提供带类型的响应和有界并发。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · hfiguera · `Ex` · 调用点 [`bench/recorded/tail-investigation/versions/async-timers/lib/typesafe/client.ex`](https://github.com/hfiguera/typesafe_ai/blob/HEAD/bench/recorded/tail-investigation/versions/async-timers/lib/typesafe/client.ex)，2026-09-24 阅读</sub>
 
@@ -1323,7 +1326,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 161 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 162 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1468,6 +1471,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-acp](https://github.com/formulahendry/jev-acp)** — 在任意 ACP（Agent Client Protocol）客户端或 IDE 里使用 Jev 类型化决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · formulahendry · `TS` · 调用点 [`src/engine.ts`](https://github.com/formulahendry/jev-acp/blob/HEAD/src/engine.ts)，2026-09-22 阅读</sub>
+
+- **[jev-agent-toolkit](https://github.com/reiswaffel78/jev-agent-toolkit)** — 一个智能体技能，教 Claude Code、Codex、Cursor 等编程智能体把 Jev 当作有边界的判断层来用，另附一个可选的 MCP 服务器，其 jev_evaluate 工具通过官方 SDK 把智能体自己的 state 和类型化问题发给 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · reiswaffel78 · `TS` · 调用点 [`mcp/jev/src/index.ts`](https://github.com/reiswaffel78/jev-agent-toolkit/blob/HEAD/mcp/jev/src/index.ts)，2026-12-12 模型阅读</sub>
 
 - **[jev-anotacao-sentencas](https://github.com/lab-dados/jev-anotacao-sentencas)** — Jev 与两个大模型在结构化句子标注上的对比（葡萄牙语）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · lab-dados · `Py` · 调用点 [`src/jevtest/clientes.py`](https://github.com/lab-dados/jev-anotacao-sentencas/blob/HEAD/src/jevtest/clientes.py)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>

@@ -4,11 +4,11 @@
 
 _在有序量表上给质量、风险或相关性打分。_
 
-这个决策的全部已收录例子 —— 共 240 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 244 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#content-scoring)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#content-scoring)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 231 · 接口形态 5 · 仅示例 0 · 独立报告 14 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 235 · 接口形态 5 · 仅示例 0 · 独立报告 14 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -431,6 +431,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[heist-one](https://github.com/AbdelStark/heist-one)** — 可观测的浏览器潜行游戏：Jev 做类型化的守卫判断，确定性代码掌管世界规则。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · abdelstark · `TS` · 调用点 [`apps/server/src/jev.ts`](https://github.com/AbdelStark/heist-one/blob/HEAD/apps/server/src/jev.ts)，2026-09-22 阅读</sub>
 
+- **[Heliotrope](https://github.com/StellarieX/Heliotrope)** — 一个家庭用电与电动车充电调度器，在共用馈线上比较多种充电方案：配置后，Jev 会给每个保存的家庭负载分类（能否以及如何错峰、属于哪类），并为每个电器的重要程度打分，调度器据此安排。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · StellarieX · `Py` · `choice` · `score` · 调用点 [`backend/app/services/jev_client.py`](https://github.com/StellarieX/Heliotrope/blob/HEAD/backend/app/services/jev_client.py)，2026-12-12 模型阅读</sub>
+
 - **[heyreach-jev-bot](https://github.com/matthew004-web/heyreach-jev-bot)** — HeyReach 外联助手：让 Jev 给每个 LinkedIn 潜在客户的匹配度打分（score），给首条消息的各个版本和回复概率打分，并选出最佳消息（choice）；然后把客户名单和草稿（DRAFT）活动写回 HeyReach，自己从不发送任何消息。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · matthew004-web · `Py` · `score` · `noul` · `choice` · 调用点 [`gtm_bot/jev.py`](https://github.com/matthew004-web/heyreach-jev-bot/blob/HEAD/gtm_bot/jev.py)，2026-11-14 模型阅读 · ⚠ `无许可证` `需第三方密钥`</sub>
 
@@ -460,6 +463,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev for QA / SDET demos](https://github.com/gauravkhuraana/jev-qa-demos)** — 面向测试人员的 Jev 视频演示代码，经 Vercel AI Gateway 和 AI SDK 调用：按根因（choice）、对发布的影响（score）以及重试能否通过（noul）分诊失败的 CI 测试，并用 noul 审查智能体要执行的命令、检查 RAG 回答是否有依据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · gauravkhuraana · `TS` · `choice` · `score` · `noul` · 调用点 [`src/lib/triage.ts`](https://github.com/gauravkhuraana/jev-qa-demos/blob/HEAD/src/lib/triage.ts)，2026-11-20 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[Jev Humanize Writing](https://github.com/win4r/jev-humanize-writing)** — 一个智能体写作技能加 Python 审校工具，用于轻度润色中英文文章：宿主智能体负责改写，Jev 负责诊断编辑问题、检查改写是否丢了限定条件或事实，并比较不同版本是否更清楚，关键词则由代码保护。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · win4r · `Py` · `choice` · `noul` · `score` · 调用点 [`scripts/jev_client.py`](https://github.com/win4r/jev-humanize-writing/blob/HEAD/scripts/jev_client.py)，2026-12-12 模型阅读</sub>
 
 - **[Jev Mail (KirtanUgreja)](https://github.com/KirtanUgreja/jev-mail)** — Chrome 和 Brave 扩展，用每封邮件一次 Jev 请求来整理 Gmail：用 choice 判断类别和优先级，用 noul 判断是否重要、是否需要回复、是否未经请求、是否垃圾邮件等。它会打上 Jev 标签、可以自动归档，并按发件人清理垃圾邮件，先预览、只移到回收站、可一键撤销。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · KirtanUgreja · `JS` · `choice` · `noul` · 调用点 [`src/common/jev.js`](https://github.com/KirtanUgreja/jev-mail/blob/HEAD/src/common/jev.js)，2026-11-23 模型阅读</sub>
@@ -514,6 +520,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-hooks](https://github.com/microchipgnu/jev-hooks)** — 把类型化 Jev 判断组合成 React 与后端程序里的响应式语义状态。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · microchipgnu · `TS` · 调用点 [`src/adapters/typesafe.ts`](https://github.com/microchipgnu/jev-hooks/blob/HEAD/src/adapters/typesafe.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
+- **[jev-humanizer](https://github.com/snjrusmn/jev-humanizer)** — 一个给 Claude Code、Codex 等 AI 智能体用的去“AI 腔”技能：不让模型自己找套话，而是由审查脚本就每段文字向 Jev 提是非题，例如是否有官腔、陈词滥调或虚假强调，再由智能体改写 Jev 标出的部分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · snjrusmn · `Py` · `noul` · 调用点 [`jev_humanizer/audit.py`](https://github.com/snjrusmn/jev-humanizer/blob/HEAD/jev_humanizer/audit.py)，2026-12-12 模型阅读</sub>
 
 - **[jev-judgment](https://github.com/HyunjunJeon/jev-judgment)** — Agent 技能：把编程智能体的封闭式判断交给 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hyunjunjeon · `Py` · 调用点 [`skills/jev-judgment/scripts/jev.py`](https://github.com/HyunjunJeon/jev-judgment/blob/HEAD/skills/jev-judgment/scripts/jev.py)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
@@ -622,6 +631,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[leanest](https://github.com/baronunread/leanest)** — 本地优先的测试选择器：用 Jev 判断哪些测试受某次变更影响。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · baronunread · `TS` · 调用点 [`packages/judge/src/providers/jev.ts`](https://github.com/baronunread/leanest/blob/HEAD/packages/judge/src/providers/jev.ts)，2026-09-22 阅读</sub>
+
+- **[LGTM](https://github.com/Temikus/lgtm)** — 一个用 Jev 给 pull request 打分的 CLI 和 GitHub Action：它就 PR 提类型化问题，例如 diff 是否与描述一致、是否超出范围、有无恶意和安全错误、是否有测试，再把答案变成结论，不写评论也不合并。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · Temikus · `Go` · `noul` · `score` · `choice` · 调用点 [`internal/jev/client.go`](https://github.com/Temikus/lgtm/blob/HEAD/internal/jev/client.go)，2026-12-12 模型阅读</sub>
 
 - **[limpet](https://github.com/noplan-inc/limpet)** — 一个 Stop 钩子，阻止编程智能体过早收工 —— 用大白话写规则，由 Jev 裁定。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · noplan-inc · `Py` · 调用点 [`limpet.py`](https://github.com/noplan-inc/limpet/blob/HEAD/limpet.py)，2026-09-22 阅读</sub>
