@@ -30485,6 +30485,67 @@
     "link_status": 200
   },
   {
+    "slug": "huytieu-decision-model-leaderboard",
+    "title": "Decision Model Leaderboard",
+    "summary": "Author-run head-to-head of TypeSafe Jev 1.14, SubQ Snap 1.3, gemini-decision-1 and gpt-6-luna-decisions on five public datasets (1,200 calls; accuracy, Brier, ECE), with a CLI and MCP server that pick a model per job. Jev is called through OpenRouter.",
+    "summary_source": "curated",
+    "summary_zh": "作者自行运行的对比评测：在五个公开数据集上（共 1,200 次调用，指标为准确率、Brier 和 ECE）比较 TypeSafe Jev 1.14、SubQ Snap 1.3、gemini-decision-1 和 gpt-6-luna-decisions，并附带按任务挑选决策模型的 CLI 与 MCP 服务器。Jev 通过 OpenRouter 的 decisions 端点调用，使用 noul、choice 和 score 三种问题。",
+    "url": "https://github.com/huytieu/decision-model-leaderboard",
+    "kind": "benchmark",
+    "patterns": [
+      "model-routing"
+    ],
+    "question_types": [
+      "noul",
+      "choice",
+      "score"
+    ],
+    "platforms": [
+      "openrouter"
+    ],
+    "author": {
+      "name": "huytieu",
+      "url": "https://github.com/huytieu"
+    },
+    "has_code": true,
+    "official": false,
+    "repo_license": "MIT",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "evidence": {
+      "path": "bench/clients.py",
+      "matched": [
+        "https://openrouter.ai/api/alpha/decisions"
+      ],
+      "read_on": "2026-12-10"
+    },
+    "flags": [
+      "self-submitted"
+    ],
+    "notes": "Submitted by its author. Results are author-run on 60 items per dataset and are not an official TypeSafe benchmark; reproducing them needs OpenRouter and SubQ keys, while the catalog and picker work offline.",
+    "notes_zh": "由作者本人提交。结果为作者自行运行，每个数据集 60 条样本，并非 TypeSafe 官方评测；复现需要 OpenRouter 和 SubQ 密钥，目录和选型功能可离线使用。",
+    "measurement": {
+      "task": "Five public classification tasks (sentiment, NLI, preference, ordinal, safety), 60 items each, one question per call",
+      "report": "https://github.com/huytieu/decision-model-leaderboard/blob/main/bench/results.md",
+      "metrics": [
+        "accuracy",
+        "calibration",
+        "latency",
+        "cost"
+      ],
+      "as_of": "2026-12-10"
+    },
+    "sources": [
+      {
+        "catalog": "author submission",
+        "url": "https://github.com/kydlikebtc/awesome-jev/pulls"
+      }
+    ],
+    "license": "CC0-1.0"
+  },
+  {
     "slug": "hyperedit",
     "title": "hyperedit",
     "summary": "An AI video editor routing an editing instruction to an operation, a target clip and a track, with a keyword router as fallback.",
