@@ -110,7 +110,7 @@
 
 用 Jev 做出来的产品，由 Maker 每周发布一次，任何人也可以推荐（hunt）自己发现的产品。大家在每个 Launch 的 [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches) 帖子上点赞投票，每周日 23:59 UTC 收榜、排名。票数说明有多少人关心；每个 Launch 旁边的证据说明谁读过它调用 Jev 的代码。两者从不相加，名次也不是本目录的推荐。[发布榜](https://kydlikebtc.github.io/awesome-jev/launches.zh.html)上有每一周、每个产品和每位 Maker 的页面，以及上升榜。 <sub>(机翻)</sub>
 
-### ★ 上升最快：2026-12-05 至 2026-12-12
+### ★ 上升最快：2026-12-06 至 2026-12-13
 
 <table>
 <tr>
@@ -118,10 +118,10 @@
 <td>
 
 **[Herdr-Jev](https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html)** — 一个面向 Herdr 和 AI-Harness 的插件，为编程智能体的回合做路由：Jev 给每个任务的难度和范围打分，选出意图以及要用的工具或技能，其他问题则把关代码差异、读取智能体窗格状态，然后再把工作交给带独立评审的执行模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>5 → 262 星（+5140%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
+<sub>105 → 271 星（+158%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+257</b><br><sub>星标</sub></td>
+<td align="center" width="80"><b>★&nbsp;+166</b><br><sub>星标</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hermes-jev-approvals.html"><img src="https://github.com/anpicasso.png?size=96" width="48" height="48" alt="hermes-jev-approvals"></a></td>
@@ -134,34 +134,34 @@
 <td align="center" width="80"><b>★&nbsp;+10</b><br><sub>星标</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/xerj.html"><img src="https://github.com/xerj-org.png?size=96" width="48" height="48" alt="XERJ"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
 <td>
 
-**[XERJ](https://kydlikebtc.github.io/awesome-jev/products/xerj.html)** — 一个本地优先的搜索引擎兼 MCP 服务器，打包为单个 Rust 二进制文件。可选的 `rerank` 阶段对每条靠前结果向 Jev 提一个 `noul`（`document` 是否回答了 state 中的查询？），再按概率重新排序。作者报告 FiQA 上的 nDCG@10 从 0.24 升至 0.36，总共 648 次搜索花费约 0.64 美元。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>23,181 → 26,902 星（+16%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=xerj&title=Launch%3A%20XERJ)</sub>
+**[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — 智能体记忆服务器，可以把两件事交给决策模型：对召回候选逐条提一个 Noul 问题来重排，并可选地剔除无用和重复的记忆；在 LLM 处理之前，先用 Choice 问题判定简单的整合情形。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>65,184 → 72,392 星（+11%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+3,721</b><br><sub>星标</sub></td>
+<td align="center" width="80"><b>★&nbsp;+7,208</b><br><sub>星标</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/os1-her.html"><img src="https://github.com/nickvasilescu.png?size=96" width="48" height="48" alt="OS1"></a></td>
 <td>
 
 **[OS1](https://kydlikebtc.github.io/awesome-jev/products/os1-her.html)** — 一个屏幕呈现克制的实时语音助手：其调度器问 Jev 是否需要显示可视界面、显示哪一个，为用户最新一句话的温度、节奏和压迫感打分，并判断它是否要求不可撤销的操作、是否值得记住。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>158 → 179 星（+13%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=os1-her&title=Launch%3A%20OS1)</sub>
+<sub>163 → 180 星（+10%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=os1-her&title=Launch%3A%20OS1)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+21</b><br><sub>星标</sub></td>
+<td align="center" width="80"><b>★&nbsp;+17</b><br><sub>星标</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/xerj.html"><img src="https://github.com/xerj-org.png?size=96" width="48" height="48" alt="XERJ"></a></td>
 <td>
 
-**[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — 智能体记忆服务器，可以把两件事交给决策模型：对召回候选逐条提一个 Noul 问题来重排，并可选地剔除无用和重复的记忆；在 LLM 处理之前，先用 Choice 问题判定简单的整合情形。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>65,050 → 71,717 星（+10%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
+**[XERJ](https://kydlikebtc.github.io/awesome-jev/products/xerj.html)** — 一个本地优先的搜索引擎兼 MCP 服务器，打包为单个 Rust 二进制文件。可选的 `rerank` 阶段对每条靠前结果向 Jev 提一个 `noul`（`document` 是否回答了 state 中的查询？），再按概率重新排序。作者报告 FiQA 上的 nDCG@10 从 0.24 升至 0.36，总共 648 次搜索花费约 0.64 美元。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>25,008 → 27,090 星（+8%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=xerj&title=Launch%3A%20XERJ)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+6,667</b><br><sub>星标</sub></td>
+<td align="center" width="80"><b>★&nbsp;+2,082</b><br><sub>星标</sub></td>
 </tr>
 </table>
 
