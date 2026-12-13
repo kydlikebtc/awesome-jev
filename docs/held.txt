@@ -14,3 +14,4 @@
 # catalogued or declined is shown as settled until the upkeep deletes it.
 punk2898/awesome-jev-verified  # a curated list of Jev projects with a verify script; its Jev snippets are README text its build script writes, and no script asks Jev anything. A sibling list (rule 8, as hdjekuue/awesome-jev was)
 imrishit98/jev.aitools.fyi  # a directory website of Jev projects (Astro site and data files); nothing in it calls Jev. A sibling list or directory (rule 8, as hdjekuue/awesome-jev was)
+audichuang/jev-skill-suggestion  # a fork of the skill-suggestion mod in davila7/claude-code-templates, catalogued as claude-code-templates-jev, that keeps the skill listing loadable instead of hiding it; whether that makes it a separate project is for the upkeep (rule 8, as hwong103/jevmail)
