@@ -4,11 +4,11 @@
 
 _Use calibrated confidence to decide what a person must see._
 
-Every catalogued example of this decision — 133 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 134 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#human-escalation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 118 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 119 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -237,6 +237,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Fault Diagnosis PoC](https://github.com/meddle-connect/jev-fault-diagnosis-poc)** — Proof of concept that replays compressor telemetry through an emulated Modbus device: code spots suspicious behaviour, then Jev answers which fault from the machine's manual explains it (or none), how severe it is and how sure, and the answer is checked against review and ticket thresholds. <sub>(written by a model)</sub>
   <sub>`Project` · meddle-connect · `TS` · `choice` · `noul` · `score` · call site [`apps/backend/src/decision/jev/index.ts`](https://github.com/meddle-connect/jev-fault-diagnosis-poc/blob/HEAD/apps/backend/src/decision/jev/index.ts), read by a model 2026-12-12</sub>
+
+- **[Frontier Orchestration](https://github.com/bebecap/frontier-orchestration)** — Agent skill that routes high-stakes work across Claude, Codex and Gemini: a System One model picks the model for each task and gates the pick as act, escalate or reject with a review tier and effort level, and a model from another vendor reviews the result. <sub>(written by a model)</sub>
+  <sub>`Plugin` · bebecap · `Py` · `choice` · `noul` · `score` · call site [`skills/frontier-orchestration/scripts/fo_config.py`](https://github.com/bebecap/frontier-orchestration/blob/HEAD/skills/frontier-orchestration/scripts/fo_config.py), read by a model 2026-12-13</sub>
 
 - **[grok-jev-guard](https://github.com/0xwhrari/grok-jev-guard)** — A typed preflight and approval layer for Grok Bot: local policy owns the hard boundaries, Jev judges the ambiguous cases, and Grok Bot executes within the envelope it gets back.
   <sub>`Project` · 0xwhrari · `Py` · call site [`src/grok_jev_guard/jev.py`](https://github.com/0xwhrari/grok-jev-guard/blob/HEAD/src/grok_jev_guard/jev.py), read 2026-09-24 · ⚠ `one commit`</sub>

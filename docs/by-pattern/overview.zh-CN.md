@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 590 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 592 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 424 · 接口形态 126 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 426 · 接口形态 126 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -1079,6 +1079,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[System One lab](https://github.com/baldellimtt/systemone-lab)** — 并非 Jev：一个动手学习系统一决策的实验项目，快速上手部分在本地运行开源的 Laya 模型，接口沿用 Jev 的 POST /v1/systemone 格式，附有三种原语、工单路由、智能体评审和阈值的示例，以及一个试验界面。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · baldellimtt · `Py` · 引用文件 [`jev_lab/client.py`](https://github.com/baldellimtt/systemone-lab/blob/HEAD/jev_lab/client.py)，2026-11-24 模型阅读 · ⚠ `并非 Jev 本身` `仅一次提交`</sub>
 
+- **[system-one (asynq-io)](https://github.com/asynq-io/system-one)** — 一个厂商中立的 System One 模型 Python SDK，只有一个约定：ask(state, questions) 返回针对 noul、choice、score 的答案，因此换提供方只需改配置。它内置托管 Jev 和经 OpenRouter 调用 Jev 的预设。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · asynq-io · `Py` · 调用点 [`system_one/settings.py`](https://github.com/asynq-io/system-one/blob/HEAD/system_one/settings.py)，2026-12-13 模型阅读</sub>
+
 - **[system-one (desplega-ai)](https://github.com/desplega-ai/system-one)** — 一个 TypeScript 库，为 System One 决策模型提供统一的类型化 API：把由文本、JSON、图片或音频组成的 state 连同是非题、选择题、评分题，经 OpenRouter、Vercel AI Gateway 或 TypeSafe 发给 Jev，也可发给其他服务；另附一个让决策模型对战小游戏的街机应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · desplega-ai · `TS` · `noul` · `choice` · `score` · 调用点 [`packages/ai/src/providers.ts`](https://github.com/desplega-ai/system-one/blob/HEAD/packages/ai/src/providers.ts)，2026-12-01 模型阅读</sub>
 
@@ -1326,7 +1329,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 162 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 163 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1756,6 +1759,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[sqlite3-jev](https://github.com/mattn/sqlite3-jev)** — 在 SQL 中调用 TypeSafe Jev（或 tensai serve）的 SQLite 扩展。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · mattn · `C` · 调用点 [`jev.c`](https://github.com/mattn/sqlite3-jev/blob/HEAD/jev.c)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>
+
+- **[System One Playground](https://github.com/dasultras/systemone-playground)** — 一个网页试验场，可以提出原子化的 choice、noul、score 问题，并排比较至多三个 System One 模型（托管的 Jev，或 Ollama、vLLM 上的本地模型），每个答案都给出置信度、差值、熵和红绿灯式结论。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · dasultras · `TS` · 调用点 [`lib/backend.ts`](https://github.com/dasultras/systemone-playground/blob/HEAD/lib/backend.ts)，2026-12-13 模型阅读</sub>
 
 - **[system-one-chess](https://github.com/dperezcabrera/ai-chess-lab)** — 通过 OpenRouter 与 Jev 下国际象棋。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dperezcabrera · `Py` · 调用点 [`ai_chess_lab/jev.py`](https://github.com/dperezcabrera/ai-chess-lab/blob/HEAD/ai_chess_lab/jev.py)，2026-09-22 阅读</sub>

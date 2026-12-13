@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 345 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 348 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 334 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 337 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -645,6 +645,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[FlightBench](https://github.com/AlperKartkaya/FlightBench)** — 基于 JSBSim 的降落模拟器和基准测试，面向决策模型、LLM 和传统控制器。它的 Jev 控制器每秒两次发送飞机状态，提出四个 choice（副翼、升降舵、方向舵、油门各一个），再把每个标签映射为固定指令。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · AlperKartkaya · `Py` · `choice` · 调用点 [`flightbench/controllers.py`](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py)，2026-11-16 模型阅读</sub>
 
+- **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — 一组用 Claude 构建的浏览器游戏，由 Jev 替玩家做决定，包括俄罗斯方块、国际象棋和一款类大富翁游戏。Cloudflare Worker 在每日调用上限内把各游戏的请求转发给 Jev，并记录对局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · productowner-ro · `JS` · `choice` · `noul` · 调用点 [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js)，2026-12-13 模型阅读</sub>
+
 - **[gg-friggin-ez](https://github.com/ItisShikhar/gg-friggin-ez)** — 给 Node.js 的快速多语言脏话与毒性筛查器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · itisshikhar · `TS` · 调用点 [`demo/js/models.js`](https://github.com/ItisShikhar/gg-friggin-ez/blob/HEAD/demo/js/models.js)，2026-09-22 阅读</sub>
 
@@ -671,6 +674,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Civilizations](https://github.com/JonesSteven/jev_civilization)** — 一款带在线演示的小型策略游戏：四个部落自主生活，你只能改变环境。每回合 Jev 用 choice 从真正合法的行动中为每个部落选一个，普通的游戏引擎计算结果，检查器会显示 Jev 收到了哪些信息。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jonessteven · `TS` · `choice` · 调用点 [`scripts/probe-jev.ts`](https://github.com/JonesSteven/jev_civilization/blob/HEAD/scripts/probe-jev.ts)，2026-10-24 模型阅读</sub>
+
+- **[Jev Claude Router (DarkisuSu)](https://github.com/DarkisuSu/Jev-Claude-Router)** — 一个 Claude Code 插件，在每条新提示时询问 Jev 哪些本地技能合适、该用哪个 Claude 模型和推理强度。模型路由默认是演练模式，只报告选择，等用户开启后才真正切换。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · DarkisuSu · `TS` · `noul` · `choice` · `score` · 调用点 [`plugins/jev-router/hooks/questions.ts`](https://github.com/DarkisuSu/Jev-Claude-Router/blob/HEAD/plugins/jev-router/hooks/questions.ts)，2026-12-13 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Jev Doom](https://github.com/olivier-motium/jev-doom)** — 一个由 Jev 驱动的 Freedoom 玩家：每次决策都针对一份完整战术清单提出选择题（哪个能推进、哪个能避开致命危险、哪个有证据支持、最终选哪个），有弹丸逼近时还会问如何闪避；仪表盘显示概率、延迟和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · olivier-motium · `Py` · `choice` · 调用点 [`jevdoom/core/tactics.py`](https://github.com/olivier-motium/jev-doom/blob/HEAD/jevdoom/core/tactics.py)，2026-12-02 模型阅读</sub>
@@ -752,6 +758,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-browser-skill](https://github.com/ChenYCL/jev-browser-skill)** — 为编码智能体提供浏览器与电脑操作，由 TypeSafe Jev 驱动：来自 System One 模型的校准判断。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · chenycl · `JS` · 调用点 [`skills/jev-browser/lib/typesafe.mjs`](https://github.com/ChenYCL/jev-browser-skill/blob/HEAD/skills/jev-browser/lib/typesafe.mjs)，2026-09-24 阅读</sub>
+
+- **[jev-browser-use (imanshu03)](https://github.com/imanshu03/jev-browser-use)** — 根据自然语言指令自动操作浏览器：由 Jev 选择每一次点击、要填的字段和答案，代码在执行前检查置信度、风险和页面是否最新。它提供命令行、Claude Code 与 Codex 插件、可自我修复的抓取器，以及由 Jev 录制一次、之后由代码回放的 YAML 网页测试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · imanshu03 · `TS` · `choice` · `noul` · `score` · 调用点 [`packages/core/src/jev.ts`](https://github.com/imanshu03/jev-browser-use/blob/HEAD/packages/core/src/jev.ts)，2026-12-13 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[jev-browser-wingman](https://github.com/coderexpert123/jev-browser-wingman)** — 在真实、已登录的 Chromium 里接手智能体浏览器操作的 MCP 服务器：每一步由 Jev 用 choice 选出动作类型、元素、填写的值或按键，并用 noul 判断目标是否已完成、是否受阻、是否要求登录、下一步是否会做出无法撤销的提交；拿不准时把这一步交回给智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · coderexpert123 · `TS` · `choice` · `noul` · 调用点 [`src/core/questions.ts`](https://github.com/coderexpert123/jev-browser-wingman/blob/HEAD/src/core/questions.ts)，2026-11-09 模型阅读</sub>

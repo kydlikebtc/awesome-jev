@@ -4,11 +4,11 @@
 
 _Pull typed fields out of messy text by choosing among candidates rather than generating them._
 
-Every catalogued example of this decision — 47 of them. The same rows, with caveats, are in [the index](../../README.md#structured-extraction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 49 of them. The same rows, with caveats, are in [the index](../../README.md#structured-extraction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#data-extraction): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 43 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 45 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -110,11 +110,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Factbag](https://github.com/factbag/factbag)** — TypeScript library that turns documents into evidence: Jev assesses whether each passage supports, contradicts or is irrelevant to each claim you define, and your rules combine that evidence with your own facts into conclusions (true, false, conflicted or unknown) that point back to their sources. <sub>(written by a model)</sub>
   <sub>`Project` · factbag · `TS` · `choice` · `noul` · call site [`providers/jev/src/index.ts`](https://github.com/factbag/factbag/blob/HEAD/providers/jev/src/index.ts), read by a model 2026-11-25</sub>
 
+- **[fndds-matcher-jev](https://github.com/braydenabo/fndds-matcher-jev)** — Maps a free-text food description such as "peanut butter crackers" to a USDA FNDDS food code: a search step shortlists 30 likely foods, and Jev picks the matching one or says none fits. <sub>(written by a model)</sub>
+  <sub>`Project` · braydenabo · `Py` · `choice` · `noul` · call site [`jevmatcher/jev.py`](https://github.com/braydenabo/fndds-matcher-jev/blob/HEAD/jevmatcher/jev.py), read by a model 2026-12-13 · ⚠ `vendor numbers`</sub>
+
 - **[Jev × DimABSA](https://github.com/zhangyiqun018/jev-dimabsa)** — SemEval-2026 Task 3 (DimABSA) system built on Jev alone, without generation or fine-tuning: scores place each aspect's valence and arousal on a 1 to 9 scale, and choices and nouls pull out aspect, opinion and category triplets and quadruplets. <sub>(written by a model)</sub>
   <sub>`Benchmark` · zhangyiqun018 · `Py` · `score` · `choice` · `noul` · call site [`jev/client.py`](https://github.com/zhangyiqun018/jev-dimabsa/blob/HEAD/jev/client.py), read by a model 2026-11-10 · ⚠ `no licence`</sub>
 
 - **[jev-box-tracking](https://github.com/BenCaunt/jev-box-tracking)** — Realtime object tracker that asks Jev, about a webcam frame, a noul on whether the named object is present and a box question for where it is; optical flow and a Kalman filter fill in between the slower answers, rewinding to the frame each answer was about. <sub>(written by a model)</sub>
   <sub>`Project` · BenCaunt · `Py` · `noul` · call site [`src/jev_box_tracking/client.py`](https://github.com/BenCaunt/jev-box-tracking/blob/HEAD/src/jev_box_tracking/client.py), read by a model 2026-11-10</sub>
+
+- **[jev-calorie-checker](https://github.com/ParsaBordbar/jev_calorie_checker)** — Persian food calorie checker: you type what you ate in Persian or English, and Jev decides whether each item is food, which entry in a Persian food database it refers to, and how many servings the wording implies, before the tool adds up the calories. <sub>(written by a model)</sub>
+  <sub>`Project` · ParsaBordbar · `TS` · `noul` · `choice` · `score` · call site [`src/jev.ts`](https://github.com/ParsaBordbar/jev_calorie_checker/blob/HEAD/src/jev.ts), read by a model 2026-12-13 · ⚠ `no licence`</sub>
 
 - **[jev-data-questions](https://github.com/narulaskaran/jev-data-questions)** — Bring a dataset and see the right chart: the UI inspects the CSV's shape and proposes insights, and Jev fills in the values.
   <sub>`Project` · narulaskaran · `TS` · call site [`src/server/jev.ts`](https://github.com/narulaskaran/jev-data-questions/blob/HEAD/src/server/jev.ts), read 2026-09-24 · ⚠ `no licence`</sub>

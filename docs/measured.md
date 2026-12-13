@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 117 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 119 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -251,6 +251,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   **Caveats:** `self-submitted`
 
   > Submitted by the first author. Paper arXiv:2611.00911 (v3, 7 Dec 2026, renamed from S1CogBench). Jev answers in a median of 0.35 seconds over all 27 modes. The paper reports Jev task by task and does not state an overall verdict on it. Drafted with an AI coding assistant and reviewed by the author.
+
+- **[Decision Model Benchmark](https://github.com/MuShan-bit/decision-moderation-bench)**<br>
+  Zero-dependency benchmark that runs System One decision models on the same content-moderation and vision datasets and compares accuracy, F1, confusion matrices, calibration and latency. Jev is one provider beside Alibaba's decision-model, StartLux, Cloudflare Clef and Kairos. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · MuShan-bit · `JS` · `choice` · [call site](https://github.com/MuShan-bit/decision-moderation-bench/blob/HEAD/server/lib/env.mjs), read by a model 2026-12-13</sub>
+
+  > The README publishes no scores; results live in the repository's releases and pages. An offline mock provider serves demos. README in English, comments in Chinese. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-13; a maintainer has not yet read the call site.
 
 - **[Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com)**<br>
   Asks Jev 1.13.0, Jev 1.14.0 and 17 other systems, Bedrock Guardrails among them, the same 9,975 labelled guardrail checks in six suites. Jev answers each as a noul; 0.5 or more blocks, nothing tuned per model. Reports balanced accuracy with 95% intervals and USD per 1,000 checks at list price.<br>
@@ -587,6 +593,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 - **[jevsbistro](https://github.com/andrewsilber/JevsBistro)**<br>
   3D restaurant service simulator for benchmarking low-latency decision models <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · andrewsilber · `TS` · [call site](https://github.com/andrewsilber/JevsBistro/blob/HEAD/src/jev/protocol.ts), read 2026-09-22</sub>
+
+- **[Jevsus](https://github.com/2nd1st/Jevsus)**<br>
+  Probe of what Jev answers when forced to call a statement true or false: one sentence, such as calling someone a dictator, is asked about many subjects in both option orders and several languages, and every probability is published in one table. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · 2nd1st · `Py` · `choice` · [call site](https://github.com/2nd1st/Jevsus/blob/HEAD/run.py), read by a model 2026-12-13</sub>
+
+  > The author's 2026-09-20 run made about 210,000 calls to one dated Jev version; the README warns the answers are sensitive to phrasing and bound to that date and version. Python standard library only. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-13; a maintainer has not yet read the call site.
 
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)**<br>
   AI life-and-civilization simulation: TypeSafe Jev makes every decision (typed, probabilistic, auditable); LLMs plan — OpenAI-compatible APIs, local models (Ollama, LM Studio), Claude Code, Codex. <sub>(upstream description)</sub><br>

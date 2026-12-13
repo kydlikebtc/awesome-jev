@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 345 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 348 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 334 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 337 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -645,6 +645,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[FlightBench](https://github.com/AlperKartkaya/FlightBench)** — Landing simulator and benchmark (JSBSim) for decision models, LLMs and classical controllers. Twice a second its Jev controller sends the aircraft's state and asks four choices, one per actuator (aileron, elevator, rudder, throttle), and maps each label to a fixed command. <sub>(written by a model)</sub>
   <sub>`Benchmark` · AlperKartkaya · `Py` · `choice` · call site [`flightbench/controllers.py`](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py), read by a model 2026-11-16</sub>
 
+- **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — Browser games built with Claude in which Jev makes the players' decisions, in Tetris, chess and a Monopoly-like game. A Cloudflare Worker passes each game's calls to Jev under a daily cap and logs the games. <sub>(written by a model)</sub>
+  <sub>`Project` · productowner-ro · `JS` · `choice` · `noul` · call site [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js), read by a model 2026-12-13</sub>
+
 - **[gg-friggin-ez](https://github.com/ItisShikhar/gg-friggin-ez)** — Fast, drop-in multilingual profanity and toxicity screener for Node.js, powered by System 1 models like TypeSafe AI Jev and Laya. Catches leetspeak, character spacing, and romanized profanity across languages including Kannada, Telugu, Tamil, Hindi, and Bengali. ~50-500ms latency. <sub>(upstream description)</sub>
   <sub>`Project` · itisshikhar · `TS` · call site [`demo/js/models.js`](https://github.com/ItisShikhar/gg-friggin-ez/blob/HEAD/demo/js/models.js), read 2026-09-22</sub>
 
@@ -671,6 +674,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Civilizations](https://github.com/JonesSteven/jev_civilization)** — Small strategy game with a live demo: four tribes run their own lives while you only change the environment. Each turn Jev picks one action per tribe as a choice over the moves that are actually legal, a plain game engine works out the results, and an inspector shows what Jev was told. <sub>(written by a model)</sub>
   <sub>`Project` · jonessteven · `TS` · `choice` · call site [`scripts/probe-jev.ts`](https://github.com/JonesSteven/jev_civilization/blob/HEAD/scripts/probe-jev.ts), read by a model 2026-10-24</sub>
+
+- **[Jev Claude Router (DarkisuSu)](https://github.com/DarkisuSu/Jev-Claude-Router)** — Claude Code plugin that asks Jev on each new prompt which local skills fit and which Claude model and effort to use. Model routing starts as a dry run that only reports its pick until the user turns it on. <sub>(written by a model)</sub>
+  <sub>`Plugin` · DarkisuSu · `TS` · `noul` · `choice` · `score` · call site [`plugins/jev-router/hooks/questions.ts`](https://github.com/DarkisuSu/Jev-Claude-Router/blob/HEAD/plugins/jev-router/hooks/questions.ts), read by a model 2026-12-13 · ⚠ `no licence`</sub>
 
 - **[Jev Doom](https://github.com/olivier-motium/jev-doom)** — Freedoom player driven by Jev: each decision asks choice questions over a menu of complete tactics (which makes progress, which avoids lethal exposure, which the evidence supports and which to take), plus a dodge when a projectile closes in, and a dashboard shows probabilities, latency and cost. <sub>(written by a model)</sub>
   <sub>`Project` · olivier-motium · `Py` · `choice` · call site [`jevdoom/core/tactics.py`](https://github.com/olivier-motium/jev-doom/blob/HEAD/jevdoom/core/tactics.py), read by a model 2026-12-02</sub>
@@ -752,6 +758,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-browser-skill](https://github.com/ChenYCL/jev-browser-skill)** — Browser use & computer use for coding agents, powered by TypeSafe Jev: calibrated judgments from a System One model, control loop in code. ego lite / Chrome / Safari · CLI + MCP <sub>(upstream description)</sub>
   <sub>`Plugin` · chenycl · `JS` · call site [`skills/jev-browser/lib/typesafe.mjs`](https://github.com/ChenYCL/jev-browser-skill/blob/HEAD/skills/jev-browser/lib/typesafe.mjs), read 2026-09-24</sub>
+
+- **[jev-browser-use (imanshu03)](https://github.com/imanshu03/jev-browser-use)** — Browser automation from plain-language instructions: Jev chooses each click, field and answer, and code checks confidence, risk and page freshness before acting. It ships as CLIs, a Claude Code and Codex plugin, self-repairing scrapers and YAML web tests that Jev records once and code replays. <sub>(written by a model)</sub>
+  <sub>`Project` · imanshu03 · `TS` · `choice` · `noul` · `score` · call site [`packages/core/src/jev.ts`](https://github.com/imanshu03/jev-browser-use/blob/HEAD/packages/core/src/jev.ts), read by a model 2026-12-13 · ⚠ `no licence`</sub>
 
 - **[jev-browser-wingman](https://github.com/coderexpert123/jev-browser-wingman)** — MCP server that takes an agent's browser steps in a real, logged-in Chromium: Jev picks by choice the action kind, element, value or key for each step and answers nouls on whether the goal is done or blocked, needs a login or would commit something irreversible; when unsure it hands the step back. <sub>(written by a model)</sub>
   <sub>`Plugin` · coderexpert123 · `TS` · `choice` · `noul` · call site [`src/core/questions.ts`](https://github.com/coderexpert123/jev-browser-wingman/blob/HEAD/src/core/questions.ts), read by a model 2026-11-09</sub>

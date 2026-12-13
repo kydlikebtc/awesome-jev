@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 137 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 140 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 127 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 130 · 接口形态 2 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -246,6 +246,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[DuckDB Dual Cognition](https://github.com/prasanthj/duckdb-dual-cognition)** — 原生 DuckDB 扩展：用 SQL 函数批量对每一行问 Jev choice、score 和 noul，包括从候选里为一行挑出外键，或答 ambiguous、no_match；只有置信度低于阈值的行才交给 OpenAI 模型去推理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · prasanthj · `C++` · `choice` · `score` · `noul` · 调用点 [`src/dc_extension.cpp`](https://github.com/prasanthj/duckdb-dual-cognition/blob/HEAD/src/dc_extension.cpp)，2026-11-11 模型阅读 · ⚠ `需第三方密钥`</sub>
 
+- **[Frontier Orchestration](https://github.com/bebecap/frontier-orchestration)** — 一个把高风险工作分派给 Claude、Codex 和 Gemini 的智能体技能：由 System One 模型为每项任务选模型，并把选择判为执行、升级或拒绝，同时定下复核级别和投入程度，结果再交给另一家厂商的模型复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · bebecap · `Py` · `choice` · `noul` · `score` · 调用点 [`skills/frontier-orchestration/scripts/fo_config.py`](https://github.com/bebecap/frontier-orchestration/blob/HEAD/skills/frontier-orchestration/scripts/fo_config.py)，2026-12-13 模型阅读</sub>
+
 - **[Hermes Adaptive Effort](https://github.com/atostivint/hermes-adaptive-effort)** — 一个 Hermes 智能体插件，为每个发出的模型请求设定推理力度：由一个独立的决策模型（默认是 Jev）判断任务在首次回复前需要多少推理力度，插件把该等级写入请求，对话仍由原来的模型回答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · atostivint · `Py` · `score` · `choice` · `noul` · 调用点 [`jev_client.py`](https://github.com/atostivint/hermes-adaptive-effort/blob/HEAD/jev_client.py)，2026-11-29 模型阅读</sub>
 
@@ -278,6 +281,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev AI Use Cases](https://medium.com/data-science-in-your-pocket/jev-ai-use-cases-9a87d57ac3b4)** — 逐个用例走一遍 —— 智能体路由、智能体内部的决策层、工单分拣 —— 每个都给出具体的选项集和示例响应。
   <sub>`教程` · Mehul Gupta · `Py` · `choice` · ⚠ `付费墙`</sub>
+
+- **[Jev Claude Router (DarkisuSu)](https://github.com/DarkisuSu/Jev-Claude-Router)** — 一个 Claude Code 插件，在每条新提示时询问 Jev 哪些本地技能合适、该用哪个 Claude 模型和推理强度。模型路由默认是演练模式，只报告选择，等用户开启后才真正切换。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · DarkisuSu · `TS` · `noul` · `choice` · `score` · 调用点 [`plugins/jev-router/hooks/questions.ts`](https://github.com/DarkisuSu/Jev-Claude-Router/blob/HEAD/plugins/jev-router/hooks/questions.ts)，2026-12-13 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Jev Foundry Judge](https://github.com/nguyennhianhtri/jev-foundry-judge)** — 把 Jev 用作 Azure AI Foundry 智能体评估的评判者：四个可直接替换的评估器（意图解析、任务遵循、工具调用准确性、有据性）把每个指标拆成小的类型化问题，每段对话一次调用答完。同样的模式还驱动一个模型路由器，每条提示一个 choice。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · nguyennhianhtri · `Py` · `noul` · `score` · `choice` · 调用点 [`src/jev_foundry_judge/jev_client.py`](https://github.com/nguyennhianhtri/jev-foundry-judge/blob/HEAD/src/jev_foundry_judge/jev_client.py)，2026-11-23 模型阅读</sub>
@@ -368,6 +374,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[loadout](https://github.com/erik-hedstrom/loadout)** — 一个用于 Claude Code 和 Codex 的技能加载器，让技能不必出现在每个请求里：提示钩子问 Jev 是否需要技能、候选技能各自有多契合、该加载哪一个，然后只加入那一个；启动器还会问能完成任务的最便宜模型档位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · erik-hedstrom · `TS` · `choice` · `noul` · `score` · 调用点 [`src/route.ts`](https://github.com/erik-hedstrom/loadout/blob/HEAD/src/route.ts)，2026-12-02 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[Mercury Agent](https://github.com/ms1963/Mercury-Agent-featuring-Jev)** — 一个自托管的 TypeScript 智能体平台，带命令行、网页界面、聊天网关和多智能体工作流，另有一个经 OpenRouter 调用、可选的 Jev 决策引擎，负责在模型间分派任务、判断风险、分拣来信并驱动反思。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ms1963 · `TS` · `choice` · `noul` · `score` · 调用点 [`packages/core/src/decision/jev.ts`](https://github.com/ms1963/Mercury-Agent-featuring-Jev/blob/HEAD/packages/core/src/decision/jev.ts)，2026-12-13 模型阅读</sub>
 
 - **[model-picker](https://github.com/Tatendaz/model-picker)** — 一个为 Codex 和 Claude Code 提供的插件，随着任务变复杂而推荐模型和推理强度：当工作变难时，它问 Jev 宿主的哪个模型和强度档位合适，并在对话中给出答案，但不会改动任何设置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Tatendaz · `Py` · `choice` · 调用点 [`plugins/codex-model-advisor/scripts/advisor.py`](https://github.com/Tatendaz/model-picker/blob/HEAD/plugins/codex-model-advisor/scripts/advisor.py)，2026-12-09 模型阅读</sub>

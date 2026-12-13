@@ -4,11 +4,11 @@
 
 _Score or re-rank candidates from a cheaper retrieval step._
 
-Every catalogued example of this decision — 135 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 137 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#search-ranking): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 131 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 133 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -309,6 +309,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[DGUI-HyperMem](https://github.com/ctaxnagomi/dgui-hypermem)** — Self-hosted long-term memory MCP server on Cloudflare Workers. Jev labels each new memory's type (choice), judges whether it is durable (noul) and scores its salience; on recall it reranks vector and full-text candidates with one noul each, and it asks whether a new memory supersedes an old one. <sub>(written by a model)</sub>
   <sub>`Project` · ctaxnagomi · `TS` · `choice` · `noul` · `score` · call site [`src/jev.ts`](https://github.com/ctaxnagomi/dgui-hypermem/blob/HEAD/src/jev.ts), read by a model 2026-11-21</sub>
 
+- **[fndds-matcher-jev](https://github.com/braydenabo/fndds-matcher-jev)** — Maps a free-text food description such as "peanut butter crackers" to a USDA FNDDS food code: a search step shortlists 30 likely foods, and Jev picks the matching one or says none fits. <sub>(written by a model)</sub>
+  <sub>`Project` · braydenabo · `Py` · `choice` · `noul` · call site [`jevmatcher/jev.py`](https://github.com/braydenabo/fndds-matcher-jev/blob/HEAD/jevmatcher/jev.py), read by a model 2026-12-13 · ⚠ `vendor numbers`</sub>
+
 - **[fr](https://github.com/Arindam200/fr)** — CLI that finds the files relevant to a question: it sends every file to Jev in parallel with the question, and Jev labels each one relevant, maybe or irrelevant with a confidence, shown on screen as answers arrive. <sub>(written by a model)</sub>
   <sub>`Project` · Arindam200 · `TS` · `choice` · call site [`src/decide.ts`](https://github.com/Arindam200/fr/blob/HEAD/src/decide.ts), read by a model 2026-12-12</sub>
 
@@ -332,6 +335,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-bfs](https://github.com/komikat/jev-bfs)** — Wikipedia link races with direct Jev ranking and a live terminal display. <sub>(upstream description)</sub>
   <sub>`Project` · komikat · `Py` · call site [`jev_bfs/core.py`](https://github.com/komikat/jev-bfs/blob/HEAD/jev_bfs/core.py), read 2026-09-22 · ⚠ `one commit`</sub>
+
+- **[jev-calorie-checker](https://github.com/ParsaBordbar/jev_calorie_checker)** — Persian food calorie checker: you type what you ate in Persian or English, and Jev decides whether each item is food, which entry in a Persian food database it refers to, and how many servings the wording implies, before the tool adds up the calories. <sub>(written by a model)</sub>
+  <sub>`Project` · ParsaBordbar · `TS` · `noul` · `choice` · `score` · call site [`src/jev.ts`](https://github.com/ParsaBordbar/jev_calorie_checker/blob/HEAD/src/jev.ts), read by a model 2026-12-13 · ⚠ `no licence`</sub>
 
 - **[jev-cognitive-mcp](https://github.com/zhand333/jev-cognitive-mcp)** — Advisory MCP checks for coding agents: after regex rules screen commands and secrets, Jev answers nouls on whether a command is destructive, exfiltrates data or leaks a secret, picks a model tier for a task, reviews a claimed completion and reranks candidates; offline code weighs escalation. <sub>(written by a model)</sub>
   <sub>`Plugin` · zhand333 · `Py` · `noul` · `choice` · `score` · call site [`jev_kit/core.py`](https://github.com/zhand333/jev-cognitive-mcp/blob/HEAD/jev_kit/core.py), read by a model 2026-12-10 · ⚠ `marketing`</sub>

@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 117 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 119 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -249,6 +249,12 @@
   <sub>`基准测试` · Dengzhe Hou · `Py` · `choice` · `noul` · [调用点](https://github.com/dengzhe-hou/CogJev/blob/HEAD/examples/templates/decision_api_choice.py)，2026-11-20 模型阅读</sub>
 
   **注意:** `作者自荐`
+
+- **[Decision Model Benchmark](https://github.com/MuShan-bit/decision-moderation-bench)**<br>
+  一个零依赖的跑分台，让多个 System One 决策模型在同样的内容审核和视觉数据集上作答，比较准确率、F1、混淆矩阵、校准和延迟。经 TypeSafe 网关调用的 Jev 是其中一个提供方，其余还有阿里云 decision-model、StartLux、Cloudflare Clef 和 Kairos。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · MuShan-bit · `JS` · `choice` · [调用点](https://github.com/MuShan-bit/decision-moderation-bench/blob/HEAD/server/lib/env.mjs)，2026-12-13 模型阅读</sub>
+
+  > README 不列分数，结果发布在仓库的 Release 和网页中。离线 mock 提供方用于演示。README 为英文，代码注释为中文。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-13 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[Decision Models as Guardrails](https://dm-as-guardrails.raxitlabs.com)**<br>
   让 Jev 1.13.0、Jev 1.14.0 及其他 17 个系统（包括 Bedrock Guardrails）回答同样的 9,975 条带标注的护栏检查，分为六个套件。Jev 以 noul 回答每条检查，概率达到 0.5 或以上即拦截，不对任何模型单独调参。报告平衡准确率（含 95% 区间）以及按公开价格计算的每 1,000 次检查的美元成本。 <sub>(机翻)</sub><br>
@@ -581,6 +587,12 @@
 - **[jevsbistro](https://github.com/andrewsilber/JevsBistro)**<br>
   用于低延迟决策模型基准测试的 3D 餐厅服务模拟器。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · andrewsilber · `TS` · [调用点](https://github.com/andrewsilber/JevsBistro/blob/HEAD/src/jev/protocol.ts)，2026-09-22 阅读</sub>
+
+- **[Jevsus](https://github.com/2nd1st/Jevsus)**<br>
+  一个探测 Jev 在被迫判断真假时如何作答的项目：同一句话（例如称某人为独裁者）套用到许多对象上，以两种选项顺序和多种语言提问，并把每个概率都发布在一张表里。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · 2nd1st · `Py` · `choice` · [调用点](https://github.com/2nd1st/Jevsus/blob/HEAD/run.py)，2026-12-13 模型阅读</sub>
+
+  > 作者 2026-09-20 的运行对一个带日期的 Jev 版本发出约 210,000 次调用；README 提醒答案对措辞敏感，且只对应那个日期和版本。只依赖 Python 标准库。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-13 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)**<br>
   AI 生命与文明模拟：每个决策都由 Jev 做出。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

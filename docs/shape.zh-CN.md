@@ -14,24 +14,24 @@
 
 | 模式 | 行数 | 官方文档 | 调用点 | 接口形态 | 仅示例 | 独立报告 | 负面结果 | 未引用文件 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [工具选择](by-pattern/tool-selection.zh-CN.md) | 345 | 3 | 334 | 7 | 0 | 15 | 2 | 4 |
+| [工具选择](by-pattern/tool-selection.zh-CN.md) | 348 | 3 | 337 | 7 | 0 | 15 | 2 | 4 |
 | [意图路由](by-pattern/intent-routing.zh-CN.md) | 84 | 3 | 72 | 0 | 1 | 5 | 0 | 11 |
-| [上下文压缩](by-pattern/context-compaction.zh-CN.md) | 68 | 0 | 68 | 0 | 0 | 2 | 2 | 0 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 238 | 2 | 230 | 4 | 0 | 16 | 0 | 4 |
-| [输出校验](by-pattern/output-validation.zh-CN.md) | 226 | 2 | 221 | 1 | 0 | 15 | 1 | 4 |
+| [上下文压缩](by-pattern/context-compaction.zh-CN.md) | 69 | 0 | 69 | 0 | 0 | 2 | 2 | 0 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 243 | 2 | 235 | 4 | 0 | 17 | 0 | 4 |
+| [输出校验](by-pattern/output-validation.zh-CN.md) | 228 | 2 | 223 | 1 | 0 | 15 | 1 | 4 |
 | [重试控制](by-pattern/retry-control.zh-CN.md) | 13 | 0 | 12 | 1 | 0 | 0 | 0 | 0 |
-| [人工升级](by-pattern/human-escalation.zh-CN.md) | 133 | 7 | 118 | 5 | 0 | 11 | 1 | 10 |
-| [模型路由](by-pattern/model-routing.zh-CN.md) | 137 | 2 | 127 | 2 | 2 | 0 | 1 | 6 |
+| [人工升级](by-pattern/human-escalation.zh-CN.md) | 134 | 7 | 119 | 5 | 0 | 11 | 1 | 10 |
+| [模型路由](by-pattern/model-routing.zh-CN.md) | 140 | 2 | 130 | 2 | 2 | 0 | 1 | 6 |
 | [并行扇出](by-pattern/fan-out.zh-CN.md) | 64 | 3 | 55 | 1 | 1 | 2 | 0 | 7 |
-| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 135 | 3 | 131 | 0 | 0 | 8 | 3 | 4 |
-| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 47 | 4 | 43 | 0 | 0 | 4 | 0 | 4 |
-| [分类](by-pattern/classification.zh-CN.md) | 308 | 4 | 296 | 3 | 0 | 28 | 2 | 9 |
+| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 137 | 3 | 133 | 0 | 0 | 8 | 3 | 4 |
+| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 49 | 4 | 45 | 0 | 0 | 4 | 0 | 4 |
+| [分类](by-pattern/classification.zh-CN.md) | 314 | 4 | 302 | 3 | 0 | 30 | 2 | 9 |
 | [机器学习特征抽取](by-pattern/feature-extraction.zh-CN.md) | 11 | 1 | 10 | 0 | 0 | 0 | 0 | 1 |
 | [文档分拣](by-pattern/document-triage.zh-CN.md) | 27 | 0 | 26 | 0 | 0 | 4 | 0 | 1 |
-| [工单分拣](by-pattern/support-triage.zh-CN.md) | 21 | 1 | 16 | 0 | 0 | 3 | 0 | 5 |
+| [工单分拣](by-pattern/support-triage.zh-CN.md) | 23 | 1 | 18 | 0 | 0 | 3 | 0 | 5 |
 | [内容评分](by-pattern/content-scoring.zh-CN.md) | 244 | 2 | 235 | 5 | 0 | 14 | 1 | 4 |
 | [实时推荐](by-pattern/recommendation.zh-CN.md) | 8 | 0 | 8 | 0 | 0 | 1 | 0 | 0 |
-| [总览](by-pattern/overview.zh-CN.md) | 590 | 6 | 424 | 126 | 0 | 35 | 0 | 40 |
+| [总览](by-pattern/overview.zh-CN.md) | 592 | 6 | 426 | 126 | 0 | 35 | 0 | 40 |
 
 有 35 份独立报告只归入了 `overview`、没有归入任何其他模式，所以在有人把它们归入所测的决策之前，这张表无法把它们计入那个决策。
 
@@ -41,13 +41,13 @@
 
 | 语言 | 行数 |
 | --- | --- |
-| `python` | 788 |
-| `typescript` | 588 |
-| `javascript` | 210 |
+| `python` | 794 |
+| `typescript` | 594 |
+| `javascript` | 212 |
 | `rust` | 85 |
 | `go` | 79 |
 | `swift` | 23 |
-| `java` | 18 |
+| `java` | 19 |
 | `csharp` | 17 |
 | `php` | 16 |
 | `ruby` | 14 |
@@ -67,9 +67,9 @@
 
 | 分组 | 行数 |
 | --- | --- |
-| 只有 `typesafe-api` | 1366 |
-| 至少有一个值对应[兼容性表](compatibility.md)中的其他接入面（网关、SDK 或框架），且不含 `self-hosted` | 234 |
-| 除 `typesafe-api` 外只记录没有任何兼容性接入面对应的值（示例运行所在的主机、工具或框架，或该表未描述的路径），且不含 `self-hosted` | 134 |
+| 只有 `typesafe-api` | 1374 |
+| 至少有一个值对应[兼容性表](compatibility.md)中的其他接入面（网关、SDK 或框架），且不含 `self-hosted` | 237 |
+| 除 `typesafe-api` 外只记录没有任何兼容性接入面对应的值（示例运行所在的主机、工具或框架，或该表未描述的路径），且不含 `self-hosted` | 138 |
 | 含 `self-hosted`，无论还记录了什么 | 134 |
 | 未记录任何值 | 28 |
 
@@ -77,17 +77,17 @@
 
 | 值 | 兼容性接入面 | 行数 |
 | --- | --- | --- |
-| `typesafe-api` | `typesafe-native` | 1641 |
-| `openrouter` | `openrouter` | 157 |
+| `typesafe-api` | `typesafe-native` | 1655 |
+| `openrouter` | `openrouter` | 159 |
 | `self-hosted` | — | 134 |
-| `claude-code` | — | 105 |
+| `claude-code` | — | 108 |
 | `vercel-ai-gateway` | `vercel-eval`, `vercel-compat` | 82 |
 | `mcp` | — | 69 |
 | `cloudflare-workers-ai` | `cloudflare` | 16 |
 | `vercel-ai-sdk` | `vercel-eval`, `ai-sdk-direct` | 13 |
 | `github` | — | 10 |
 | `opencode-zen` | — | 9 |
-| `langchain` | `langchain` | 7 |
+| `langchain` | `langchain` | 8 |
 | `jevai-org` | — | 4 |
 | `postgresql` | — | 4 |
 | `pydantic-ai` | `pydantic-ai` | 4 |
@@ -96,6 +96,7 @@
 | `effect` | — | 2 |
 | `litellm` | `litellm` | 2 |
 | `ruby-llm` | — | 2 |
+| `spring-ai` | — | 2 |
 | `airflow` | — | 1 |
 | `autogpt` | — | 1 |
 | `bifrost` | `bifrost` | 1 |
@@ -106,7 +107,6 @@
 | `netlify` | `netlify` | 1 |
 | `opik` | — | 1 |
 | `rig` | `rig` | 1 |
-| `spring-ai` | — | 1 |
 
 ## 许可证
 
@@ -120,15 +120,15 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 官方文档 (`official-docs`) | 31 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | ★1k+ |
 | 平台集成 (`integration`) | 50 | 39 | 18 | 10 | 1 | 4 | 5 | 1 | ★10+ |
-| 开源项目 (`project`) | 924 | 904 | 494 | 259 | 107 | 23 | 19 | 2 | 不足 10 |
-| 插件 (`plugin`) | 403 | 395 | 224 | 130 | 35 | 5 | 1 | 0 | 不足 10 |
-| SDK (`sdk`) | 161 | 156 | 119 | 27 | 7 | 2 | 1 | 0 | 不足 10 |
+| 开源项目 (`project`) | 932 | 904 | 494 | 259 | 107 | 23 | 19 | 2 | 不足 10 |
+| 插件 (`plugin`) | 405 | 395 | 224 | 130 | 35 | 5 | 1 | 0 | 不足 10 |
+| SDK (`sdk`) | 163 | 156 | 119 | 27 | 7 | 2 | 1 | 0 | 不足 10 |
 | 代码片段 (`snippet`) | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| 教程 (`tutorial`) | 30 | 23 | 10 | 9 | 2 | 2 | 0 | 0 | ★10+ |
+| 教程 (`tutorial`) | 31 | 23 | 10 | 9 | 2 | 2 | 0 | 0 | ★10+ |
 | 文章 (`article`) | 17 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 不足 10 |
 | 视频 (`video`) | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | 落地案例 (`case-study`) | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 不足 10 |
-| 基准测试 (`benchmark`) | 122 | 117 | 80 | 26 | 7 | 2 | 1 | 1 | 不足 10 |
+| 基准测试 (`benchmark`) | 124 | 117 | 80 | 26 | 7 | 2 | 1 | 1 | 不足 10 |
 | 讨论 (`discussion`) | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Jev 替代实现 (`alternative`) | 148 | 142 | 32 | 63 | 32 | 13 | 2 | 0 | ★10+ |
 
@@ -138,45 +138,45 @@
 
 | 模式 | `python` | `typescript` | `javascript` | `rust` | `go` | `swift` | 其他语言 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [工具选择](by-pattern/tool-selection.zh-CN.md) | 150 | 126 | 52 | 7 | 5 | 7 | 3 |
+| [工具选择](by-pattern/tool-selection.zh-CN.md) | 150 | 128 | 53 | 7 | 5 | 7 | 3 |
 | [意图路由](by-pattern/intent-routing.zh-CN.md) | 42 | 26 | 6 | 1 | 2 | 2 | 5 |
-| [上下文压缩](by-pattern/context-compaction.zh-CN.md) | 19 | 36 | 8 | 2 | 3 | 0 | 0 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 83 | 97 | 34 | 8 | 10 | 1 | 6 |
-| [输出校验](by-pattern/output-validation.zh-CN.md) | 87 | 86 | 26 | 11 | 9 | 1 | 5 |
+| [上下文压缩](by-pattern/context-compaction.zh-CN.md) | 20 | 36 | 8 | 2 | 3 | 0 | 0 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 85 | 99 | 35 | 8 | 10 | 1 | 6 |
+| [输出校验](by-pattern/output-validation.zh-CN.md) | 88 | 87 | 26 | 11 | 9 | 1 | 5 |
 | [重试控制](by-pattern/retry-control.zh-CN.md) | 4 | 5 | 1 | 1 | 0 | 1 | 1 |
-| [人工升级](by-pattern/human-escalation.zh-CN.md) | 65 | 44 | 8 | 5 | 4 | 0 | 4 |
-| [模型路由](by-pattern/model-routing.zh-CN.md) | 40 | 67 | 20 | 7 | 3 | 1 | 1 |
+| [人工升级](by-pattern/human-escalation.zh-CN.md) | 66 | 44 | 8 | 5 | 4 | 0 | 4 |
+| [模型路由](by-pattern/model-routing.zh-CN.md) | 41 | 69 | 20 | 7 | 3 | 1 | 1 |
 | [并行扇出](by-pattern/fan-out.zh-CN.md) | 30 | 21 | 10 | 3 | 1 | 1 | 5 |
-| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 57 | 44 | 11 | 10 | 8 | 1 | 6 |
-| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 25 | 14 | 6 | 0 | 0 | 0 | 2 |
-| [分类](by-pattern/classification.zh-CN.md) | 130 | 90 | 45 | 10 | 6 | 1 | 24 |
+| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 58 | 45 | 11 | 10 | 8 | 1 | 6 |
+| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 26 | 15 | 6 | 0 | 0 | 0 | 2 |
+| [分类](by-pattern/classification.zh-CN.md) | 133 | 91 | 46 | 10 | 6 | 1 | 25 |
 | [机器学习特征抽取](by-pattern/feature-extraction.zh-CN.md) | 5 | 3 | 2 | 0 | 0 | 0 | 1 |
 | [文档分拣](by-pattern/document-triage.zh-CN.md) | 10 | 6 | 7 | 2 | 1 | 0 | 0 |
-| [工单分拣](by-pattern/support-triage.zh-CN.md) | 14 | 4 | 1 | 0 | 1 | 0 | 3 |
+| [工单分拣](by-pattern/support-triage.zh-CN.md) | 14 | 5 | 1 | 0 | 1 | 0 | 4 |
 | [内容评分](by-pattern/content-scoring.zh-CN.md) | 111 | 78 | 35 | 7 | 3 | 3 | 11 |
 | [实时推荐](by-pattern/recommendation.zh-CN.md) | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
-| [总览](by-pattern/overview.zh-CN.md) | 251 | 119 | 42 | 39 | 42 | 10 | 81 |
+| [总览](by-pattern/overview.zh-CN.md) | 252 | 120 | 42 | 39 | 42 | 10 | 81 |
 
 ## 一起归档的模式
 
-有 602 行归入了不止一个模式。最常出现在同一行上的 10 对模式：
+有 613 行归入了不止一个模式。最常出现在同一行上的 10 对模式：
 
 | 模式 | 行数 |
 | --- | --- |
 | [分类](by-pattern/classification.zh-CN.md) + [内容评分](by-pattern/content-scoring.zh-CN.md) | 68 |
 | [安全闸门](by-pattern/safety-gating.zh-CN.md) + [输出校验](by-pattern/output-validation.zh-CN.md) | 62 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [分类](by-pattern/classification.zh-CN.md) | 49 |
-| [工具选择](by-pattern/tool-selection.zh-CN.md) + [安全闸门](by-pattern/safety-gating.zh-CN.md) | 47 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [分类](by-pattern/classification.zh-CN.md) | 52 |
+| [工具选择](by-pattern/tool-selection.zh-CN.md) + [安全闸门](by-pattern/safety-gating.zh-CN.md) | 48 |
 | [人工升级](by-pattern/human-escalation.zh-CN.md) + [分类](by-pattern/classification.zh-CN.md) | 39 |
 | [工具选择](by-pattern/tool-selection.zh-CN.md) + [输出校验](by-pattern/output-validation.zh-CN.md) | 37 |
 | [安全闸门](by-pattern/safety-gating.zh-CN.md) + [人工升级](by-pattern/human-escalation.zh-CN.md) | 36 |
 | [输出校验](by-pattern/output-validation.zh-CN.md) + [内容评分](by-pattern/content-scoring.zh-CN.md) | 31 |
 | [安全闸门](by-pattern/safety-gating.zh-CN.md) + [内容评分](by-pattern/content-scoring.zh-CN.md) | 30 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [模型路由](by-pattern/model-routing.zh-CN.md) | 28 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [模型路由](by-pattern/model-routing.zh-CN.md) | 29 |
 
 ## 作者
 
-有 1779 行写明了作者，共 1620 位不同的作者（按显示名比较，不区分大小写）。其中 1499 位在本目录只有一行，94 位有两行，27 位有三行或更多；单个作者最多有 6 行。本页不列出任何作者的名字：它显示的是目录的集中程度，而不是谁在贡献。
+有 1794 行写明了作者，共 1634 位不同的作者（按显示名比较，不区分大小写）。其中 1512 位在本目录只有一行，95 位有两行，27 位有三行或更多；单个作者最多有 6 行。本页不列出任何作者的名字：它显示的是目录的集中程度，而不是谁在贡献。
 
 ## 随时间的变化
 
