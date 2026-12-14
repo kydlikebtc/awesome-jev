@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 592 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 594 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 426 · 接口形态 126 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 428 · 接口形态 126 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -806,6 +806,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[gut](https://github.com/Kungie/gut)** — 把一次判断写成一行代码的 Python 库（PyPI 上名为 gutfeel）：likely 向 Jev 问一个 noul，classify 在一个 Enum 上问 choice，rate 按你给的等级问 score；开启 ask_human 时，落在两个阈值之间会返回 UNSURE。还附带封装同样调用的 CLI 和 MCP 服务器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · Kungie · `Py` · `noul` · `choice` · `score` · 调用点 [`src/gut/_backends/jev.py`](https://github.com/Kungie/gut/blob/HEAD/src/gut/_backends/jev.py)，2026-11-09 模型阅读</sub>
 
+- **[Hunch](https://github.com/carldaws/hunch-ts)** — 一个用于概率式控制流的 TypeScript 库：你用 almostCertainly("this order is fraudulent") 这类普通调用，就文本或应用数据向 System One 模型提问，再把答案用在普通的 if 语句里。README 和示例通过 OpenRouter 使用 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · carldaws · `TS` · 调用点 [`example/lib/hunch.ts`](https://github.com/carldaws/hunch-ts/blob/HEAD/example/lib/hunch.ts)，2026-12-14 模型阅读</sub>
+
 - **[hunch-js](https://github.com/steven-shoemaker/hunch-js)** — 把 Jev 判断变成作用于数组的 TypeScript 函数：classify、score、check、where、extract、pick、rank、verify。LLM 提议，Jev 决定。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · steven-shoemaker · `TS` · 调用点 [`src/gateway.ts`](https://github.com/steven-shoemaker/hunch-js/blob/HEAD/src/gateway.ts)，2026-09-24 阅读</sub>
 
@@ -1054,6 +1057,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Ru-Jev](https://github.com/beskvladimir-create/ru-jev)** — 一个以俄语为主的开源类型化决策模型，基于 3.07 亿参数的 mmBERT 编码器，可在 CPU 上运行，并附训练、评估和服务代码：服务端接受 Jev 的 POST /v1/systemone 请求（是非题、选择题和评分题）并在本地作答，文本不会离开主机。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · beskvladimir-create · `Py` · 引用文件 [`serve/app.py`](https://github.com/beskvladimir-create/ru-jev/blob/HEAD/serve/app.py)，2026-12-02 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
+
+- **[S1-Core](https://github.com/acbcore-labs/s1-core)** — 一个面向 Jev 等 System One 决策模型的 Python 运行框架：它把后端（托管的 /v1/systemone API、本地 MLX 或 ONNX 解码器、llama.cpp logit 提取器）包进一个确定性的控制循环，并配有失败即关闭的校准关卡。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · acbcore-labs · `Py` · 调用点 [`src/s1core/backends/typesafe.py`](https://github.com/acbcore-labs/s1-core/blob/HEAD/src/s1core/backends/typesafe.py)，2026-12-14 模型阅读</sub>
 
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — 把 S1 模型的“测量”（以及随之而来的坍缩）变成 Ruby 的一个基本操作。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · 调用点 [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>

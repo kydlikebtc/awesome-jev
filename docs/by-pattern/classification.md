@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 314 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 317 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 302 · wire shape 3 · example only 0 · independent reports 30 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 305 · wire shape 3 · example only 0 · independent reports 31 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -410,6 +410,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[言外 Yanwai](https://github.com/yirc99/yanwai)** — LSPosed/Xposed module for WeChat on Android: for a chat message and its context it asks Jev, in two rounds of `choice` questions, the sender's emotion (ten options), the chat scene and what reply the conversation is waiting for; an LLM then drafts replies or new topics. It never sends messages. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · yirc99 · `Kt` · `choice` · call site [`app/src/main/java/dev/jev/wechatmood/analysis/JevProtocol.kt`](https://github.com/yirc99/yanwai/blob/HEAD/app/src/main/java/dev/jev/wechatmood/analysis/JevProtocol.kt), read by a model 2026-10-30 · ⚠ `no licence` `3rd-party key`</sub>
 
+- **[actual-jev](https://github.com/acifani/actual-jev)** — CLI that categorizes uncategorized Actual Budget transactions: for each one it asks Jev which of the budget's categories fits, with past categorized transactions as examples, and applies answers above a confidence threshold. A dry run previews the suggestions. <sub>(written by a model)</sub>
+  <sub>`Integration` · acifani · `TS` · `choice` · call site [`src/classifier.ts`](https://github.com/acifani/actual-jev/blob/HEAD/src/classifier.ts), read by a model 2026-12-14</sub>
+
 - **[agent-fastpath](https://github.com/abhishekswe/agent-fastpath)** — Jev MCP server: a decision layer for coding agents, built on TypeSafe Jev (System One model). Ship gates, risk checks, file triage that keeps files out of context, and a safe headless browser, with calibrated confidence. For Claude Code, Codex, Cursor. <sub>(upstream description)</sub>
   <sub>`Plugin` · abhishekswe · `TS` · call site [`packages/provider-typesafe/src/client.ts`](https://github.com/abhishekswe/agent-fastpath/blob/HEAD/packages/provider-typesafe/src/client.ts), read 2026-09-22</sub>
 
@@ -728,6 +731,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-secret-detection](https://github.com/teyhouse/jev-secret-detection)** — Measures how well TypeSafe's RLCD-Jev model spots real secret credentials in file snippets <sub>(upstream description)</sub>
   <sub>`Benchmark` · teyhouse · `Py` · call site [`main.py`](https://github.com/teyhouse/jev-secret-detection/blob/HEAD/main.py), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[Jev-Sinhala capability probe](https://github.com/azri-muhsin/jev-sinhala-review)** — Zero-shot evaluation of Jev on six Sinhala and Sinhala-English code-mixed benchmarks, about 10,400 instances in all, measuring accuracy, consistency between choice, noul and score framings of the same question, calibration and sensitivity to script. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · azri-muhsin · `Py` · `choice` · `noul` · `score` · call site [`src/client.py`](https://github.com/azri-muhsin/jev-sinhala-review/blob/HEAD/src/client.py), read by a model 2026-12-14 · ⚠ `no licence`</sub>
+
 - **[jev-slop-guard](https://github.com/davertor/jev-slop-guard)** — Jev Slop Guard — a Chrome extension that scores and stamps AI slop on your X and LinkedIn feeds as you scroll <sub>(upstream description)</sub>
   <sub>`Plugin` · davertor · `JS` · call site [`lib/jev.ts`](https://github.com/davertor/jev-slop-guard/blob/HEAD/lib/jev.ts), read 2026-09-24</sub>
 
@@ -811,6 +817,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jlink](https://github.com/keltokhy/jlink)** — Record linkage for economists: write the match rule in plain English, get a probability per pair, audit it, cite it. Python, CLI, Stata and R. <sub>(upstream description)</sub>
   <sub>`Project` · keltokhy · `Py` · call site [`bench/local_models.py`](https://github.com/keltokhy/jlink/blob/HEAD/bench/local_models.py), read 2026-09-24</sub>
+
+- **[judge_rails](https://github.com/just-the-v/judge_rails)** — Ruby gem that turns a judgment model's answer about text into an ordinary ActiveRecord attribute: you declare typed questions on a model, it asks Jev and stores the probability as a column that can be indexed, sorted and paginated and is kept up to date. <sub>(written by a model)</sub>
+  <sub>`SDK` · just-the-v · `Rb` · call site [`lib/judge/configuration.rb`](https://github.com/just-the-v/judge_rails/blob/HEAD/lib/judge/configuration.rb), read by a model 2026-12-14</sub>
 
 - **[judgekit](https://github.com/lexingtonhibiki/judgekit)** — Python library and CLI that runs one YAML task (classify, route, score or verify) with free local keyword rules first, then a model. Its TypeSafe provider asks Jev one question per input: a choice over the task's labels, a score on its levels, or a noul for verify. <sub>(written by a model)</sub>
   <sub>`Project` · lexingtonhibiki · `Py` · `choice` · `score` · `noul` · call site [`judgekit/providers/typesafe.py`](https://github.com/lexingtonhibiki/judgekit/blob/HEAD/judgekit/providers/typesafe.py), read by a model 2026-11-15</sub>

@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 348 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 351 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 337 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 340 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -579,6 +579,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Astra + Jev: Fallout: New Vegas](https://github.com/0mis/astra-jev-new-vegas)** — Supervised agent controller that played Fallout: New Vegas's main story to its ending with keyboard and mouse input: Jev made the frequent bounded gameplay choices (routes, dialogue, VATS, equipment, Pip-Boy) as choice questions, while Astra built the controller, planned routes and fixed loops. <sub>(written by a model)</sub>
   <sub>`Project` · 0mis · `Py` · `choice` · call site [`jev_bridge.py`](https://github.com/0mis/astra-jev-new-vegas/blob/HEAD/jev_bridge.py), read by a model 2026-11-23</sub>
 
+- **[Beat Jev](https://github.com/ojusave/beat-jev)** — Penalty shootout game against Jev with TypeScript and Python versions: you take turns shooting and keeping goal, and Jev picks where to dive or shoot from the ball's flight, while a Render Workflows task runs the match and Render Postgres keeps the scores. <sub>(written by a model)</sub>
+  <sub>`Project` · ojusave · `TS` · `choice` · call site [`typescript/src/keeper.ts`](https://github.com/ojusave/beat-jev/blob/HEAD/typescript/src/keeper.ts), read by a model 2026-12-14</sub>
+
 - **[bicameral](https://github.com/AbdelStark/bicameral)** — Hybrid coding harness: System 2 writes, System 1 (Jev) runs reflexes. <sub>(upstream description)</sub>
   <sub>`Project` · abdelstark · `TS` · call site [`packages/s1-runtime/src/backends/typesafe.ts`](https://github.com/AbdelStark/bicameral/blob/HEAD/packages/s1-runtime/src/backends/typesafe.ts), read 2026-09-22</sub>
 
@@ -644,6 +647,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[FlightBench](https://github.com/AlperKartkaya/FlightBench)** — Landing simulator and benchmark (JSBSim) for decision models, LLMs and classical controllers. Twice a second its Jev controller sends the aircraft's state and asks four choices, one per actuator (aileron, elevator, rudder, throttle), and maps each label to a fixed command. <sub>(written by a model)</sub>
   <sub>`Benchmark` · AlperKartkaya · `Py` · `choice` · call site [`flightbench/controllers.py`](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py), read by a model 2026-11-16</sub>
+
+- **[Flutter × Jev](https://github.com/chyiiiiiiiiiiii/flutter-jev)** — Measured experiments in driving a Flutter app with Jev: an agent loop reads the screen, asks Jev which action to take next and performs it, while an LLM writes any text, and runs compare this against LLM-only agents on speed, cost and robustness to UI renames. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · chyiiiiiiiiiiii · `Py` · `choice` · call site [`runner/jev.py`](https://github.com/chyiiiiiiiiiiii/flutter-jev/blob/HEAD/runner/jev.py), read by a model 2026-12-14 · ⚠ `vendor numbers`</sub>
 
 - **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — Browser games built with Claude in which Jev makes the players' decisions, in Tetris, chess and a Monopoly-like game. A Cloudflare Worker passes each game's calls to Jev under a daily cap and logs the games. <sub>(written by a model)</sub>
   <sub>`Project` · productowner-ro · `JS` · `choice` · `noul` · call site [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js), read by a model 2026-12-13</sub>
@@ -740,6 +746,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-browser](https://github.com/vinilana/jev-browser)** — A hybrid browser harness: an OpenRouter LLM turns goals into verifiable subgoals, Jev chooses each action and form field, the LLM writes text only when a field needs it, and Playwright acts.
   <sub>`Project` · vinilana · `TS` · call site [`src/infrastructure/models/jev.ts`](https://github.com/vinilana/jev-browser/blob/HEAD/src/infrastructure/models/jev.ts), read 2026-09-24 · ⚠ `no licence`</sub>
+
+- **[jev-browser (anandrajaram21)](https://github.com/anandrajaram21/jev-browser)** — Browser agent for reproducing bug reports: agent-browser clicks and types while Jev makes every decision, such as the next action and whether the bug was reproduced, and a text model through OpenRouter turns the report into a goal, start URL and checks. <sub>(written by a model)</sub>
+  <sub>`Project` · anandrajaram21 · `TS` · `choice` · `noul` · `score` · call site [`src/cli.ts`](https://github.com/anandrajaram21/jev-browser/blob/HEAD/src/cli.ts), read by a model 2026-12-14 · ⚠ `no licence`</sub>
 
 - **[jev-browser-control](https://github.com/nexibeo/jev-browser-control)** — Let Claude code, chatgpt codex or control your own Chrome. Chrome extension + MCP server: Jev, TypeSafe's decision model, picks each click in ~0.5 s for a fraction of a cent. MIT, bring your own OpenRouter key. <sub>(upstream description)</sub>
   <sub>`Plugin` · nexibeo · `JS` · call site [`extension/lib/provider.js`](https://github.com/nexibeo/jev-browser-control/blob/HEAD/extension/lib/provider.js), read 2026-09-22</sub>

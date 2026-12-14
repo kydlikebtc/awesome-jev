@@ -4,11 +4,11 @@
 
 _Check a model's output against a rubric before it reaches a user._
 
-Every catalogued example of this decision — 228 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 232 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#output-validation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 223 · wire shape 1 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 227 · wire shape 1 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -452,6 +452,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-bench](https://github.com/TheWayWithin/jev-bench)** — Does the cited source actually say it? A 42-claim benchmark: Jev (TypeSafe System One) against GPT-5.4, Claude Sonnet 5 and Gemini 3.1 Pro. <sub>(upstream description)</sub>
   <sub>`Benchmark` · thewaywithin · `Py` · call site [`run.py`](https://github.com/TheWayWithin/jev-bench/blob/HEAD/run.py), read 2026-09-24</sub>
 
+- **[jev-browser (anandrajaram21)](https://github.com/anandrajaram21/jev-browser)** — Browser agent for reproducing bug reports: agent-browser clicks and types while Jev makes every decision, such as the next action and whether the bug was reproduced, and a text model through OpenRouter turns the report into a goal, start URL and checks. <sub>(written by a model)</sub>
+  <sub>`Project` · anandrajaram21 · `TS` · `choice` · `noul` · `score` · call site [`src/cli.ts`](https://github.com/anandrajaram21/jev-browser/blob/HEAD/src/cli.ts), read by a model 2026-12-14 · ⚠ `no licence`</sub>
+
 - **[jev-browser-pilot](https://github.com/aidil2105/jev-browser-pilot)** — A bounded decision layer for browser and desktop automation: a decision-only model picks one next step; the code owns perception, content, actuation and verification. <sub>(upstream description)</sub>
   <sub>`Project` · aidil2105 · `Py` · call site [`src/jev_pilot/providers/jev.py`](https://github.com/aidil2105/jev-browser-pilot/blob/HEAD/src/jev_pilot/providers/jev.py), read 2026-09-22</sub>
 
@@ -467,6 +470,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-cognitive-mcp](https://github.com/zhand333/jev-cognitive-mcp)** — Advisory MCP checks for coding agents: after regex rules screen commands and secrets, Jev answers nouls on whether a command is destructive, exfiltrates data or leaks a secret, picks a model tier for a task, reviews a claimed completion and reranks candidates; offline code weighs escalation. <sub>(written by a model)</sub>
   <sub>`Plugin` · zhand333 · `Py` · `noul` · `choice` · `score` · call site [`jev_kit/core.py`](https://github.com/zhand333/jev-cognitive-mcp/blob/HEAD/jev_kit/core.py), read by a model 2026-12-10 · ⚠ `marketing`</sub>
 
+- **[jev-compare](https://github.com/sixdjango/jev-compare)** — npm package for AI image comparison with Jev: given a candidate and a reference image it returns a 1-10 similarity score, the differing regions as boxes in both images, and each difference's type, element and a fix suggestion in English or Chinese. <sub>(written by a model)</sub>
+  <sub>`SDK` · sixdjango · `TS` · `score` · `choice` · `noul` · call site [`src/compare.ts`](https://github.com/sixdjango/jev-compare/blob/HEAD/src/compare.ts), read by a model 2026-12-14</sub>
+
 - **[jev-debtgate](https://github.com/smlayero/jev-debtgate)** — Jev-powered technical debt gate for coding agents and CI. Bring your own TypeSafe API key. <sub>(upstream description)</sub>
   <sub>`Project` · smlayero · `TS` · call site [`src/jev.ts`](https://github.com/smlayero/jev-debtgate/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
 
@@ -481,6 +487,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-dev-harness](https://github.com/jev-merge-queue-lab/jev-dev-harness)** — Developer harness that puts Jev into coding-agent workflows: its tool guard asks which category a shell command falls in, whether it needs human confirmation and how destructive it is, and other modules rank context and review patches. <sub>(written by a model)</sub>
   <sub>`Plugin` · celolopes · `TS` · `choice` · `noul` · `score` · call site [`src/tool-guard/evaluator.ts`](https://github.com/jev-merge-queue-lab/jev-dev-harness/blob/HEAD/src/tool-guard/evaluator.ts), read by a model 2026-12-06</sub>
+
+- **[jev-enhanced-plugin](https://github.com/JiaWeiXie/decision-enhanced-plugin)** — Agent plugin for Codex, Claude Code and Oh My Pi with seven skills, each an existing skill such as code review or a humanizer plus one typed judgment from Jev. The judgment is advisory: it never approves a change or removes a finding. <sub>(written by a model)</sub>
+  <sub>`Plugin` · JiaWeiXie · `JS` · `noul` · `choice` · `score` · call site [`src/jev.mjs`](https://github.com/JiaWeiXie/decision-enhanced-plugin/blob/HEAD/src/jev.mjs), read by a model 2026-12-14</sub>
 
 - **[jev-enterprise-decision-fabric](https://github.com/ghubnab99/jev-enterprise-decision-fabric)** — Architecture for running many semantic decisions through one validated path, with a labelled 111-case benchmark comparing TypeSafe Jev against a Claude baseline, and a dashboard for inspecting any single decision. Experimental, not production. <sub>(upstream description)</sub>
   <sub>`Benchmark` · ghubnab99 · `C#` · call site [`src/DecisionFabric.TypeSafe/TypeSafeClientOptions.cs`](https://github.com/ghubnab99/jev-enterprise-decision-fabric/blob/HEAD/src/DecisionFabric.TypeSafe/TypeSafeClientOptions.cs), read 2026-09-22</sub>
@@ -502,6 +511,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-ios-bridge](https://github.com/hugues-vnsgn/jev-ios-bridge)** — Claude Code plugin and MCP server that runs scripted checks of iOS and Android apps: at each checkpoint it sends Jev the screen's text and asks one noul per claim, such as "The order total reads $5", so a saved script reruns without Claude in the loop. <sub>(written by a model)</sub>
   <sub>`Plugin` · hugues-vnsgn · `TS` · `noul` · call site [`src/scripted/jev.ts`](https://github.com/hugues-vnsgn/jev-ios-bridge/blob/HEAD/src/scripted/jev.ts), read by a model 2026-11-16 · ⚠ `vendor numbers`</sub>
+
+- **[jev-judge](https://github.com/00200200/jev-judge)** — Test runner for recorded LLM outputs: you write assertions about each output in YAML, jev-judge asks Jev to judge them, and the results export for local development or CI. An offline mock lets you try the workflow without a key. <sub>(written by a model)</sub>
+  <sub>`Project` · 00200200 · `Py` · call site [`jev_judge/client.py`](https://github.com/00200200/jev-judge/blob/HEAD/jev_judge/client.py), read by a model 2026-12-14</sub>
 
 - **[jev-labs](https://github.com/copyleftdev/jev-labs)** — Never confidently wrong: a TLA+-verified consensus kernel around TypeSafe's Jev, run through 1,680 chaos-tested pharmacy decisions with zero wrong verdicts. Film, code, and every captured call. <sub>(upstream description)</sub>
   <sub>`Project` · copyleftdev · `Py` · call site [`consensus/rust/consensus-kernel/src/jev.rs`](https://github.com/copyleftdev/jev-labs/blob/HEAD/consensus/rust/consensus-kernel/src/jev.rs), read 2026-09-22</sub>

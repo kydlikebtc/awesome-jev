@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 119 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 120 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -539,6 +539,14 @@
 - **[jev-sim](https://github.com/dashbi1/jev-sim)**<br>
   从 LLM logits 读出类型化决策的 Jev 兼容 /v1/systemone 服务，带基准。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · dashbi1 · `Py` · [调用点](https://github.com/dashbi1/jev-sim/blob/HEAD/jev_sim/cli.py)，2026-09-22 阅读</sub>
+
+- **[Jev-Sinhala capability probe](https://github.com/azri-muhsin/jev-sinhala-review)**<br>
+  对 Jev 在六个僧伽罗语及僧伽罗语—英语混合语料基准上的零样本评测，共约 10,400 个样本，衡量准确率、同一问题用 choice、noul、score 三种问法时的一致性、校准程度以及对书写系统的敏感度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · azri-muhsin · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/azri-muhsin/jev-sinhala-review/blob/HEAD/src/client.py)，2026-12-14 模型阅读</sub>
+
+  **注意:** `无许可证`
+
+  > 作者发现：Jev 在正式新闻和课程类数据上表现很好，在不平衡的社交媒体数据上准确率低于多数类基线，而在拉丁字母转写的 Singlish 上准确率下降 20 个百分点。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-14 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[jev-skillbench](https://github.com/MohibShaikh/jev-skillbench)**<br>
   一个在 MalSkillBench 上把 Jev 当作恶意代理技能检测器的基准测试：问 Jev 每项技能是否恶意、通过哪种攻击途径、有何种行为，不确定的部分再交给 LLM。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

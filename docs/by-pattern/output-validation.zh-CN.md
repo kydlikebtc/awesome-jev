@@ -4,11 +4,11 @@
 
 _在输出到达用户前，按评分标准检查模型产出。_
 
-这个决策的全部已收录例子 —— 共 228 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 232 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#output-validation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#output-validation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 223 · 接口形态 1 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 227 · 接口形态 1 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -452,6 +452,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-bench](https://github.com/TheWayWithin/jev-bench)** — 引用的来源真的这么说了吗？一个包含 42 条论断的基准：Jev（TypeSafe System One）对比 GPT 与 Claude 等模型。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · thewaywithin · `Py` · 调用点 [`run.py`](https://github.com/TheWayWithin/jev-bench/blob/HEAD/run.py)，2026-09-24 阅读</sub>
 
+- **[jev-browser (anandrajaram21)](https://github.com/anandrajaram21/jev-browser)** — 一个用于复现缺陷报告的浏览器智能体：由 agent-browser 负责点击和输入，每个决定都交给 Jev，例如下一步操作和缺陷是否复现，另由经 OpenRouter 调用的文本模型把报告整理成目标、起始网址和检查项。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · anandrajaram21 · `TS` · `choice` · `noul` · `score` · 调用点 [`src/cli.ts`](https://github.com/anandrajaram21/jev-browser/blob/HEAD/src/cli.ts)，2026-12-14 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[jev-browser-pilot](https://github.com/aidil2105/jev-browser-pilot)** — 给浏览器与桌面自动化的有界决策层：只做决策的模型负责选择。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aidil2105 · `Py` · 调用点 [`src/jev_pilot/providers/jev.py`](https://github.com/aidil2105/jev-browser-pilot/blob/HEAD/src/jev_pilot/providers/jev.py)，2026-09-22 阅读</sub>
 
@@ -467,6 +470,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-cognitive-mcp](https://github.com/zhand333/jev-cognitive-mcp)** — 为编程智能体提供建议性检查的 MCP 服务器：先用正则规则筛查命令和密钥，再由 Jev 以 noul 判断命令是否具破坏性、是否外泄数据或泄露密钥，为任务选择模型档位，审查声称已完成的工作并重排候选；由离线代码权衡是否上报。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · zhand333 · `Py` · `noul` · `choice` · `score` · 调用点 [`jev_kit/core.py`](https://github.com/zhand333/jev-cognitive-mcp/blob/HEAD/jev_kit/core.py)，2026-12-10 模型阅读 · ⚠ `营销内容`</sub>
 
+- **[jev-compare](https://github.com/sixdjango/jev-compare)** — 一个用 Jev 做 AI 图像比对的 npm 包：给定候选图和参考图，它返回 1–10 的相似度分数、两张图中以框标出的差异区域，以及每处差异的类型、所涉元素和中英文修改建议。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · sixdjango · `TS` · `score` · `choice` · `noul` · 调用点 [`src/compare.ts`](https://github.com/sixdjango/jev-compare/blob/HEAD/src/compare.ts)，2026-12-14 模型阅读</sub>
+
 - **[jev-debtgate](https://github.com/smlayero/jev-debtgate)** — 由 Jev 驱动的技术债关卡，面向编码智能体与 CI。自带 TypeSafe API key 即可使用。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · smlayero · `TS` · 调用点 [`src/jev.ts`](https://github.com/smlayero/jev-debtgate/blob/HEAD/src/jev.ts)，2026-09-24 阅读</sub>
 
@@ -481,6 +487,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-dev-harness](https://github.com/jev-merge-queue-lab/jev-dev-harness)** — 一个把 Jev 接入编程代理工作流的开发者工具集：其工具守卫询问一条 shell 命令属于哪一类、是否需要人工确认以及破坏性有多大，其他模块还负责为上下文排序和审查补丁。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · celolopes · `TS` · `choice` · `noul` · `score` · 调用点 [`src/tool-guard/evaluator.ts`](https://github.com/jev-merge-queue-lab/jev-dev-harness/blob/HEAD/src/tool-guard/evaluator.ts)，2026-12-06 模型阅读</sub>
+
+- **[jev-enhanced-plugin](https://github.com/JiaWeiXie/decision-enhanced-plugin)** — 一个适用于 Codex、Claude Code 和 Oh My Pi 的智能体插件，含七个技能，每个都是代码审查、润色等现有技能再加一个来自 Jev 的类型化判断。判断仅供参考，从不批准改动或删除发现。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · JiaWeiXie · `JS` · `noul` · `choice` · `score` · 调用点 [`src/jev.mjs`](https://github.com/JiaWeiXie/decision-enhanced-plugin/blob/HEAD/src/jev.mjs)，2026-12-14 模型阅读</sub>
 
 - **[jev-enterprise-decision-fabric](https://github.com/ghubnab99/jev-enterprise-decision-fabric)** — 让大量语义决策走同一条经过验证的路径的架构，附带标注数据集。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · ghubnab99 · `C#` · 调用点 [`src/DecisionFabric.TypeSafe/TypeSafeClientOptions.cs`](https://github.com/ghubnab99/jev-enterprise-decision-fabric/blob/HEAD/src/DecisionFabric.TypeSafe/TypeSafeClientOptions.cs)，2026-09-22 阅读</sub>
@@ -502,6 +511,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-ios-bridge](https://github.com/hugues-vnsgn/jev-ios-bridge)** — Claude Code 插件和 MCP 服务器，用脚本检查 iOS 和 Android 应用：在每个检查点，它把屏幕文字发给 Jev，对每条断言（例如“订单总额显示为 5 美元”）问一个 noul，这样保存的脚本无需 Claude 参与即可重跑。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hugues-vnsgn · `TS` · `noul` · 调用点 [`src/scripted/jev.ts`](https://github.com/hugues-vnsgn/jev-ios-bridge/blob/HEAD/src/scripted/jev.ts)，2026-11-16 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[jev-judge](https://github.com/00200200/jev-judge)** — 一个针对已录制 LLM 输出的测试运行器：你用 YAML 为每条输出写断言，jev-judge 请 Jev 判定，结果可导出用于本地开发或 CI。离线 mock 让你无需密钥就能试用流程。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · 00200200 · `Py` · 调用点 [`jev_judge/client.py`](https://github.com/00200200/jev-judge/blob/HEAD/jev_judge/client.py)，2026-12-14 模型阅读</sub>
 
 - **[jev-labs](https://github.com/copyleftdev/jev-labs)** — 绝不自信地犯错：围绕 Jev 的 TLA+ 验证共识内核。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · copyleftdev · `Py` · 调用点 [`consensus/rust/consensus-kernel/src/jev.rs`](https://github.com/copyleftdev/jev-labs/blob/HEAD/consensus/rust/consensus-kernel/src/jev.rs)，2026-09-22 阅读</sub>

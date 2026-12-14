@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 592 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 594 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 426 · wire shape 126 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 428 · wire shape 126 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -806,6 +806,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[gut](https://github.com/Kungie/gut)** — Python library (gutfeel on PyPI) that makes a judgement call one line: likely asks Jev a noul, classify a choice over an Enum and rate a score over your levels, and with ask_human it returns UNSURE between thresholds; a CLI and an MCP server wrap the same calls. <sub>(written by a model)</sub>
   <sub>`SDK` · Kungie · `Py` · `noul` · `choice` · `score` · call site [`src/gut/_backends/jev.py`](https://github.com/Kungie/gut/blob/HEAD/src/gut/_backends/jev.py), read by a model 2026-11-09</sub>
 
+- **[Hunch](https://github.com/carldaws/hunch-ts)** — TypeScript library for probabilistic control flow: you ask a System One model questions about text or app data in plain calls such as almostCertainly("this order is fraudulent"), and use the answers in ordinary if statements. The README and example use Jev through OpenRouter. <sub>(written by a model)</sub>
+  <sub>`SDK` · carldaws · `TS` · call site [`example/lib/hunch.ts`](https://github.com/carldaws/hunch-ts/blob/HEAD/example/lib/hunch.ts), read by a model 2026-12-14</sub>
+
 - **[hunch-js](https://github.com/steven-shoemaker/hunch-js)** — Jev judgments as TypeScript functions over arrays: classify, score, check, where, extract, pick, rank, verify. LLMs propose, Jev decides. <sub>(upstream description)</sub>
   <sub>`SDK` · steven-shoemaker · `TS` · call site [`src/gateway.ts`](https://github.com/steven-shoemaker/hunch-js/blob/HEAD/src/gateway.ts), read 2026-09-24</sub>
 
@@ -1054,6 +1057,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Ru-Jev](https://github.com/beskvladimir-create/ru-jev)** — Open Russian-first typed-decision model on a 307M mmBERT encoder that runs on CPU, with its training, evaluation and serving code: the server takes Jev's POST /v1/systemone request with noul, choice and score questions and answers locally, so the text never leaves the host. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · beskvladimir-create · `Py` · cited file [`serve/app.py`](https://github.com/beskvladimir-create/ru-jev/blob/HEAD/serve/app.py), read by a model 2026-12-02 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
+- **[S1-Core](https://github.com/acbcore-labs/s1-core)** — Python harness for System One decision models such as Jev: it wraps a backend (a hosted /v1/systemone API, local MLX or ONNX decoders, llama.cpp logit extractors) in a deterministic control loop with fail-closed calibration gates. <sub>(written by a model)</sub>
+  <sub>`SDK` · acbcore-labs · `Py` · call site [`src/s1core/backends/typesafe.py`](https://github.com/acbcore-labs/s1-core/blob/HEAD/src/s1core/backends/typesafe.py), read by a model 2026-12-14</sub>
 
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — Makes S1-model 'measurement' (and the collapse that follows it) a Ruby primitive. <sub>(upstream description)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · call site [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb), read 2026-09-24 · ⚠ `one commit`</sub>

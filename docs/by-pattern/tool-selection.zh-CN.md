@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 348 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 351 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 337 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 340 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -579,6 +579,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Astra + Jev: Fallout: New Vegas](https://github.com/0mis/astra-jev-new-vegas)** — 一个受监督的智能体控制器，用普通键鼠输入把《辐射：新维加斯》主线打到了结局：频繁而有边界的游戏内选择（路线、对话、VATS、装备、Pip-Boy）由 Jev 以 choice 问题做出，Astra 则搭建控制器、规划路线并修复循环。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 0mis · `Py` · `choice` · 调用点 [`jev_bridge.py`](https://github.com/0mis/astra-jev-new-vegas/blob/HEAD/jev_bridge.py)，2026-11-23 模型阅读</sub>
 
+- **[Beat Jev](https://github.com/ojusave/beat-jev)** — 一个与 Jev 对战的点球大战游戏，有 TypeScript 和 Python 两个版本：双方轮流射门和守门，Jev 根据球的飞行轨迹决定扑向哪边或射向哪里，比赛由 Render Workflows 任务驱动，比分保存在 Render Postgres 中。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ojusave · `TS` · `choice` · 调用点 [`typescript/src/keeper.ts`](https://github.com/ojusave/beat-jev/blob/HEAD/typescript/src/keeper.ts)，2026-12-14 模型阅读</sub>
+
 - **[bicameral](https://github.com/AbdelStark/bicameral)** — 混合式编程 harness：System 2 负责写，System 1（Jev）负责反射式动作。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · abdelstark · `TS` · 调用点 [`packages/s1-runtime/src/backends/typesafe.ts`](https://github.com/AbdelStark/bicameral/blob/HEAD/packages/s1-runtime/src/backends/typesafe.ts)，2026-09-22 阅读</sub>
 
@@ -644,6 +647,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[FlightBench](https://github.com/AlperKartkaya/FlightBench)** — 基于 JSBSim 的降落模拟器和基准测试，面向决策模型、LLM 和传统控制器。它的 Jev 控制器每秒两次发送飞机状态，提出四个 choice（副翼、升降舵、方向舵、油门各一个），再把每个标签映射为固定指令。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · AlperKartkaya · `Py` · `choice` · 调用点 [`flightbench/controllers.py`](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py)，2026-11-16 模型阅读</sub>
+
+- **[Flutter × Jev](https://github.com/chyiiiiiiiiiiii/flutter-jev)** — 用 Jev 驱动 Flutter 应用的实测实验：智能体循环读取屏幕，问 Jev 下一步该做什么并执行，需要输入的文字由 LLM 撰写，并在速度、成本和界面改名后的稳健性上与纯 LLM 智能体对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · chyiiiiiiiiiiii · `Py` · `choice` · 调用点 [`runner/jev.py`](https://github.com/chyiiiiiiiiiiii/flutter-jev/blob/HEAD/runner/jev.py)，2026-12-14 模型阅读 · ⚠ `厂商自报数据`</sub>
 
 - **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — 一组用 Claude 构建的浏览器游戏，由 Jev 替玩家做决定，包括俄罗斯方块、国际象棋和一款类大富翁游戏。Cloudflare Worker 在每日调用上限内把各游戏的请求转发给 Jev，并记录对局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · productowner-ro · `JS` · `choice` · `noul` · 调用点 [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js)，2026-12-13 模型阅读</sub>
@@ -740,6 +746,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-browser](https://github.com/vinilana/jev-browser)** — 一个混合式浏览器框架：OpenRouter 上的 LLM 把目标拆成可验证的子目标，Jev 选择每一个动作和表单字段，LLM 只在字段需要填写文字时才出场，Playwright 负责执行。 <sub>(机翻)</sub>
   <sub>`开源项目` · vinilana · `TS` · 调用点 [`src/infrastructure/models/jev.ts`](https://github.com/vinilana/jev-browser/blob/HEAD/src/infrastructure/models/jev.ts)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
+
+- **[jev-browser (anandrajaram21)](https://github.com/anandrajaram21/jev-browser)** — 一个用于复现缺陷报告的浏览器智能体：由 agent-browser 负责点击和输入，每个决定都交给 Jev，例如下一步操作和缺陷是否复现，另由经 OpenRouter 调用的文本模型把报告整理成目标、起始网址和检查项。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · anandrajaram21 · `TS` · `choice` · `noul` · `score` · 调用点 [`src/cli.ts`](https://github.com/anandrajaram21/jev-browser/blob/HEAD/src/cli.ts)，2026-12-14 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[jev-browser-control](https://github.com/nexibeo/jev-browser-control)** — 让编程智能体控制你自己的 Chrome：扩展加 MCP server。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · nexibeo · `JS` · 调用点 [`extension/lib/provider.js`](https://github.com/nexibeo/jev-browser-control/blob/HEAD/extension/lib/provider.js)，2026-09-22 阅读</sub>
