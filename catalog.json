@@ -24727,7 +24727,10 @@
     "license": "CC0-1.0",
     "first_seen": "2026-12-14",
     "zh_machine": true,
-    "has_code": true
+    "has_code": true,
+    "flags": [
+      "vendor-reported"
+    ]
   },
   {
     "slug": "fndds-matcher-jev",
@@ -72167,7 +72170,10 @@
     "license": "CC0-1.0",
     "first_seen": "2026-12-14",
     "zh_machine": true,
-    "has_code": true
+    "has_code": true,
+    "flags": [
+      "vendor-reported"
+    ]
   },
   {
     "slug": "jev-router-hoppin-sorter",
