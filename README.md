@@ -54,9 +54,9 @@
 
 ## This week's launches
 
-### Next week: 2026-W51
+### ▲ This week: 2026-W51
 
-Filed for next week, in no particular order. Their vote posts open on Monday 2026-12-14.
+In a shuffled order and without counts until the week closes, so nobody votes for whatever is on top.
 
 <table>
 <tr>
@@ -67,7 +67,7 @@ Filed for next week, in no particular order. Their vote posts open on Monday 202
 <sub>launched by its maker [Vicente-MD](https://github.com/Vicente-MD) · 🤖 a model read the call site, no person yet</sub>
 
 </td>
-<td align="center" width="80"><b>▲</b><br><sub>opens<br>12-14</sub></td>
+<td align="center" width="80"><a href="https://github.com/kydlikebtc/awesome-jev/discussions/166"><b>▲</b><br><sub>VOTE</sub></a></td>
 </tr>
 </table>
 
@@ -176,7 +176,7 @@ Anything built on Jev with public code can launch: a project, plugin, SDK or int
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/launch-week-en-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/launch-week-en-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/launch-week-en-dark.svg">
-  <img src="docs/assets/launch-week-en-light.svg" alt="How a launch week runs: launch by Thursday 23:59 UTC, filed on Friday, vote from Monday to Sunday, results the next Monday. Now: 2026-W51 FILED · OPENS MONDAY 2026-12-14." width="100%">
+  <img src="docs/assets/launch-week-en-light.svg" alt="How a launch week runs: launch by Thursday 23:59 UTC, filed on Friday, vote from Monday to Sunday, results the next Monday. Now: 2026-W51 · VOTES OPEN UNTIL SUNDAY 2026-12-20." width="100%">
 </picture>
 
 | Step | When | What happens |

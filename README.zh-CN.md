@@ -54,9 +54,9 @@
 
 ## 本周发布榜
 
-### 下周：2026-W51
+### ▲ 本周：2026-W51
 
-已登记、下周上榜的 Launch，不分先后。投票帖在 2026-12-14（周一）开放。 <sub>(机翻)</sub>
+收榜前按随机顺序展示、不显示票数，免得大家都投最上面那个。 <sub>(机翻)</sub>
 
 <table>
 <tr>
@@ -67,7 +67,7 @@
 <sub>Maker [Vicente-MD](https://github.com/Vicente-MD) 发布 · 🤖 模型读过调用点，尚无人复核</sub>
 
 </td>
-<td align="center" width="80"><b>▲</b><br><sub>12-14<br>开榜</sub></td>
+<td align="center" width="80"><a href="https://github.com/kydlikebtc/awesome-jev/discussions/166"><b>▲</b><br><sub>投票</sub></a></td>
 </tr>
 </table>
 
@@ -176,7 +176,7 @@
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/launch-week-zh-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/launch-week-zh-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/launch-week-zh-dark.svg">
-  <img src="docs/assets/launch-week-zh-light.svg" alt="一周发布流程：周四 23:59 UTC 前发布，周五登记，周一到周日投票，下周一出结果。现在：2026-W51 已登记 · 2026-12-14（周一）开榜。" width="100%">
+  <img src="docs/assets/launch-week-zh-light.svg" alt="一周发布流程：周四 23:59 UTC 前发布，周五登记，周一到周日投票，下周一出结果。现在：2026-W51 · 投票中，2026-12-20（周日）收榜。" width="100%">
 </picture>
 
 | 步骤 | 时间 | 会发生什么 |
