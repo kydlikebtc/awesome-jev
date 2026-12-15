@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 120 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 122 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -608,6 +608,14 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > The author's 2026-09-20 run made about 210,000 calls to one dated Jev version; the README warns the answers are sensitive to phrasing and bound to that date and version. Python standard library only. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-13; a maintainer has not yet read the call site.
 
+- **[Laya vs Jev on Open Food Facts](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset)**<br>
+  Benchmark that asks Jev and the open Laya decision model three questions about 90,000 Open Food Facts products, its food group, whether it is ultra-processed and its Nutri-Score, and scores them against the dataset's own labels, with calibration, throughput and cost. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · godatadriven · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset/blob/HEAD/harness/client.py), read by a model 2026-12-15</sub>
+
+  **Caveats:** `no licence`
+
+  > The author finds stock Laya cannot replace Jev, but Laya fine-tuned on 10,000 other products beats Jev on all three questions (89.2%, 97.6% and 81.5% against 86.9%, 89.8% and 51.8%). Written up on the Xebia blog. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-15; a maintainer has not yet read the call site.
+
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)**<br>
   AI life-and-civilization simulation: TypeSafe Jev makes every decision (typed, probabilistic, auditable); LLMs plan — OpenAI-compatible APIs, local models (Ollama, LM Studio), Claude Code, Codex. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · jacquesgariepy · `TS` · [call site](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION/blob/HEAD/legacy/source/providers.js), read 2026-09-22</sub>
@@ -649,6 +657,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · Exemocaro · `Py` · `choice` · [call site](https://github.com/Exemocaro/System-One-Control-Bench/blob/HEAD/src/system_one_control/players/remote.py), read by a model 2026-11-29</sub>
 
   > Its main finding: Jev picks an optimal move in about 90% of fixed positions yet finishes only 57 of 100 whole games. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-29; a maintainer has not yet read the call site.
+
+- **[system-one-security](https://github.com/ankushchadha/system-one-security)**<br>
+  Rerunnable security experiments on System One decision models, Jev and Cloudflare's Clef: they ask whether claims are supported by a synthetic knowledge base in the state, then edit the state or inject instructions to see whether the verdicts follow. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · ankushchadha · `TS` · `choice` · `noul` · [call site](https://github.com/ankushchadha/system-one-security/blob/HEAD/src/backends.ts), read by a model 2026-12-15</sub>
+
+  > The author finds the models believe the state; instruction-style injections mostly failed, but on Jev a fake empty state section hides the real one, and a later Jev version was more affected. Hosted Clef ignored state past about 2,048 tokens until Cloudflare fixed it. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-15; a maintainer has not yet read the call site.
 
 - **[typesafe-jev-calibrate-for-code-review](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review)**<br>
   About calibrating Jev for code reviews <sub>(upstream description)</sub><br>

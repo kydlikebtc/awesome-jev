@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 317 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 323 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 305 · wire shape 3 · example only 0 · independent reports 31 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 311 · wire shape 3 · example only 0 · independent reports 32 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -596,6 +596,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Chat Gate](https://github.com/pandore/jev-chat-gate)** — Lets a group-chat agent join without being tagged when that is useful. For each untagged message Jev answers four nouls (is it an open request, is it aimed at someone else or heated, is it already answered, can the agent add something concrete) and thresholds decide whether the main model may reply. <sub>(written by a model)</sub>
   <sub>`Project` · pandore · `JS` · `noul` · call site [`src/jev.js`](https://github.com/pandore/jev-chat-gate/blob/HEAD/src/jev.js), read by a model 2026-11-18</sub>
 
+- **[Jev Cleaning and Tagging](https://github.com/ClehmanGit/jev-cleaning-and-tagging)** — Pipeline that turns a folder of unlabeled documents (manuals, drawings, scans, invoices) into a tagged library: it cleans each file to text, asks Jev one yes/no question per tag in your taxonomy, and writes the kept tags into the file's own metadata, then verifies the write. <sub>(written by a model)</sub>
+  <sub>`Project` · ClehmanGit · `Py` · `noul` · call site [`jevtag/judge.py`](https://github.com/ClehmanGit/jev-cleaning-and-tagging/blob/HEAD/jevtag/judge.py), read by a model 2026-12-15</sub>
+
 - **[Jev Content Filter](https://github.com/Aladincz/Jev-Content-Filter)** — Browser extension that hides classified ads and auction listings you don't care about: you write your criteria in plain language, it asks Jev a noul question about each ad on the page, and the ads that do not match are collapsed. <sub>(written by a model)</sub>
   <sub>`Project` · Aladincz · `JS` · `noul` · call site [`src/api.js`](https://github.com/Aladincz/Jev-Content-Filter/blob/HEAD/src/api.js), read by a model 2026-12-09</sub>
 
@@ -607,6 +610,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Feedback Triage](https://github.com/danvega/jev-feedback-triage)** — Spring Boot example of the Decision API new in Spring AI 2.1: for each customer message, Jev answers whether it is urgent, which team (billing, technical or sales) should handle it, and how the customer feels. <sub>(written by a model)</sub>
   <sub>`Tutorial` · danvega · `Java` · `noul` · `choice` · `score` · call site [`src/main/java/dev/danvega/triage/FeedbackTriageApplication.java`](https://github.com/danvega/jev-feedback-triage/blob/HEAD/src/main/java/dev/danvega/triage/FeedbackTriageApplication.java), read by a model 2026-12-13 · ⚠ `no licence`</sub>
+
+- **[Jev for Google Sheets](https://github.com/Cab14bacc/jev-sheets)** — Google Sheets add-on whose formulas ask Jev about the text in a cell: JEV_IF and JEV_PROB ask a yes/no question, JEV_CHOICE picks one of your categories and JEV_SCORE places the text on your scale, returning UNSURE below a confidence you set. <sub>(written by a model)</sub>
+  <sub>`Integration` · Cab14bacc · `TS` · call site [`src/core/protocol.ts`](https://github.com/Cab14bacc/jev-sheets/blob/HEAD/src/core/protocol.ts), read by a model 2026-12-15</sub>
 
 - **[Jev for Marketers](https://github.com/brent-phillips/jev-for-marketers)** — Hands-on guide to Jev for marketing-ops decisions, with a Claude skill and four editable recipes: lead routing, asset tagging, reply triage and an on-message check, run over a CSV by a batch script that asks Jev each recipe's choice, score and yes/no questions per row. <sub>(written by a model)</sub>
   <sub>`Tutorial` · brent-phillips · `Py` · call site [`jev-marketing-decisions/scripts/jev_batch.py`](https://github.com/brent-phillips/jev-for-marketers/blob/HEAD/jev-marketing-decisions/scripts/jev_batch.py), read by a model 2026-12-01</sub>
@@ -661,6 +667,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-clean](https://github.com/Kunyanli230/jev-clean)** — decision-first data cleaning system powered by Jev <sub>(upstream description)</sub>
   <sub>`Project` · kunyanli230 · `Py` · call site [`src/idac/typesafe_client.py`](https://github.com/Kunyanli230/jev-clean/blob/HEAD/src/idac/typesafe_client.py), read 2026-09-24</sub>
+
+- **[jev-codebook](https://github.com/gbesse/jev-codebook)** — Applies a qualitative codebook to open-ended survey answers, reviews or interview excerpts: each code becomes a yes/no question to Jev with your definition and examples, and you get per-code probabilities, a review queue of uncertain rows, frequency tables and agreement with human coders. <sub>(written by a model)</sub>
+  <sub>`Project` · gbesse · `Py` · `noul` · `choice` · call site [`src/jev_codebook/client.py`](https://github.com/gbesse/jev-codebook/blob/HEAD/src/jev_codebook/client.py), read by a model 2026-12-15</sub>
 
 - **[jev-document-classification](https://github.com/Charlyhno-eng/jev-document-classification)** — JEV Document Classification enables the rapid and cost-effective classification of text-based documents using AI, leveraging TypeSafe's "System One" model. <sub>(upstream description)</sub>
   <sub>`Project` · charlyhno-eng · `TS` · call site [`server/classification-cache.ts`](https://github.com/Charlyhno-eng/jev-document-classification/blob/HEAD/server/classification-cache.ts), read 2026-09-22</sub>
@@ -827,6 +836,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[lark-mbti-jev](https://github.com/akiiwa-games/lark-mbti-jev)** — Windows overlay for Feishu / Lark group chats that syncs history with lark-cli and asks Jev, per speaker, a choice on each MBTI axis (E/I, S/N, T/F, J/P) and one among the 16 types, with an unknown option; a label shows beside the name only when its probability clears a threshold. <sub>(written by a model)</sub>
   <sub>`Project` · akiiwa-games · `Py` · `choice` · call site [`feishu_mbti/classifier.py`](https://github.com/akiiwa-games/lark-mbti-jev/blob/HEAD/feishu_mbti/classifier.py), read by a model 2026-11-24</sub>
 
+- **[Laya vs Jev on Open Food Facts](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset)** — Benchmark that asks Jev and the open Laya decision model three questions about 90,000 Open Food Facts products, its food group, whether it is ultra-processed and its Nutri-Score, and scores them against the dataset's own labels, with calibration, throughput and cost. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · godatadriven · `Py` · `choice` · `noul` · `score` · call site [`harness/client.py`](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset/blob/HEAD/harness/client.py), read by a model 2026-12-15 · ⚠ `no licence`</sub>
+
 - **[legends-jev](https://github.com/avalonreset/legends-jev)** — Decision adviser for an operator choosing the next app, browser, document or local SEO review action: Jev picks one candidate action or unknown, a noul flags thin evidence and a score rates support. With screenshots or photos it also checks text, locates targets and verifies storefront signs. <sub>(written by a model)</sub>
   <sub>`Plugin` · avalonreset · `Py` · `choice` · `noul` · `score` · call site [`legends_jev/core.py`](https://github.com/avalonreset/legends-jev/blob/HEAD/legends_jev/core.py), read by a model 2026-11-19</sub>
 
@@ -911,6 +923,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Resurface](https://github.com/dolevhayut/resurface)** — Resume screening over a candidate database you already have: an LLM writes the screening questions once per job, Jev answers them for every resume as choice and noul questions, and each answer quotes the resume line that proves it. <sub>(written by a model)</sub>
   <sub>`Project` · dolevhayut · `TS` · `choice` · `noul` · call site [`src/lib/providers.ts`](https://github.com/dolevhayut/resurface/blob/HEAD/src/lib/providers.ts), read by a model 2026-12-08 · ⚠ `vendor numbers`</sub>
 
+- **[RouteWithJev for Apache NiFi](https://github.com/gbesse/nifi-jev)** — Apache NiFi processor that routes each text FlowFile by asking Jev a yes/no question you set, such as whether a message describes an outage needing a person. Clear answers go to yes or no, probabilities near 0.5 and oversized inputs to review, and API errors to failure. <sub>(written by a model)</sub>
+  <sub>`Integration` · gbesse · `Java` · `noul` · call site [`processor/src/main/java/io/github/gbesse/nifi/jev/RouteWithJev.java`](https://github.com/gbesse/nifi-jev/blob/HEAD/processor/src/main/java/io/github/gbesse/nifi/jev/RouteWithJev.java), read by a model 2026-12-15</sub>
+
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)** — Code and data for the paper "Jev for Scientific Decisions": 20 choices in 10 cases from published studies, each asking which relation holds between samples. It asks Jev through OpenRouter's decisions API, five times per case, and scores the choices, outputs and labels. <sub>(written by a model)</sub>
   <sub>`Benchmark` · bydeng01 · `Py` · `choice` · call site [`development/s2-execution-v1/providers.py`](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2-execution-v1/providers.py), read by a model 2026-11-16</sub>
 
@@ -943,6 +958,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[TypeCheck](https://github.com/jev-engineering/typecheck)** — Discord moderation bot, formerly Jev Image Guard. For each text or image rule it asks Jev nouls such as whether the post meets the policy, gives enough context and promotes the conduct, and a choice for what the author is doing; reference rules ask whether an image matches a stored one. <sub>(written by a model)</sub>
   <sub>`Project` · jev-engineering · `TS` · `noul` · `choice` · call site [`server/jev.ts`](https://github.com/jev-engineering/typecheck/blob/HEAD/server/jev.ts), read by a model 2026-11-21</sub>
+
+- **[typesafe-cascade](https://github.com/monumei/typesafe-cascade)** — TypeScript classifier that asks Jev a typed choice question first and takes its label when the confidence clears your threshold; below it, on an error or past the deadline, the request goes to your System 2, such as an LLM or a rules engine. <sub>(written by a model)</sub>
+  <sub>`SDK` · monumei · `TS` · `choice` · call site [`src/cascade.ts`](https://github.com/monumei/typesafe-cascade/blob/HEAD/src/cascade.ts), read by a model 2026-12-15</sub>
 
 - **[typesafe-image-diffusion](https://github.com/Wizhill05/typesafe-image-diffusion)** — Diffusion-style pixel art out of a general classifier (TypeSafe Jev): 256 parallel pixel questions + refinement passes <sub>(upstream description)</sub>
   <sub>`Project` · wizhill05 · `TS` · call site [`fix_synthesizer.py`](https://github.com/Wizhill05/typesafe-image-diffusion/blob/HEAD/fix_synthesizer.py), read 2026-09-22 · ⚠ `no licence`</sub>

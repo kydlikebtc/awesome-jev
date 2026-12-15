@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 594 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 598 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 428 · wire shape 126 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 432 · wire shape 126 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -833,6 +833,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Agent Tools](https://github.com/jkudish/jev-agent-tools)** — Node library with one ask() that sends your typed questions to Jev through TypeSafe, OpenRouter, Cloudflare or Vercel AI Gateway, picked from the environment, and validates every answer before returning it, so a malformed response comes back as a typed rejection instead of a verdict. <sub>(written by a model)</sub>
   <sub>`SDK` · jkudish · `TS` · `choice` · `score` · `noul` · call site [`src/transports/typesafe.ts`](https://github.com/jkudish/jev-agent-tools/blob/HEAD/src/transports/typesafe.ts), read by a model 2026-11-10</sub>
 
+- **[Jev Decision](https://github.com/Coding-Dev-Tools/jev-decision)** — Portable client, CLI and MCP server that give coding-agent harnesses (Claude Code, Codex, Cursor, Gemini CLI, OpenCode and others) budgeted Jev decisions: yes/no, choice and score answers under a shared daily budget ledger. Results are advice only and never grant a permission. <sub>(written by a model)</sub>
+  <sub>`SDK` · Coding-Dev-Tools · `Py` · call site [`jev_decision/client.py`](https://github.com/Coding-Dev-Tools/jev-decision/blob/HEAD/jev_decision/client.py), read by a model 2026-12-15</sub>
+
 - **[Jev Explained: How to Add Fast, Typed Decisions to an AI Agent](https://aihubmix.com/blog/jev-explained-how-to-add-fast-typed-decisions-to-an-ai-agent)** — A third-party explainer with a useful architecture sketch and an unusually honest list of cases where you should not use a decision model.
   <sub>`Article` · `Py` · ⚠ `code untested`</sub>
 
@@ -994,6 +997,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevlang](https://github.com/sumanmichael/jevlang)** — The simplest way to write decision workflows in Python. Python with a smart if. <sub>(upstream description)</sub>
   <sub>`SDK` · sumanmichael · `Py` · call site [`jevlang/backend.py`](https://github.com/sumanmichael/jevlang/blob/HEAD/jevlang/backend.py), read 2026-09-24 · ⚠ `one commit`</sub>
+
+- **[Jevlin](https://github.com/copyleftdev/jevlin)** — Typed Zig SDK for Jev: you declare yes/no, choice and score questions in one request and get probabilities and Zig enums back, so a choice answer is a value of your own enum type. Experimental and independent of TypeSafe. <sub>(written by a model)</sub>
+  <sub>`SDK` · copyleftdev · call site [`src/http.zig`](https://github.com/copyleftdev/jevlin/blob/HEAD/src/http.zig), read by a model 2026-12-15</sub>
 
 - **[jevoss](https://github.com/mertkayacs/jevoss)** — Evaluation toolkit for any server that speaks Jev's /v1/systemone: 16 suites of choice, noul and score cases, five probes, a calibration report and a side-by-side compare. Its endpoint defaults to localhost, and the FAQ says to point --endpoint at hosted Jev with your own key. <sub>(written by a model)</sub>
   <sub>`Benchmark` · mertkayacs · `Py` · `choice` · `noul` · `score` · call site [`src/jevoss/runner.py`](https://github.com/mertkayacs/jevoss/blob/HEAD/src/jevoss/runner.py), read by a model 2026-11-14 · ⚠ `vendor numbers`</sub>
@@ -1335,7 +1341,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 163 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 165 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1465,6 +1471,9 @@ Projects and plugins with code, 163 of them, whose only pattern is `overview` an
 
 - **[Jev Observer](https://github.com/LimePencil/jev-observer)** — Local proxy and dashboard for Jev: an application sends its requests through it to TypeSafe or another provider, and it saves each question and answer so you can inspect decisions, group repeated questions and compare their statistics when a question's definition changes. It asks Jev nothing itself. <sub>(written by a model)</sub>
   <sub>`Project` · LimePencil · `Rs` · call site [`src/config.rs`](https://github.com/LimePencil/jev-observer/blob/HEAD/src/config.rs), read by a model 2026-11-25</sub>
+
+- **[Jev skill (marcodicesare-dev)](https://github.com/marcodicesare-dev/jev-skill)** — Agent skill for Claude Code, Codex and other coding agents that helps find one repeated, bounded decision in a workflow and test it on labelled examples with Jev, plus a script that sends a state and questions to Jev. Comes with a long guide on where Jev helped and where it did not. <sub>(written by a model)</sub>
+  <sub>`Plugin` · marcodicesare-dev · `Py` · call site [`tools/jev.py`](https://github.com/marcodicesare-dev/jev-skill/blob/HEAD/tools/jev.py), read by a model 2026-12-15</sub>
 
 - **[Jev Starter](https://github.com/YanfLIZi56/jev-starter)** — Browser console for Jev: build noul, choice and score questions without code, run them through a small FastAPI backend that calls Jev, then export the request as Python, JavaScript or cURL, or as an example JSON others can start from. <sub>(written by a model)</sub>
   <sub>`Project` · YanfLIZi56 · `Py` · `noul` · `choice` · `score` · call site [`backend/main.py`](https://github.com/YanfLIZi56/jev-starter/blob/HEAD/backend/main.py), read by a model 2026-11-18</sub>
@@ -1645,6 +1654,9 @@ Projects and plugins with code, 163 of them, whose only pattern is `overview` an
 
 - **[jevi](https://github.com/bitomule/jevi)** — Shell front end for Jev: pipe in a text, ask a yes/no, multiple-choice or rubric question, and branch on the answer and its probability. Question sets keep wording and thresholds together, images can be attached, and it ships as one static binary safe to call from a git hook. <sub>(written by a model)</sub>
   <sub>`Project` · bitomule · `Rs` · `noul` · `choice` · `score` · call site [`src/provider.rs`](https://github.com/bitomule/jevi/blob/HEAD/src/provider.rs), read by a model 2026-11-22</sub>
+
+- **[JevLens](https://github.com/a742987/JevLens)** — Local MCP server and web panel that records every Jev decision an agent makes: its jev_ask tool forwards the agent's state and questions to Jev, logs the request, answers and probabilities to a daily JSONL file, and shows them on a dashboard. It fails open to an undecided result. <sub>(written by a model)</sub>
+  <sub>`Project` · a742987 · `TS` · call site [`src/jev.ts`](https://github.com/a742987/JevLens/blob/HEAD/src/jev.ts), read by a model 2026-12-15 · ⚠ `archived`</sub>
 
 - **[Jevometry](https://github.com/Kunyanli230/Jevometry)** — an Information-Geometric Analysis Toolkit for any System-one (Jev, Jevlike) agent systems <sub>(upstream description)</sub>
   <sub>`Project` · kunyanli230 · `Py` · call site [`src/jevometry/adapters/typesafe.py`](https://github.com/Kunyanli230/Jevometry/blob/HEAD/src/jevometry/adapters/typesafe.py), read 2026-09-24</sub>

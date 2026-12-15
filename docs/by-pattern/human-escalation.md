@@ -4,11 +4,11 @@
 
 _Use calibrated confidence to decide what a person must see._
 
-Every catalogued example of this decision — 135 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 138 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#human-escalation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 120 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 123 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -259,6 +259,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Agent Control](https://github.com/krzysztof-cieslak/jev-agent-control)** — OpenCode plugin that routes each request between Plan, Build and your own primary agents: in one request Jev picks the agent for the next unfinished step and says whether the requested work is still actionable, waiting for the user or complete, so finished steps hand off until the work is done. <sub>(written by a model)</sub>
   <sub>`Plugin` · krzysztof-cieslak · `TS` · `choice` · call site [`src/jev.ts`](https://github.com/krzysztof-cieslak/jev-agent-control/blob/HEAD/src/jev.ts), read by a model 2026-11-19</sub>
 
+- **[Jev Decision Gate (BPJ)](https://github.com/f-tiger/jev-decision-gate)** — Skill, MCP server and CLI for repository maintainers that asks Jev three choice questions about each GitHub issue, its kind, affected module and whether it has enough information, and calibrates on held-out cases which suggestions may be accepted and which go to review. <sub>(written by a model)</sub>
+  <sub>`Plugin` · f-tiger · `Py` · `choice` · call site [`src/jev_decision_gate/triage.py`](https://github.com/f-tiger/jev-decision-gate/blob/HEAD/src/jev_decision_gate/triage.py), read by a model 2026-12-15</sub>
+
 - **[JEV Fuse](https://github.com/0xshikhar/jev-fuse)** — Proxy between coding agents and a decision model that turns probabilities into actions. Shell commands pass a denylist and an allowlist; the rest get four nouls (destroys data or history, leaks secrets, weakens security), and doubtful ones ask the user. Its MCP tools also route and prune context. <sub>(written by a model)</sub>
   <sub>`Project` · 0xshikhar · `Py` · `noul` · `choice` · call site [`src/jevfuse/provider/jev.py`](https://github.com/0xshikhar/jev-fuse/blob/HEAD/src/jevfuse/provider/jev.py), read by a model 2026-11-22</sub>
 
@@ -285,6 +288,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-call-router](https://github.com/rayanweragala/jev-call-router)** — TypeScript service between a PBX such as Asterisk and call destinations: Jev classifies what a caller says into routes you define, and the service maps each answer to an explicit call action, so Jev never controls the PBX itself. <sub>(written by a model)</sub>
   <sub>`Project` · rayanweragala · `TS` · `choice` · call site [`src/jev.ts`](https://github.com/rayanweragala/jev-call-router/blob/HEAD/src/jev.ts), read by a model 2026-12-11</sub>
+
+- **[jev-codebook](https://github.com/gbesse/jev-codebook)** — Applies a qualitative codebook to open-ended survey answers, reviews or interview excerpts: each code becomes a yes/no question to Jev with your definition and examples, and you get per-code probabilities, a review queue of uncertain rows, frequency tables and agreement with human coders. <sub>(written by a model)</sub>
+  <sub>`Project` · gbesse · `Py` · `noul` · `choice` · call site [`src/jev_codebook/client.py`](https://github.com/gbesse/jev-codebook/blob/HEAD/src/jev_codebook/client.py), read by a model 2026-12-15</sub>
 
 - **[jev-decision-gate](https://github.com/iDiagoValeta/jev-decision-gate)** — Permission gate for OpenCode agents: routine tool calls pass, commands on a local kill-list are denied, and everything else goes to Jev with the conversation's objective, which chooses allow, deny or ask a human and judges whether the step is safe and how risky it is. <sub>(written by a model)</sub>
   <sub>`Plugin` · iDiagoValeta · `Py` · `choice` · `noul` · `score` · call site [`src/jev_gate/schemas.py`](https://github.com/iDiagoValeta/jev-decision-gate/blob/HEAD/src/jev_gate/schemas.py), read by a model 2026-11-29</sub>
@@ -396,6 +402,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[ResolveIQ-by-Jev](https://github.com/Tanish-o9/ResolveIQ-by-Jev)** — Customer-support triage hub: for each ticket it asks Jev which team should own it, how urgent it is, whether it is about a refund and whether a human should review it before any automated action, alongside PII masking and CRM enrichment. <sub>(written by a model)</sub>
   <sub>`Project` · Tanish-o9 · `Py` · `choice` · `score` · `noul` · call site [`services/jev_service.py`](https://github.com/Tanish-o9/ResolveIQ-by-Jev/blob/HEAD/services/jev_service.py), read by a model 2026-12-07</sub>
+
+- **[RouteWithJev for Apache NiFi](https://github.com/gbesse/nifi-jev)** — Apache NiFi processor that routes each text FlowFile by asking Jev a yes/no question you set, such as whether a message describes an outage needing a person. Clear answers go to yes or no, probabilities near 0.5 and oversized inputs to review, and API errors to failure. <sub>(written by a model)</sub>
+  <sub>`Integration` · gbesse · `Java` · `noul` · call site [`processor/src/main/java/io/github/gbesse/nifi/jev/RouteWithJev.java`](https://github.com/gbesse/nifi-jev/blob/HEAD/processor/src/main/java/io/github/gbesse/nifi/jev/RouteWithJev.java), read by a model 2026-12-15</sub>
 
 - **[Snapif](https://github.com/snapif/snapif)** — Rust library and CLI that scores one agent tool call as Auto, Review or Escalate: it asks a System One backend, Jev by default, for a harm-class choice and a battery of nouls about the call, applies a shipped policy, and can run as a pre-tool-use hook. <sub>(written by a model)</sub>
   <sub>`Project` · snapif · `Rs` · `choice` · `noul` · `score` · call site [`src/backends/http.rs`](https://github.com/snapif/snapif/blob/HEAD/src/backends/http.rs), read by a model 2026-11-20</sub>

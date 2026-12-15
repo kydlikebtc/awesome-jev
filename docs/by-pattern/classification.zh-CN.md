@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 317 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 323 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 305 · 接口形态 3 · 仅示例 0 · 独立报告 31 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 311 · 接口形态 3 · 仅示例 0 · 独立报告 32 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -596,6 +596,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Chat Gate](https://github.com/pandore/jev-chat-gate)** — 让群聊智能体在有用时无需被 @ 也能加入对话。对每条未 @ 的消息，Jev 回答四个 noul（是否是开放的请求、是否针对他人或情绪激烈、是否已有人回答、智能体能否补充具体内容），再由阈值决定主模型是否可以回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · pandore · `JS` · `noul` · 调用点 [`src/jev.js`](https://github.com/pandore/jev-chat-gate/blob/HEAD/src/jev.js)，2026-11-18 模型阅读</sub>
 
+- **[Jev Cleaning and Tagging](https://github.com/ClehmanGit/jev-cleaning-and-tagging)** — 一条把未标注文档文件夹（手册、图纸、扫描件、发票）变成带标签文库的流水线：先把每个文件清洗成文本，再按你的分类体系为每个标签向 Jev 提一个是非题，把保留的标签写入文件自身的元数据并回读校验。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ClehmanGit · `Py` · `noul` · 调用点 [`jevtag/judge.py`](https://github.com/ClehmanGit/jev-cleaning-and-tagging/blob/HEAD/jevtag/judge.py)，2026-12-15 模型阅读</sub>
+
 - **[Jev Content Filter](https://github.com/Aladincz/Jev-Content-Filter)** — 一个隐藏你不关心的分类广告和拍卖商品的浏览器扩展：你用平实的语言写下筛选条件，它就页面上的每条广告向 Jev 提一个是非题，不符合的广告会被折叠隐藏。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Aladincz · `JS` · `noul` · 调用点 [`src/api.js`](https://github.com/Aladincz/Jev-Content-Filter/blob/HEAD/src/api.js)，2026-12-09 模型阅读</sub>
 
@@ -607,6 +610,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Feedback Triage](https://github.com/danvega/jev-feedback-triage)** — 一个 Spring Boot 示例，演示 Spring AI 2.1 新增的 Decision API：对每条客户消息，Jev 回答是否紧急、该由哪个团队（账务、技术或销售）处理，以及客户的情绪如何。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · danvega · `Java` · `noul` · `choice` · `score` · 调用点 [`src/main/java/dev/danvega/triage/FeedbackTriageApplication.java`](https://github.com/danvega/jev-feedback-triage/blob/HEAD/src/main/java/dev/danvega/triage/FeedbackTriageApplication.java)，2026-12-13 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[Jev for Google Sheets](https://github.com/Cab14bacc/jev-sheets)** — 一个 Google Sheets 插件，用公式就单元格中的文本询问 Jev：JEV_IF 和 JEV_PROB 提是非题，JEV_CHOICE 从你的类别中选一个，JEV_SCORE 把文本放到你的量表上，置信度低于你设定的值时返回 UNSURE。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · Cab14bacc · `TS` · 调用点 [`src/core/protocol.ts`](https://github.com/Cab14bacc/jev-sheets/blob/HEAD/src/core/protocol.ts)，2026-12-15 模型阅读</sub>
 
 - **[Jev for Marketers](https://github.com/brent-phillips/jev-for-marketers)** — 一份面向营销运营决策的 Jev 实操指南，附带一个 Claude 技能和四个可修改的配方：线索分配、素材打标、回复分拣和口径检查；批处理脚本逐行读取 CSV，按每个配方向 Jev 提出选择题、评分题和是非题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · brent-phillips · `Py` · 调用点 [`jev-marketing-decisions/scripts/jev_batch.py`](https://github.com/brent-phillips/jev-for-marketers/blob/HEAD/jev-marketing-decisions/scripts/jev_batch.py)，2026-12-01 模型阅读</sub>
@@ -661,6 +667,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-clean](https://github.com/Kunyanli230/jev-clean)** — 以决策为先的数据清洗系统，由 Jev 驱动。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kunyanli230 · `Py` · 调用点 [`src/idac/typesafe_client.py`](https://github.com/Kunyanli230/jev-clean/blob/HEAD/src/idac/typesafe_client.py)，2026-09-24 阅读</sub>
+
+- **[jev-codebook](https://github.com/gbesse/jev-codebook)** — 把定性编码手册应用到开放式问卷回答、评论或访谈片段：每个编码变成一个向 Jev 提出的是非题，附上你的定义和示例；输出每个编码的概率、不确定条目的复核队列、频次表以及与人工编码者的一致性。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · gbesse · `Py` · `noul` · `choice` · 调用点 [`src/jev_codebook/client.py`](https://github.com/gbesse/jev-codebook/blob/HEAD/src/jev_codebook/client.py)，2026-12-15 模型阅读</sub>
 
 - **[jev-document-classification](https://github.com/Charlyhno-eng/jev-document-classification)** — 对文本文档做快速且低成本的分类。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · charlyhno-eng · `TS` · 调用点 [`server/classification-cache.ts`](https://github.com/Charlyhno-eng/jev-document-classification/blob/HEAD/server/classification-cache.ts)，2026-09-22 阅读</sub>
@@ -827,6 +836,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[lark-mbti-jev](https://github.com/akiiwa-games/lark-mbti-jev)** — 一个用于飞书 / Lark 群聊的 Windows 悬浮层工具：用 lark-cli 同步聊天记录，按发言人分别问 Jev 每个 MBTI 维度（E/I、S/N、T/F、J/P）的 choice 以及 16 型中的一个，均带 unknown 选项；只有概率超过阈值时，名字旁才显示标签。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · akiiwa-games · `Py` · `choice` · 调用点 [`feishu_mbti/classifier.py`](https://github.com/akiiwa-games/lark-mbti-jev/blob/HEAD/feishu_mbti/classifier.py)，2026-11-24 模型阅读</sub>
 
+- **[Laya vs Jev on Open Food Facts](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset)** — 一项基准测试：就 90,000 个 Open Food Facts 产品向 Jev 和开源决策模型 Laya 提三个问题（食品类别、是否超加工、Nutri-Score），以数据集自带标签评分，并比较校准、吞吐量和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · godatadriven · `Py` · `choice` · `noul` · `score` · 调用点 [`harness/client.py`](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset/blob/HEAD/harness/client.py)，2026-12-15 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[legends-jev](https://github.com/avalonreset/legends-jev)** — 为操作者挑选下一步应用、浏览器、文档或本地 SEO 审查操作的决策顾问：Jev 从候选操作中选一个（或选 unknown），用一个 noul 标出证据不足，用一个 score 评估支持程度。提供截图或照片时，还会核对文字、定位目标并核验店面招牌。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · avalonreset · `Py` · `choice` · `noul` · `score` · 调用点 [`legends_jev/core.py`](https://github.com/avalonreset/legends-jev/blob/HEAD/legends_jev/core.py)，2026-11-19 模型阅读</sub>
 
@@ -911,6 +923,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Resurface](https://github.com/dolevhayut/resurface)** — 在你已有的候选人数据库上做简历筛选：LLM 为每个职位写一次筛选问题，Jev 以选择题和是非题为每份简历作答，每个答案都引用简历中能证明它的那一行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dolevhayut · `TS` · `choice` · `noul` · 调用点 [`src/lib/providers.ts`](https://github.com/dolevhayut/resurface/blob/HEAD/src/lib/providers.ts)，2026-12-08 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[RouteWithJev for Apache NiFi](https://github.com/gbesse/nifi-jev)** — 一个 Apache NiFi 处理器：针对每个文本 FlowFile，向 Jev 提出你设定的是非题（例如这条消息是否描述了需要人工处理的故障），据此分流。明确的答案进入 yes 或 no，概率接近 0.5 或输入过大的进入 review，API 出错的进入 failure。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · gbesse · `Java` · `noul` · 调用点 [`processor/src/main/java/io/github/gbesse/nifi/jev/RouteWithJev.java`](https://github.com/gbesse/nifi-jev/blob/HEAD/processor/src/main/java/io/github/gbesse/nifi/jev/RouteWithJev.java)，2026-12-15 模型阅读</sub>
+
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)** — 论文《Jev for Scientific Decisions》的代码和数据：来自已发表研究的 10 个案例共 20 个 choice，每个问样本之间是哪种关系。它通过 OpenRouter 的 decisions API 向 Jev 提问，每个案例五次，并分别评估选项、计算结果和最终标签。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · bydeng01 · `Py` · `choice` · 调用点 [`development/s2-execution-v1/providers.py`](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2-execution-v1/providers.py)，2026-11-16 模型阅读</sub>
 
@@ -943,6 +958,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[TypeCheck](https://github.com/jev-engineering/typecheck)** — Discord 审核机器人，前身是 Jev Image Guard。对每条文本或图片规则，它向 Jev 提出若干 noul，例如帖子是否符合该政策、上下文是否充分、是否在宣扬该行为，再用一个 choice 判断作者在做什么；参考图规则则问图片是否与存档的图片相符。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jev-engineering · `TS` · `noul` · `choice` · 调用点 [`server/jev.ts`](https://github.com/jev-engineering/typecheck/blob/HEAD/server/jev.ts)，2026-11-21 模型阅读</sub>
+
+- **[typesafe-cascade](https://github.com/monumei/typesafe-cascade)** — 一个 TypeScript 分类器：先向 Jev 提一个类型化选择题，置信度达到你的阈值就采用其标签；低于阈值、出错或超时，则把请求交给你的 System 2，例如大模型或规则引擎。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · monumei · `TS` · `choice` · 调用点 [`src/cascade.ts`](https://github.com/monumei/typesafe-cascade/blob/HEAD/src/cascade.ts)，2026-12-15 模型阅读</sub>
 
 - **[typesafe-image-diffusion](https://github.com/Wizhill05/typesafe-image-diffusion)** — 用通用分类器做扩散风格像素画：256 个并行像素问题。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · wizhill05 · `TS` · 调用点 [`fix_synthesizer.py`](https://github.com/Wizhill05/typesafe-image-diffusion/blob/HEAD/fix_synthesizer.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>

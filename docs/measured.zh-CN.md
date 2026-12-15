@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 120 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 122 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -602,6 +602,14 @@
 
   > 作者 2026-09-20 的运行对一个带日期的 Jev 版本发出约 210,000 次调用；README 提醒答案对措辞敏感，且只对应那个日期和版本。只依赖 Python 标准库。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-13 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[Laya vs Jev on Open Food Facts](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset)**<br>
+  一项基准测试：就 90,000 个 Open Food Facts 产品向 Jev 和开源决策模型 Laya 提三个问题（食品类别、是否超加工、Nutri-Score），以数据集自带标签评分，并比较校准、吞吐量和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · godatadriven · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/godatadriven/laya-vs-jev-on-open-food-facts-dataset/blob/HEAD/harness/client.py)，2026-12-15 模型阅读</sub>
+
+  **注意:** `无许可证`
+
+  > 作者发现原版 Laya 无法取代 Jev，但在另外 10,000 个产品上微调后的 Laya 三个问题都胜过 Jev（89.2%、97.6%、81.5% 对 86.9%、89.8%、51.8%）。文章发表于 Xebia 博客。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-15 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)**<br>
   AI 生命与文明模拟：每个决策都由 Jev 做出。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · jacquesgariepy · `TS` · [调用点](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION/blob/HEAD/legacy/source/providers.js)，2026-09-22 阅读</sub>
@@ -643,6 +651,12 @@
   <sub>`基准测试` · Exemocaro · `Py` · `choice` · [调用点](https://github.com/Exemocaro/System-One-Control-Bench/blob/HEAD/src/system_one_control/players/remote.py)，2026-11-29 模型阅读</sub>
 
   > 主要发现：Jev 在约 90% 的固定局面中选出最优走法，但完整对局 100 局只完成了 57 局。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[system-one-security](https://github.com/ankushchadha/system-one-security)**<br>
+  针对 System One 决策模型（Jev 和 Cloudflare 的 Clef）的可复现安全实验：先询问 state 中的合成知识库是否支持某些说法，再修改 state 或注入指令，看判定是否随之改变。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · ankushchadha · `TS` · `choice` · `noul` · [调用点](https://github.com/ankushchadha/system-one-security/blob/HEAD/src/backends.ts)，2026-12-15 模型阅读</sub>
+
+  > 作者发现模型会相信 state；指令式注入大多失败，但在 Jev 上伪造一个空的 state 段落能遮住真实内容，且较新的 Jev 版本受影响更大。托管的 Clef 曾忽略约 2,048 个 token 之后的 state，后经 Cloudflare 修复。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-15 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[typesafe-jev-calibrate-for-code-review](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review)**<br>
   关于为代码审查校准 Jev 的研究。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
