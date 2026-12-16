@@ -79,6 +79,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[VideoJev](https://github.com/MCG-NJU/VideoJev)** — 开源 System One 视频模型，在共享视频前缀上对多个问题的时间候选和多选答案直接打分，返回区间、答案和候选概率，无需生成文本。 <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · ★100+ · Yuhan Zhu and collaborators · `Py` · ⚠ `并非 Jev 本身` `代码未实测` `作者自荐`</sub>
 
+- **[DSPy System One agent patterns](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns)** — 一个分六步的 DSPy 教程，逐步搭出一个编程智能体：前沿模型在 dspy.RLM 沙箱里写代码，Jev 则通过 DSPy 的 TypeSafe LM 回答智能体的封闭式问题：命令能否直接运行、哪个工具合适、某段历史有多重要、某一步能否委托出去。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · ★10+ · cmpnd-ai · `Py` · `noul` · `choice` · `score` · 调用点 [`config.py`](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns/blob/HEAD/config.py)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[duckdb-jev](https://github.com/prasanthj/duckdb-jev)** — 高吞吐的原生 DuckDB 扩展，支持批量与流式的分类、打分与筛选。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · prasanthj · `C++` · 调用点 [`benchmarks/live.py`](https://github.com/prasanthj/duckdb-jev/blob/HEAD/benchmarks/live.py)，2026-09-22 阅读</sub>
 
@@ -147,9 +150,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[CloakBrowser Agent](https://github.com/CloakHQ/CloakBrowser-Agent)** — 浏览器智能体：每一步都由 Jev 在一次请求里决定，用 choice 选择操作，并为每种可能的操作再用 choice 选出目标元素，由 CloakBrowser 隐身 Chromium 以类人的方式执行；可作为 MCP 服务器、CLI 或库使用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · CloakHQ · `Py` · `choice` · 调用点 [`cloak_agent/model.py`](https://github.com/CloakHQ/CloakBrowser-Agent/blob/HEAD/cloak_agent/model.py)，2026-11-11 模型阅读</sub>
-
-- **[DSPy System One agent patterns](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns)** — 一个分六步的 DSPy 教程，逐步搭出一个编程智能体：前沿模型在 dspy.RLM 沙箱里写代码，Jev 则通过 DSPy 的 TypeSafe LM 回答智能体的封闭式问题：命令能否直接运行、哪个工具合适、某段历史有多重要、某一步能否委托出去。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`教程` · cmpnd-ai · `Py` · `noul` · `choice` · `score` · 调用点 [`config.py`](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns/blob/HEAD/config.py)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Example: speculative fan-out](https://github.com/kydlikebtc/awesome-jev/blob/main/examples/03-fan-out/main.py)** — 一次问清操作本身、以及每个可能操作各自的目标 —— 于是浏览器的一步永远不需要第二次往返。
   <sub>`代码片段` · `Py` · `choice` · `noul` · 调用点 [`examples/03-fan-out/main.py`](https://github.com/kydlikebtc/awesome-jev/blob/HEAD/examples/03-fan-out/main.py)，2026-09-22 阅读 · ⚠ `代码未实测`</sub>

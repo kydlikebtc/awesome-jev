@@ -16,8 +16,8 @@ list by list below.
 <!-- sources:start -->
 | Source | URL | Rows |
 | --- | --- | --- |
+| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1866 |
 | sibling-list aggregate (docs/sibling-lists.txt) | <https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt> | 1781 |
-| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1767 |
 | GitHub code search | <https://github.com/search> | 51 |
 | TypeSafe AI docs index | <https://docs.typesafe.ai/llms.txt> | 36 |
 | author submission | various | 28 |
@@ -71,48 +71,48 @@ same README under each, and it is counted once, under the name listed first.
 <!-- citations:start -->
 | Sibling directory | Catalogued rows whose repository its README links |
 | --- | --- |
-| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1370 |
-| [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1144 |
-| [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1025 |
-| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 796 |
+| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1459 |
+| [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1169 |
+| [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1087 |
+| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 868 |
 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 724 |
-| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 646 |
-| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | 598 |
-| [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 534 |
-| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 402 |
-| [ozers/jevsome-projects](https://github.com/ozers/jevsome-projects) | 372 |
-| [robokrunch/awesome-jev](https://github.com/robokrunch/awesome-jev) | 350 |
-| [wh000wh000/awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live) | 344 |
-| [jqueryscript/awesome-jev](https://github.com/jqueryscript/awesome-jev) | 324 |
-| [valentynkit/awesome-jev-typesafe](https://github.com/valentynkit/awesome-jev-typesafe) | 287 |
-| [hdjekuue/awesome-jev](https://github.com/hdjekuue/awesome-jev) | 279 |
-| [tanxarx/awesome-jev](https://github.com/tanxarx/awesome-jev) | 235 |
-| [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | 226 |
+| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 654 |
+| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | 606 |
+| [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 545 |
+| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 408 |
+| [ozers/jevsome-projects](https://github.com/ozers/jevsome-projects) | 391 |
+| [robokrunch/awesome-jev](https://github.com/robokrunch/awesome-jev) | 367 |
+| [wh000wh000/awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live) | 355 |
+| [jqueryscript/awesome-jev](https://github.com/jqueryscript/awesome-jev) | 340 |
+| [valentynkit/awesome-jev-typesafe](https://github.com/valentynkit/awesome-jev-typesafe) | 286 |
+| [hdjekuue/awesome-jev](https://github.com/hdjekuue/awesome-jev) | 278 |
+| [tanxarx/awesome-jev](https://github.com/tanxarx/awesome-jev) | 236 |
+| [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | 229 |
 | [stefanwebb/meta-awesome-jev](https://github.com/stefanwebb/meta-awesome-jev) | 221 |
 | [AbdelStark/awesome-typesafe-jev](https://github.com/AbdelStark/awesome-typesafe-jev) | 204 |
 | [AnotiaWang/awesome-jev](https://github.com/AnotiaWang/awesome-jev) | 204 |
-| [JohnDotOwl/awesome-jev](https://github.com/JohnDotOwl/awesome-jev) | 195 |
-| [BeatAPI/awesome-jev](https://github.com/BeatAPI/awesome-jev) | 170 |
+| [JohnDotOwl/awesome-jev](https://github.com/JohnDotOwl/awesome-jev) | 194 |
+| [BeatAPI/awesome-jev](https://github.com/BeatAPI/awesome-jev) | 171 |
 | [fatwang2/awesome-jev](https://github.com/fatwang2/awesome-jev) | 167 |
-| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | 154 |
+| [onlyoasis/awesome-jev-cases](https://github.com/onlyoasis/awesome-jev-cases) | 154 |
+| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | 153 |
 | [yzfly/awesome-jev-zh](https://github.com/yzfly/awesome-jev-zh) | 153 |
-| [onlyoasis/awesome-jev-cases](https://github.com/onlyoasis/awesome-jev-cases) | 146 |
-| [Gerry9000/awesome-jev](https://github.com/Gerry9000/awesome-jev) | 139 |
-| [kraayenjon/awesome-jev](https://github.com/kraayenjon/awesome-jev) | 137 |
+| [Gerry9000/awesome-jev](https://github.com/Gerry9000/awesome-jev) | 138 |
+| [kraayenjon/awesome-jev](https://github.com/kraayenjon/awesome-jev) | 136 |
 | [Eurekaleo/awesome-jev-survey](https://github.com/Eurekaleo/awesome-jev-survey) | 106 |
-| [Anil-matcha/awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | 98 |
-| [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) | 97 |
-| [sontakey/awesome-jev](https://github.com/sontakey/awesome-jev) | 93 |
+| [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) | 98 |
+| [Anil-matcha/awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | 97 |
 | [jtnkminimal/awesome-jev](https://github.com/jtnkminimal/awesome-jev) | 92 |
-| [rhc98/awesome-jev](https://github.com/rhc98/awesome-jev) | 85 |
+| [sontakey/awesome-jev](https://github.com/sontakey/awesome-jev) | 92 |
+| [rhc98/awesome-jev](https://github.com/rhc98/awesome-jev) | 87 |
 | [charetterat/awesome-jev-essentials](https://github.com/charetterat/awesome-jev-essentials) | 79 |
-| [anandi1989/awesome-jev-usecases](https://github.com/anandi1989/awesome-jev-usecases) | 69 |
-| [seeapi/awesome-jev-use-cases](https://github.com/seeapi/awesome-jev-use-cases) | 63 |
-| [Li-Evan/awesome-jev](https://github.com/Li-Evan/awesome-jev) | 54 |
-| [Ai-trainee/awesome-jev](https://github.com/Ai-trainee/awesome-jev) | 52 |
+| [anandi1989/awesome-jev-usecases](https://github.com/anandi1989/awesome-jev-usecases) | 68 |
+| [seeapi/awesome-jev-use-cases](https://github.com/seeapi/awesome-jev-use-cases) | 62 |
+| [Li-Evan/awesome-jev](https://github.com/Li-Evan/awesome-jev) | 55 |
+| [Ai-trainee/awesome-jev](https://github.com/Ai-trainee/awesome-jev) | 51 |
 | [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) | 49 |
 | [wuyoscar/jev-skill](https://github.com/wuyoscar/jev-skill) | 46 |
-| [JingHao-Leon/awesome-jev-apps](https://github.com/JingHao-Leon/awesome-jev-apps) | 42 |
+| [JingHao-Leon/awesome-jev-apps](https://github.com/JingHao-Leon/awesome-jev-apps) | 43 |
 | [Yifan-Lan/awesome-jev-robustness](https://github.com/Yifan-Lan/awesome-jev-robustness) | 41 |
 | [Promethe-us/awesome-jev](https://github.com/Promethe-us/awesome-jev) | 29 |
 | [reacher-z/awesome-jev](https://github.com/reacher-z/awesome-jev) | 29 |
@@ -142,7 +142,7 @@ repository established.
 | `docs/`, `README*.md`                     | CC0-1.0, quoted summaries aside (below)                   |
 
 <!-- row-licences:start -->
-722 of the 1956 summaries in `catalog.json` are the linked project's own GitHub description, word for word apart from letter case, spacing and a final full stop (`summary_source: upstream-description`), and 33 more were taken from such a description and no longer match it (`upstream-description-stale`). The projects' authors wrote those words and the copyright in them is theirs: this repository does not dedicate them under `CC0-1.0`. 755 of their Chinese counterparts are machine translations of them (`zh_machine`); the Chinese of such a row translates the project's words, and this repository does not dedicate it under `CC0-1.0` either. The READMEs, the pattern pages and the site mark each such summary *(upstream description)* or *(earlier upstream description)*.
+721 of the 1956 summaries in `catalog.json` are the linked project's own GitHub description, word for word apart from letter case, spacing and a final full stop (`summary_source: upstream-description`), and 34 more were taken from such a description and no longer match it (`upstream-description-stale`). The projects' authors wrote those words and the copyright in them is theirs: this repository does not dedicate them under `CC0-1.0`. 755 of their Chinese counterparts are machine translations of them (`zh_machine`); the Chinese of such a row translates the project's words, and this repository does not dedicate it under `CC0-1.0` either. The READMEs, the pattern pages and the site mark each such summary *(upstream description)* or *(earlier upstream description)*.
 
 11 summaries are marked `curated`: written for this catalogue by a person. 877 are marked `model-written`: written for it by a model, and marked *(written by a model)* wherever they are shown. The other 313 carry no `summary_source`, so where their words come from is not recorded row by row.
 
@@ -162,11 +162,11 @@ Declared licences across the catalog's linked repositories:
 <!-- licences:start -->
 | Licence | Repositories |
 | --- | --- |
-| MIT | 1227 |
+| MIT | 1222 |
 | Apache-2.0 | 272 |
 | None declared | 260 |
-| NOASSERTION (non-standard terms) | 72 |
-| AGPL-3.0 | 23 |
+| NOASSERTION (non-standard terms) | 77 |
+| AGPL-3.0 | 24 |
 | GPL-3.0 | 11 |
 | GPL-2.0 | 4 |
 | BSD-3-Clause | 3 |

@@ -79,6 +79,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[VideoJev](https://github.com/MCG-NJU/VideoJev)** — Open System One video models that score temporal candidates and multiple-choice options for several queries over one shared video prefix, then return intervals, answers, and candidate probabilities without text generation.
   <sub>`Jev-like alternative` · ★100+ · Yuhan Zhu and collaborators · `Py` · ⚠ `not Jev itself` `code untested` `self-submitted`</sub>
 
+- **[DSPy System One agent patterns](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns)** — Six-step DSPy tutorial that builds one coding agent: a frontier model writes code in a dspy.RLM sandbox while Jev, through DSPy's TypeSafe LM, answers the agent's closed questions: is a command safe to run, which tool fits, how much of a past turn matters, and can a step be delegated. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · ★10+ · cmpnd-ai · `Py` · `noul` · `choice` · `score` · call site [`config.py`](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns/blob/HEAD/config.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>
+
 - **[duckdb-jev](https://github.com/prasanthj/duckdb-jev)** — High-throughput, robust native DuckDB extension for batched and streaming TypeSafe/Jev classification, scoring, and semantic predicates from SQL. <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · prasanthj · `C++` · call site [`benchmarks/live.py`](https://github.com/prasanthj/duckdb-jev/blob/HEAD/benchmarks/live.py), read 2026-09-22</sub>
 
@@ -147,9 +150,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[CloakBrowser Agent](https://github.com/CloakHQ/CloakBrowser-Agent)** — Browser agent in which Jev decides every step in one request: a choice of operation plus a choice of target element for each possible operation, while the CloakBrowser stealth Chromium carries it out with human-like input; it runs as an MCP server, a CLI or a library. <sub>(written by a model)</sub>
   <sub>`Project` · CloakHQ · `Py` · `choice` · call site [`cloak_agent/model.py`](https://github.com/CloakHQ/CloakBrowser-Agent/blob/HEAD/cloak_agent/model.py), read by a model 2026-11-11</sub>
-
-- **[DSPy System One agent patterns](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns)** — Six-step DSPy tutorial that builds one coding agent: a frontier model writes code in a dspy.RLM sandbox while Jev, through DSPy's TypeSafe LM, answers the agent's closed questions: is a command safe to run, which tool fits, how much of a past turn matters, and can a step be delegated. <sub>(written by a model)</sub>
-  <sub>`Tutorial` · cmpnd-ai · `Py` · `noul` · `choice` · `score` · call site [`config.py`](https://github.com/cmpnd-ai/dspy-system-one-agent-patterns/blob/HEAD/config.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>
 
 - **[Example: speculative fan-out](https://github.com/kydlikebtc/awesome-jev/blob/main/examples/03-fan-out/main.py)** — Asks for an operation plus a target for each operation it might have picked, so a browser step never needs a second round trip.
   <sub>`Snippet` · `Py` · `choice` · `noul` · call site [`examples/03-fan-out/main.py`](https://github.com/kydlikebtc/awesome-jev/blob/HEAD/examples/03-fan-out/main.py), read 2026-09-22 · ⚠ `code untested`</sub>

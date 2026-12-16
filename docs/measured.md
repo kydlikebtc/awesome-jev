@@ -112,6 +112,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > The expanded 2026-09-29 run tested only Jev; an earlier pilot also ran LLMs (Gemini 3.8 Flash scored higher on banking). The author warns the results apply only to the endpoints, settings and datasets tested. No LICENSE file. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-04; a maintainer has not yet read the call site.
 
+- **[Evaluating and Benchmarking the System One Model Jev](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking)**<br>
+  Code for an arXiv paper that runs Jev zero-shot on 37 public datasets as choices, nouls and scores, against two open-weight LLMs scored on the same requests, plus a sequential track where Jev picks one action per step in five environments such as ALFWorld, TextWorld and FrozenLake. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · ★10+ · AppliedMachineLearning-Lab · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking/blob/HEAD/jev_benchmarking/runner.py), read by a model 2026-11-10</sub>
+
+  > The comparison models (Qwen and Gemma, scored through their own option probabilities) are not Jev. The raw responses are published on Zenodo, so the tables can be rebuilt without API access. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-10; a maintainer has not yet read the call site.
+
 - **[Jev and open decision-model benchmarks](https://github.com/akitaonrails/jev-docs-benchmarks)**<br>
   Benchmarks how reliably decision models apply supplied rules, how their probabilities behave and what decisions cost: hosted Jev against Microsoft Decision-1, OpenAI Decisions and open models such as Clef, Decision 3.0, Laya, Kev and Jebadiah, with frozen inputs and raw responses. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · ★10+ · akitaonrails · `Py` · `choice` · [call site](https://github.com/akitaonrails/jev-docs-benchmarks/blob/HEAD/benchmark/tools/hosted.py), read by a model 2026-11-07</sub>
@@ -220,6 +226,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   A gateway that mimics the structured-output shape, used to benchmark against it.<br>
   <sub>`Benchmark` · ★10+ · iammrduncan · `TS` · [call site](https://github.com/iammrduncan/inference-benchmarks/blob/HEAD/packages/decisions/src/jev.ts), read 2026-09-22 · author's conclusion: mixed (author-stated, not reproduced here)</sub>
 
+- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)**<br>
+  Code for the paper "When Jev Helps and Hurts", which hands selected high-level decisions in OfficeQA Pro, ALFWorld and SpreadsheetBench agent workflows to Jev, such as picking the next action or checking a result, while the host LLM does the rest. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · ★10+ · 0xCavaliers · `Py` · `choice` · `noul` · [call site](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py), read by a model 2026-12-11</sub>
+
+  > The paper finds that delegating to Jev can help one host model and hurt another, that the effect can reverse across workflows, and that more decision points do not reliably raise scores or cut host tokens. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-11; a maintainer has not yet read the call site.
+
 - **[windtunnel](https://github.com/nekuda-ai/WindTunnel)**<br>
   A WebMCP benchmark, measures WebMCP against other browser-agent interfaces. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · ★10+ · nekuda-ai · `TS` · [call site](https://github.com/nekuda-ai/WindTunnel/blob/HEAD/experiments/jev/frozen/arms/decision-providers.mjs), read 2026-09-22</sub>
@@ -299,12 +311,6 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · oluies · `Py` · `choice` · [call site](https://github.com/oluies/jev-vs-spacy/blob/HEAD/settings.py), read by a model 2026-12-12</sub>
 
   > The author's 2026-09-21 run reports Jev at 98.0% on spam with no labels, matching spaCy trained on 12,000 emails, 97.8% on English routing and 88.9% on Swedish routing, ahead of Laya; Claude was not run. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-12; a maintainer has not yet read the call site.
-
-- **[Evaluating and Benchmarking the System One Model Jev](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking)**<br>
-  Code for an arXiv paper that runs Jev zero-shot on 37 public datasets as choices, nouls and scores, against two open-weight LLMs scored on the same requests, plus a sequential track where Jev picks one action per step in five environments such as ALFWorld, TextWorld and FrozenLake. <sub>(written by a model)</sub><br>
-  <sub>`Benchmark` · AppliedMachineLearning-Lab · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking/blob/HEAD/jev_benchmarking/runner.py), read by a model 2026-11-10</sub>
-
-  > The comparison models (Qwen and Gemma, scored through their own option probabilities) are not Jev. The raw responses are published on Zenodo, so the tables can be rebuilt without API access. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-10; a maintainer has not yet read the call site.
 
 - **[FlightBench](https://github.com/AlperKartkaya/FlightBench)**<br>
   Landing simulator and benchmark (JSBSim) for decision models, LLMs and classical controllers. Twice a second its Jev controller sends the aircraft's state and asks four choices, one per actuator (aileron, elevator, rudder, throttle), and maps each label to a fixed command. <sub>(written by a model)</sub><br>
@@ -675,12 +681,6 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · g0runmezadam · `Py`</sub>
 
   > Research about the ecosystem rather than a caller of the API, so it carries no call-site evidence.
-
-- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)**<br>
-  Code for the paper "When Jev Helps and Hurts", which hands selected high-level decisions in OfficeQA Pro, ALFWorld and SpreadsheetBench agent workflows to Jev, such as picking the next action or checking a result, while the host LLM does the rest. <sub>(written by a model)</sub><br>
-  <sub>`Benchmark` · 0xCavaliers · `Py` · `choice` · `noul` · [call site](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py), read by a model 2026-12-11</sub>
-
-  > The paper finds that delegating to Jev can help one host model and hurt another, that the effect can reverse across workflows, and that more decision points do not reliably raise scores or cut host tokens. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-11; a maintainer has not yet read the call site.
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)**<br>
   Calibration benchmark for decision models on Chinese tasks (voice and support routing, urgency, scam detection, escalation): it asks Jev and open models choice, noul and score questions and reports accuracy, calibration error, option-order flips and Traditional Chinese flips. <sub>(written by a model)</sub><br>

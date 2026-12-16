@@ -156,6 +156,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-ai-sdk-form-router](https://github.com/vercel-labs/jev-ai-sdk-form-router)** — 用 Jev 和 AI SDK 把表单提交路由给合适的负责人。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · vercel-labs · `TS` · 调用点 [`components/routing-result.tsx`](https://github.com/vercel-labs/jev-ai-sdk-form-router/blob/HEAD/components/routing-result.tsx)，2026-09-24 阅读</sub>
 
+- **[jev-call-router](https://github.com/rayanweragala/jev-call-router)** — 一个位于 Asterisk 等 PBX 与呼叫目的地之间的 TypeScript 服务：Jev 把来电者说的话归入你定义的路由，服务再把每个答案映射为明确的呼叫动作，因此 Jev 从不直接控制 PBX。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · rayanweragala · `TS` · `choice` · 调用点 [`src/jev.ts`](https://github.com/rayanweragala/jev-call-router/blob/HEAD/src/jev.ts)，2026-12-11 模型阅读</sub>
+
 - **[jev-canvas](https://github.com/gaborishka/jev-canvas)** — 用语音加手指指向在 tldraw 画布上作画：由 Jev 决定动作与目标。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · gaborishka · `JS` · 调用点 [`server/decide.js`](https://github.com/gaborishka/jev-canvas/blob/HEAD/server/decide.js)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
 
@@ -248,9 +251,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev on Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/)** — 在 Netlify function 里零配置调用：直接用官方 SDK，不需要 API key、baseURL 或 provider 配置，按 Netlify credits 计费。
   <sub>`平台集成` · `TS` · `choice`</sub>
-
-- **[jev-call-router](https://github.com/rayanweragala/jev-call-router)** — 一个位于 Asterisk 等 PBX 与呼叫目的地之间的 TypeScript 服务：Jev 把来电者说的话归入你定义的路由，服务再把每个答案映射为明确的呼叫动作，因此 Jev 从不直接控制 PBX。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · rayanweragala · `TS` · `choice` · 调用点 [`src/jev.ts`](https://github.com/rayanweragala/jev-call-router/blob/HEAD/src/jev.ts)，2026-12-11 模型阅读</sub>
 
 - **[jev-eval](https://github.com/Shogo-nfrealmusic/jev-eval)** — 第三方在相同条件下对比 Jev 与两款 LLM：为面向日本游客的摄影服务路由预订咨询，共六十条四种语言的合成消息。 <sub>(机翻)</sub>
   <sub>`基准测试` · shogo-nfrealmusic · `TS` · 调用点 [`src/jev.ts`](https://github.com/Shogo-nfrealmusic/jev-eval/blob/HEAD/src/jev.ts)，2026-09-24 阅读 · ⚠ `无许可证`</sub>

@@ -98,6 +98,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[openwhisper](https://github.com/Knuckles92/OpenWhisper)** — Local speech-to-text, dictation, and meetings with Whisper and OpenAI API. Optional Windows x64 engines: Parakeet, Qwen3-ASR, Nemotron Streaming, and Moonshine.
   <sub>`Project` · ★100+ · knuckles92 · `Py` · call site [`benchmarks/typesafe_experiments.py`](https://github.com/Knuckles92/OpenWhisper/blob/HEAD/benchmarks/typesafe_experiments.py), read 2026-09-22</sub>
 
+- **[oxlint-plugin-jev](https://github.com/wobsoriano/oxlint-plugin-jev)** — An oxlint rule that is a yes/no question about a function, call, JSX element or file: each match goes to Jev, and the plugin reports an error when the yes-probability clears your cutoff.
+  <sub>`Plugin` · ★100+ · wobsoriano · `TS` · call site [`src/jev.ts`](https://github.com/wobsoriano/oxlint-plugin-jev/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
+
 - **[perch: semantic code linting](https://github.com/lakeday-org/perch)** — Tree-sitter finds and ranks methods, then user-authored YAML rules compile into nouls, with severity read as the rubric's expected value rather than the top band.
   <sub>`Project` · ★100+ · `JS` · `choice` · `score` · `noul` · call site [`src/cli.js`](https://github.com/lakeday-org/perch/blob/HEAD/src/cli.js), read 2026-09-22</sub>
 
@@ -179,8 +182,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-belay](https://github.com/valentynkit/jev-belay)** — Claude Code Stop hook that blocks an unverified done: reads the transcript for evidence, asks Jev once, fails open on everything else <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · valentynkit · `JS` · call site [`belay.mjs`](https://github.com/valentynkit/jev-belay/blob/HEAD/belay.mjs), read 2026-09-24</sub>
 
-- **[jev-browser](https://github.com/tontoko/jev-browser)** — One grounded Jev/Playwright core: typed SDK, persistent CLI, and MCP server with native browser operations and deterministic assertions. <sub>(upstream description)</sub>
-  <sub>`Project` · ★10+ · tontoko · `JS` · call site [`src/decision.ts`](https://github.com/tontoko/jev-browser/blob/HEAD/src/decision.ts), read 2026-09-24</sub>
+- **[jev-browser](https://github.com/polku-learning/jev-browser)** — One grounded Jev/Playwright core: typed SDK, persistent CLI, and MCP server with native browser operations and deterministic assertions. <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · tontoko · `JS` · call site [`src/decision.ts`](https://github.com/polku-learning/jev-browser/blob/HEAD/src/decision.ts), read 2026-09-24</sub>
 
 - **[jev-chat-windows-deepseek-jev](https://github.com/Aimark-dai/jev-chat-windows-deepseek-jev)** — Windows 微信回复助手：DeepSeek 官方生成话术，TypeSafe JEV 官方判断排序，支持可取消的 3 秒自动发送。
   <sub>`Project` · ★10+ · aimark-dai · `Py` · call site [`core/typesafe_client.py`](https://github.com/Aimark-dai/jev-chat-windows-deepseek-jev/blob/HEAD/core/typesafe_client.py), read 2026-09-22 · ⚠ `archived`</sub>
@@ -281,9 +284,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[lintus](https://github.com/virolea/lintus)** — A linter whose rules are written in plain language. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · virolea · `Rs` · call site [`crates/jev/src/client.rs`](https://github.com/virolea/lintus/blob/HEAD/crates/jev/src/client.rs), read 2026-09-24</sub>
 
-- **[oxlint-plugin-jev](https://github.com/wobsoriano/oxlint-plugin-jev)** — An oxlint rule that is a yes/no question about a function, call, JSX element or file: each match goes to Jev, and the plugin reports an error when the yes-probability clears your cutoff.
-  <sub>`Plugin` · ★10+ · wobsoriano · `TS` · call site [`src/jev.ts`](https://github.com/wobsoriano/oxlint-plugin-jev/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
-
 - **[patdown](https://github.com/tyler-dot-earth/patdown)** — Block, steer, and "fuzzy lint" with Jev to make agents follow your rules and conventions. CLI, github action, pi package, and more. Built with Effect.
   <sub>`Project` · ★10+ · tyler-dot-earth · `TS` · call site [`apps/patdown/src/typesafe-judge.ts`](https://github.com/tyler-dot-earth/patdown/blob/HEAD/apps/patdown/src/typesafe-judge.ts), read 2026-09-22</sub>
 
@@ -325,6 +325,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[vibecheck](https://github.com/RafalWilinski/vibecheck)** — Chrome extension: vibe-check your X posts with TypeSafe's Jev before you hit Post <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · rafalwilinski · `JS` · call site [`background.js`](https://github.com/RafalWilinski/vibecheck/blob/HEAD/background.js), read 2026-09-22 · ⚠ `no licence`</sub>
+
+- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)** — Code for the paper "When Jev Helps and Hurts", which hands selected high-level decisions in OfficeQA Pro, ALFWorld and SpreadsheetBench agent workflows to Jev, such as picking the next action or checking a result, while the host LLM does the rest. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · ★10+ · 0xCavaliers · `Py` · `choice` · `noul` · call site [`skillopt/model/jev_client.py`](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py), read by a model 2026-12-11</sub>
 
 - **[yoshi](https://github.com/compozy/yoshi)** — Context-pruning proxy for Claude Code and Codex: Jev judges which history is still needed, measured not claimed. POC here now, heading soon into https://github.com/compozy/compozy <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · compozy · `TS` · call site [`benchmarks/jev-calibrate.ts`](https://github.com/compozy/yoshi/blob/HEAD/benchmarks/jev-calibrate.ts), read 2026-09-22</sub>
@@ -570,7 +573,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Plugin` · jbt95 · `TS` · `noul` · `choice` · `score` · call site [`src/core/sdk-client.ts`](https://github.com/jbt95/jev-toolkit/blob/HEAD/src/core/sdk-client.ts), read by a model 2026-12-06</sub>
 
 - **[jev-toolkit (Wrenik)](https://github.com/Wrenik/jev-toolkit)** — Learning project that puts Jev beside a generative LLM: the LLM writes, Jev answers yes/no, pick-one and rating questions about it with probabilities, and code acts on them, with a Claude Code mod that asks Jev which model a task needs. <sub>(written by a model)</sub>
-  <sub>`Project` · Wrenik · `Py` · `noul` · `choice` · `score` · call site [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py), read by a model 2026-12-08</sub>
+  <sub>`Project` · Wrenik · `Py` · `noul` · `choice` · `score` · call site [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py), read by a model 2026-12-08 · ⚠ `archived`</sub>
 
 - **[jev-verify](https://github.com/StillOSdev/jev-verify)** — Check whether a published Jev output was actually produced by Jev. Implements the Yurin confidence identity; flags published fixtures that violate it. <sub>(upstream description)</sub>
   <sub>`Project` · stillmarcus24 · `JS` · call site [`scripts/live_confirm.cjs`](https://github.com/StillOSdev/jev-verify/blob/HEAD/scripts/live_confirm.cjs), read 2026-09-24</sub>
@@ -721,9 +724,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Umby's Jev Stack](https://github.com/Umbylicus/umby-jev-stack)** — Tree of fourteen agent skills that call Jev over HTTP: repo and diff reviews ask independent noul questions per defect class, others screen secrets, breaking changes, risky commands and prompt injection, triage issues, test a site in the browser and pick internal-link targets. <sub>(written by a model)</sub>
   <sub>`Plugin` · Umbylicus · `JS` · `noul` · `choice` · `score` · call site [`skills/umby-jev-link/lib.mjs`](https://github.com/Umbylicus/umby-jev-stack/blob/HEAD/skills/umby-jev-link/lib.mjs), read by a model 2026-12-08</sub>
-
-- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)** — Code for the paper "When Jev Helps and Hurts", which hands selected high-level decisions in OfficeQA Pro, ALFWorld and SpreadsheetBench agent workflows to Jev, such as picking the next action or checking a result, while the host LLM does the rest. <sub>(written by a model)</sub>
-  <sub>`Benchmark` · 0xCavaliers · `Py` · `choice` · `noul` · call site [`skillopt/model/jev_client.py`](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py), read by a model 2026-12-11</sub>
 
 - **[zod-jev](https://github.com/jomatsu/zod-jev)** — Zod validates the shape; Jev validates the meaning. Semantic checks on a schema — personal data present? price plausible? category matches? — go to Jev in one request and come back as probabilities that become Zod issues.
   <sub>`SDK` · jomatsu · `TS` · call site [`src/types.ts`](https://github.com/jomatsu/zod-jev/blob/HEAD/src/types.ts), read 2026-09-24</sub>

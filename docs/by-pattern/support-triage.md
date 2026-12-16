@@ -44,6 +44,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[dspy-typesafeify](https://github.com/typesafeainate/dspy-typesafeify)** — Add a decorator for dspy Signatures that automatically uses TypeSafe where relevant <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · typesafeainate · `Py` · call site [`examples/typesafe_dspy_ticket_triage/run_demo.py`](https://github.com/typesafeainate/dspy-typesafeify/blob/HEAD/examples/typesafe_dspy_ticket_triage/run_demo.py), read 2026-09-22</sub>
 
+- **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — Example that classifies support tickets from SQL: a BigQuery remote function sends ticket batches to a private Cloud Run adapter, which asks Jev which team owns each ticket, whether it is urgent or blocked, and whether its resolution is supported, then returns one JSON result per ticket. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · ★10+ · jeffonelson · `Py` · `choice` · `noul` · call site [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>
+
 - **[jev-demo](https://github.com/soyjorgepilo/jev-demo)** — Three Spanish-language demos of one pattern, Jev decides and code acts: Jira ticket triage that applies, marks for review or escalates; a pre-flight pass that flags functions before Claude explains only those; and a PR router sending each pull request to rules, Haiku or Sonnet. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · soyjorgepilo · `TS` · `choice` · `noul` · `score` · call site [`shared/jev.ts`](https://github.com/soyjorgepilo/jev-demo/blob/HEAD/shared/jev.ts), read by a model 2026-11-04 · ⚠ `one commit` `no licence` `3rd-party key`</sub>
 
@@ -57,7 +60,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · ★10+ · kavehmz · `JS` · call site [`demo01/server.mjs`](https://github.com/kavehmz/typesafe-playground/blob/HEAD/demo01/server.mjs), read 2026-09-22 · ⚠ `no licence`</sub>
 
 - **[Decision model cookbook](https://github.com/cobusgreyling/decision-model-cookbook)** — Cookbook that runs a support desk end to end: each of ten messages goes to Jev as one call with eight typed questions, and a short gate in code turns the answers into route, split, block or close, with the recorded run kept in the repository. <sub>(written by a model)</sub>
-  <sub>`Tutorial` · cobusgreyling · `Py` · `choice` · `noul` · `score` · call site [`cookbook/client.py`](https://github.com/cobusgreyling/decision-model-cookbook/blob/HEAD/cookbook/client.py), read by a model 2026-12-12</sub>
+  <sub>`Tutorial` · cobusgreyling · `Py` · `choice` · `noul` · `score` · call site [`cookbook/client.py`](https://github.com/cobusgreyling/decision-model-cookbook/blob/HEAD/cookbook/client.py), read by a model 2026-12-12 · ⚠ `one commit`</sub>
 
 - **[Example: three primitives in one request](https://github.com/kydlikebtc/awesome-jev/blob/main/examples/01-three-primitives/main.py)** — A minimal first call asking a choice, a score and a noul together, annotated with the asymmetries that catch people out.
   <sub>`Snippet` · `Py` · `choice` · `score` · `noul` · call site [`examples/01-three-primitives/main.py`](https://github.com/kydlikebtc/awesome-jev/blob/HEAD/examples/01-three-primitives/main.py), read 2026-09-22 · ⚠ `code untested`</sub>
@@ -68,9 +71,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Intent Routing with TypeSafe's JEV Model](https://github.com/viniciusfinger/jev-intent-classification)** — Intent classifier for customer support conversations: it asks Jev, through the TypeSafe Python SDK pointed at OpenRouter, which primary intent a customer's message has, and returns the intent with its probabilities so routing stays configurable. <sub>(written by a model)</sub>
   <sub>`Project` · viniciusfinger · `Py` · `choice` · call site [`main.py`](https://github.com/viniciusfinger/jev-intent-classification/blob/HEAD/main.py), read by a model 2026-12-12 · ⚠ `no licence`</sub>
 
-- **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — Example that classifies support tickets from SQL: a BigQuery remote function sends ticket batches to a private Cloud Run adapter, which asks Jev which team owns each ticket, whether it is urgent or blocked, and whether its resolution is supported, then returns one JSON result per ticket. <sub>(written by a model)</sub>
-  <sub>`Tutorial` · jeffonelson · `Py` · `choice` · `noul` · call site [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py), read by a model 2026-12-11 · ⚠ `no licence`</sub>
-
 - **[Jev AI Use Cases](https://medium.com/data-science-in-your-pocket/jev-ai-use-cases-9a87d57ac3b4)** — Walks through use case after use case — agent routing, an in-agent decision layer, ticket triage — each with a concrete option set and a sample response.
   <sub>`Tutorial` · Mehul Gupta · `Py` · `choice` · ⚠ `paywall`</sub>
 
@@ -78,7 +78,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Plugin` · f-tiger · `Py` · `choice` · call site [`src/jev_decision_gate/triage.py`](https://github.com/f-tiger/jev-decision-gate/blob/HEAD/src/jev_decision_gate/triage.py), read by a model 2026-12-15</sub>
 
 - **[Jev Feedback Triage](https://github.com/danvega/jev-feedback-triage)** — Spring Boot example of the Decision API new in Spring AI 2.1: for each customer message, Jev answers whether it is urgent, which team (billing, technical or sales) should handle it, and how the customer feels. <sub>(written by a model)</sub>
-  <sub>`Tutorial` · danvega · `Java` · `noul` · `choice` · `score` · call site [`src/main/java/dev/danvega/triage/FeedbackTriageApplication.java`](https://github.com/danvega/jev-feedback-triage/blob/HEAD/src/main/java/dev/danvega/triage/FeedbackTriageApplication.java), read by a model 2026-12-13 · ⚠ `no licence`</sub>
+  <sub>`Tutorial` · danvega · `Java` · `noul` · `choice` · `score` · call site [`src/main/java/dev/danvega/triage/FeedbackTriageApplication.java`](https://github.com/danvega/jev-feedback-triage/blob/HEAD/src/main/java/dev/danvega/triage/FeedbackTriageApplication.java), read by a model 2026-12-13 · ⚠ `one commit` `no licence`</sub>
 
 - **[Jev Flow](https://github.com/eshitakundu/jev-flow)** — Support-triage inbox demo that asks Jev two choice questions about a fictional message, its team and its urgency, and lets a pure, tested function route it to human review, a priority queue or a standard queue; moving the threshold reroutes without a new call. <sub>(written by a model)</sub>
   <sub>`Project` · eshitakundu · `TS` · `choice` · call site [`web/src/lib/jev.server.ts`](https://github.com/eshitakundu/jev-flow/blob/HEAD/web/src/lib/jev.server.ts), read by a model 2026-12-16</sub>

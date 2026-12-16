@@ -98,6 +98,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[openwhisper](https://github.com/Knuckles92/OpenWhisper)** — 基于 Whisper 的本地语音转写、听写与会议记录。 <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · knuckles92 · `Py` · 调用点 [`benchmarks/typesafe_experiments.py`](https://github.com/Knuckles92/OpenWhisper/blob/HEAD/benchmarks/typesafe_experiments.py)，2026-09-22 阅读</sub>
 
+- **[oxlint-plugin-jev](https://github.com/wobsoriano/oxlint-plugin-jev)** — oxlint 插件：一条规则就是针对函数、调用、JSX 元素或整个文件的是非题；每个匹配都交给 Jev，当“是”的概率超过阈值时报错。 <sub>(机翻)</sub>
+  <sub>`插件` · ★100+ · wobsoriano · `TS` · 调用点 [`src/jev.ts`](https://github.com/wobsoriano/oxlint-plugin-jev/blob/HEAD/src/jev.ts)，2026-09-24 阅读</sub>
+
 - **[perch: semantic code linting](https://github.com/lakeday-org/perch)** — 先用 tree-sitter 找出并排序方法，再把用户自写的 YAML 规则编译成 noul；严重度取评分量表的期望值，而不是概率最高的那一档。
   <sub>`开源项目` · ★100+ · `JS` · `choice` · `score` · `noul` · 调用点 [`src/cli.js`](https://github.com/lakeday-org/perch/blob/HEAD/src/cli.js)，2026-09-22 阅读</sub>
 
@@ -179,8 +182,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-belay](https://github.com/valentynkit/jev-belay)** — Claude Code 的 Stop 钩子：在未经验证的“完成”之前拦下——读取会话记录找证据，只问 Jev 一次，其余情况一律放行。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · valentynkit · `JS` · 调用点 [`belay.mjs`](https://github.com/valentynkit/jev-belay/blob/HEAD/belay.mjs)，2026-09-24 阅读</sub>
 
-- **[jev-browser](https://github.com/tontoko/jev-browser)** — 一个基于 Jev 与 Playwright 的统一内核：带类型的 SDK、常驻 CLI，以及带原生浏览器操作和确定性断言的 MCP 服务器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · ★10+ · tontoko · `JS` · 调用点 [`src/decision.ts`](https://github.com/tontoko/jev-browser/blob/HEAD/src/decision.ts)，2026-09-24 阅读</sub>
+- **[jev-browser](https://github.com/polku-learning/jev-browser)** — 一个基于 Jev 与 Playwright 的统一内核：带类型的 SDK、常驻 CLI，以及带原生浏览器操作和确定性断言的 MCP 服务器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · tontoko · `JS` · 调用点 [`src/decision.ts`](https://github.com/polku-learning/jev-browser/blob/HEAD/src/decision.ts)，2026-09-24 阅读</sub>
 
 - **[jev-chat-windows-deepseek-jev](https://github.com/Aimark-dai/jev-chat-windows-deepseek-jev)** — Windows 微信回复助手：大模型生成话术、Jev 判断排序，支持可取消的三秒自动发送。 <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · aimark-dai · `Py` · 调用点 [`core/typesafe_client.py`](https://github.com/Aimark-dai/jev-chat-windows-deepseek-jev/blob/HEAD/core/typesafe_client.py)，2026-09-22 阅读 · ⚠ `已归档`</sub>
@@ -281,9 +284,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[lintus](https://github.com/virolea/lintus)** — 一个用自然语言写规则的代码检查器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · virolea · `Rs` · 调用点 [`crates/jev/src/client.rs`](https://github.com/virolea/lintus/blob/HEAD/crates/jev/src/client.rs)，2026-09-24 阅读</sub>
 
-- **[oxlint-plugin-jev](https://github.com/wobsoriano/oxlint-plugin-jev)** — oxlint 插件：一条规则就是针对函数、调用、JSX 元素或整个文件的是非题；每个匹配都交给 Jev，当“是”的概率超过阈值时报错。 <sub>(机翻)</sub>
-  <sub>`插件` · ★10+ · wobsoriano · `TS` · 调用点 [`src/jev.ts`](https://github.com/wobsoriano/oxlint-plugin-jev/blob/HEAD/src/jev.ts)，2026-09-24 阅读</sub>
-
 - **[patdown](https://github.com/tyler-dot-earth/patdown)** — 用 Jev 做拦截、引导与「模糊 lint」，让智能体遵守你的规则与约定。含 CLI 与 GitHub Action。 <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · tyler-dot-earth · `TS` · 调用点 [`apps/patdown/src/typesafe-judge.ts`](https://github.com/tyler-dot-earth/patdown/blob/HEAD/apps/patdown/src/typesafe-judge.ts)，2026-09-22 阅读</sub>
 
@@ -325,6 +325,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[vibecheck](https://github.com/RafalWilinski/vibecheck)** — Chrome 扩展：发推之前先用 Jev 给你的帖子做个氛围检查。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · rafalwilinski · `JS` · 调用点 [`background.js`](https://github.com/RafalWilinski/vibecheck/blob/HEAD/background.js)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
+- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)** — 论文《When Jev Helps and Hurts》的配套代码：在 OfficeQA Pro、ALFWorld 和 SpreadsheetBench 的智能体工作流中，把部分高层决策（如选择下一步动作、检查结果）交给 Jev，其余由主 LLM 完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · ★10+ · 0xCavaliers · `Py` · `choice` · `noul` · 调用点 [`skillopt/model/jev_client.py`](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py)，2026-12-11 模型阅读</sub>
 
 - **[yoshi](https://github.com/compozy/yoshi)** — 给 Claude Code 和 Codex 做的上下文裁剪代理：由 Jev 判断哪些历史还需要 —— 实测而非宣称。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · compozy · `TS` · 调用点 [`benchmarks/jev-calibrate.ts`](https://github.com/compozy/yoshi/blob/HEAD/benchmarks/jev-calibrate.ts)，2026-09-22 阅读</sub>
@@ -570,7 +573,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`插件` · jbt95 · `TS` · `noul` · `choice` · `score` · 调用点 [`src/core/sdk-client.ts`](https://github.com/jbt95/jev-toolkit/blob/HEAD/src/core/sdk-client.ts)，2026-12-06 模型阅读</sub>
 
 - **[jev-toolkit (Wrenik)](https://github.com/Wrenik/jev-toolkit)** — 一个把 Jev 放在生成式 LLM 旁边的学习项目：LLM 负责写，Jev 就其输出回答带概率的是非题、单选题和评分题，再由代码据此行动，另附一个问 Jev 某项任务需要哪个模型的 Claude Code 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · Wrenik · `Py` · `noul` · `choice` · `score` · 调用点 [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py)，2026-12-08 模型阅读</sub>
+  <sub>`开源项目` · Wrenik · `Py` · `noul` · `choice` · `score` · 调用点 [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py)，2026-12-08 模型阅读 · ⚠ `已归档`</sub>
 
 - **[jev-verify](https://github.com/StillOSdev/jev-verify)** — 检查一份公开的 Jev 输出是否真的由 Jev 产生，并标记可疑的发布内容。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · stillmarcus24 · `JS` · 调用点 [`scripts/live_confirm.cjs`](https://github.com/StillOSdev/jev-verify/blob/HEAD/scripts/live_confirm.cjs)，2026-09-24 阅读</sub>
@@ -721,9 +724,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Umby's Jev Stack](https://github.com/Umbylicus/umby-jev-stack)** — 一组共十四项、通过 HTTP 调用 Jev 的代理技能：仓库和 diff 审查针对每类缺陷提独立的是非题，其他技能筛查密钥泄露、破坏性变更、危险命令和提示注入，分诊 issue，在浏览器中测试网站，以及挑选站内链接目标。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Umbylicus · `JS` · `noul` · `choice` · `score` · 调用点 [`skills/umby-jev-link/lib.mjs`](https://github.com/Umbylicus/umby-jev-stack/blob/HEAD/skills/umby-jev-link/lib.mjs)，2026-12-08 模型阅读</sub>
-
-- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)** — 论文《When Jev Helps and Hurts》的配套代码：在 OfficeQA Pro、ALFWorld 和 SpreadsheetBench 的智能体工作流中，把部分高层决策（如选择下一步动作、检查结果）交给 Jev，其余由主 LLM 完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`基准测试` · 0xCavaliers · `Py` · `choice` · `noul` · 调用点 [`skillopt/model/jev_client.py`](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py)，2026-12-11 模型阅读</sub>
 
 - **[zod-jev](https://github.com/jomatsu/zod-jev)** — Zod 校验结构，Jev 校验含义：把 schema 上的语义检查（是否含个人数据、价格是否合理、类别是否匹配）一次性发给 Jev，得到的校准概率再转成 Zod 的校验问题。 <sub>(机翻)</sub>
   <sub>`SDK` · jomatsu · `TS` · 调用点 [`src/types.ts`](https://github.com/jomatsu/zod-jev/blob/HEAD/src/types.ts)，2026-09-24 阅读</sub>

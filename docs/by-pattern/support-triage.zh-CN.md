@@ -44,6 +44,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[dspy-typesafeify](https://github.com/typesafeainate/dspy-typesafeify)** — 给 dspy Signature 加一个装饰器，在合适处自动改用 TypeSafe。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · typesafeainate · `Py` · 调用点 [`examples/typesafe_dspy_ticket_triage/run_demo.py`](https://github.com/typesafeainate/dspy-typesafeify/blob/HEAD/examples/typesafe_dspy_ticket_triage/run_demo.py)，2026-09-22 阅读</sub>
 
+- **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — 一个从 SQL 里给客服工单分类的示例：BigQuery 远程函数把工单批量发给私有的 Cloud Run 适配器，适配器询问 Jev 每张工单归哪个团队、是否紧急或受阻、处理结果是否有依据，再为每张工单返回一条 JSON 结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · ★10+ · jeffonelson · `Py` · `choice` · `noul` · 调用点 [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[jev-demo](https://github.com/soyjorgepilo/jev-demo)** — 三个西班牙语演示，展示同一模式：Jev 决策、代码执行。Jira 工单分诊，按结果直接应用、标记复核或升级；预检扫描先标出有问题的函数，再只让 Claude 解释这些函数；PR 路由把每个 pull request 分给规则、Haiku 或 Sonnet。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · soyjorgepilo · `TS` · `choice` · `noul` · `score` · 调用点 [`shared/jev.ts`](https://github.com/soyjorgepilo/jev-demo/blob/HEAD/shared/jev.ts)，2026-11-04 模型阅读 · ⚠ `仅一次提交` `无许可证` `需第三方密钥`</sub>
 
@@ -57,7 +60,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`开源项目` · ★10+ · kavehmz · `JS` · 调用点 [`demo01/server.mjs`](https://github.com/kavehmz/typesafe-playground/blob/HEAD/demo01/server.mjs)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
 - **[Decision model cookbook](https://github.com/cobusgreyling/decision-model-cookbook)** — 一份把客服台完整跑通的示例：十条消息各自作为一次调用发给 Jev，每次带八个类型化问题，再由一段简短的代码关卡把答案变成转派、拆分、拦截或关闭，录制的运行结果保存在仓库里。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`教程` · cobusgreyling · `Py` · `choice` · `noul` · `score` · 调用点 [`cookbook/client.py`](https://github.com/cobusgreyling/decision-model-cookbook/blob/HEAD/cookbook/client.py)，2026-12-12 模型阅读</sub>
+  <sub>`教程` · cobusgreyling · `Py` · `choice` · `noul` · `score` · 调用点 [`cookbook/client.py`](https://github.com/cobusgreyling/decision-model-cookbook/blob/HEAD/cookbook/client.py)，2026-12-12 模型阅读 · ⚠ `仅一次提交`</sub>
 
 - **[Example: three primitives in one request](https://github.com/kydlikebtc/awesome-jev/blob/main/examples/01-three-primitives/main.py)** — 最小化的第一次调用：同时问一个 choice、一个 score 和一个 noul，并标注了容易踩的那几处不对称。
   <sub>`代码片段` · `Py` · `choice` · `score` · `noul` · 调用点 [`examples/01-three-primitives/main.py`](https://github.com/kydlikebtc/awesome-jev/blob/HEAD/examples/01-three-primitives/main.py)，2026-09-22 阅读 · ⚠ `代码未实测`</sub>
@@ -68,9 +71,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Intent Routing with TypeSafe's JEV Model](https://github.com/viniciusfinger/jev-intent-classification)** — 一个客服对话意图分类器：它通过指向 OpenRouter 的 TypeSafe Python SDK 询问 Jev，客户消息的主要意图是什么，并返回意图及其概率分布，路由规则仍可自行配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · viniciusfinger · `Py` · `choice` · 调用点 [`main.py`](https://github.com/viniciusfinger/jev-intent-classification/blob/HEAD/main.py)，2026-12-12 模型阅读 · ⚠ `无许可证`</sub>
 
-- **[Jev + BigQuery + Cloud Run](https://github.com/jeffonelson/jev-bigquery-cloudrun)** — 一个从 SQL 里给客服工单分类的示例：BigQuery 远程函数把工单批量发给私有的 Cloud Run 适配器，适配器询问 Jev 每张工单归哪个团队、是否紧急或受阻、处理结果是否有依据，再为每张工单返回一条 JSON 结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`教程` · jeffonelson · `Py` · `choice` · `noul` · 调用点 [`support.py`](https://github.com/jeffonelson/jev-bigquery-cloudrun/blob/HEAD/support.py)，2026-12-11 模型阅读 · ⚠ `无许可证`</sub>
-
 - **[Jev AI Use Cases](https://medium.com/data-science-in-your-pocket/jev-ai-use-cases-9a87d57ac3b4)** — 逐个用例走一遍 —— 智能体路由、智能体内部的决策层、工单分拣 —— 每个都给出具体的选项集和示例响应。
   <sub>`教程` · Mehul Gupta · `Py` · `choice` · ⚠ `付费墙`</sub>
 
@@ -78,7 +78,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`插件` · f-tiger · `Py` · `choice` · 调用点 [`src/jev_decision_gate/triage.py`](https://github.com/f-tiger/jev-decision-gate/blob/HEAD/src/jev_decision_gate/triage.py)，2026-12-15 模型阅读</sub>
 
 - **[Jev Feedback Triage](https://github.com/danvega/jev-feedback-triage)** — 一个 Spring Boot 示例，演示 Spring AI 2.1 新增的 Decision API：对每条客户消息，Jev 回答是否紧急、该由哪个团队（账务、技术或销售）处理，以及客户的情绪如何。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`教程` · danvega · `Java` · `noul` · `choice` · `score` · 调用点 [`src/main/java/dev/danvega/triage/FeedbackTriageApplication.java`](https://github.com/danvega/jev-feedback-triage/blob/HEAD/src/main/java/dev/danvega/triage/FeedbackTriageApplication.java)，2026-12-13 模型阅读 · ⚠ `无许可证`</sub>
+  <sub>`教程` · danvega · `Java` · `noul` · `choice` · `score` · 调用点 [`src/main/java/dev/danvega/triage/FeedbackTriageApplication.java`](https://github.com/danvega/jev-feedback-triage/blob/HEAD/src/main/java/dev/danvega/triage/FeedbackTriageApplication.java)，2026-12-13 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
 - **[Jev Flow](https://github.com/eshitakundu/jev-flow)** — 一个客服分诊收件箱演示：就虚构消息向 Jev 提两个选择题（所属团队和紧急程度），再由一个经过测试的纯函数把它分到人工复核、优先队列或普通队列；调整阈值即可重新分流，无需再次调用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · eshitakundu · `TS` · `choice` · 调用点 [`web/src/lib/jev.server.ts`](https://github.com/eshitakundu/jev-flow/blob/HEAD/web/src/lib/jev.server.ts)，2026-12-16 模型阅读</sub>

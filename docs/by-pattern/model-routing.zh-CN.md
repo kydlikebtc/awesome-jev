@@ -66,6 +66,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Claude x Jev](https://github.com/charlesdove977/claude-x-jev)** — Claude Code 技能及配套命令：由 Jev（经 OpenRouter）负责分拣，Claude 负责写作。可以批量分类、核查或打分，只把不确定的条目交给 Claude，核对 Claude 的草稿，并用 PreToolUse 钩子把关工具调用，询问该调用能否撤销、是否服务于当前任务。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★100+ · charlesdove977 · `Py` · `choice` · `noul` · `score` · 调用点 [`skill/scripts/jev.py`](https://github.com/charlesdove977/claude-x-jev/blob/HEAD/skill/scripts/jev.py)，2026-10-30 模型阅读 · ⚠ `营销内容`</sub>
 
+- **[decision-cascade](https://github.com/slavabars/decision-cascade)** — 一个本地决策引擎，思路与 Jev 相同：训练好的决策头在你自己的硬件上回答 noul、choice 和 score 问题，给出校准过的概率，只有不确定的问题才升级给远程模型。其服务器按 Jev 的请求格式响应 POST /v1/systemone。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · ★100+ · slavabars · `Py` · `noul` · `choice` · `score` · 引用文件 [`api/server/main.py`](https://github.com/slavabars/decision-cascade/blob/HEAD/api/server/main.py)，2026-11-12 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
+
 - **[distill](https://github.com/samuelfaj/distill)** — 面向 Grok、Codex 订阅及任何兼容 OpenAI 协议的模型的编程智能体 harness 和 TUI，目标是少花 token。模型档位的推理力度保持默认的 auto 时，由 Jev 为每次调用挑选推理力度；客户端默认经 OpenRouter 调用 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · samuelfaj · `Rs` · 调用点 [`crates/codegen/distill-workspace/src/jev/client.rs`](https://github.com/samuelfaj/distill/blob/HEAD/crates/codegen/distill-workspace/src/jev/client.rs)，2026-09-22 阅读</sub>
 
@@ -104,9 +107,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Codex Sift](https://github.com/romanmeclazcke/codex-sift)** — 面向 OpenAI Codex CLI 的模型路由器：每个用户回合，Jev 判断这是哪类回合、有多难，以及是否需要诊断、先做计划、涉及很多文件或认证、支付等敏感区域；YAML 策略再把这些答案换成便宜、中等或最强的模型通道。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · romanmeclazcke · `TS` · `choice` · `score` · `noul` · 调用点 [`src/jev.ts`](https://github.com/romanmeclazcke/codex-sift/blob/HEAD/src/jev.ts)，2026-11-28 模型阅读 · ⚠ `厂商自报数据`</sub>
-
-- **[decision-cascade](https://github.com/slavabars/decision-cascade)** — 一个本地决策引擎，思路与 Jev 相同：训练好的决策头在你自己的硬件上回答 noul、choice 和 score 问题，给出校准过的概率，只有不确定的问题才升级给远程模型。其服务器按 Jev 的请求格式响应 POST /v1/systemone。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`Jev 替代实现` · ★10+ · slavabars · `Py` · `noul` · `choice` · `score` · 引用文件 [`api/server/main.py`](https://github.com/slavabars/decision-cascade/blob/HEAD/api/server/main.py)，2026-11-12 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
 - **[dsh-jev-plugin](https://github.com/jackie-cqz/dsh-jev-plugin)** — DeepSeek Harness 插件：把 Jev 的 noul、choice 和 score 作为工具提供给智能体，还可以把 Jev 用作执行前的风险关卡（对风险等级打分，据此拒绝工具调用、请求批准或放行）、工具结果的复核以及模型路由。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · jackie-cqz · `TS` · `noul` · `choice` · `score` · 调用点 [`src/client.ts`](https://github.com/jackie-cqz/dsh-jev-plugin/blob/HEAD/src/client.ts)，2026-11-08 模型阅读</sub>
@@ -370,7 +370,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`开源项目` · jjd-lab · `Py` · 调用点 [`scripts/twin2k/jev_client.py`](https://github.com/jjd-lab/jev-synthetic-survey/blob/HEAD/scripts/twin2k/jev_client.py)，2026-09-22 阅读</sub>
 
 - **[jev-toolkit (Wrenik)](https://github.com/Wrenik/jev-toolkit)** — 一个把 Jev 放在生成式 LLM 旁边的学习项目：LLM 负责写，Jev 就其输出回答带概率的是非题、单选题和评分题，再由代码据此行动，另附一个问 Jev 某项任务需要哪个模型的 Claude Code 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · Wrenik · `Py` · `noul` · `choice` · `score` · 调用点 [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py)，2026-12-08 模型阅读</sub>
+  <sub>`开源项目` · Wrenik · `Py` · `noul` · `choice` · `score` · 调用点 [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py)，2026-12-08 模型阅读 · ⚠ `已归档`</sub>
 
 - **[jev_router](https://github.com/twilso24/jev_router)** — 一个 Agent Zero 插件，为每条聊天消息选择模型：一次 Jev 批量请求判断任务类别、复杂程度、是否需要视觉能力以及是否该交给专门代理，再据此从你的模型池中选出提供方和模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · twilso24 · `Py` · `choice` · `score` · `noul` · 调用点 [`helpers/signals.py`](https://github.com/twilso24/jev_router/blob/HEAD/helpers/signals.py)，2026-12-07 模型阅读</sub>

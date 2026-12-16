@@ -15,18 +15,18 @@ table regenerated like the first half, each reading in it dated on its own.
 | Entries | 1956 |
 | Carrying code | 1924 |
 | Official (TypeSafe AI's own) | 38 |
-| Links with a dated 2xx response record | 1853 |
-| Most recent successful link-check date (dates vary by row) | 2026-12-09 |
-| Rows whose latest successful check is on that date | 1850 of 1956 |
+| Links with a dated 2xx response record | 1953 |
+| Most recent successful link-check date (dates vary by row) | 2026-12-16 |
+| Rows whose latest successful check is on that date | 1949 of 1956 |
 | Rows citing a file where the project calls Jev (`evidence`; not a CI pass count) | 1725 |
 | Rows citing a file that speaks Jev's request shape rather than building on Jev (`evidence.kind` `wire-shape`) | 144 |
 | Rows citing only an example the project ships (`evidence.kind` `example-only`) | 2 |
 | Rows with code citing no file and giving no reason (neither `evidence` nor `evidence_none`) | 0 |
 | Rows naming the primitives a person read the code calling (`question_types`) | 107 |
 | Rows naming the primitives a model read the code calling (`question_types` on a row whose call site only a model has read, since 2026-10-24) | 650 |
-| Machine text signal: rows whose cited file contains a primitive's request or answer shape (`primitives_seen`; not a reading, never counted as `question_types`) | 1077 |
-| Of those, rows with no `question_types`: the text signal is all that is recorded about their primitives | 648 |
-| Machine text signal: rows whose cited file uses an experimental Jev feature, Box or an opt-in header (`experimental_seen`; not one of the three primitives; [review queue](review-queue.md#experimental)) | 70 |
+| Machine text signal: rows whose cited file contains a primitive's request or answer shape (`primitives_seen`; not a reading, never counted as `question_types`) | 1128 |
+| Of those, rows with no `question_types`: the text signal is all that is recorded about their primitives | 655 |
+| Machine text signal: rows whose cited file uses an experimental Jev feature, Box or an opt-in header (`experimental_seen`; not one of the three primitives; [review queue](review-queue.md#experimental)) | 75 |
 | Rows the README prints by name (*Start here*, the first reports under *Measured, not claimed*, the first rows of each pattern) still lacking a person's summary, Chinese or reading of the cited file ([review queue](review-queue.md#front-page)) | 87 of 146 |
 | Machine signal: evidence under an examples directory, not yet judged ([review queue](review-queue.md#examples-dir)) | 29 |
 | Machine signal: evidence resting on one model name or the API host ([review queue](review-queue.md#single-model-name)) | 74 |
@@ -47,14 +47,14 @@ table regenerated like the first half, each reading in it dated on its own.
 | Of a monthly sample of those rows, how many the month's check agreed with, and whether a person or a second model reading checked (`scripts/model_sample.py`, [docs/model-checks.json](model-checks.json); agreeing is not reading the file) | 18 of 20 (2026-12, checked by a second model reading) |
 | Alternatives whose interface records were read in every cited file, some only by a model (`wire.source[].model_read_on`; [review queue](review-queue.md#model-read)) | 0 |
 | Overview rows that are projects or plugins with code, listed apart as not yet indexed by pattern ([review queue](review-queue.md#unsorted-overview)) | 168 |
-| Summaries that are the project's own GitHub description (`summary_source` `upstream-description`) | 722 of 1956 |
-| Summaries taken from that description that no longer match it (`upstream-description-stale`) | 33 |
+| Summaries that are the project's own GitHub description (`summary_source` `upstream-description`) | 721 of 1956 |
+| Summaries taken from that description that no longer match it (`upstream-description-stale`) | 34 |
 | Summaries marked as written for this catalogue by a person (`curated`) | 11 |
 | Summaries marked as written for this catalogue by a model (`model-written`, since 2026-10-24) | 877 |
 | Chinese summaries hand-written | 191 of 1956 |
-| Rows recording GitHub's creation date, last push and default-branch commit count for their repository (`repo_created_at`, `repo_pushed_at`, `repo_commits`; GitHub's facts at the last weekly refresh, not a judgement of upkeep) | 1781 of 1956 |
-| Rows flagged `single-commit`: one commit on the default branch (the refresh sets and clears it from `repo_commits`) | 89 |
-| Rows with a GitHub repository that at least one sibling directory links (`sources` citations, from the lists' READMEs at the last weekly read; a count of mentions, not a review) | 1767 of 1881 |
+| Rows recording GitHub's creation date, last push and default-branch commit count for their repository (`repo_created_at`, `repo_pushed_at`, `repo_commits`; GitHub's facts at the last weekly refresh, not a judgement of upkeep) | 1881 of 1956 |
+| Rows flagged `single-commit`: one commit on the default branch (the refresh sets and clears it from `repo_commits`) | 91 |
+| Rows with a GitHub repository that at least one sibling directory links (`sources` citations, from the lists' READMEs at the last weekly read; a count of mentions, not a review) | 1866 of 1881 |
 | Retired links | 48 |
 <!-- shape:end -->
 
@@ -69,10 +69,10 @@ counts behind the same refresh are on the site and in the MCP server's rows.
 <!-- pushed:start -->
 | Month of the last push (UTC) | Rows |
 | --- | --- |
-| 2026-12 | 323 |
-| 2026-11 | 308 |
-| 2026-10 | 433 |
-| 2026-09 | 717 |
+| 2026-12 | 437 |
+| 2026-11 | 275 |
+| 2026-10 | 449 |
+| 2026-09 | 720 |
 <!-- pushed:end -->
 
 ### How many sibling directories link each repository
@@ -87,12 +87,12 @@ project, and a repository no list links is not thereby worse.
 <!-- cited-by:start -->
 | Sibling directories linking the repository | Rows |
 | --- | --- |
-| 0 | 114 |
-| 1 | 26 |
-| 2 | 108 |
-| 3–5 | 840 |
-| 6–10 | 478 |
-| 11–20 | 230 |
+| 0 | 15 |
+| 1 | 29 |
+| 2 | 117 |
+| 3–5 | 920 |
+| 6–10 | 486 |
+| 11–20 | 229 |
 | 21 or more | 85 |
 <!-- cited-by:end -->
 
@@ -208,9 +208,9 @@ writes the table.
 <!-- watch:start -->
 | Question | Now | Recent change | How it is tracked |
 | --- | --- | --- | --- |
-| Whether independent benchmarks accumulate, and whether they keep landing on "cheap but comparable" rather than "better". | **119** independent reports ([on the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en)); directions their authors state, not reproduced here: favourable 1, mixed 13, unfavourable 3, inconclusive 1, none recorded 101; 18 of these 18 directions not yet read against the report by a person ([review queue](review-queue.md#measurement-unread)) | +10 since the 2026-12-03 snapshot (then 109) | Benchmark rows not flagged vendor-reported, and the directions their authors state in the rows' measurement: author-stated, not reproduced here. A row without a measurement, or whose measurement states none, counts as none recorded. |
+| Whether independent benchmarks accumulate, and whether they keep landing on "cheap but comparable" rather than "better". | **119** independent reports ([on the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en)); directions their authors state, not reproduced here: favourable 1, mixed 13, unfavourable 3, inconclusive 1, none recorded 101; 18 of these 18 directions not yet read against the report by a person ([review queue](review-queue.md#measurement-unread)) | +7 since the 2026-12-09 snapshot (then 112) | Benchmark rows not flagged vendor-reported, and the directions their authors state in the rows' measurement: author-stated, not reproduced here. A row without a measurement, or whose measurement states none, counts as none recorded. |
 | Whether the option-ordering sensitivity reproduces. If it does, option order becomes part of everyone's prompt-freezing discipline. | [Probing Jev's behaviour with repeated API calls](https://kydlikebtc.github.io/awesome-jev/?lang=en#ahastudio-til-jev-probing) (caveats: `no-license`, `unverified-claims`), [pijev](https://kydlikebtc.github.io/awesome-jev/?lang=en#pijev-typellm). No independent reproduction is recorded: one listed row reports the effect, the other averages answers over option orderings to guard against it. (read by a model, not yet by a person, 2026-09-28) | — (a reading, dated in the cell before) | Rows listed in watch.json as reporting or addressing option-order sensitivity; no field in the catalogue records it, so a new such row counts only once someone adds it there. |
 | Whether a paper appears. | None linked: the documentation's index links no paper, and its AI primer names the training path (RLCD) without linking one. (read by a model, not yet by a person, 2026-10-11; [source](https://docs.typesafe.ai/introduction/machine-learning-primer)) | — (a reading, dated in the cell before) | A reading at the source: whether the vendor's documentation links a paper on the training method. |
-| Whether the alternatives converge on the wire format well enough that patterns really do become portable, calibration aside. | **104** of the 143 alternatives citing a file ([on the site](https://kydlikebtc.github.io/awesome-jev/?k=alternative&lang=en)) | +13 since the 2026-12-03 snapshot (then 91) | A proxy: of the kind: alternative rows citing a file, those whose evidence.matched strings include /v1/systemone. It says the endpoint path is the same, not that the request or answer shapes match, and nothing about calibration. |
+| Whether the alternatives converge on the wire format well enough that patterns really do become portable, calibration aside. | **104** of the 143 alternatives citing a file ([on the site](https://kydlikebtc.github.io/awesome-jev/?k=alternative&lang=en)) | +4 since the 2026-12-09 snapshot (then 100) | A proxy: of the kind: alternative rows citing a file, those whose evidence.matched strings include /v1/systemone. It says the endpoint path is the same, not that the request or answer shapes match, and nothing about calibration. |
 | Whether rate limits and pricing settle. | Not yet: the models page still warns that rate limits are adjusting dynamically and can change without notice. (read by a model, not yet by a person, 2026-10-11; [source](https://docs.typesafe.ai/models)) | — (a reading, dated in the cell before) | A reading at the source: whether the vendor's models page still says its limits can change without notice. |
 <!-- watch:end -->

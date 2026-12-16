@@ -140,14 +140,23 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Clean Code Review](https://github.com/frostney/clean-code-review)** — 一个代码审查工具，可审查公开的 GitHub PR、diff 或单个文件：对每个代码文件，它经 Vercel AI Gateway 向 Jev 提一组取自 Robert C. Martin《代码整洁之道》的问题（关于命名、函数、注释和坏味道的评分题和是非题），再由一个写作模型把答案写成审查意见。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · frostney · `TS` · `noul` · `score` · 调用点 [`agent/lib/judging/judge.ts`](https://github.com/frostney/clean-code-review/blob/HEAD/agent/lib/judging/judge.ts)，2026-12-05 模型阅读</sub>
 
+- **[CodeOtter](https://github.com/dharmeshgurnani/CodeOtter)** — 一个自托管的 AI 代码审查工具，为每个 pull request 打分：配置了 System One 模型时，由它负责六项 0–100 分和九道是非合并关卡，审查文字则由语言模型撰写。设置了 TYPESAFE_API_KEY 时，默认的 System One 提供方就是 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · dharmeshgurnani · `TS` · 调用点 [`core/models.ts`](https://github.com/dharmeshgurnani/CodeOtter/blob/HEAD/core/models.ts)，2026-12-11 模型阅读</sub>
+
 - **[dbt_decisions](https://github.com/dbt-labs/dbt-decisions)** — dbt Labs 推出的 dbt 包，把 Jev 这类决策模型放进 SQL：宏针对某一列提出是非题、选择题或有序等级题，例如支持工单的客户是否可能流失、属于哪类问题，并返回概率、所选项或等级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · ★10+ · dbt-labs · `Py` · `noul` · `choice` · `score` · 调用点 [`functions/snowflake/decisions_ask_json.py`](https://github.com/dbt-labs/dbt-decisions/blob/HEAD/functions/snowflake/decisions_ask_json.py)，2026-11-28 模型阅读</sub>
+
+- **[Evaluating and Benchmarking the System One Model Jev](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking)** — 一篇 arXiv 论文的代码：在 37 个公开数据集上以 choice、noul 和 score 零样本测试 Jev，并用同样的请求给两个开源权重大模型打分作对比；另有一个序列决策部分，让 Jev 在 ALFWorld、TextWorld、FrozenLake 等五个环境里每步选一个动作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · ★10+ · AppliedMachineLearning-Lab · `Py` · `choice` · `noul` · `score` · 调用点 [`jev_benchmarking/runner.py`](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking/blob/HEAD/jev_benchmarking/runner.py)，2026-11-10 模型阅读</sub>
 
 - **[ha-jev](https://github.com/AboveColin/HA-Jev)** — 一个 Home Assistant 集成：把关于家的类型化答案变成传感器，提供可用于自动化的 noul、choice 和 score 动作，以及一个对话代理。 <sub>(机翻)</sub>
   <sub>`平台集成` · ★10+ · abovecolin · `Py` · `noul` · `choice` · `score` · 调用点 [`custom_components/jev/services.py`](https://github.com/AboveColin/HA-Jev/blob/HEAD/custom_components/jev/services.py)，2026-09-30 阅读 · ⚠ `疑似 AI 生成` `作者自荐`</sub>
 
 - **[hookmeter-jev](https://github.com/ehui1226/hookmeter-jev)** — 毫秒级的社交媒体爆款开头遥测与辅助工具（Chrome 扩展 + JEV System 1）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · ehui1226 · `Py` · 调用点 [`jev_mcp_server.py`](https://github.com/ehui1226/hookmeter-jev/blob/HEAD/jev_mcp_server.py)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>
+
+- **[IntelliPrompter](https://github.com/finetuningsingh/intelliprompter)** — 一个列要点而非逐字稿的提词器：你用自己的话、按任意顺序讲，Jev 对最新的讲话给每个未讲到的要点打分，看讲到了多少，分数够高时页面就把该要点勾掉，长长的清单不会漏讲。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · finetuningsingh · `JS` · `score` · 调用点 [`prompter.js`](https://github.com/finetuningsingh/intelliprompter/blob/HEAD/prompter.js)，2026-11-28 模型阅读</sub>
 
 - **[Jev Chat Jarvis (iOS keyboard)](https://github.com/jev-chat/jev-chat-jarvis-ios)** — Jev Chat Jarvis 的 iOS 键盘版：在任意聊天 App 中复制一条消息，自定义键盘就会显示 Jev 对其意图（`choice`）和风险（`score`）的判断，以及由 Jev 用另一道 `choice` 排序的候选回复，点一下即可插入。可选的扩展通过本地 OCR 读取屏幕。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · jev-chat · `Swift` · `choice` · `score` · 调用点 [`Shared/JevJudge.swift`](https://github.com/jev-chat/jev-chat-jarvis-ios/blob/HEAD/Shared/JevJudge.swift)，2026-10-30 模型阅读 · ⚠ `需第三方密钥`</sub>
@@ -191,8 +200,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev-Moderation-Bot](https://github.com/brainstormity/Jev-Moderation-Bot)** — 一个 Discord 审核机器人：用 Choice 给每条消息定级、用 Noul 表示封禁紧急度，管理员一旦赦免，该消息会作为「安全先例」注入后续请求。
   <sub>`开源项目` · ★10+ · brainstormity · `Py` · `choice` · `noul` · 调用点 [`typesafe/__init__.py`](https://github.com/brainstormity/Jev-Moderation-Bot/blob/HEAD/typesafe/__init__.py)，2026-09-22 阅读</sub>
 
-- **[JEV-Paper-Radar](https://github.com/Eliot5566/JEV-Paper-Radar)** — 让 Jev 每天早上读完 arXiv 的新论文，挑出少数值得你读的几篇。用自然语言描述兴趣，输出校准概率，每天约 0.06 美元，fork 即用。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · ★10+ · eliot5566 · `Py` · 调用点 [`paper_radar/jev.py`](https://github.com/Eliot5566/JEV-Paper-Radar/blob/HEAD/paper_radar/jev.py)，2026-09-24 阅读</sub>
+- **[JEV-Paper-Radar](https://github.com/Eliot5566/paper-radar)** — 让 Jev 每天早上读完 arXiv 的新论文，挑出少数值得你读的几篇。用自然语言描述兴趣，输出校准概率，每天约 0.06 美元，fork 即用。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · eliot5566 · `Py` · 调用点 [`paper_radar/jev.py`](https://github.com/Eliot5566/paper-radar/blob/HEAD/paper_radar/jev.py)，2026-09-24 阅读</sub>
 
 - **[jev-remix-cutter](https://github.com/gnipbao/jev-remix-cutter)** — 智能体技能加 Python CLI，用获授权的视频素材剪辑混剪：镜头检测、节拍或旁白槽位、由 Jev 判断每个镜头与每个槽位的契合度、受约束的选角编排、本地渲染和审片页，并附原创度和素材授权报告。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · gnipbao · `Py` · 调用点 [`_vendor/jevkit/jev.py`](https://github.com/gnipbao/jev-remix-cutter/blob/HEAD/_vendor/jevkit/jev.py)，2026-11-02 模型阅读 · ⚠ `仅一次提交`</sub>
@@ -365,9 +374,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[clear-head](https://github.com/VladyslavHontar/clear-head)** — Claude Code Stop 钩子：核对 AI 助手的声明与它这轮实际读过的内容是否相符。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · vladyslavhontar · `Py` · 调用点 [`stop_verify.py`](https://github.com/VladyslavHontar/clear-head/blob/HEAD/stop_verify.py)，2026-09-22 阅读</sub>
 
-- **[CodeOtter](https://github.com/dharmeshgurnani/CodeOtter)** — 一个自托管的 AI 代码审查工具，为每个 pull request 打分：配置了 System One 模型时，由它负责六项 0–100 分和九道是非合并关卡，审查文字则由语言模型撰写。设置了 TYPESAFE_API_KEY 时，默认的 System One 提供方就是 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · dharmeshgurnani · `TS` · 调用点 [`core/models.ts`](https://github.com/dharmeshgurnani/CodeOtter/blob/HEAD/core/models.ts)，2026-12-11 模型阅读</sub>
-
 - **[ComfyUI-Jev](https://github.com/hndrr/ComfyUI-Jev)** — ComfyUI 自定义节点：Jev Interpret 在候选里做选择、判断条件、给文本打分、从文本中挑出数值（choice、noul、score）；Jev Skill Choice 为请求挑选本地 SKILL.md 技能；结果再传给其他节点。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hndrr · `Py` · `choice` · `noul` · `score` · 调用点 [`api.py`](https://github.com/hndrr/ComfyUI-Jev/blob/HEAD/api.py)，2026-11-13 模型阅读</sub>
 
@@ -416,9 +422,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Elo Jev 4 Investment Ideas](https://github.com/didierrlopes/elo-jev-4-investment-ideas)** — 一个本地循环赛工具，用来决定哪些投资想法值得进一步研究：每个想法在你设定权重的每项标准上与其他所有想法两两比较，由 Jev 在该标准上选出更强的一方，结果汇总为 Elo 排名和可展开查看的对阵矩阵。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · didierrlopes · `JS` · `choice` · 调用点 [`judge.mjs`](https://github.com/didierrlopes/elo-jev-4-investment-ideas/blob/HEAD/judge.mjs)，2026-11-29 模型阅读</sub>
 
-- **[Evaluating and Benchmarking the System One Model Jev](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking)** — 一篇 arXiv 论文的代码：在 37 个公开数据集上以 choice、noul 和 score 零样本测试 Jev，并用同样的请求给两个开源权重大模型打分作对比；另有一个序列决策部分，让 Jev 在 ALFWorld、TextWorld、FrozenLake 等五个环境里每步选一个动作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`基准测试` · AppliedMachineLearning-Lab · `Py` · `choice` · `noul` · `score` · 调用点 [`jev_benchmarking/runner.py`](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking/blob/HEAD/jev_benchmarking/runner.py)，2026-11-10 模型阅读</sub>
-
 - **[FeedGate](https://github.com/zsoxi/feedgate)** — 一个过滤社交信息流噪音的 Chrome 扩展：对每条帖子向 Jev 询问是否属于不受欢迎的广告、信息流垃圾、诱导互动、低信息量内容或疑似诈骗，只有超过明确阈值才可撤销地隐藏；仅仅带有推广性质不构成隐藏理由。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zsoxi · `JS` · `noul` · 调用点 [`src/typesafe.js`](https://github.com/zsoxi/feedgate/blob/HEAD/src/typesafe.js)，2026-12-16 模型阅读</sub>
 
@@ -448,9 +451,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[instruct-jev](https://github.com/ctaxnagomi/instruct-jev)** — INSTRUCT_JEV：Jev／System One 指令语料库（choice／noul／score）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ctaxnagomi · `Py` · 调用点 [`DeckerGUI_JEV-CorpusDGUI/build_instruct_jev.py`](https://github.com/ctaxnagomi/instruct-jev/blob/HEAD/DeckerGUI_JEV-CorpusDGUI/build_instruct_jev.py)，2026-09-22 阅读</sub>
-
-- **[IntelliPrompter](https://github.com/finetuningsingh/intelliprompter)** — 一个列要点而非逐字稿的提词器：你用自己的话、按任意顺序讲，Jev 对最新的讲话给每个未讲到的要点打分，看讲到了多少，分数够高时页面就把该要点勾掉，长长的清单不会漏讲。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · finetuningsingh · `JS` · `score` · 调用点 [`prompter.js`](https://github.com/finetuningsingh/intelliprompter/blob/HEAD/prompter.js)，2026-11-28 模型阅读</sub>
 
 - **[Jeff](https://github.com/saembit/jeff-bot)** — 一个 Discord 机器人，每项功能都是一个 Jev 问题：/settle 从两个答案中选出更好的，/rank 按每条标准给条目打分，论坛帖子会被打上合适的标签或不打，帮助频道会判断一条消息是不是某条 FAQ 能回答的问题，桌游的神谕和赔率游戏则用 noul。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · saembit · `Py` · `choice` · `noul` · `score` · 调用点 [`src/utils/jev.py`](https://github.com/saembit/jeff-bot/blob/HEAD/src/utils/jev.py)，2026-11-24 模型阅读</sub>

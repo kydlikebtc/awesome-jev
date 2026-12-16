@@ -66,6 +66,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Claude x Jev](https://github.com/charlesdove977/claude-x-jev)** — Claude Code skill and commands in which Jev, through OpenRouter, sorts and Claude writes: classify, check or score batches, send only unsure items to Claude, verify Claude's drafts, and gate tool calls with a PreToolUse hook that asks whether a call can be undone and whether it serves the task. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★100+ · charlesdove977 · `Py` · `choice` · `noul` · `score` · call site [`skill/scripts/jev.py`](https://github.com/charlesdove977/claude-x-jev/blob/HEAD/skill/scripts/jev.py), read by a model 2026-10-30 · ⚠ `marketing`</sub>
 
+- **[decision-cascade](https://github.com/slavabars/decision-cascade)** — Local decision engine in the spirit of Jev: trained decision heads answer noul, choice and score questions with calibrated probabilities on your own hardware, and only uncertain questions escalate to a remote model. Its server answers POST /v1/systemone in Jev's request shape. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★100+ · slavabars · `Py` · `noul` · `choice` · `score` · cited file [`api/server/main.py`](https://github.com/slavabars/decision-cascade/blob/HEAD/api/server/main.py), read by a model 2026-11-12 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
 - **[distill](https://github.com/samuelfaj/distill)** — Coding-agent harness and TUI for Grok and Codex subscriptions and any OpenAI-compatible model, built to spend fewer tokens. When a model tier's effort is left on auto, the default, Jev picks the reasoning effort for every call; the client reaches Jev through OpenRouter by default. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · samuelfaj · `Rs` · call site [`crates/codegen/distill-workspace/src/jev/client.rs`](https://github.com/samuelfaj/distill/blob/HEAD/crates/codegen/distill-workspace/src/jev/client.rs), read 2026-09-22</sub>
 
@@ -104,9 +107,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Codex Sift](https://github.com/romanmeclazcke/codex-sift)** — Model router for the OpenAI Codex CLI: on each user turn Jev says what kind of turn it is, how hard it is, and whether it needs diagnosis, planning, many files or sensitive areas such as auth or payments; a YAML policy turns those answers into a cheap, middle or strong model lane. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · romanmeclazcke · `TS` · `choice` · `score` · `noul` · call site [`src/jev.ts`](https://github.com/romanmeclazcke/codex-sift/blob/HEAD/src/jev.ts), read by a model 2026-11-28 · ⚠ `vendor numbers`</sub>
-
-- **[decision-cascade](https://github.com/slavabars/decision-cascade)** — Local decision engine in the spirit of Jev: trained decision heads answer noul, choice and score questions with calibrated probabilities on your own hardware, and only uncertain questions escalate to a remote model. Its server answers POST /v1/systemone in Jev's request shape. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · ★10+ · slavabars · `Py` · `noul` · `choice` · `score` · cited file [`api/server/main.py`](https://github.com/slavabars/decision-cascade/blob/HEAD/api/server/main.py), read by a model 2026-11-12 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[dsh-jev-plugin](https://github.com/jackie-cqz/dsh-jev-plugin)** — DeepSeek Harness plugin that gives agents Jev's noul, choice and score as tools, and can also use Jev as a pre-execution risk gate (a score over risk levels that denies a tool call, asks for approval or lets it run), a review of tool results and a model router. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · jackie-cqz · `TS` · `noul` · `choice` · `score` · call site [`src/client.ts`](https://github.com/jackie-cqz/dsh-jev-plugin/blob/HEAD/src/client.ts), read by a model 2026-11-08</sub>
@@ -370,7 +370,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · jjd-lab · `Py` · call site [`scripts/twin2k/jev_client.py`](https://github.com/jjd-lab/jev-synthetic-survey/blob/HEAD/scripts/twin2k/jev_client.py), read 2026-09-22</sub>
 
 - **[jev-toolkit (Wrenik)](https://github.com/Wrenik/jev-toolkit)** — Learning project that puts Jev beside a generative LLM: the LLM writes, Jev answers yes/no, pick-one and rating questions about it with probabilities, and code acts on them, with a Claude Code mod that asks Jev which model a task needs. <sub>(written by a model)</sub>
-  <sub>`Project` · Wrenik · `Py` · `noul` · `choice` · `score` · call site [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py), read by a model 2026-12-08</sub>
+  <sub>`Project` · Wrenik · `Py` · `noul` · `choice` · `score` · call site [`src/jev_core/jev.py`](https://github.com/Wrenik/jev-toolkit/blob/HEAD/src/jev_core/jev.py), read by a model 2026-12-08 · ⚠ `archived`</sub>
 
 - **[jev_router](https://github.com/twilso24/jev_router)** — Agent Zero plugin that routes each chat message to a model: one Jev batch asks the task class, how complex it is, whether it needs vision and whether a specialist agent should take it, and the answers pick the provider and model from your pool. <sub>(written by a model)</sub>
   <sub>`Plugin` · twilso24 · `Py` · `choice` · `score` · `noul` · call site [`helpers/signals.py`](https://github.com/twilso24/jev_router/blob/HEAD/helpers/signals.py), read by a model 2026-12-07</sub>

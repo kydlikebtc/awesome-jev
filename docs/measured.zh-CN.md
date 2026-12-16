@@ -112,6 +112,12 @@
 
   > 2026-09-29 的扩展测试只测了 Jev；更早的试点还测了 LLM（Gemini 3.8 Flash 在银行意图上得分更高）。作者提醒，结果只适用于所测的端点、设置和数据集。仓库没有 LICENSE 文件。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-04 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[Evaluating and Benchmarking the System One Model Jev](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking)**<br>
+  一篇 arXiv 论文的代码：在 37 个公开数据集上以 choice、noul 和 score 零样本测试 Jev，并用同样的请求给两个开源权重大模型打分作对比；另有一个序列决策部分，让 Jev 在 ALFWorld、TextWorld、FrozenLake 等五个环境里每步选一个动作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · ★10+ · AppliedMachineLearning-Lab · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking/blob/HEAD/jev_benchmarking/runner.py)，2026-11-10 模型阅读</sub>
+
+  > 作为对比的模型（Qwen 和 Gemma，用它们自己的选项概率打分）不是 Jev。原始响应已发布在 Zenodo 上，不调用 API 也能重建论文里的表格。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-10 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[Jev and open decision-model benchmarks](https://github.com/akitaonrails/jev-docs-benchmarks)**<br>
   评测决策模型执行给定规则的可靠性、其概率的表现以及决策成本：把托管的 Jev 与 Microsoft Decision-1、OpenAI Decisions 以及 Clef、Decision 3.0、Laya、Kev、Jebadiah 等开源模型对比，使用冻结的输入并公开原始响应。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · ★10+ · akitaonrails · `Py` · `choice` · [调用点](https://github.com/akitaonrails/jev-docs-benchmarks/blob/HEAD/benchmark/tools/hosted.py)，2026-11-07 模型阅读</sub>
@@ -220,6 +226,12 @@
   一个模仿其结构化输出形状的网关，用于与之对比测试。<br>
   <sub>`基准测试` · ★10+ · iammrduncan · `TS` · [调用点](https://github.com/iammrduncan/inference-benchmarks/blob/HEAD/packages/decisions/src/jev.ts)，2026-09-22 阅读 · 作者结论：好坏参半（作者自述，未经本仓库复现）</sub>
 
+- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)**<br>
+  论文《When Jev Helps and Hurts》的配套代码：在 OfficeQA Pro、ALFWorld 和 SpreadsheetBench 的智能体工作流中，把部分高层决策（如选择下一步动作、检查结果）交给 Jev，其余由主 LLM 完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · ★10+ · 0xCavaliers · `Py` · `choice` · `noul` · [调用点](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py)，2026-12-11 模型阅读</sub>
+
+  > 论文发现，把决策交给 Jev 可能帮助某个主模型、却损害另一个，效果在不同工作流之间可能反转，增加决策点也不一定提高分数或减少主模型 token。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-11 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[windtunnel](https://github.com/nekuda-ai/WindTunnel)**<br>
   一个 WebMCP 基准，衡量 WebMCP 与其他浏览器智能体接口的差距。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · ★10+ · nekuda-ai · `TS` · [调用点](https://github.com/nekuda-ai/WindTunnel/blob/HEAD/experiments/jev/frozen/arms/decision-providers.mjs)，2026-09-22 阅读</sub>
@@ -295,12 +307,6 @@
   <sub>`基准测试` · oluies · `Py` · `choice` · [调用点](https://github.com/oluies/jev-vs-spacy/blob/HEAD/settings.py)，2026-12-12 模型阅读</sub>
 
   > 作者 2026-09-21 的运行显示：Jev 在零标注下识别垃圾邮件达 98.0%，与用 12,000 封邮件训练的 spaCy 相当；英语路由 97.8%，瑞典语路由 88.9%，均高于 Laya；Claude 未参与这次运行。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-12 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
-
-- **[Evaluating and Benchmarking the System One Model Jev](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking)**<br>
-  一篇 arXiv 论文的代码：在 37 个公开数据集上以 choice、noul 和 score 零样本测试 Jev，并用同样的请求给两个开源权重大模型打分作对比；另有一个序列决策部分，让 Jev 在 ALFWorld、TextWorld、FrozenLake 等五个环境里每步选一个动作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`基准测试` · AppliedMachineLearning-Lab · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/AppliedMachineLearning-Lab/jev-benchmarking/blob/HEAD/jev_benchmarking/runner.py)，2026-11-10 模型阅读</sub>
-
-  > 作为对比的模型（Qwen 和 Gemma，用它们自己的选项概率打分）不是 Jev。原始响应已发布在 Zenodo 上，不调用 API 也能重建论文里的表格。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-10 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[FlightBench](https://github.com/AlperKartkaya/FlightBench)**<br>
   基于 JSBSim 的降落模拟器和基准测试，面向决策模型、LLM 和传统控制器。它的 Jev 控制器每秒两次发送飞机状态，提出四个 choice（副翼、升降舵、方向舵、油门各一个），再把每个标签映射为固定指令。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
@@ -669,12 +675,6 @@
   <sub>`基准测试` · g0runmezadam · `Py`</sub>
 
   > 这是对生态的研究，而不是 API 的调用者，因此没有调用点证据。
-
-- **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)**<br>
-  论文《When Jev Helps and Hurts》的配套代码：在 OfficeQA Pro、ALFWorld 和 SpreadsheetBench 的智能体工作流中，把部分高层决策（如选择下一步动作、检查结果）交给 Jev，其余由主 LLM 完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`基准测试` · 0xCavaliers · `Py` · `choice` · `noul` · [调用点](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py)，2026-12-11 模型阅读</sub>
-
-  > 论文发现，把决策交给 Jev 可能帮助某个主模型、却损害另一个，效果在不同工作流之间可能反转，增加决策点也不一定提高分数或减少主模型 token。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-11 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)**<br>
   面向中文任务的决策模型校准基准（语音和客服路由、紧急程度、诈骗识别、上报）：向 Jev 和开源模型提出 choice、noul、score 问题，报告准确率、校准误差、选项顺序翻转率和繁体中文翻转率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
