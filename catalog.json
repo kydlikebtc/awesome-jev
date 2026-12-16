@@ -130295,6 +130295,68 @@
     "link_status": 200
   },
   {
+    "slug": "second-judge",
+    "title": "Second Judge",
+    "summary": "Free MIT MCP server for coding agents: 12 typed tools ask Jev Choice, Score, and Noul questions to verify claims against evidence, screen untrusted content before it enters context, review diffs, and gate completion claims; malformed or low-confidence answers fail closed.",
+    "summary_source": "model-written",
+    "summary_zh": "面向编程智能体的免费 MIT MCP 服务器：12 个类型化工具向 Jev 提出 Choice、Score 和 Noul 问题，用于对照证据核查声明、在不可信内容进入上下文前进行筛查、审查 diff，并对完成声明设门；格式错误或低置信度的回答按失败关闭处理。",
+    "zh_machine": true,
+    "url": "https://github.com/xenstar/second-judge",
+    "kind": "plugin",
+    "patterns": [
+      "output-validation",
+      "safety-gating",
+      "data-extraction",
+      "classification",
+      "search-ranking"
+    ],
+    "patterns_model_read_on": "2026-12-16",
+    "question_types": [
+      "choice",
+      "score",
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api",
+      "openrouter",
+      "cloudflare-workers-ai",
+      "vercel-ai-gateway"
+    ],
+    "author": {
+      "name": "xenstar",
+      "url": "https://github.com/xenstar"
+    },
+    "has_code": true,
+    "stars": 1,
+    "repo_license": "NOASSERTION",
+    "languages": [
+      "typescript"
+    ],
+    "evidence": {
+      "path": "src/server.ts",
+      "matched": [
+        "import { choice, noul, score } from \"./questions.js\";",
+        "questions[`relation_${claim.id}`] = choice(",
+        "questions[`subject_${claim.id}`] = noul(",
+        "`${keyPrefix}correctness`]: score(",
+        "await askDecisionModel(withMedia(state, media), questions, ctx.mcpReq.signal)",
+        "const { askDecisionModel: askProvider } = await import(\"./provider.js\");"
+      ],
+      "model_read_on": "2026-12-16"
+    },
+    "flags": [
+      "self-submitted"
+    ],
+    "notes": "Self-submitted by its author. Row drafted with AI assistance from the public repository and call site on 2026-12-16; a person has not yet read the call site. Default route is Jev Latest via OpenRouter (needs an OpenRouter API key); TypeSafe direct, Cloudflare and Vercel routes are also supported. GitHub reports repo_license NOASSERTION for the modified MIT LICENSE text; package.json declares MIT.",
+    "sources": [
+      {
+        "catalog": "author submission",
+        "url": "https://github.com/kydlikebtc/awesome-jev/pull/171"
+      }
+    ],
+    "license": "CC0-1.0"
+  },
+  {
     "slug": "second-thought",
     "title": "second-thought",
     "summary": "Learning infrastructure for typed probabilistic decisions from System One models (Laya, and typed-decision providers you bring yourself).",
