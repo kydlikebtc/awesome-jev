@@ -4,11 +4,11 @@
 
 _Classify and route incoming documents, invoices and forms._
 
-Every catalogued example of this decision — 28 of them. The same rows, with caveats, are in [the index](../../README.md#document-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 29 of them. The same rows, with caveats, are in [the index](../../README.md#document-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#document-triage): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 27 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 1. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 28 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 1. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -55,6 +55,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[decision-first](https://github.com/harrymunro/decision-first)** — Agent skill for Claude Code, Codex, Cursor and more: when a step is a bounded judgment (classify, triage, rank, route, filter, verify, gate), the agent tries Jev first, via a bundled script sending noul, choice or score questions, before a regex or LLM prompt, and logs each attempt, adopted or not. <sub>(written by a model)</sub>
   <sub>`Plugin` · harrymunro · `Py` · call site [`skills/decision-first/scripts/ask.py`](https://github.com/harrymunro/decision-first/blob/HEAD/skills/decision-first/scripts/ask.py), read 2026-09-22</sub>
+
+- **[docfriction](https://github.com/cyruspastelero/docfriction)** — CLI that writes friction logs for documentation pages: it walks a page section by section and asks Jev a fixed set of typed questions about each one, such as missing prerequisites or unclear steps, and reports the findings as leads for a writer. <sub>(written by a model)</sub>
+  <sub>`Project` · cyruspastelero · `Py` · `noul` · `choice` · `score` · call site [`src/docfriction/jev.py`](https://github.com/cyruspastelero/docfriction/blob/HEAD/src/docfriction/jev.py), read by a model 2026-12-16</sub>
 
 - **[Docket](https://github.com/glamboyosa/docket)** — Go terminal document classifier: it copies a document into a local library, extracts the text and asks Jev five questions (its category, how sensitive and how urgent it is, whether it asks the reader to act, and whether that action is still open), then files the copy by those answers. <sub>(written by a model)</sub>
   <sub>`Project` · glamboyosa · `Go` · `choice` · `score` · `noul` · call site [`internal/provider/jev.go`](https://github.com/glamboyosa/docket/blob/HEAD/internal/provider/jev.go), read by a model 2026-11-28 · ⚠ `no licence`</sub>
