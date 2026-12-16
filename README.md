@@ -110,7 +110,7 @@ Every launch of 2026-W46, with the votes discounted and why: [the week's page](h
 
 Products built on Jev, launched by their makers once a week, or hunted by anyone who found one. People vote with a thumbs-up on each launch's post in [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches); the week closes on Sunday 23:59 UTC with a rank. Votes say how many people cared; the evidence beside each launch says who read the code that calls Jev. The two are never added together, and a rank is not this catalogue's recommendation. [The board](https://kydlikebtc.github.io/awesome-jev/launches.html) has every week, a page per product and per maker, and the rising list.
 
-### ★ Rising: 2026-12-08 to 2026-12-15
+### ★ Rising: 2026-12-09 to 2026-12-16
 
 <table>
 <tr>
@@ -118,40 +118,40 @@ Products built on Jev, launched by their makers once a week, or hunted by anyone
 <td>
 
 **[Claude Model Router](https://kydlikebtc.github.io/awesome-jev/products/claude-router.html)** — Claude Code mod that picks the model and effort for each turn and each subagent from a classifier's advice. Jev is the default classifier: one choice for the tier and one for the turn's activity, re-asked every few requests. Clef, OpenAI or a local Ollama model can stand in. <sub>(written by a model)</sub><br>
-<sub>54 → 90 stars (+67%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=claude-router&title=Launch%3A%20Claude%20Model%20Router)</sub>
+<sub>54 → 96 stars (+78%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=claude-router&title=Launch%3A%20Claude%20Model%20Router)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+36</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+42</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html"><img src="https://github.com/flaviomartil.png?size=96" width="48" height="48" alt="Herdr-Jev"></a></td>
 <td>
 
 **[Herdr-Jev](https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html)** — Plugin for Herdr and AI-Harness that routes coding-agent turns: Jev scores each task's difficulty and scope, picks its intent and the tool or skill to use, and other questions gate diffs and read agent panes, before work goes to a worker model with independent review. <sub>(written by a model)</sub><br>
-<sub>225 → 282 stars (+25%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
+<sub>225 → 283 stars (+26%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+57</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+58</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
 <td>
 
 **[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — Agent memory server that can hand two jobs to a decision model: re-ranking a recall pool with one Noul per candidate, optionally dropping unhelpful and duplicate memories, and settling easy consolidation cases with Choice questions before the LLM sees them. <sub>(written by a model)</sub><br>
-<sub>65,460 → 73,661 stars (+13%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
+<sub>66,983 → 73,891 stars (+10%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+8,201</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+6,908</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/openwhisper.html"><img src="https://github.com/Knuckles92.png?size=96" width="48" height="48" alt="openwhisper"></a></td>
 <td>
 
 **[openwhisper](https://kydlikebtc.github.io/awesome-jev/products/openwhisper.html)** — Local speech-to-text, dictation, and meetings with Whisper and OpenAI API. Optional Windows x64 engines: Parakeet, Qwen3-ASR, Nemotron Streaming, and Moonshine.<br>
-<sub>321 → 347 stars (+8%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=openwhisper&title=Launch%3A%20openwhisper)</sub>
+<sub>327 → 350 stars (+7%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=openwhisper&title=Launch%3A%20openwhisper)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+26</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+23</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/os1-her.html"><img src="https://github.com/nickvasilescu.png?size=96" width="48" height="48" alt="OS1"></a></td>
