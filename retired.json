@@ -183,6 +183,71 @@
     "link_status": 404
   },
   {
+    "slug": "bluenoise",
+    "title": "bluenoise",
+    "summary": "Blur or hide noisy replies, posts & ads on X (Twitter), and clean up its interface with local, reversible keyword/account rules — no X API, no data collection, no account changes. 用本地可逆的关键词/账号规则模糊或隐藏 X（推特）上的嘈杂回复、帖子和广告，并整理界面——不调用 X API、不收集数据、不修改账号。",
+    "summary_source": "upstream-description",
+    "summary_zh": "模糊或隐藏 X 上嘈杂的回复、帖子与广告，并清理界面。",
+    "zh_machine": true,
+    "url": "https://github.com/rokcso/bluenoise",
+    "kind": "project",
+    "patterns": [
+      "safety-gating"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "rokcso",
+      "url": "https://github.com/rokcso"
+    },
+    "has_code": true,
+    "stars": 97,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-08-20T10:08:40Z",
+    "repo_pushed_at": "2026-12-15T08:50:26Z",
+    "repo_commits": 193,
+    "evidence": {
+      "path": "src/contracts/ai.ts",
+      "matched": [
+        "api.typesafe.ai",
+        "jev-latest",
+        "/v1/systemone"
+      ],
+      "read_on": "2026-09-22"
+    },
+    "first_seen": "2026-09-22",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "BeatAPI/awesome-jev",
+        "url": "https://github.com/BeatAPI/awesome-jev"
+      },
+      {
+        "catalog": "jqueryscript/awesome-jev",
+        "url": "https://github.com/jqueryscript/awesome-jev"
+      },
+      {
+        "catalog": "logicrw/awesome-jev-projects",
+        "url": "https://github.com/logicrw/awesome-jev-projects"
+      },
+      {
+        "catalog": "seeapi/awesome-jev-use-cases",
+        "url": "https://github.com/seeapi/awesome-jev-use-cases"
+      }
+    ],
+    "license": "CC0-1.0",
+    "languages": [
+      "typescript"
+    ],
+    "checked": "2026-12-16",
+    "notes": "Retired 2026-12-17: the AI detector no longer has a TypeSafe provider; it now sends replies to an OpenAI-compatible endpoint and model that the user enters, neither set by default, and in its code only a legacy-storage test still names TypeSafe (searched 2026-12-17). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-17 退役：AI 检测器已不再提供 TypeSafe 选项，现在把回复发往用户自行填写的 OpenAI 兼容端点和模型，两者默认都为空；代码中只有一个旧存储测试还提到 TypeSafe（2026-12-17 检索）。保留于此，以便这条引用仍可检索。"
+  },
+  {
     "slug": "browserclaw",
     "title": "browserclaw",
     "summary": "BrowserClaw - High-efficiency Chrome browser automation MCP server",
@@ -380,6 +445,74 @@
     "notes_zh": "2026-11-19 退役：本条目所引的 TypeSafe 连接已删除，其测试现在会检查设置页和历史工具里不再出现 TypeSafe 或 Jev，默认分支上也已没有任何代码文件调用 Jev（2026-11-19 搜索）。保留于此，以便这条引用仍可检索。"
   },
   {
+    "slug": "claude-code-trace",
+    "title": "Claude Code Trace",
+    "summary": "Desktop, web and terminal viewer for Claude Code's local session logs; its optional efficiency analysis sends a redacted session summary to Jev, which answers nouls on repeated work, recovery, token use, useful subagents and task completion and a score on how balanced the thinking was.",
+    "summary_source": "model-written",
+    "summary_zh": "Claude Code 本地会话日志的桌面、网页和终端查看器；可选的效率分析把脱敏后的会话摘要发给 Jev，用 noul 判断重复工作、出错后的恢复、token 用量、子代理是否有用和任务是否完成，并用 score 评估思考量是否得当。",
+    "url": "https://github.com/delexw/claude-code-trace",
+    "kind": "project",
+    "patterns": [
+      "content-scoring",
+      "fan-out"
+    ],
+    "patterns_model_read_on": "2026-11-26",
+    "question_types": [
+      "noul",
+      "score"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "delexw",
+      "url": "https://github.com/delexw"
+    },
+    "repo_license": "MIT",
+    "repo_created_at": "2026-03-11T10:41:19Z",
+    "repo_pushed_at": "2026-11-28T21:46:06Z",
+    "repo_commits": 683,
+    "languages": [
+      "rust"
+    ],
+    "evidence": {
+      "path": "src-tauri/src/efficiency/jev.rs",
+      "matched": [
+        "const JEV_ENDPOINT: &str = \"https://api.typesafe.ai/v1/systemone\";",
+        "const JEV_MODEL: &str = \"jev-latest\";",
+        "key: \"likelyTaskCompleted\","
+      ],
+      "model_read_on": "2026-11-26"
+    },
+    "notes": "Retired 2026-12-17: the repository has not resolved in any weekly check since 2026-12-07 (last on 2026-12-16) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-17 退役：自 2026-12-07 起每周检查都无法访问该仓库（最近一次为 2026-12-16）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "AppitStudio/awesome-jev",
+        "url": "https://github.com/AppitStudio/awesome-jev"
+      },
+      {
+        "catalog": "heyjunpenn/awesome-jev",
+        "url": "https://github.com/heyjunpenn/awesome-jev"
+      },
+      {
+        "catalog": "jqueryscript/awesome-jev",
+        "url": "https://github.com/jqueryscript/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-11-26",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-16",
+    "link_status": 404,
+    "stars": 391
+  },
+  {
     "slug": "datajev",
     "title": "datajev",
     "summary": "⚡ DataJev LLM → Analyze Jev → Continue / Switch / Verify / Stop System-1 control for System-2 data agents",
@@ -437,6 +570,77 @@
     "link_status": 404,
     "notes": "Retired 2026-10-24: the repository has not resolved in any weekly refresh since 2026-09-29 (last on 2026-10-21) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-10-24 退役：自 2026-09-29 起每周刷新都无法访问该仓库（最近一次为 2026-10-21）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "decisions-judge-mcp",
+    "title": "decisions-judge-mcp",
+    "summary": "Typed decisions for AI agents as an MCP tool: yes/no probability (noul), choice, and score in one fast request. Backed by the TypeSafe System One model.",
+    "summary_source": "upstream-description-stale",
+    "summary_zh": "把 AI 智能体的类型化决策做成一个 MCP 工具：是非概率（noul）、choice 和 score，一次快速请求完成。",
+    "url": "https://github.com/clouatre-labs/decisions-judge-mcp",
+    "kind": "plugin",
+    "patterns": [
+      "overview"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "clouatre-labs",
+      "url": "https://github.com/clouatre-labs"
+    },
+    "has_code": true,
+    "official": false,
+    "stars": 5,
+    "repo_license": "Apache-2.0",
+    "repo_created_at": "2026-09-20T22:01:23Z",
+    "repo_pushed_at": "2026-12-16T04:05:20Z",
+    "repo_commits": 217,
+    "published": "2026-09-20",
+    "first_seen": "2026-09-24",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "daftAI2026/awesome-jev",
+        "url": "https://github.com/daftAI2026/awesome-jev"
+      },
+      {
+        "catalog": "hellogumbo/awesome-jev",
+        "url": "https://github.com/hellogumbo/awesome-jev"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      },
+      {
+        "catalog": "RadRebelSam/awesome-jev",
+        "url": "https://github.com/RadRebelSam/awesome-jev"
+      },
+      {
+        "catalog": "wh000wh000/awesome-jev-live",
+        "url": "https://github.com/wh000wh000/awesome-jev-live"
+      }
+    ],
+    "license": "CC0-1.0",
+    "evidence": {
+      "path": "providers/typesafe-api.mjs",
+      "matched": [
+        "@typesafe-ai/sdk",
+        "jev-1.14",
+        "systemOne"
+      ],
+      "read_on": "2026-09-24"
+    },
+    "zh_machine": true,
+    "languages": [
+      "javascript"
+    ],
+    "checked": "2026-12-16",
+    "notes": "Retired 2026-12-17: its 2.0.0 release on 2026-12-12 removed the TypeSafe provider the row cited (providers/typesafe-api.mjs); the judge now asks only Cloudflare's Clef model, which is not Jev, rejects any other model name, and no code file calls Jev any more (searched 2026-12-17). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-17 退役：2026-12-12 发布的 2.0.0 版删除了所引的 TypeSafe 提供方（providers/typesafe-api.mjs）；这个评判服务现在只询问 Cloudflare 的 Clef 模型（它不是 Jev），并拒绝其他模型名，已没有任何代码文件调用 Jev（2026-12-17 检索）。保留于此，以便这条引用仍可检索。"
   },
   {
     "slug": "eliza",
@@ -718,6 +922,74 @@
     "link_status": 404,
     "notes": "Retired 2026-11-12: the repository has not resolved in any weekly check since 2026-11-02 (last on 2026-11-11) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-11-12 退役：自 2026-11-02 起每周检查都无法访问该仓库（最近一次为 2026-11-11）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "jev-advisor-gateway",
+    "title": "Jev Advisor Gateway",
+    "summary": "Local gateway between a coding agent (Codex, Claude Code, OpenCode, Kilo, Gemini CLI, Devin) and its model: Jev chooses the agent's next tool and answers noul questions about it, the session model writes arguments and the answer, and when Jev is unsure an optional read-only advisor adds a note.",
+    "summary_source": "model-written",
+    "summary_zh": "位于编程智能体（Codex、Claude Code、OpenCode、Kilo、Gemini CLI、Devin）与其模型之间的本地网关：由 Jev 选择智能体的下一个工具并回答与之相关的 noul 问题，会话模型负责写参数和最终回答；Jev 拿不准时，可选的只读顾问模型会补充一条提示。",
+    "url": "https://github.com/1arley/jev-advisor-gateway",
+    "kind": "plugin",
+    "patterns": [
+      "tool-selection"
+    ],
+    "question_types": [
+      "choice",
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api",
+      "openrouter",
+      "vercel-ai-gateway",
+      "opencode-zen"
+    ],
+    "author": {
+      "name": "1arley",
+      "url": "https://github.com/1arley"
+    },
+    "repo_license": "MIT",
+    "repo_created_at": "2026-10-16T18:20:05Z",
+    "repo_pushed_at": "2026-11-09T03:13:23Z",
+    "repo_commits": 155,
+    "languages": [
+      "typescript"
+    ],
+    "evidence": {
+      "path": "src/jev.ts",
+      "matched": [
+        "import type { Questions, SystemOneRequest, SystemOneResult } from \"@typesafe-ai/sdk\";",
+        "/** The one call the gateway makes to Jev, for whichever provider is configured. */"
+      ],
+      "model_read_on": "2026-11-06"
+    },
+    "notes": "Retired 2026-12-17: the repository has not resolved in any weekly check since 2026-12-07 (last on 2026-12-16) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-17 退役：自 2026-12-07 起每周检查都无法访问该仓库（最近一次为 2026-12-16）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "AppitStudio/awesome-jev",
+        "url": "https://github.com/AppitStudio/awesome-jev"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      },
+      {
+        "catalog": "robokrunch/awesome-jev",
+        "url": "https://github.com/robokrunch/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-11-06",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-16",
+    "link_status": 404,
+    "stars": 16
   },
   {
     "slug": "jev-atlas",
@@ -1978,6 +2250,64 @@
     "notes_zh": "2026-11-12 退役：自 2026-11-02 起每周检查都无法访问该仓库（最近一次为 2026-11-11）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
   },
   {
+    "slug": "jevpromptshield",
+    "title": "JEV Shield",
+    "summary": "Prompt-injection and command guard for coding agents: one request asks Jev a choice for the text's role (data, user task, model instruction) and nouls for injection, secret extraction, exfiltration, malicious tool use and other attacks; ordinary code turns the answers into block, ask or pass.",
+    "summary_source": "model-written",
+    "summary_zh": "面向编码代理的提示注入与命令防护：一次请求向 Jev 用 choice 判断文本的角色（数据、用户任务、给模型的指令），并用 noul 判断注入、窃取密钥、外泄数据、恶意调用工具等攻击；再由普通代码把答案转成拦截、询问或放行。",
+    "url": "https://github.com/JamesANZ/learn-solidity-with-examples",
+    "kind": "project",
+    "patterns": [
+      "safety-gating",
+      "classification"
+    ],
+    "patterns_model_read_on": "2026-11-26",
+    "question_types": [
+      "choice",
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "jamesanz",
+      "url": "https://github.com/jamesanz"
+    },
+    "repo_license": "MIT",
+    "repo_created_at": "2016-08-17T01:24:48Z",
+    "repo_pushed_at": "2026-12-14T01:16:39Z",
+    "repo_commits": 111,
+    "languages": [
+      "typescript"
+    ],
+    "flags": [
+      "unverified-claims"
+    ],
+    "evidence": {
+      "path": "src/jev/client.ts",
+      "matched": [
+        "import { SHIELD_QUESTIONS, buildState } from \"../engine/questions.js\";",
+        "client = new TypeSafeClient({",
+        "const result = await client.systemOne({"
+      ],
+      "model_read_on": "2026-11-26"
+    },
+    "notes": "Retired 2026-12-17: the repository's address now leads to JamesANZ/learn-solidity-with-examples, a set of Solidity examples last changed in 2022; the Jev client the row cited (src/jev/client.ts) is gone and no file there names Jev or TypeSafe (searched 2026-12-17). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-17 退役：该仓库地址现在指向 JamesANZ/learn-solidity-with-examples，一组最后更新于 2022 年的 Solidity 示例；所引的 Jev 客户端（src/jev/client.ts）已不存在，那里也没有任何文件提及 Jev 或 TypeSafe（2026-12-17 检索）。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-11-26",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-16",
+    "stars": 207
+  },
+  {
     "slug": "jevrev",
     "title": "JevRev",
     "summary": "The decision layer beside an LLM: Jev filters plans, checks progress and keeps attention on work worth continuing, while the LLM supplies breadth and implementation.",
@@ -2484,6 +2814,83 @@
     "link_status": 404,
     "notes": "Retired 2026-12-10: the repository has not resolved in any weekly check since 2026-11-30 (last on 2026-12-09) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-12-10 退役：自 2026-11-30 起每周检查都无法访问该仓库（最近一次为 2026-12-09）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "prism-liquidity-agent",
+    "title": "Prism",
+    "summary": "Does not place orders. It judges market conditions such as toxic flow and mean reversion, and hands the assessment to the existing strategy.",
+    "summary_zh": "不直接让 Jev 下单。它判断 toxic flow、市场压力、均值回归之类的状态，再交给原来的策略。",
+    "url": "https://github.com/irfndi/prism-liquidity-agent",
+    "kind": "project",
+    "patterns": [
+      "classification",
+      "feature-extraction"
+    ],
+    "question_types": [
+      "choice",
+      "score"
+    ],
+    "languages": [
+      "typescript"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "has_code": true,
+    "stars": 136,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-06-01T11:29:59Z",
+    "repo_pushed_at": "2026-12-16T11:35:20Z",
+    "repo_commits": 993,
+    "notes": "Retired 2026-12-17: the decision service the row cited (engine/jev-service.ts) is now engine/systemone-service.ts, which asks Cloudflare's Clef-2 model, not Jev; the Jev address, model and TypeSafe keys were deleted from its configuration, and no code file calls Jev any more (searched 2026-12-17). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-17 退役：所引的决策服务（engine/jev-service.ts）现为 engine/systemone-service.ts，改为询问 Cloudflare 的 Clef-2 模型而非 Jev；Jev 的地址、模型和 TypeSafe 密钥已从其配置中删除，已没有任何代码文件调用 Jev（2026-12-17 检索）。保留于此，以便这条引用仍可检索。",
+    "first_seen": "2026-09-22",
+    "sources": [
+      {
+        "catalog": "maintainer submission",
+        "url": "https://github.com/kydlikebtc/awesome-jev"
+      },
+      {
+        "catalog": "Ai-trainee/awesome-jev",
+        "url": "https://github.com/Ai-trainee/awesome-jev"
+      },
+      {
+        "catalog": "BeatAPI/awesome-jev",
+        "url": "https://github.com/BeatAPI/awesome-jev"
+      },
+      {
+        "catalog": "heyjunpenn/awesome-jev",
+        "url": "https://github.com/heyjunpenn/awesome-jev"
+      },
+      {
+        "catalog": "jqueryscript/awesome-jev",
+        "url": "https://github.com/jqueryscript/awesome-jev"
+      },
+      {
+        "catalog": "logicrw/awesome-jev-projects",
+        "url": "https://github.com/logicrw/awesome-jev-projects"
+      },
+      {
+        "catalog": "MrJev/awesome-jev",
+        "url": "https://github.com/MrJev/awesome-jev"
+      },
+      {
+        "catalog": "seeapi/awesome-jev-use-cases",
+        "url": "https://github.com/seeapi/awesome-jev-use-cases"
+      }
+    ],
+    "license": "CC0-1.0",
+    "checked": "2026-12-16",
+    "evidence": {
+      "path": "engine/jev-service.ts",
+      "matched": [
+        "api.typesafe.ai",
+        "jev-latest",
+        "noul",
+        "Noul"
+      ],
+      "read_on": "2026-09-22"
+    }
   },
   {
     "slug": "pulselane",

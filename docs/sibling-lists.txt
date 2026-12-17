@@ -94,3 +94,9 @@ https://github.com/ozers/jevsome-projects
 # Added 2026-12-03 by the weekly upkeep: a curated list the daily run held
 # (docs/held.txt) and the upkeep settled as a list to harvest rather than a row.
 https://github.com/hdjekuue/awesome-jev
+
+# Added 2026-12-17 by the weekly upkeep: a curated list the daily run held
+# (docs/held.txt). Its classify script also asks Jev about each listed
+# repository, so the upkeep added a row for that script as well, as
+# ozers/jevsome-projects has both.
+https://github.com/punk2898/awesome-jev-verified

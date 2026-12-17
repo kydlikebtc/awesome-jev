@@ -626,7 +626,7 @@
 
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)**<br>
   论文《Jev for Scientific Decisions》的代码和数据：来自已发表研究的 10 个案例共 20 个 choice，每个问样本之间是哪种关系。它通过 OpenRouter 的 decisions API 向 Jev 提问，每个案例五次，并分别评估选项、计算结果和最终标签。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`基准测试` · bydeng01 · `Py` · `choice` · [调用点](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2-execution-v1/providers.py)，2026-11-16 模型阅读</sub>
+  <sub>`基准测试` · bydeng01 · `Py` · `choice` · [调用点](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2_execution/providers.py)，2026-11-16 模型阅读</sub>
 
   > 它对比的 OpenAI 和 Anthropic 模型都不是 Jev，成绩是作者自己跑的。结论是 Jev 每个 choice 都答对且中位延迟最低，并指出正确的结论标签可能掩盖错误的关系判断。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-16 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 

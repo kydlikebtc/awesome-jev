@@ -187,16 +187,16 @@ EN = {
         "See [what is verified](#what-is-verified-and-what-is-not)."
     ),
     "prims_after": (
-        "Input is text or structured JSON by default. On the native API, Jev 1.13 and 1.14 also accept "
+        "Input is text or structured JSON by default. On the native API, Jev 1.13, 1.14 and 1.16 also accept "
         "experimental [PNG/JPEG images](https://docs.typesafe.ai/images) with "
         "`TypeSafe-Danger-Zone-Images: true`; audio and video are unsupported. "
         "Default context is **64k** tokens per request, **32k** for the state plus the longest question. "
         "The experimental `TypeSafe-Danger-Zone-Long-Context: true` header raises both limits to "
         "**262k**, with lower speed and accuracy ([models](https://docs.typesafe.ai/models)). "
         "Output tokens are free. "
-        "As checked on 2026-11-05, native `jev-latest` and `jev-preview` both point to `jev-1.14.0`, "
-        "and there is no separate preview build; both pinned IDs (`jev-1.14.0`, `jev-1.13.0`) are "
-        "accepted. "
+        "As checked on 2026-12-17, native `jev-latest` points to `jev-1.14.0` and `jev-preview` to "
+        "`jev-1.16.0`, launched on 2026-12-16 as the first long-term-support (LTSafe) version; all three "
+        "pinned IDs (`jev-1.16.0`, `jev-1.14.0`, `jev-1.13.0`) are accepted. "
         "There are no published weights, so it cannot be run locally. "
         "Full cross-platform differences: [`docs/compatibility.md`](docs/compatibility.md)."
     ),
@@ -613,13 +613,13 @@ ZH = {
         "（`primitives_seen`），这并不表明代码调用了它。见[哪些经过核实](#哪些经过核实哪些没有)。"
     ),
     "prims_after": (
-        "默认输入为文本或结构化 JSON。原生 API 的 Jev 1.13 和 1.14 也支持实验性 "
+        "默认输入为文本或结构化 JSON。原生 API 的 Jev 1.13、1.14 和 1.16 也支持实验性 "
         "[PNG/JPEG 图像](https://docs.typesafe.ai/images)，须发送 `TypeSafe-Danger-Zone-Images: true`；"
         "不支持音频和视频。默认每次请求 **64k** token，其中 state 加最长问题最多 **32k**。"
         "实验性请求头 `TypeSafe-Danger-Zone-Long-Context: true` 将两项限制均提高到 **262k**，"
         "但速度和准确率会降低（见[模型文档](https://docs.typesafe.ai/models)）。输出 token 免费。"
-        "截至 2026-11-05，原生 `jev-latest` 和 `jev-preview` 都指向 `jev-1.14.0`，目前没有单独的预览版；"
-        "两个固定版本 ID（`jev-1.14.0`、`jev-1.13.0`）均可用。"
+        "截至 2026-12-17，原生 `jev-latest` 指向 `jev-1.14.0`，`jev-preview` 指向 2026-12-16 发布的首个"
+        "长期支持（LTSafe）版本 `jev-1.16.0`；三个固定版本 ID（`jev-1.16.0`、`jev-1.14.0`、`jev-1.13.0`）均可用。"
         "权重未公开，因此无法本地运行。"
         "跨平台差异全表见 [`docs/compatibility.md`](docs/compatibility.md)。"
     ),

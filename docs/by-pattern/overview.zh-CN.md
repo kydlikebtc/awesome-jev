@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 600 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 595 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 435 · 接口形态 125 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 430 · 接口形态 125 · 仅示例 0 · 独立报告 35 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -56,7 +56,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[API reference](https://docs.typesafe.ai/api)** ⭐ — POST /v1/systemone 的核心 Choice、Score、Noul 问题请求与应答结构，以及请求校验和 HTTP 错误处理。 <sub>(机翻)</sub>
   <sub>`官方文档` · `sh` · `Py` · `TS`</sub>
 
-- **[Models, pricing and limits](https://docs.typesafe.ai/models)** ⭐ — 原生 Jev 1.14/1.13 的 ID、别名、价格与限制：输入 $0.042/Mtok，输出免费，默认每次请求 64k token、每个问题 32k。默认输入为文本；图像和 262k 长上下文需显式开启实验功能。 <sub>(机翻)</sub>
+- **[Models, pricing and limits](https://docs.typesafe.ai/models)** ⭐ — 原生 Jev 1.16/1.14/1.13 的 ID、别名、价格与限制：输入 $0.042/Mtok，输出免费，默认每次请求 64k token、每个问题 32k。默认输入为文本；图像和 262k 长上下文需显式开启实验功能。 <sub>(机翻)</sub>
   <sub>`官方文档` · `sh` · `Py` · `TS`</sub>
 
 - **[Primitives: Choice, Score, Noul](https://docs.typesafe.ai/primitives)** ⭐ — 核心 Choice、Score、Noul 问题类型的选择、组合与 criteria 写法；Choice 最多 255 个选项，Score 支持 2–10 级。 <sub>(机翻)</sub>
@@ -740,6 +740,12 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[adk-go-typesafe](https://github.com/craigh33/adk-go-typesafe)** — 面向 Google Agent Development Kit（adk-go）的 TypeSafe System One Go 集成：提供支持 choice、score、noul 和图片定位框问题的类型化 HTTP 客户端、一个 ADK 函数工具、一个分类与路由智能体、评估回调和动态上下文过滤。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · craigh33 · `Go` · `choice` · `score` · `noul` · 调用点 [`typesafe/client.go`](https://github.com/craigh33/adk-go-typesafe/blob/HEAD/typesafe/client.go)，2026-11-22 模型阅读</sub>
 
+- **[Agent Development Kit (ADK) for Python](https://github.com/google/adk-python)** — Google 开源的 Python 版智能体开发套件（ADK）：其 TypesafeClassifier 经 POST /v1/systemone 把 choice、binary 和 score 问题发给 Jev（默认 jev-latest），binary 问题以 noul 形式发送；实验性的 ClassifierNode 根据答案为工作流选择分支。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · google · `Py` · `choice` · `noul` · `score` · 调用点 [`src/google/adk/integrations/typesafe/_typesafe_classifier.py`](https://github.com/google/adk-python/blob/HEAD/src/google/adk/integrations/typesafe/_typesafe_classifier.py)，2026-12-17 模型阅读</sub>
+
+- **[AI Backends](https://github.com/donvito/ai-backends)** — 可自托管的 API 服务器，为应用搭建者提供现成的 AI 端点：其 /api/v1/evaluate 端点把调用方的状态和类型化问题转给 Jev（直连 api.typesafe.ai，或经 Vercel AI Gateway 以 typesafe-ai/jev 调用），并返回 Jev 的答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · donvito · `TS` · 调用点 [`src/services/typesafe.ts`](https://github.com/donvito/ai-backends/blob/HEAD/src/services/typesafe.ts)，2026-12-17 模型阅读</sub>
+
 - **[antigravity-mcp-semantic-search-with-typesafeai](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi)** — 给 AI 编程助手的快速语义代码搜索与 diff 合理性审查。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · greenyamao · `Py` · 调用点 [`mcp_server.py`](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi/blob/HEAD/mcp_server.py)，2026-09-22 阅读</sub>
 
@@ -845,11 +851,23 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Decision](https://github.com/Coding-Dev-Tools/jev-decision)** — 一个可移植的客户端、命令行和 MCP 服务器，为编程智能体框架（Claude Code、Codex、Cursor、Gemini CLI、OpenCode 等）提供有预算的 Jev 决策：在共享的每日预算账本下给出是非、选择和打分答案。结果仅作建议，从不授予权限。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · Coding-Dev-Tools · `Py` · 调用点 [`jev_decision/client.py`](https://github.com/Coding-Dev-Tools/jev-decision/blob/HEAD/jev_decision/client.py)，2026-12-15 模型阅读</sub>
 
+- **[Jev Decision MCP](https://github.com/amidabuddha/jev-decision-mcp)** — 本地 stdio MCP 服务器，只提供一个工具 jev_decide：通过 TypeSafe 官方 SDK，把智能体就某个 JSON 状态提出的类型化 choice、score 和 noul 问题发给决策 API，在一次调用中批量处理相互独立的问题，并返回带概率的答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · amidabuddha · `TS` · 调用点 [`src/decision.ts`](https://github.com/amidabuddha/jev-decision-mcp/blob/HEAD/src/decision.ts)，2026-12-17 模型阅读</sub>
+
+- **[Jev DevTools](https://github.com/diegoag64/jev-devtools)** — Jev 请求的 React 检查器：Node 服务端适配器包装 TypeSafe SDK 客户端的 fetch，记录每个请求的状态、问题、答案、概率、重试和错误，显示在应用内的面板里；可选的 flow API 把请求和应用步骤画成流程图。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · diegoag64 · `TS` · 调用点 [`packages/jev-devtools/server/index.ts`](https://github.com/diegoag64/jev-devtools/blob/HEAD/packages/jev-devtools/server/index.ts)，2026-11-09 模型阅读</sub>
+
 - **[Jev Explained: How to Add Fast, Typed Decisions to an AI Agent](https://aihubmix.com/blog/jev-explained-how-to-add-fast-typed-decisions-to-an-ai-agent)** — 第三方解读文章，给了一张有用的架构草图，还罕见地诚实列出了「不该用决策模型」的场景。
   <sub>`文章` · `Py` · ⚠ `代码未实测`</sub>
 
 - **[Jev Heuristic Adapter](https://github.com/Ki-Seki/jev-heuristic-adapter)** — 一个不调用 Jev、却按 Jev 请求格式作答的适配器：compile() 让一个 LLM 根据样例为每个固定问题编写可复用的 Python 程序，system_one() 在本地对新的 state 运行这些程序，并以 TypeSafe SDK 的类型返回答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · Ki-Seki · `Py` · 引用文件 [`src/jev_heuristic_adapter/_client.py`](https://github.com/Ki-Seki/jev-heuristic-adapter/blob/HEAD/src/jev_heuristic_adapter/_client.py)，2026-12-08 模型阅读 · ⚠ `并非 Jev 本身` `无许可证`</sub>
+
+- **[Jev Hub](https://github.com/shiiivvaam/jev-hub)** — jevhub.io 背后的指南与示例仓库：用浅白的语言讲解 Jev 请求如何运作、如何把置信度变成行动；提供 curl、Node 和 Python 三种快速上手脚本，把一封邮件发给 Jev，问一个 choice、一个 score 和一个 noul；另有 16 个用例的可直接运行的请求文件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · shiiivvaam · `Py` · `choice` · `score` · `noul` · 调用点 [`quickstart/quickstart.py`](https://github.com/shiiivvaam/jev-hub/blob/HEAD/quickstart/quickstart.py)，2026-12-17 模型阅读</sub>
+
+- **[Jev Talks](https://github.com/zie1ony/jev-talks)** — 让不会写字的 Jev 用文字回答问题的实验：每一轮先用 choice 从 3,000 词的词表里找出可能的下一个词，再用 noul 判断 240 个候选短语接在后面是否通顺，最后用 score 给并行写出的三个答案打分，留下最好的一个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · zie1ony · `Py` · `choice` · `noul` · `score` · 调用点 [`talk.py`](https://github.com/zie1ony/jev-talks/blob/HEAD/talk.py)，2026-11-10 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[JEV 调研报告 (JEV Research Report)](https://github.com/chorylee7/jev)** — 中文调研报告（附英文版），讲 Jev 是什么以及有哪些开源替代：按来源分级的价格、延迟、准确率和校准说法，场景选型指南和风险清单。其评估脚手架把你标注好的案例发给 Jev、Laya 或模拟后端，报告准确率、弃权率和 ECE。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`文章` · chorylee7 · `Py` · 调用点 [`eval/jev_client.py`](https://github.com/chorylee7/jev/blob/HEAD/eval/jev_client.py)，2026-11-19 模型阅读 · ⚠ `厂商自报数据`</sub>
@@ -929,6 +947,12 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-little-airways](https://github.com/lbotinelly/jev-little-airways)** — Jev 的能力展示与研究：一次 show-and-tell 式的考察。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · lbotinelly · `TS` · 调用点 [`demo/js/jev-monitor.mjs`](https://github.com/lbotinelly/jev-little-airways/blob/HEAD/demo/js/jev-monitor.mjs)，2026-09-22 阅读</sub>
 
+- **[jev-mcp](https://github.com/arunav25/jev-mcp)** — 把 JEV 接入 MCP 客户端，并用共享数据集和可衡量的指标，将它的判断与通用 LLM 进行对比。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · arunav25 · `JS` · 调用点 [`eval/adapters/jev.js`](https://github.com/arunav25/jev-mcp/blob/HEAD/eval/adapters/jev.js)，2026-09-24 阅读</sub>
+
+- **[jev-mcp](https://github.com/rashedInt32/jev-mcp)** — 把 TypeSafe Jev 暴露为带类型、经校准的判断工具的 MCP 服务器：classify、score、check 与批量提问，并以 Claude Code 插件形式发布。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · rashedint32 · `TS` · 调用点 [`src/index.ts`](https://github.com/rashedInt32/jev-mcp/blob/HEAD/src/index.ts)，2026-09-24 阅读</sub>
+
 - **[jev-mcp](https://github.com/songokou1983/jev-mcp)** — 本地 MCP 服务器（中文文档），把 Jev 作为工具提供给 Claude Code 和 Codex：classify（choice）、check（noul）、rate（score）、逐条单独发送的批量评判，以及原始 System One 调用；带置信度门控、会话预算、缓存，并固定使用 jev-1.13.0。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · songokou1983 · `Py` · `choice` · `noul` · `score` · 调用点 [`src/jev_mcp/server.py`](https://github.com/songokou1983/jev-mcp/blob/HEAD/src/jev_mcp/server.py)，2026-11-19 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -968,6 +992,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-symfony-bundle](https://github.com/vbcherepanov/jev-symfony-bundle)** — TypeSafe AI Jev 的非官方 Symfony bundle：带类型的客户端、校验约束、Messenger、Workflow 守卫等。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · vbcherepanov · `PHP` · 调用点 [`src/Client/JevClientInterface.php`](https://github.com/vbcherepanov/jev-symfony-bundle/blob/HEAD/src/Client/JevClientInterface.php)，2026-09-24 阅读</sub>
 
+- **[jev-x-kit](https://github.com/Kadihx/jev-x-kit)** — 面向编码智能体的离线决策层：Choice/Score/Noul 原语、置信度守门与超规划，另可接入 TypeSafe 原生提供方。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · kadihx · `TS` · 调用点 [`src/core/providers/typesafe-native.ts`](https://github.com/Kadihx/jev-x-kit/blob/HEAD/src/core/providers/typesafe-native.ts)，2026-09-24 阅读</sub>
+
 - **[Jev.Net](https://github.com/brightshore/jev-net)** — 非官方的 .NET Jev 客户端，只有一个依赖，移植自 TypeSafe 的 Python SDK 0.7.4：把带类型的 noul、choice、score 问题发往 /v1/systemone，支持重试、超时和逐次调用的额外请求头。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · brightshore · `C#` · `noul` · `choice` · `score` · 调用点 [`src/Jev.Net/TypeSafeClient.cs`](https://github.com/brightshore/jev-net/blob/HEAD/src/Jev.Net/TypeSafeClient.cs)，2026-11-17 模型阅读</sub>
 
@@ -976,6 +1003,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev4s](https://github.com/maxtrezzi/jev4s)** — 非官方的 Jev Scala 客户端，支持 Scala 3 和 2.13：问题和答案都有类型（Choice、Noul、Score、Box 问题组成具名元组，枚举派生出选项和等级），写错名字或类型就是编译错误；2.13 版本可以就 Spark 4 Dataset 的每一行向 Jev 提问。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · maxtrezzi · `Scala` · `choice` · `noul` · `score` · 调用点 [`scala3/src/main/scala/io/github/maxtrezzi/jev4s/JdkTransport.scala`](https://github.com/maxtrezzi/jev4s/blob/HEAD/scala3/src/main/scala/io/github/maxtrezzi/jev4s/JdkTransport.scala)，2026-11-26 模型阅读</sub>
+
+- **[jev_jsonschema](https://github.com/Kiln-AI/jev_jsonschema)** — 把一份 JSON Schema 丢给 Jev API，拿回 JSON。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · kiln-ai · `Py` · 调用点 [`src/jev_jsonschema/client.py`](https://github.com/Kiln-AI/jev_jsonschema/blob/HEAD/src/jev_jsonschema/client.py)，2026-09-22 阅读</sub>
 
 - **[JevApi](https://github.com/jawzod3th/jevapi)** — 一套面向 Jev System One API 的 .NET 工具：一个支持 AOT 的客户端，提供类型化的是非、选择、评分答案、流式请求构建器、限流和过载时的重试以及依赖注入；另有一个 MCP 服务器，向智能体提供单条评估、批量评估和问题检查工具。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · jawzod3th · `C#` · `noul` · `choice` · `score` · 调用点 [`TypeSafe.Client/TypeSafeClient.cs`](https://github.com/jawzod3th/jevapi/blob/HEAD/TypeSafe.Client/TypeSafeClient.cs)，2026-12-01 模型阅读</sub>
@@ -1037,8 +1067,17 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[LLM Router](https://github.com/autremachine/bosco)** — 面向局域网内多台 LLM 和嵌入模型服务器（llama.cpp、Ollama、vLLM、LM Studio）的 OpenAI 兼容负载均衡器，带管理控制台；它新增了 POST /v1/systemone 路由，把 Jev 格式的请求转发给提供所请求本地决策模型的那台机器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · autremachine · `Py` · 引用文件 [`llm_router/api.py`](https://github.com/autremachine/bosco/blob/HEAD/llm_router/api.py)，2026-12-03 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
+- **[Micdrop](https://github.com/Godefroy/micdrop)** — 开源 TypeScript SDK，用于在你自己的 Node 服务器上与 AI 进行实时语音对话；其 @micdrop/typesafe 包在每个用户发言轮次结束时用 Jev 对其分类，提出开发者定义的 choice、score 和 noul 问题，并把上一轮作为历史上下文。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · Godefroy · `TS` · `choice` · `score` · `noul` · 调用点 [`packages/typesafe/src/TypesafeClassifier.ts`](https://github.com/Godefroy/micdrop/blob/HEAD/packages/typesafe/src/TypesafeClassifier.ts)，2026-12-17 模型阅读</sub>
+
 - **[Minos.NET](https://github.com/MarcelRoozekrans/Minos.NET)** — 非官方的 .NET 客户端，对接 Jev 的 /v1/systemone。把 noul、choice、score 问题声明成 C# 类型，源代码生成器在编译时写好请求和答案解析，因此可在 Native AOT 下运行；由 IDecisionClient 发往 TypeSafe 或经 OpenRouter 发送。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · MarcelRoozekrans · `C#` · `noul` · `choice` · `score` · 调用点 [`src/Minos.NET.SystemOne/SystemOneDecisionClient.cs`](https://github.com/MarcelRoozekrans/Minos.NET/blob/HEAD/src/Minos.NET.SystemOne/SystemOneDecisionClient.cs)，2026-11-17 模型阅读</sub>
+
+- **[n8n-nodes-jev](https://github.com/vibe-with-me-tools/n8n-nodes-jev)** — TypeSafe Jev 的 n8n 社区节点：用你定义的问题对文本做分类、路由与打分，并得到概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · vibe-with-me-tools · `TS` · 调用点 [`nodes/Jev/shared/descriptions.ts`](https://github.com/vibe-with-me-tools/n8n-nodes-jev/blob/HEAD/nodes/Jev/shared/descriptions.ts)，2026-09-24 阅读</sub>
+
+- **[new-api-plugin-typesafe](https://github.com/FFatTiger/new-api-plugin-typesafe)** — 给 new-api 的 Jev 任务插件：原生 /v1/systemone、同步评估。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ffattiger · `JS` · 调用点 [`plugins/tasks/typesafe/1.1.0/plugin.js`](https://github.com/FFatTiger/new-api-plugin-typesafe/blob/HEAD/plugins/tasks/typesafe/1.1.0/plugin.js)，2026-09-22 阅读</sub>
 
 - **[node-decision-model](https://github.com/fraserxu/node-decision-model)** — 一个面向 Node.js 的决策模型接口：一个客户端把关于 state 的类型化问题发给背后的提供方，默认经 OpenRouter 发给 Jev，也可走 TypeSafe 原生 API，并返回校准过的答案，另附命令行工具。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · fraserxu · `TS` · 调用点 [`src/providers/open-router.ts`](https://github.com/fraserxu/node-decision-model/blob/HEAD/src/providers/open-router.ts)，2026-12-09 模型阅读</sub>
@@ -1054,6 +1093,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)** — AI 生命与文明模拟：每个决策都由 Jev 做出。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · jacquesgariepy · `TS` · 调用点 [`legacy/source/providers.js`](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION/blob/HEAD/legacy/source/providers.js)，2026-09-22 阅读</sub>
+
+- **[PlayJev (MoeclubM)](https://github.com/MoeclubM/PlayJev)** — 一个用于编写 Jev 请求的可视化 IDE：组合 state、类型化问题和图片素材，预览并校验请求 JSON，经同源代理发送，再把答案读成可视化卡片。LLM 可以根据一句话起草整个请求。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · MoeclubM · `JS` · 调用点 [`server/proxy.mjs`](https://github.com/MoeclubM/PlayJev/blob/HEAD/server/proxy.mjs)，2026-12-11 模型阅读</sub>
 
 - **[protoc-gen-jev](https://github.com/bufbuild/protoc-gen-jev)** — Protobuf 插件：把 .proto 文件里定义的决策生成 Go、TypeScript 和 Python 的类型化 Jev 客户端。bool 字段变成 noul，数值字段变成按评分标准的 score，enum、字符串或路由 oneof 变成 choice，阈值写在 schema 选项里。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · bufbuild · `Go` · `TS` · `Py` · `choice` · `noul` · `score` · 调用点 [`pkg/jev/client.go`](https://github.com/bufbuild/protoc-gen-jev/blob/HEAD/pkg/jev/client.go)，2026-11-16 模型阅读</sub>
@@ -1120,6 +1162,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Trio-Spark](https://github.com/machinefi/trio-spark)** — MachineFi 托管决策模型的公开仓库：该模型针对文本、图片或短视频状态，从两到八个动作中挑出最佳的一个，并接受 Jev 的 POST /v1/systemone 请求格式；仓库里有 API 客户端和工单分流、评论审核等演示。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · machinefi · `Py` · 引用文件 [`demos/comment-bouncer/run.py`](https://github.com/machinefi/trio-spark/blob/HEAD/demos/comment-bouncer/run.py)，2026-11-11 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
+
+- **[tryjev](https://github.com/sugarforever/tryjev)** — Jev 的在线试用页：提供预设场景、可编辑的状态和类型化的 noul、choice、score 问题，显示带概率的答案；用你自己的密钥经 OpenRouter、Vercel AI Gateway 或 TypeSafe API 发送。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · sugarforever · `TS` · `noul` · `choice` · `score` · 调用点 [`src/lib/server/providers.ts`](https://github.com/sugarforever/tryjev/blob/HEAD/src/lib/server/providers.ts)，2026-11-10 模型阅读</sub>
 
 - **[typesafe](https://github.com/mattneel/typesafe)** — 地道的 Elixir 版 TypeSafe AI API 客户端。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · mattneel · `Ex` · 调用点 [`lib/typesafe/req.ex`](https://github.com/mattneel/typesafe/blob/HEAD/lib/typesafe/req.ex)，2026-09-24 阅读</sub>
@@ -1235,6 +1280,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[typesafe-sdk-swift](https://github.com/marandaneto/typesafe-sdk-swift)** — typesafe-sdk-js 与 typesafe-sdk-python 的 Swift 移植版。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · marandaneto · `Swift` · 调用点 [`Sources/TypeSafe/TypeSafeClient.swift`](https://github.com/marandaneto/typesafe-sdk-swift/blob/HEAD/Sources/TypeSafe/TypeSafeClient.swift)，2026-09-24 阅读</sub>
 
+- **[typesafe-ui](https://github.com/TypeSafeAI/typesafe-ui)** — shadcn 风格的可复用组件与区块，用于接入 TypeSafe AI。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · bunsdev · `TS` · 调用点 [`apps/web/components/demos.tsx`](https://github.com/TypeSafeAI/typesafe-ui/blob/HEAD/apps/web/components/demos.tsx)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
+
 - **[typesafe4s](https://github.com/gruggiero/typesafe4s)** — 一个面向 TypeSafe System One API 的 Scala 3 SDK：发送 state 和类型化问题，取回带概率的类型化答案，内含线路编解码、重试、批处理、JSON 适配器，以及适配多种效果系统后端的门面。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · gruggiero · `Scala` · 调用点 [`typesafe4s-client/shared/src/main/scala/typesafe4s/client/TypesafeConfig.scala`](https://github.com/gruggiero/typesafe4s/blob/HEAD/typesafe4s-client/shared/src/main/scala/typesafe4s/client/TypesafeConfig.scala)，2026-12-12 模型阅读</sub>
 
@@ -1338,7 +1386,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 168 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 147 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1348,9 +1396,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[agent-jev-tetris](https://github.com/Yasserbhb/Agent-JEV-Tetris)** — 用 JEV 玩俄罗斯方块。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · yasserbhb · `TS` · 调用点 [`server.mjs`](https://github.com/Yasserbhb/Agent-JEV-Tetris/blob/HEAD/server.mjs)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
-- **[ai-elo-ranker](https://github.com/opaielsheikh/ai-elo-ranker)** — 由 Jev 驱动的高速递归 AI Elo 锦标赛引擎，采用瑞士轮匹配。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · opaielsheikh · `Py` · 调用点 [`elo_ranker/judge.py`](https://github.com/opaielsheikh/ai-elo-ranker/blob/HEAD/elo_ranker/judge.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
 - **[ailerix](https://github.com/tylerjharden/ailerix)** — 类型安全的模型路由器：Jev 把每个请求归入一条类型化的目录路线。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · tylerjharden · `TS` · 调用点 [`src/app/docs/page.tsx`](https://github.com/tylerjharden/ailerix/blob/HEAD/src/app/docs/page.tsx)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
@@ -1388,9 +1433,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[btc-jev-signal](https://github.com/WebGrga/btc-jev-signal)** — 实验性的多周期 BTC 信号生成器，使用 Jev 概率与交易所数据。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · webgrga · `TS` · 调用点 [`src/experiment-jev.ts`](https://github.com/WebGrga/btc-jev-signal/blob/HEAD/src/experiment-jev.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
-- **[cairn-jev-lab](https://github.com/Cairn-ink/cairn-jev-lab)** — 测试你的 AI 应该记住什么：实验性的、感知来源的记忆准入评估器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · cairn-ink · `JS` · 调用点 [`src/jev.mjs`](https://github.com/Cairn-ink/cairn-jev-lab/blob/HEAD/src/jev.mjs)，2026-09-22 阅读</sub>
-
 - **[claude-jev-mod](https://github.com/chrishan17/claude-jev-mod)** — 一个 Claude Code mod，在引擎接口上加入 $.jev，让其上层的任何插件都能针对同一个 state 向 Jev 提一组选择、打分和是非问题并读回校准概率，例如某条命令是否会毁掉已有工作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · chrishan17 · `TS` · 调用点 [`hooks/providers.ts`](https://github.com/chrishan17/claude-jev-mod/blob/HEAD/hooks/providers.ts)，2026-12-16 模型阅读</sub>
 
@@ -1408,9 +1450,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[decision-gate](https://github.com/zachlandes/decision-gate)** — 为在循环里调用 Jev 的代码提供速率和花费限制：每个请求都等待账户速率限额内的空档，遇到降速信号时所有调用方一起暂停，按密钥检查每日花费上限，答案缓存避免为同一个问题付两次钱。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zachlandes · `JS` · 调用点 [`lib/providers/typesafe.mjs`](https://github.com/zachlandes/decision-gate/blob/HEAD/lib/providers/typesafe.mjs)，2026-11-23 模型阅读</sub>
-
-- **[decisions-judge-mcp](https://github.com/clouatre-labs/decisions-judge-mcp)** — 把 AI 智能体的类型化决策做成一个 MCP 工具：是非概率（noul）、choice 和 score，一次快速请求完成。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · clouatre-labs · `JS` · 调用点 [`providers/typesafe-api.mjs`](https://github.com/clouatre-labs/decisions-judge-mcp/blob/HEAD/providers/typesafe-api.mjs)，2026-09-24 阅读</sub>
 
 - **[dgp](https://github.com/numerous-com/dgp)** — Numerous ApS 的决策图协议（DGP）：面向决策型 AI 智能体的开源契约，由 TypeSafe Jev 编排。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · numerous-com · `Py` · 调用点 [`dgp_demo/providers.py`](https://github.com/numerous-com/dgp/blob/HEAD/dgp_demo/providers.py)，2026-09-24 阅读 · ⚠ `已归档`</sub>
@@ -1466,9 +1505,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Dashboard (jev-laya-toolkit)](https://github.com/codelivin/jev-laya-toolkit)** — 一个用来试用 Jev 的本地网页面板：写一个 state 和至多八道选择题、是非题、评分题，经一个小型 Python 代理发到 OpenCode Zen 的免费 Jev 路线（默认）或其他 System One 端点，并以图表展示每个答案及其延迟和 token 数。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · codelivin · `JS` · `Py` · `choice` · `noul` · `score` · 调用点 [`index.html`](https://github.com/codelivin/jev-laya-toolkit/blob/HEAD/index.html)，2026-11-30 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
-- **[Jev DevTools](https://github.com/diegoag64/jev-devtools)** — Jev 请求的 React 检查器：Node 服务端适配器包装 TypeSafe SDK 客户端的 fetch，记录每个请求的状态、问题、答案、概率、重试和错误，显示在应用内的面板里；可选的 flow API 把请求和应用步骤画成流程图。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · diegoag64 · `TS` · 调用点 [`packages/jev-devtools/server/index.ts`](https://github.com/diegoag64/jev-devtools/blob/HEAD/packages/jev-devtools/server/index.ts)，2026-11-09 模型阅读</sub>
-
 - **[Jev Inspector](https://github.com/diegoag64/jev-inspector)** — 一个查看 Jev 流量的桌面检查工具：本地中继把后端的请求原样转发给 TypeSafe API 并保留有限的历史记录，Rust 应用展示每个请求、带概率的答案、每道题的示意图、与基准请求的差异对比以及估算费用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · diegoag64 · `Rs` · 调用点 [`crates/jev-bridge/src/main.rs`](https://github.com/diegoag64/jev-inspector/blob/HEAD/crates/jev-bridge/src/main.rs)，2026-11-29 模型阅读</sub>
 
@@ -1483,9 +1519,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Starter](https://github.com/YanfLIZi56/jev-starter)** — Jev 的浏览器控制台：无需写代码就能配置 noul、choice 和 score 问题，通过一个调用 Jev 的小型 FastAPI 后端试跑，再把请求导出为 Python、JavaScript 或 cURL 代码，或导出成供他人参考的示例 JSON。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · YanfLIZi56 · `Py` · `noul` · `choice` · `score` · 调用点 [`backend/main.py`](https://github.com/YanfLIZi56/jev-starter/blob/HEAD/backend/main.py)，2026-11-18 模型阅读</sub>
-
-- **[Jev Talks](https://github.com/zie1ony/jev-talks)** — 让不会写字的 Jev 用文字回答问题的实验：每一轮先用 choice 从 3,000 词的词表里找出可能的下一个词，再用 noul 判断 240 个候选短语接在后面是否通顺，最后用 score 给并行写出的三个答案打分，留下最好的一个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · zie1ony · `Py` · `choice` · `noul` · `score` · 调用点 [`talk.py`](https://github.com/zie1ony/jev-talks/blob/HEAD/talk.py)，2026-11-10 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Jev Workflow](https://github.com/cathy-kim/jev-workflow)** — 一个用于设计 Jev 决策流程的工具包：为 Claude Code、Codex 和 Hermes 提供的技能，帮助离线编写和测试类型化问题；另有需手动开启的在线客户端和 MCP 服务，默认经 OpenRouter 把问题发给 Jev，也可直连 TypeSafe API。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · cathy-kim · `Py` · 调用点 [`plugins/jev/skills/jev-decisions/scripts/jev_workflow/capabilities.py`](https://github.com/cathy-kim/jev-workflow/blob/HEAD/plugins/jev/skills/jev-decisions/scripts/jev_workflow/capabilities.py)，2026-12-08 模型阅读</sub>
@@ -1562,14 +1595,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-gomoku](https://github.com/XieChengYuan/jev-gomoku)** — 弈瞬：双 Jev 五子棋实验台，逐手查看模型决策，支持对局回放与实时对战。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · xiechengyuan · `JS` · 调用点 [`server.mjs`](https://github.com/XieChengYuan/jev-gomoku/blob/HEAD/server.mjs)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
-- **[jev-grand-prix](https://github.com/enoyola/jev-grand-prix)** — 一个 F1 赛车游戏：Jev 选择赛车线与踏板，并逐条赛道学习。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · enoyola · `JS` · 调用点 [`server.py`](https://github.com/enoyola/jev-grand-prix/blob/HEAD/server.py)，2026-09-22 阅读</sub>
-
 - **[jev-grug](https://github.com/mkotlikov/jev-grug)** — 帮 Jev 开口说话。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mkotlikov · `TS` · 调用点 [`lib/jev.ts`](https://github.com/mkotlikov/jev-grug/blob/HEAD/lib/jev.ts)，2026-09-22 阅读</sub>
-
-- **[jev-mcp](https://github.com/arunav25/jev-mcp)** — 把 JEV 接入 MCP 客户端，并用共享数据集和可衡量的指标，将它的判断与通用 LLM 进行对比。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · arunav25 · `JS` · 调用点 [`eval/adapters/jev.js`](https://github.com/arunav25/jev-mcp/blob/HEAD/eval/adapters/jev.js)，2026-09-24 阅读</sub>
 
 - **[jev-mcp](https://github.com/BYK/jev-mcp)** — 以评测为先的 TypeSafe Jev MCP 服务器；Jev 是 System One 模型，返回带概率的类型化判断（noul、choice、score），而不是生成文本。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · byk · `TS` · 调用点 [`src/typesafe.ts`](https://github.com/BYK/jev-mcp/blob/HEAD/src/typesafe.ts)，2026-09-24 阅读</sub>
@@ -1582,9 +1609,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-mcp](https://github.com/rajasekharponakala/jev-mcp)** — 封装 TypeSafe Jev System One 模型的 MCP 服务器——为 AI 智能体提供类型化的 noul/choice/score 判断。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · rajasekharponakala · `Py` · 调用点 [`server.py`](https://github.com/rajasekharponakala/jev-mcp/blob/HEAD/server.py)，2026-09-24 阅读</sub>
-
-- **[jev-mcp](https://github.com/rashedInt32/jev-mcp)** — 把 TypeSafe Jev 暴露为带类型、经校准的判断工具的 MCP 服务器：classify、score、check 与批量提问，并以 Claude Code 插件形式发布。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · rashedint32 · `TS` · 调用点 [`src/index.ts`](https://github.com/rashedInt32/jev-mcp/blob/HEAD/src/index.ts)，2026-09-24 阅读</sub>
 
 - **[jev-mcp-spring](https://github.com/Ashfaqbs/jev-mcp-spring)** — 面向 TypeSafe Jev 的 Java/Spring Boot MCP 服务器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ashfaqbs · `Java` · 调用点 [`src/main/java/dev/ashfaqbs/jevmcp/tools/JevTools.java`](https://github.com/Ashfaqbs/jev-mcp-spring/blob/HEAD/src/main/java/dev/ashfaqbs/jevmcp/tools/JevTools.java)，2026-09-24 阅读</sub>
@@ -1628,26 +1652,14 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-swap](https://github.com/0xjba/jev-swap)** — 命令行工具：扫描 TypeScript、JavaScript 或 Python 代码库，找出其实是决策的 LLM 调用（枚举、布尔值、小范围整数、是非提示），为每处生成一个带置信度兜底的 Jev 模块，并在切换前用录制的流量对转换做影子测试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 0xjba · `TS` · `choice` · `noul` · `score` · 调用点 [`src/shadow.ts`](https://github.com/0xjba/jev-swap/blob/HEAD/src/shadow.ts)，2026-11-22 模型阅读 · ⚠ `仅影子运行`</sub>
 
-- **[jev-t-rex-runner](https://github.com/joshlarsen/jev-t-rex-runner)** — 由 Jev 模型来玩 Chrome 恐龙小游戏。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · joshlarsen · `JS` · 调用点 [`server/decision-service.mjs`](https://github.com/joshlarsen/jev-t-rex-runner/blob/HEAD/server/decision-service.mjs)，2026-09-22 阅读</sub>
-
 - **[jev-torneo-animales](https://github.com/hectorlcastro09/jev-torneo-animales)** — 由 Jev 裁判的擂台式动物锦标赛，本地游戏。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · hectorlcastro09 · `TS` · 调用点 [`motor.py`](https://github.com/hectorlcastro09/jev-torneo-animales/blob/HEAD/motor.py)，2026-09-22 阅读</sub>
 
 - **[jev-wingman](https://github.com/1104480426-hash/jev-wingman)** — 基于 Jev 的聊天决策辅助，不挑 App（QQ／微信／飞书皆可），端上返回类型化判断。 <sub>(机翻)</sub>
   <sub>`开源项目` · 1104480426-hash · `Java` · 调用点 [`app/src/ai/jev/assist/Prefs.java`](https://github.com/1104480426-hash/jev-wingman/blob/HEAD/app/src/ai/jev/assist/Prefs.java)，2026-09-22 阅读</sub>
 
-- **[jev-x-kit](https://github.com/Kadihx/jev-x-kit)** — 面向编码智能体的离线决策层：Choice/Score/Noul 原语、置信度守门与超规划，另可接入 TypeSafe 原生提供方。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · kadihx · `TS` · 调用点 [`src/core/providers/typesafe-native.ts`](https://github.com/Kadihx/jev-x-kit/blob/HEAD/src/core/providers/typesafe-native.ts)，2026-09-24 阅读</sub>
-
-- **[jev-yt-time-saver](https://github.com/jaibhasin/jev-yt-time-saver)** — Chrome 扩展：用 Jev 遮住让人分心的 YouTube 视频，想看随时可展开。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · jaibhasin · `JS` · 调用点 [`background/background.js`](https://github.com/jaibhasin/jev-yt-time-saver/blob/HEAD/background/background.js)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
 - **[jev2048](https://github.com/KyleKreuter/jev2048)** — 让 Jev 解 2048。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kylekreuter · `TS` · 调用点 [`backend/jev.py`](https://github.com/KyleKreuter/jev2048/blob/HEAD/backend/jev.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
-- **[jev_jsonschema](https://github.com/Kiln-AI/jev_jsonschema)** — 把一份 JSON Schema 丢给 Jev API，拿回 JSON。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · kiln-ai · `Py` · 调用点 [`src/jev_jsonschema/client.py`](https://github.com/Kiln-AI/jev_jsonschema/blob/HEAD/src/jev_jsonschema/client.py)，2026-09-22 阅读</sub>
 
 - **[jevals](https://github.com/dayhaysoos/jevals)** — TypeSafe Jev 的本地评估工作台。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dayhaysoos · `TS` · 调用点 [`src/server.ts`](https://github.com/dayhaysoos/jevals/blob/HEAD/src/server.ts)，2026-09-24 阅读</sub>
@@ -1682,9 +1694,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[JevTape](https://github.com/Hugo-DDT/JevTape)** — Jev 决策的 Record / Replay 工具：CLI + 本地代理 + JSON 磁带，回放彻底离线。
   <sub>`开源项目` · hugo-ddt · `Java` · 调用点 [`src/main/java/io/jevtape/cassette/RecordedRequest.java`](https://github.com/Hugo-DDT/JevTape/blob/HEAD/src/main/java/io/jevtape/cassette/RecordedRequest.java)，2026-09-24 阅读</sub>
 
-- **[jevtest](https://github.com/joshhu/jevtest)** — 情绪测谎器：嘴上说「好」，心里真的好吗？用 Jev 实时判断并与普通 LLM 对照。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · joshhu · `TS` · 调用点 [`main.py`](https://github.com/joshhu/jevtest/blob/HEAD/main.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
 - **[jevtok](https://github.com/LabGuy94/jevtok)** — Jev 的精确 token 计数与请求成本预测（tiktoken 风格）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · labguy94 · `Py` · 调用点 [`src/jevtok/cli.py`](https://github.com/LabGuy94/jevtok/blob/HEAD/src/jevtok/cli.py)，2026-09-22 阅读</sub>
 
@@ -1697,23 +1706,14 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[magic-jev-ball](https://github.com/mikecann/magic-jev-ball)** — 一个魔术 8 号球：不随机挑答案，而是去问 Jev。基于 Convex、AI Gateway 与 three.js。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mikecann · `TS` · 调用点 [`convex/jev.ts`](https://github.com/mikecann/magic-jev-ball/blob/HEAD/convex/jev.ts)，2026-09-24 阅读</sub>
 
-- **[mcts-agent](https://github.com/lhemerly/mcts-agent)** — 用 System One 原语做判别式蒙特卡洛树搜索。 <sub>(机翻)</sub>
-  <sub>`开源项目` · lhemerly · `Py` · 调用点 [`agent/system_one.py`](https://github.com/lhemerly/mcts-agent/blob/HEAD/agent/system_one.py)，2026-09-22 阅读</sub>
-
 - **[mimicry](https://github.com/jxucoder/mimicry)** — 用有界反馈循环把 AI 草稿改写成你自己的语气。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jxucoder · `Py` · 调用点 [`src/mimicry/engine.py`](https://github.com/jxucoder/mimicry/blob/HEAD/src/mimicry/engine.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
-- **[n8n-nodes-jev](https://github.com/vibe-with-me-tools/n8n-nodes-jev)** — TypeSafe Jev 的 n8n 社区节点：用你定义的问题对文本做分类、路由与打分，并得到概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · vibe-with-me-tools · `TS` · 调用点 [`nodes/Jev/shared/descriptions.ts`](https://github.com/vibe-with-me-tools/n8n-nodes-jev/blob/HEAD/nodes/Jev/shared/descriptions.ts)，2026-09-24 阅读</sub>
 
 - **[n8n-nodes-typesafe](https://github.com/Biztactix/n8n-nodes-typesafe)** — 用于 n8n 的 TypeSafe AI 节点。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · biztactix · `TS` · 调用点 [`nodes/TypeSafe/TypeSafe.node.ts`](https://github.com/Biztactix/n8n-nodes-typesafe/blob/HEAD/nodes/TypeSafe/TypeSafe.node.ts)，2026-09-24 阅读</sub>
 
 - **[n8n-nodes-typesafe-jev](https://github.com/n3ndor/n8n-nodes-typesafe-jev)** — 面向 Jev 结构化 AI 决策的 n8n 社区节点。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · n3ndor · `TS` · 调用点 [`nodes/TypeSafeJev/transport.ts`](https://github.com/n3ndor/n8n-nodes-typesafe-jev/blob/HEAD/nodes/TypeSafeJev/transport.ts)，2026-09-22 阅读</sub>
-
-- **[new-api-plugin-typesafe](https://github.com/FFatTiger/new-api-plugin-typesafe)** — 给 new-api 的 Jev 任务插件：原生 /v1/systemone、同步评估。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · ffattiger · `JS` · 调用点 [`plugins/tasks/typesafe/1.1.0/plugin.js`](https://github.com/FFatTiger/new-api-plugin-typesafe/blob/HEAD/plugins/tasks/typesafe/1.1.0/plugin.js)，2026-09-22 阅读</sub>
 
 - **[open-jev-bridge](https://github.com/louis-szeto/open-jev-bridge)** — 把类 Jev 的 System One API（本地托管或 TypeSafe Jev）接入 Codex 和 Claude Code 的 MCP 插件，用于决策任务。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · louis-szeto · `JS` · 调用点 [`bin/open-jev-bridge.mjs`](https://github.com/louis-szeto/open-jev-bridge/blob/HEAD/bin/open-jev-bridge.mjs)，2026-09-24 阅读</sub>
@@ -1729,9 +1729,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[pi-typesafe](https://github.com/twilwa/pi-typesafe)** — 基于 TypeSafe AI System One API（Jev）构建的 Pi 编码智能体扩展。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · twilwa · `TS` · 调用点 [`scripts/jev-bench.ts`](https://github.com/twilwa/pi-typesafe/blob/HEAD/scripts/jev-bench.ts)，2026-09-24 阅读</sub>
-
-- **[PlayJev (MoeclubM)](https://github.com/MoeclubM/PlayJev)** — 一个用于编写 Jev 请求的可视化 IDE：组合 state、类型化问题和图片素材，预览并校验请求 JSON，经同源代理发送，再把答案读成可视化卡片。LLM 可以根据一句话起草整个请求。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · MoeclubM · `JS` · 调用点 [`server/proxy.mjs`](https://github.com/MoeclubM/PlayJev/blob/HEAD/server/proxy.mjs)，2026-12-11 模型阅读</sub>
 
 - **[pong-jev](https://github.com/safzanpirani/pong-jev)** — 让 Jev 玩雅达利乒乓：每帧一个类型化 Choice 问题，不发送坐标。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · safzanpirani · `TS` · 调用点 [`src/jev.ts`](https://github.com/safzanpirani/pong-jev/blob/HEAD/src/jev.ts)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
@@ -1754,9 +1751,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[rlcd-gateway](https://github.com/JimmyWesley/rlcd-gateway)** — 自托管的 Go 网关，面向编程智能体和 SDK 应用，提供路由、上下文裁剪和仪表盘；另有一个可直接替换的 /v1/systemone 代理，把每个请求原样转发给 Jev 或 open-rlcd，记录每个决定，按结果计算准确率和 ECE，还能把流量镜像给 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · JimmyWesley · `Go` · 调用点 [`gateway/internal/decisions/proxy.go`](https://github.com/JimmyWesley/rlcd-gateway/blob/HEAD/gateway/internal/decisions/proxy.go)，2026-11-14 模型阅读</sub>
 
-- **[rubikjev](https://github.com/0xtrou/rubikjev)** — 用魔方谜题挑战 Jev 的智力。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · 0xtrou · `TS` · 调用点 [`src/server/jev-engine.ts`](https://github.com/0xtrou/rubikjev/blob/HEAD/src/server/jev-engine.ts)，2026-09-22 阅读 · ⚠ `无许可证` `已归档`</sub>
-
 - **[rust-sysone](https://github.com/zcoder-run/rust-sysone)** — 非官方的 System One Rust 客户端。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zcoder-run · `Rs` · 调用点 [`src/adapter/adapter_kind.rs`](https://github.com/zcoder-run/rust-sysone/blob/HEAD/src/adapter/adapter_kind.rs)，2026-11-05 模型阅读</sub>
 
@@ -1771,9 +1765,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[second-thought](https://github.com/KNambiarDJsc/second-thought)** — 从 System One 模型（Laya，以及你自带的类型化决策服务）学习带类型概率决策的基础设施。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · knambiardjsc · `Py` · 调用点 [`src/second_thought/adapters/jev.py`](https://github.com/KNambiarDJsc/second-thought/blob/HEAD/src/second_thought/adapters/jev.py)，2026-09-24 阅读</sub>
-
-- **[secondlayer](https://github.com/ryanwaits/secondlayer)** — 把解码后的链上数据放进你自己的数据库，可自托管。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · ryanwaits · `TS` · 调用点 [`scripts/ops/jev-fault-triage.ts`](https://github.com/ryanwaits/secondlayer/blob/HEAD/scripts/ops/jev-fault-triage.ts)，2026-09-22 阅读</sub>
 
 - **[should-ai-kill-us-all](https://github.com/hellogumbo/should-ai-kill-us-all)** — 每十分钟问一次 Jev：AI 是否应该毁灭人类。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · hellogumbo · `JS` · 调用点 [`functions/api/verdict.js`](https://github.com/hellogumbo/should-ai-kill-us-all/blob/HEAD/functions/api/verdict.js)，2026-09-22 阅读</sub>
@@ -1796,9 +1787,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[tempo-jev-demo](https://github.com/mychaelangelo/tempo-jev-demo)** — 自然语言任务工作区，横向对比多个 AI 模型的表现。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mychaelangelo · `TS` · 调用点 [`src/server/providers/typesafe.ts`](https://github.com/mychaelangelo/tempo-jev-demo/blob/HEAD/src/server/providers/typesafe.ts)，2026-09-22 阅读</sub>
 
-- **[tryjev](https://github.com/sugarforever/tryjev)** — Jev 的在线试用页：提供预设场景、可编辑的状态和类型化的 noul、choice、score 问题，显示带概率的答案；用你自己的密钥经 OpenRouter、Vercel AI Gateway 或 TypeSafe API 发送。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · sugarforever · `TS` · `noul` · `choice` · `score` · 调用点 [`src/lib/server/providers.ts`](https://github.com/sugarforever/tryjev/blob/HEAD/src/lib/server/providers.ts)，2026-11-10 模型阅读</sub>
-
 - **[TypeSafe CLI](https://github.com/geilt/typesafe-cli)** — 仅用 Python 标准库的 Jev 命令行工具和智能体技能：按命令行参数或 JSON 给出的 choice、score、noul 问题评估 state，并输出结构化答案。技能告诉编码智能体何时调用它，USE-CASES.md 说明何时带类型的判断胜过聊天模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · geilt · `Py` · `choice` · `score` · `noul` · 调用点 [`typesafe`](https://github.com/geilt/typesafe-cli/blob/HEAD/typesafe)，2026-11-20 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
@@ -1819,9 +1807,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[typesafe-jev-tools](https://github.com/wotai-dev/typesafe-jev-tools)** — 一个 Claude Code 钩子：判断你正在写的这个决策到底需不需要模型。附带一份实测的 149 行对比。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · wotai-dev · `TS` · 调用点 [`hooks/typesafe-check.sh`](https://github.com/wotai-dev/typesafe-jev-tools/blob/HEAD/hooks/typesafe-check.sh)，2026-09-24 阅读</sub>
-
-- **[typesafe-ui](https://github.com/TypeSafeAI/typesafe-ui)** — shadcn 风格的可复用组件与区块，用于接入 TypeSafe AI。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · bunsdev · `TS` · 调用点 [`apps/web/components/demos.tsx`](https://github.com/TypeSafeAI/typesafe-ui/blob/HEAD/apps/web/components/demos.tsx)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
 
 - **[typesafe_chess_eval](https://github.com/AliceRoselia/Typesafe_chess_eval)** — 对 Jev 下棋能力的评测 —— 结论是它下得并不好。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aliceroselia · `Py` · 调用点 [`Chess.py`](https://github.com/AliceRoselia/Typesafe_chess_eval/blob/HEAD/Chess.py)，2026-09-22 阅读</sub>

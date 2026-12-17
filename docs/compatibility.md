@@ -54,7 +54,7 @@ There is no portable model string. This is the most common porting bug.
 <!-- models:start -->
 | Surface | Model string to send |
 | --- | --- |
-| [TypeSafe API (direct) ⭐](https://docs.typesafe.ai/api) | `jev-latest` · `jev-preview` · `jev-1.14.0` · `jev-1.13.0` |
+| [TypeSafe API (direct) ⭐](https://docs.typesafe.ai/api) | `jev-latest` · `jev-preview` · `jev-1.16.0` · `jev-1.14.0` · `jev-1.13.0` |
 | [Vercel AI SDK evaluation API](https://vercel.com/kb/guide/typesafe-jev-and-ai-sdk) | `typesafe-ai/jev` |
 | [Vercel AI Gateway (TypeSafe-compatible)](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe) | `typesafe-ai/jev` |
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | `jev-latest` |
@@ -74,9 +74,10 @@ alias moves when a release ships, and the answers behind it can change with no
 change on your side. The response reports the versioned ID that actually
 answered, so log it.
 
-As checked on 2026-11-05, native `jev-latest` and `jev-preview` both point to
-`jev-1.14.0`, and there is no separate preview build. Both pinned IDs
-(`jev-1.14.0`, `jev-1.13.0`) remain accepted. These aliases and experimental
+As checked on 2026-12-17, native `jev-latest` points to `jev-1.14.0` and
+`jev-preview` to `jev-1.16.0`, launched on 2026-12-16 as the first
+long-term-support (LTSafe) version, supported for at least 24 months. All three
+pinned IDs (`jev-1.16.0`, `jev-1.14.0`, `jev-1.13.0`) are accepted. These aliases and experimental
 capabilities are documented for the native API; do not infer support through
 another gateway from this update.
 
@@ -199,12 +200,12 @@ but not in CI".
 <!-- notes:start -->
 | Surface | Worth knowing | Catalogued examples |
 | --- | --- | --- |
-| [TypeSafe API (direct) ⭐](https://docs.typesafe.ai/api) | The reference surface. A model-assisted documentation check on 2026-11-05 covered only the native API: jev-latest and jev-preview both point to jev-1.14.0, and there is no separate preview build. Other surfaces retain the matrix's 2026-09-22 reading date. | [1697](https://kydlikebtc.github.io/awesome-jev/?platform=typesafe-native&lang=en) · `typesafe-api` (coarse) |
-| [Vercel AI SDK evaluation API](https://vercel.com/kb/guide/typesafe-jev-and-ai-sdk) | The one surface that renames the primitive. Needs AI SDK 7.0.105 or newer. | [87](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-eval&lang=en) · `vercel-ai-gateway`, `vercel-ai-sdk` (coarse) |
-| [Vercel AI Gateway (TypeSafe-compatible)](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe) | Same gateway as the row above, different route, different spelling. Pick one and stay on it. | [84](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-compat&lang=en) · `vercel-ai-gateway` (coarse) |
+| [TypeSafe API (direct) ⭐](https://docs.typesafe.ai/api) | The reference surface. A model-assisted documentation check on 2026-12-17 covered only the native API: jev-latest points to jev-1.14.0 and jev-preview to jev-1.16.0, launched on 2026-12-16 as the first long-term-support (LTSafe) version, supported for at least 24 months. Other surfaces retain the matrix's 2026-09-22 reading date. | [1700](https://kydlikebtc.github.io/awesome-jev/?platform=typesafe-native&lang=en) · `typesafe-api` (coarse) |
+| [Vercel AI SDK evaluation API](https://vercel.com/kb/guide/typesafe-jev-and-ai-sdk) | The one surface that renames the primitive. Needs AI SDK 7.0.105 or newer. | [89](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-eval&lang=en) · `vercel-ai-gateway`, `vercel-ai-sdk` (coarse) |
+| [Vercel AI Gateway (TypeSafe-compatible)](https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe) | Same gateway as the row above, different route, different spelling. Pick one and stay on it. | [86](https://kydlikebtc.github.io/awesome-jev/?platform=vercel-compat&lang=en) · `vercel-ai-gateway` (coarse) |
 | [@ai-sdk/typesafe-ai](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai) | Note the env var: TYPESAFE_AI_API_KEY, not TYPESAFE_API_KEY. | [13](https://kydlikebtc.github.io/awesome-jev/?platform=ai-sdk-direct&lang=en) · `vercel-ai-sdk` (coarse) |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/) | The envelope differs: state and questions sit inside an `input` object. A native client cannot be ported by swapping the URL. | [17](https://kydlikebtc.github.io/awesome-jev/?platform=cloudflare&lang=en) · `cloudflare-workers-ai` |
-| [OpenRouter](https://openrouter.ai/typesafe) | Note the tilde on the alias. The listing page carries no code sample, so the request shape was left unrecorded rather than guessed. | [165](https://kydlikebtc.github.io/awesome-jev/?platform=openrouter&lang=en) · `openrouter` |
+| [OpenRouter](https://openrouter.ai/typesafe) | Note the tilde on the alias. The listing page carries no code sample, so the request shape was left unrecorded rather than guessed. | [166](https://kydlikebtc.github.io/awesome-jev/?platform=openrouter&lang=en) · `openrouter` |
 | [LiteLLM](https://docs.litellm.ai/docs/decisions) | The TypeSafe pass-through (/typesafe/...) was removed in v1.113.0. Jev is now on the proxy's own /v1/systemone, where state and questions are unchanged and model names a model_list entry, and on /v1/decisions, which calls a yes/no question a predicate. Clients use a LiteLLM key. Read in a model-assisted documentation check on 2026-12-03. | [3](https://kydlikebtc.github.io/awesome-jev/?platform=litellm&lang=en) · `litellm` |
 | [Bifrost](https://github.com/maximhq/bifrost/tree/dev/core/providers/typesafe) | One-to-one pass-through of the native API. | [1](https://kydlikebtc.github.io/awesome-jev/?platform=bifrost&lang=en) · `bifrost` |
 | [AI/ML API](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev) | A third endpoint path. Top-level envelope like native, but not at the native path. | [2](https://kydlikebtc.github.io/awesome-jev/?platform=aimlapi&lang=en) · `aimlapi` |
@@ -289,8 +290,8 @@ impose additional limits or omit experimental features; check its own docs.
 | --- | --- | --- |
 | **choice options** | max 255 | Walk a hierarchy with a beam search over probabilities to get past it. |
 | **score levels** | 2 to 10, 0-indexed, ordered low to high | A score is probability-weighted, so it lands between levels. Do not assume an integer. |
-| **context** | default: 64k tokens per request; 32k for state plus the longest question | On native jev-1.14.0 and jev-1.13.0, the experimental TypeSafe-Danger-Zone-Long-Context: true header raises both limits to 262k; it is slower and less accurate. See https://docs.typesafe.ai/models#long-context. No tokenizer is published; leave headroom when budgeting input. |
-| **input** | text by default: string, JSON object, or array; experimental PNG/JPEG images on the native API | Native jev-1.14.0 and jev-1.13.0 accept experimental PNG/JPEG images with TypeSafe-Danger-Zone-Images: true. See https://docs.typesafe.ai/images for the image request shape. Audio and video are unsupported; pre-process them to text or typed fields. Gateway support is unverified. |
+| **context** | default: 64k tokens per request; 32k for state plus the longest question | On native jev-1.16.0, jev-1.14.0 and jev-1.13.0, the experimental TypeSafe-Danger-Zone-Long-Context: true header raises both limits to 262k; it is slower and less accurate. See https://docs.typesafe.ai/models#long-context. No tokenizer is published; leave headroom when budgeting input. |
+| **input** | text by default: string, JSON object, or array; experimental PNG/JPEG images on the native API | Native jev-1.16.0, jev-1.14.0 and jev-1.13.0 accept experimental PNG/JPEG images with TypeSafe-Danger-Zone-Images: true. See https://docs.typesafe.ai/images for the image request shape. Audio and video are unsupported; pre-process them to text or typed fields. Gateway support is unverified. |
 | **output tokens** | free; the model generates no text | Only input is charged, which is what makes per-item judgement at scale affordable. |
 | **streaming** | not supported anywhere | The upstream API does not stream, so no gateway can add it. |
 | **self-hosting** | impossible; no published weights | Anything that runs locally is a different model with a compatible wire format. Calibration does not transfer, so neither do thresholds. |
@@ -334,7 +335,7 @@ Claims that circulate but are wrong, each checked against a primary source:
 
 | Claim                                            | Reality                                                                                                                                                                                                     |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The model ID is `jev-1`                          | Native pinned IDs include `jev-1.14.0` and `jev-1.13.0`, with aliases `jev-latest` and `jev-preview`; see §1 for the dated mapping. |
+| The model ID is `jev-1`                          | Native pinned IDs include `jev-1.16.0`, `jev-1.14.0` and `jev-1.13.0`, with aliases `jev-latest` and `jev-preview`; see §1 for the dated mapping. |
 | `typesafe/jev-1` is a gateway model string       | It exists nowhere. Each gateway has its own string — see §1.                                                                                                                                                |
 | The yes/no type is called "Binary"               | It is `noul`. One SDK spells it `boolean`; much of the press coverage got it wrong.                                                                                                                         |
 | All three primitives carry confidence            | `noul` does not. Its probability _is_ the answer.                                                                                                                                                           |
