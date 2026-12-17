@@ -130297,9 +130297,9 @@
   {
     "slug": "second-judge",
     "title": "Second Judge",
-    "summary": "Free MIT MCP server for coding agents: 12 typed tools ask Jev Choice, Score, and Noul questions to verify claims against evidence, screen untrusted content before it enters context, review diffs, and gate completion claims; malformed or low-confidence answers fail closed.",
+    "summary": "MCP server for coding agents: 12 typed tools ask Jev Choice, Score, and Noul questions to verify claims against evidence, screen untrusted content before it enters context, review diffs, and gate completion claims; malformed or low-confidence answers fail closed.",
     "summary_source": "model-written",
-    "summary_zh": "面向编程智能体的免费 MIT MCP 服务器：12 个类型化工具向 Jev 提出 Choice、Score 和 Noul 问题，用于对照证据核查声明、在不可信内容进入上下文前进行筛查、审查 diff，并对完成声明设门；格式错误或低置信度的回答按失败关闭处理。",
+    "summary_zh": "面向编程智能体的 MCP 服务器：12 个类型化工具向 Jev 提出 Choice、Score 和 Noul 问题，用于对照证据核查声明、在不可信内容进入上下文前进行筛查、审查 diff，并对完成声明设门；格式错误或低置信度的回答按失败关闭处理。",
     "zh_machine": true,
     "url": "https://github.com/xenstar/second-judge",
     "kind": "plugin",
@@ -130347,14 +130347,15 @@
     "flags": [
       "self-submitted"
     ],
-    "notes": "Self-submitted by its author. Row drafted with AI assistance from the public repository and call site on 2026-12-16; a person has not yet read the call site. Default route is Jev Latest via OpenRouter (needs an OpenRouter API key); TypeSafe direct, Cloudflare and Vercel routes are also supported. GitHub reports repo_license NOASSERTION for the modified MIT LICENSE text; package.json declares MIT.",
+    "notes": "Self-submitted by its author; drafted with AI assistance on 2026-12-16 and not yet read by a person. Fork of jkudish/jev-mcp (catalogued as jev-mcp-jkudish): adds multimodal media inputs, model-agnostic OpenRouter/Cloudflare/OpenAI-format routing with model_status, the Ask SJ shortcut, and warm-worker extract. Needs an OpenRouter key by default; GitHub reports repo_license NOASSERTION for the modified MIT text (package.json says MIT).",
     "sources": [
       {
         "catalog": "author submission",
         "url": "https://github.com/kydlikebtc/awesome-jev/pull/171"
       }
     ],
-    "license": "CC0-1.0"
+    "license": "CC0-1.0",
+    "notes_zh": "作者自荐；2026-12-16 由 AI 协助起草，尚无人复核。它是 jkudish/jev-mcp 的 fork（目录中列为 jev-mcp-jkudish）：新增多模态媒体输入、带 model_status 的模型无关 OpenRouter/Cloudflare/OpenAI 格式路由、Ask SJ 快捷方式，以及复用正则工作进程的 extract。默认需要 OpenRouter 密钥；GitHub 因修改过的 MIT 许可证文本报告 repo_license NOASSERTION（package.json 声明 MIT）。"
   },
   {
     "slug": "second-thought",
