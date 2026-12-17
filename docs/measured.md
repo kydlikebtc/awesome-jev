@@ -632,7 +632,7 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
 - **[Scientific Decision Evaluation](https://github.com/bydeng01/scientific-decision-eval)**<br>
   Code and data for the paper "Jev for Scientific Decisions": 20 choices in 10 cases from published studies, each asking which relation holds between samples. It asks Jev through OpenRouter's decisions API, five times per case, and scores the choices, outputs and labels. <sub>(written by a model)</sub><br>
-  <sub>`Benchmark` · bydeng01 · `Py` · `choice` · [call site](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2-execution-v1/providers.py), read by a model 2026-11-16</sub>
+  <sub>`Benchmark` · bydeng01 · `Py` · `choice` · [call site](https://github.com/bydeng01/scientific-decision-eval/blob/HEAD/development/s2_execution/providers.py), read by a model 2026-11-16</sub>
 
   > The OpenAI and Anthropic models it compares are not Jev, and the figures are the authors' runs. They find Jev answered every choice correctly with the lowest median latency, and that a correct claim label can hide a wrong relation. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-16; a maintainer has not yet read the call site.
 

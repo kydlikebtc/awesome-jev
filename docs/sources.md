@@ -16,12 +16,12 @@ list by list below.
 <!-- sources:start -->
 | Source | URL | Rows |
 | --- | --- | --- |
-| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1866 |
-| sibling-list aggregate (docs/sibling-lists.txt) | <https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt> | 1781 |
+| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1861 |
+| sibling-list aggregate (docs/sibling-lists.txt) | <https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt> | 1786 |
 | GitHub code search | <https://github.com/search> | 51 |
 | TypeSafe AI docs index | <https://docs.typesafe.ai/llms.txt> | 36 |
 | author submission | various | 28 |
-| maintainer submission | <https://github.com/kydlikebtc/awesome-jev> | 20 |
+| maintainer submission | <https://github.com/kydlikebtc/awesome-jev> | 19 |
 | web search | various | 12 |
 | Hacker News | various | 5 |
 | jevai.org community site | <https://www.jevai.org/> | 5 |
@@ -71,19 +71,19 @@ same README under each, and it is counted once, under the name listed first.
 <!-- citations:start -->
 | Sibling directory | Catalogued rows whose repository its README links |
 | --- | --- |
-| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1459 |
-| [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1169 |
-| [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1087 |
-| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 868 |
-| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 724 |
-| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 654 |
-| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | 606 |
-| [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 545 |
+| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1457 |
+| [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1168 |
+| [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1086 |
+| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 866 |
+| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 722 |
+| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 653 |
+| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | 604 |
+| [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 544 |
 | [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 408 |
 | [ozers/jevsome-projects](https://github.com/ozers/jevsome-projects) | 391 |
-| [robokrunch/awesome-jev](https://github.com/robokrunch/awesome-jev) | 367 |
-| [wh000wh000/awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live) | 355 |
-| [jqueryscript/awesome-jev](https://github.com/jqueryscript/awesome-jev) | 340 |
+| [robokrunch/awesome-jev](https://github.com/robokrunch/awesome-jev) | 366 |
+| [wh000wh000/awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live) | 354 |
+| [jqueryscript/awesome-jev](https://github.com/jqueryscript/awesome-jev) | 337 |
 | [valentynkit/awesome-jev-typesafe](https://github.com/valentynkit/awesome-jev-typesafe) | 286 |
 | [hdjekuue/awesome-jev](https://github.com/hdjekuue/awesome-jev) | 278 |
 | [tanxarx/awesome-jev](https://github.com/tanxarx/awesome-jev) | 236 |
@@ -92,7 +92,7 @@ same README under each, and it is counted once, under the name listed first.
 | [AbdelStark/awesome-typesafe-jev](https://github.com/AbdelStark/awesome-typesafe-jev) | 204 |
 | [AnotiaWang/awesome-jev](https://github.com/AnotiaWang/awesome-jev) | 204 |
 | [JohnDotOwl/awesome-jev](https://github.com/JohnDotOwl/awesome-jev) | 194 |
-| [BeatAPI/awesome-jev](https://github.com/BeatAPI/awesome-jev) | 171 |
+| [BeatAPI/awesome-jev](https://github.com/BeatAPI/awesome-jev) | 169 |
 | [fatwang2/awesome-jev](https://github.com/fatwang2/awesome-jev) | 167 |
 | [onlyoasis/awesome-jev-cases](https://github.com/onlyoasis/awesome-jev-cases) | 154 |
 | [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | 153 |
@@ -107,9 +107,9 @@ same README under each, and it is counted once, under the name listed first.
 | [rhc98/awesome-jev](https://github.com/rhc98/awesome-jev) | 87 |
 | [charetterat/awesome-jev-essentials](https://github.com/charetterat/awesome-jev-essentials) | 79 |
 | [anandi1989/awesome-jev-usecases](https://github.com/anandi1989/awesome-jev-usecases) | 68 |
-| [seeapi/awesome-jev-use-cases](https://github.com/seeapi/awesome-jev-use-cases) | 62 |
+| [seeapi/awesome-jev-use-cases](https://github.com/seeapi/awesome-jev-use-cases) | 60 |
 | [Li-Evan/awesome-jev](https://github.com/Li-Evan/awesome-jev) | 55 |
-| [Ai-trainee/awesome-jev](https://github.com/Ai-trainee/awesome-jev) | 51 |
+| [Ai-trainee/awesome-jev](https://github.com/Ai-trainee/awesome-jev) | 50 |
 | [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) | 49 |
 | [wuyoscar/jev-skill](https://github.com/wuyoscar/jev-skill) | 46 |
 | [JingHao-Leon/awesome-jev-apps](https://github.com/JingHao-Leon/awesome-jev-apps) | 43 |
@@ -127,6 +127,7 @@ same README under each, and it is counted once, under the name listed first.
 | [Hiwoniu/Jev-Case](https://github.com/Hiwoniu/Jev-Case) | 0 |
 | [mizzlelover/jev-hub](https://github.com/mizzlelover/jev-hub) | 0 |
 | [OmniJev/awesome-jev](https://github.com/OmniJev/awesome-jev) | 0 |
+| [punk2898/awesome-jev-verified](https://github.com/punk2898/awesome-jev-verified) | 0 |
 | [theSekyi/jevusecases](https://github.com/theSekyi/jevusecases) | 0 |
 <!-- citations:end -->
 
@@ -142,9 +143,9 @@ repository established.
 | `docs/`, `README*.md`                     | CC0-1.0, quoted summaries aside (below)                   |
 
 <!-- row-licences:start -->
-721 of the 1956 summaries in `catalog.json` are the linked project's own GitHub description, word for word apart from letter case, spacing and a final full stop (`summary_source: upstream-description`), and 34 more were taken from such a description and no longer match it (`upstream-description-stale`). The projects' authors wrote those words and the copyright in them is theirs: this repository does not dedicate them under `CC0-1.0`. 755 of their Chinese counterparts are machine translations of them (`zh_machine`); the Chinese of such a row translates the project's words, and this repository does not dedicate it under `CC0-1.0` either. The READMEs, the pattern pages and the site mark each such summary *(upstream description)* or *(earlier upstream description)*.
+720 of the 1960 summaries in `catalog.json` are the linked project's own GitHub description, word for word apart from letter case, spacing and a final full stop (`summary_source: upstream-description`), and 32 more were taken from such a description and no longer match it (`upstream-description-stale`). The projects' authors wrote those words and the copyright in them is theirs: this repository does not dedicate them under `CC0-1.0`. 752 of their Chinese counterparts are machine translations of them (`zh_machine`); the Chinese of such a row translates the project's words, and this repository does not dedicate it under `CC0-1.0` either. The READMEs, the pattern pages and the site mark each such summary *(upstream description)* or *(earlier upstream description)*.
 
-11 summaries are marked `curated`: written for this catalogue by a person. 877 are marked `model-written`: written for it by a model, and marked *(written by a model)* wherever they are shown. The other 313 carry no `summary_source`, so where their words come from is not recorded row by row.
+11 summaries are marked `curated`: written for this catalogue by a person. 885 are marked `model-written`: written for it by a model, and marked *(written by a model)* wherever they are shown. The other 312 carry no `summary_source`, so where their words come from is not recorded row by row.
 
 Every row's `license` field is `CC0-1.0`. It covers the row's structured metadata (slug, kind, patterns, flags, dates, counts, evidence records and the rest) and any text written for this catalogue, not a summary labelled as the project's own description or the Chinese translation of one.
 <!-- row-licences:end -->
@@ -162,15 +163,15 @@ Declared licences across the catalog's linked repositories:
 <!-- licences:start -->
 | Licence | Repositories |
 | --- | --- |
-| MIT | 1222 |
-| Apache-2.0 | 272 |
+| MIT | 1224 |
+| Apache-2.0 | 273 |
 | None declared | 260 |
 | NOASSERTION (non-standard terms) | 77 |
 | AGPL-3.0 | 24 |
 | GPL-3.0 | 11 |
+| CC0-1.0 | 4 |
 | GPL-2.0 | 4 |
 | BSD-3-Clause | 3 |
-| CC0-1.0 | 3 |
 | CC-BY-4.0 | 2 |
 | 0BSD | 1 |
 | LGPL-2.1 | 1 |

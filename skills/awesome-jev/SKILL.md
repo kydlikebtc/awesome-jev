@@ -47,18 +47,19 @@ across all three returns nothing for a third of the questions.
 on OpenRouter. **`typesafe/jev-1` exists nowhere** and is the most repeated
 fabrication about this model — check before writing one.
 
-**Text is the default input.** Native Jev 1.13 and 1.14 also accept experimental
+**Text is the default input.** Native Jev 1.13, 1.14 and 1.16 also accept experimental
 [PNG/JPEG images](https://docs.typesafe.ai/images) with
 `TypeSafe-Danger-Zone-Images: true`. Audio and video remain unsupported.
-Jev 1.14 adds experimental [Box](https://docs.typesafe.ai/primitives/box): one
+Jev 1.14 and later add experimental [Box](https://docs.typesafe.ai/primitives/box): one
 normalized bounding box and confidence per question, with no "not found" answer.
 It requires an image and the same opt-in header; combine with Noul for presence
 when needed. The catalogue's primitive filters and picker still cover the three
 core primitives, Choice, Score and Noul.
 
-**Native versions, checked 2026-11-05:** `jev-1.14.0` and `jev-1.13.0` are
-accepted; `jev-latest` and `jev-preview` both point to 1.14, and there is no
-separate preview build. Recheck [models](https://docs.typesafe.ai/models) before
+**Native versions, checked 2026-12-17:** `jev-1.16.0`, `jev-1.14.0` and
+`jev-1.13.0` are accepted; `jev-latest` points to 1.14 and `jev-preview` to 1.16,
+the first long-term-support (LTSafe) version, launched 2026-12-16 and supported
+for at least 24 months. Recheck [models](https://docs.typesafe.ai/models) before
 relying on an alias. This says nothing about a gateway's support for the new
 version or experimental features.
 
@@ -76,7 +77,7 @@ API implies nothing about compatible calibration — thresholds do not transfer.
 | Output tokens    | free — the model generates no text                              |
 | Streaming        | not supported on any surface                                    |
 
-On native Jev 1.13 and 1.14, the experimental header
+On native Jev 1.13, 1.14 and 1.16, the experimental header
 `TypeSafe-Danger-Zone-Long-Context: true` raises both context limits to 262k,
 with lower speed and accuracy. The table above retains the defaults; see
 [models](https://docs.typesafe.ai/models).

@@ -12,9 +12,3 @@
 # or changed, a line in declined.txt, or nothing to do, and deletes its line in
 # the same pull request. Nobody else is waited for. A line whose candidate is
 # catalogued or declined is shown as settled until the upkeep deletes it.
-punk2898/awesome-jev-verified  # a curated list of Jev projects with a verify script; its Jev snippets are README text its build script writes, and no script asks Jev anything. A sibling list (rule 8, as hdjekuue/awesome-jev was)
-imrishit98/jev.aitools.fyi  # a directory website of Jev projects (Astro site and data files); nothing in it calls Jev. A sibling list or directory (rule 8, as hdjekuue/awesome-jev was)
-audichuang/jev-skill-suggestion  # a fork of the skill-suggestion mod in davila7/claude-code-templates, catalogued as claude-code-templates-jev, that keeps the skill listing loadable instead of hiding it; whether that makes it a separate project is for the upkeep (rule 8, as hwong103/jevmail)
-amidabuddha/jev-decision-mcp  # an MCP server for decisions that takes any OpenAI-compatible endpoint; it ships no Jev preset, default or model name, so no route to Jev is written in it; whether it belongs is for the upkeep (rule 8)
-shiiivvaam/jev-hub  # a hub website that links Jev projects and docs; nothing in it calls Jev. A sibling list or directory (rule 8, as hdjekuue/awesome-jev was)
-Wrenik/Jev-toolkit-usage  # the split-out base of Wrenik/jev-toolkit, catalogued as jev-toolkit-wrenik: the same jev_core judge layer and Claude Code router; whether it replaces that row or is a separate project is for the upkeep (rule 2, as for a superseded candidate)

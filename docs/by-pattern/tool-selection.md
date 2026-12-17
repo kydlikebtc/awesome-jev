@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 353 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 357 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 342 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 345 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -43,7 +43,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Official docs` · `Py`</sub>
 
 - **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** — Desktop automation that reads the system accessibility tree and decides which button, menu or field to act on next.
-  <sub>`Project` · ★10k+ · `Rs` · `choice` · `noul` · call site [`scripts/jev/policy.mjs`](https://github.com/vercel-labs/agent-desktop/blob/HEAD/scripts/jev/policy.mjs), read 2026-09-24</sub>
+  <sub>`Project` · ★10k+ · `Rs` · `choice` · `noul`</sub>
 
 - **[ai-hedge-fund](https://github.com/virattt/ai-hedge-fund)** — Educational paper-trading and backtesting app whose investor-persona agents turn a financial snapshot into a bullish, bearish or neutral signal. With TypeSafe as provider, one Jev request per agent asks a choice of direction and a five-level score of each case's strength, mapped to the agents' JSON. <sub>(written by a model)</sub>
   <sub>`Integration` · ★10k+ · virattt · `Py` · call site [`hedge_fund/llm/client.py`](https://github.com/virattt/ai-hedge-fund/blob/HEAD/hedge_fund/llm/client.py), read 2026-09-24</sub>
@@ -190,7 +190,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · ★100+ · timpratim · `Py` · call site [`macbrow/generator.py`](https://github.com/timpratim/macbrow/blob/HEAD/macbrow/generator.py), read 2026-09-22</sub>
 
 - **[mobile-jev](https://github.com/droidrun/mobilerun-agents)** — Mobile computer use: Jev picks the next on-screen action on a phone.
-  <sub>`Project` · ★100+ · droidrun · `JS` · call site [`apps/jev-studio/app/components/use-studio.ts`](https://github.com/droidrun/mobilerun-agents/blob/HEAD/apps/jev-studio/app/components/use-studio.ts), read 2026-09-22</sub>
+  <sub>`Project` · ★100+ · droidrun · `Py` · call site [`src/mobilerun_agents/agent/action_selector/decision_model/typesafe.py`](https://github.com/droidrun/mobilerun-agents/blob/HEAD/src/mobilerun_agents/agent/action_selector/decision_model/typesafe.py), read by a model 2026-12-17</sub>
 
 - **[multi-uav-jev](https://github.com/yongld/multi-uav-jev)** — Not Jev: a MuJoCo simulation of a drone fleet in which each aircraft's worker sends Jev-shaped Choice questions about its next manoeuvre, worded for its role (track, block, intercept, support), to a local NeoHorse-Jev-4B endpoint; deterministic code keeps navigation, braking and separation. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · ★100+ · yongld · `Py` · `choice` · cited file [`sim/duel_tactics.py`](https://github.com/yongld/multi-uav-jev/blob/HEAD/sim/duel_tactics.py), read by a model 2026-11-05 · ⚠ `not Jev itself`</sub>
@@ -216,8 +216,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[systemoneharness](https://github.com/HarnessRouter/SystemOneHarness)** — The system one Harness for system one models
   <sub>`Project` · ★100+ · harnessrouter · `Py` · call site [`systemone_harness/provider.py`](https://github.com/HarnessRouter/SystemOneHarness/blob/HEAD/systemone_harness/provider.py), read 2026-09-22</sub>
 
-- **[tiptour-macos](https://github.com/milind-soni/tiptour-macos)** — macOS menu-bar assistant that clicks for you. In its default Jev mode you type a task; each step, a Jev choice picks one of the controls detected on screen and TipTour clicks it, with no confidence cutoff, until Jev picks none or reports the task done, or after 12 actions. Screenshots stay local. <sub>(written by a model)</sub>
-  <sub>`Project` · ★100+ · milind-soni · `Swift` · call site [`TipTour/Jev/JevClient.swift`](https://github.com/milind-soni/tiptour-macos/blob/HEAD/TipTour/Jev/JevClient.swift), read 2026-09-22</sub>
+- **[tiptour-macos](https://github.com/milind-soni/tiptour-macos)** — macOS menu-bar assistant driven by voice. With its JEV provider, two Jev choices pick, from your spoken command, one of at most 160 controls detected on screen and an action (click, double-click, right-click or point), and TipTour performs it. Only the transcript and control labels are sent. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · milind-soni · `Swift` · `choice` · call site [`TipTour/Voice/VoiceDecision.swift`](https://github.com/milind-soni/tiptour-macos/blob/HEAD/TipTour/Voice/VoiceDecision.swift), read by a model 2026-12-17</sub>
 
 - **[typesafe-mario](https://github.com/fhshaik/typesafe-mario)** — Plays Super Mario Bros. from structured emulator RAM rather than screenshots, deciding run, jump and dodge.
   <sub>`Project` · ★100+ · `Py` · `choice` · `score` · `noul` · call site [`src/typesafe_mario/policy.py`](https://github.com/fhshaik/typesafe-mario/blob/HEAD/src/typesafe_mario/policy.py), read 2026-09-22 · ⚠ `code untested` `one commit` `no licence`</sub>
@@ -300,9 +300,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jcr](https://github.com/NiazMorshed2007/jcr)** — A Jev-powered resolver for agent harnesses to find deterministic commands and their context in a nested capability tree. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · niazmorshed2007 · `JS` · call site [`src/jcr/jev.ts`](https://github.com/NiazMorshed2007/jcr/blob/HEAD/src/jcr/jev.ts), read 2026-09-22</sub>
 
-- **[Jev Advisor Gateway](https://github.com/1arley/jev-advisor-gateway)** — Local gateway between a coding agent (Codex, Claude Code, OpenCode, Kilo, Gemini CLI, Devin) and its model: Jev chooses the agent's next tool and answers noul questions about it, the session model writes arguments and the answer, and when Jev is unsure an optional read-only advisor adds a note. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ★10+ · 1arley · `TS` · `choice` · `noul` · call site [`src/jev.ts`](https://github.com/1arley/jev-advisor-gateway/blob/HEAD/src/jev.ts), read by a model 2026-11-06</sub>
-
 - **[Jev Browser Bridge](https://github.com/lexmount/jev-browser-bridge)** — Runs a Jev browser agent on any CDP browser, even ones that never draw a page: it reads the DOM rather than positions and asks Jev one choice for the operation and one for its target. The author reports 59–65% on 172 MiniWoB++ episodes across six browsers, against 24–31% for a position reader. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · lexmount · `Py` · `choice` · call site [`jev_browser_bridge/model.py`](https://github.com/lexmount/jev-browser-bridge/blob/HEAD/jev_browser_bridge/model.py), read by a model 2026-10-24 · ⚠ `vendor numbers`</sub>
 
@@ -348,8 +345,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-browser-skill](https://github.com/hqman/jev-browser-skill)** — An isolated Playwright Chromium driven by Jev: a coding agent runs a narrowly scoped browser goal and Jev chooses the in-page actions, through the Vercel AI Gateway by default or TypeSafe's API directly.
   <sub>`Plugin` · ★10+ · hqman · `TS` · call site [`src/jev-model.ts`](https://github.com/hqman/jev-browser-skill/blob/HEAD/src/jev-model.ts), read 2026-09-24</sub>
 
-- **[jev-code](https://github.com/rhighs/jev-code)** — Interactive TypeScript coding CLI powered by Jev typed decisions and constrained AST generation. <sub>(earlier upstream description)</sub>
-  <sub>`Project` · ★10+ · rhighs · `TS` · call site [`src/bash-ast.ts`](https://github.com/rhighs/jev-code/blob/HEAD/src/bash-ast.ts), read 2026-09-24</sub>
+- **[jev-code](https://github.com/rhighs/jev-code)** — A Rust coding agent and AST synthesizer: at each step a decision model, Jev by default, picks one of the options its code defines, and the code it generates is checked before it is written to disk. It also classifies piped diffs or logs from the shell and serves its decisions over HTTP and MCP. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · rhighs · `Rs` · call site [`crates/jev-core/src/client.rs`](https://github.com/rhighs/jev-code/blob/HEAD/crates/jev-core/src/client.rs), read by a model 2026-12-17</sub>
 
 - **[jev-cua](https://github.com/ronadin2002/jev-cua)** — Voice and text control for macOS. One floating bar, live UI action selection with Jev, and a continuous observe–act–verify loop. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · ronadin2002 · `Swift` · call site [`Sources/Core.swift`](https://github.com/ronadin2002/jev-cua/blob/HEAD/Sources/Core.swift), read 2026-09-24 · ⚠ `no licence`</sub>
@@ -585,6 +582,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — AGI JEV Detection — local AI agent monitor: chain-level malicious-agent detection (TypeSafe Jev + Sentinel), escalate-only L1–L5 containment, Neo4j forensics, AngryRobot dashboard. HackSpain 2026. <sub>(upstream description)</sub>
   <sub>`Project` · carlosedm10 · `Py` · call site [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[AI Stock](https://github.com/EthanAlgoX/AIStock)** — Stock research workspace with simulated trading: its optional JEV strategy asks Jev, in one request, a buy, sell or hold choice for each stock from recent price bars and the strategy's own conditions, and code moves each position by a fixed allocation step within account limits. <sub>(written by a model)</sub>
+  <sub>`Project` · EthanAlgoX · `Py` · `TS` · `choice` · call site [`src/services/jev_decision_service.py`](https://github.com/EthanAlgoX/AIStock/blob/HEAD/src/services/jev_decision_service.py), read by a model 2026-12-17</sub>
+
 - **[android-jev](https://github.com/FZ2000/android-jev)** — MCP tool that controls an Android phone over adb: at each step it reads the screen and asks Jev which operation, target and app come next (choices), whether the goal is done, and whether the step is consequential and authorised (nouls), then checks the result before saying whether it worked. <sub>(written by a model)</sub>
   <sub>`Project` · FZ2000 · `Py` · `choice` · `noul` · call site [`src/phone_control/jev.py`](https://github.com/FZ2000/android-jev/blob/HEAD/src/phone_control/jev.py), read by a model 2026-11-24</sub>
 
@@ -816,6 +816,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-frontend-qa](https://github.com/Nainish-Rai/jev-frontend-qa)** — Evidence-driven frontend QA built on Jev Ultrafast and Browser Harness, with a synthetic todo demo. <sub>(upstream description)</sub>
   <sub>`Project` · nainish-rai · `Py` · call site [`src/jev_frontend_qa/core/model_client.py`](https://github.com/Nainish-Rai/jev-frontend-qa/blob/HEAD/src/jev_frontend_qa/core/model_client.py), read 2026-09-22</sub>
 
+- **[jev-grand-prix](https://github.com/enoyola/jev-grand-prix)** — An F1 racing game where TypeSafe's Jev picks the racing line and the pedals, and learns each corner's limit between laps <sub>(upstream description)</sub>
+  <sub>`Project` · enoyola · `JS` · call site [`server.py`](https://github.com/enoyola/jev-grand-prix/blob/HEAD/server.py), read 2026-09-22</sub>
+
 - **[jev-harness](https://github.com/Talya1412/jev-harness)** — Fourteen packages that put Jev into agent harnesses (Oh My Pi, Pi, Claude Code, any MCP client), GitHub Actions, CLIs and a VS Code extension, on a core of 23 patterns: a destructive-command gate, skill and effort routing, tool picks, ranking, injection checks and step verification. <sub>(written by a model)</sub>
   <sub>`Plugin` · Talya1412 · `TS` · `choice` · `noul` · `score` · call site [`packages/core/src/patterns.ts`](https://github.com/Talya1412/jev-harness/blob/HEAD/packages/core/src/patterns.ts), read by a model 2026-12-02 · ⚠ `vendor numbers` `archived`</sub>
 
@@ -900,6 +903,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-skill-scout](https://github.com/karanb192/jev-skill-scout)** — Finds the turns where Claude Code should have loaded one of your skills and did not, judged by TypeSafe's Jev. Audit CLI plus the mod that fixes it live. <sub>(upstream description)</sub>
   <sub>`Project` · karanb192 · `JS` · call site [`lib/scout.js`](https://github.com/karanb192/jev-skill-scout/blob/HEAD/lib/scout.js), read 2026-09-24</sub>
 
+- **[jev-skill-suggestion](https://github.com/audichuang/jev-skill-suggestion)** — Claude Code mod in which Jev picks at most one skill for each prompt and attaches its SKILL.md: gate nouls decide whether the prompt carries a task a skill could serve, a choice ranks the skills with a none option, and a rerank checks the shortlist's fit; every other skill stays loadable. <sub>(written by a model)</sub>
+  <sub>`Plugin` · audichuang · `TS` · `noul` · `choice` · call site [`hooks/policy.ts`](https://github.com/audichuang/jev-skill-suggestion/blob/HEAD/hooks/policy.ts), read by a model 2026-12-17</sub>
+
 - **[jev-skills](https://github.com/eran-broder/jev-skills)** — Skills without the context tax. Claude Code and Codex plugin: TypeSafe's Jev decides on every turn which skills the model sees. Always-on context cost: 0 tokens. <sub>(upstream description)</sub>
   <sub>`Plugin` · eran-broder · `TS` · call site [`src/jev/client.ts`](https://github.com/eran-broder/jev-skills/blob/HEAD/src/jev/client.ts), read 2026-09-24</sub>
 
@@ -908,6 +914,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-starter](https://github.com/hamakyo/jev-starter)** — Typed, policy-driven decision workflows on top of TypeSafe AI Jev: confidence routing, fallbacks, evaluation, and RAG patterns for TypeScript apps. <sub>(upstream description)</sub>
   <sub>`Plugin` · hamakyo · `TS` · call site [`src/providers/jev-provider.ts`](https://github.com/hamakyo/jev-starter/blob/HEAD/src/providers/jev-provider.ts), read 2026-09-22</sub>
+
+- **[jev-t-rex-runner](https://github.com/joshlarsen/jev-t-rex-runner)** — Chrome dino game played by Typesafe AI Jev model <sub>(upstream description)</sub>
+  <sub>`Project` · joshlarsen · `JS` · call site [`server/decision-service.mjs`](https://github.com/joshlarsen/jev-t-rex-runner/blob/HEAD/server/decision-service.mjs), read 2026-09-22</sub>
 
 - **[jev-table-tennis](https://github.com/LiuHao-1443/jev-table-tennis)** — Table tennis vs. TypeSafe's Jev (System One). Every paddle move on the right is a live model decision — no local prediction, just a lookup table and a servo. <sub>(upstream description)</sub>
   <sub>`Project` · liuhao-1443 · `Py` · call site [`jev_eval_compare.py`](https://github.com/LiuHao-1443/jev-table-tennis/blob/HEAD/jev_eval_compare.py), read 2026-09-24</sub>
@@ -986,6 +995,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[loadout](https://github.com/erik-hedstrom/loadout)** — Skill loader for Claude Code and Codex that keeps skills out of every request: a prompt hook asks Jev whether a skill is needed, how well each shortlisted skill fits and which one to load, and adds only that one; a launcher also asks for the cheapest model tier that can do the work. <sub>(written by a model)</sub>
   <sub>`Plugin` · erik-hedstrom · `TS` · `choice` · `noul` · `score` · call site [`src/route.ts`](https://github.com/erik-hedstrom/loadout/blob/HEAD/src/route.ts), read by a model 2026-12-02 · ⚠ `vendor numbers`</sub>
+
+- **[mcts-agent](https://github.com/lhemerly/mcts-agent)** — Discriminative Monte Carlo Tree Search using TypeSafe Jev System One Primitives and Gemini
+  <sub>`Project` · lhemerly · `Py` · call site [`agent/system_one.py`](https://github.com/lhemerly/mcts-agent/blob/HEAD/agent/system_one.py), read 2026-09-22</sub>
 
 - **[nethack-jev](https://github.com/statico/jev-nethack)** — Jev plays NetHack with no LLM in the loop: code reads the screen and lists the legal options, and each turn Jev answers a choice of best action, a noul on whether the Valkyrie is in serious danger, and a choice of safest action, which wins when danger is high. <sub>(written by a model)</sub>
   <sub>`Project` · statico · `Py` · `choice` · `noul` · call site [`jev/bot.py`](https://github.com/statico/jev-nethack/blob/HEAD/jev/bot.py), read by a model 2026-11-16 · ⚠ `vendor numbers` `archived`</sub>
