@@ -15,15 +15,15 @@ What the catalogue records about the rows filed under each pattern: reports coun
 | [Tool selection](by-pattern/tool-selection.md) | 357 | 3 | 345 | 7 | 0 | 15 | 2 | 5 |
 | [Intent routing](by-pattern/intent-routing.md) | 85 | 3 | 73 | 0 | 1 | 5 | 0 | 11 |
 | [Context compaction](by-pattern/context-compaction.md) | 71 | 0 | 71 | 0 | 0 | 2 | 2 | 0 |
-| [Safety gating](by-pattern/safety-gating.md) | 246 | 2 | 238 | 4 | 0 | 18 | 0 | 4 |
-| [Output validation](by-pattern/output-validation.md) | 236 | 2 | 231 | 1 | 0 | 15 | 1 | 4 |
+| [Safety gating](by-pattern/safety-gating.md) | 247 | 2 | 239 | 4 | 0 | 18 | 0 | 4 |
+| [Output validation](by-pattern/output-validation.md) | 237 | 2 | 232 | 1 | 0 | 15 | 1 | 4 |
 | [Retry control](by-pattern/retry-control.md) | 14 | 0 | 13 | 1 | 0 | 0 | 0 | 0 |
 | [Human escalation](by-pattern/human-escalation.md) | 141 | 7 | 126 | 5 | 0 | 11 | 1 | 10 |
 | [Model routing](by-pattern/model-routing.md) | 146 | 2 | 135 | 3 | 2 | 0 | 1 | 6 |
 | [Speculative fan-out](by-pattern/fan-out.md) | 66 | 3 | 57 | 1 | 1 | 2 | 0 | 7 |
-| [Search & ranking](by-pattern/search-ranking.md) | 141 | 3 | 137 | 0 | 0 | 8 | 3 | 4 |
-| [Structured extraction](by-pattern/data-extraction.md) | 49 | 4 | 45 | 0 | 0 | 4 | 0 | 4 |
-| [Classification](by-pattern/classification.md) | 331 | 4 | 319 | 3 | 0 | 32 | 2 | 9 |
+| [Search & ranking](by-pattern/search-ranking.md) | 142 | 3 | 138 | 0 | 0 | 8 | 3 | 4 |
+| [Structured extraction](by-pattern/data-extraction.md) | 50 | 4 | 46 | 0 | 0 | 4 | 0 | 4 |
+| [Classification](by-pattern/classification.md) | 332 | 4 | 320 | 3 | 0 | 32 | 2 | 9 |
 | [ML feature extraction](by-pattern/feature-extraction.md) | 10 | 1 | 9 | 0 | 0 | 0 | 0 | 1 |
 | [Document triage](by-pattern/document-triage.md) | 29 | 0 | 28 | 0 | 0 | 4 | 0 | 1 |
 | [Support triage](by-pattern/support-triage.md) | 28 | 1 | 23 | 0 | 0 | 3 | 0 | 5 |
@@ -40,7 +40,7 @@ Rows recording each language (`languages`; a row may record several). 33 rows re
 | Language | Rows |
 | --- | --- |
 | `python` | 815 |
-| `typescript` | 615 |
+| `typescript` | 616 |
 | `javascript` | 217 |
 | `rust` | 85 |
 | `go` | 79 |
@@ -66,7 +66,7 @@ Rows recording each language (`languages`; a row may record several). 33 rows re
 | Group | Rows |
 | --- | --- |
 | `typesafe-api` and nothing else | 1401 |
-| At least one value another surface in [the compatibility table](compatibility.md) stands for (a gateway, SDK or framework), and not `self-hosted` | 248 |
+| At least one value another surface in [the compatibility table](compatibility.md) stands for (a gateway, SDK or framework), and not `self-hosted` | 249 |
 | Besides `typesafe-api`, only values no compatibility surface stands for (a host, tool or framework the example runs in, or a route that table does not describe), and not `self-hosted` | 149 |
 | `self-hosted`, whatever else is recorded | 134 |
 | No value recorded | 28 |
@@ -75,13 +75,13 @@ Every value rows record, with the compatibility surfaces that stand for it:
 
 | Value | Compatibility surface | Rows |
 | --- | --- | --- |
-| `typesafe-api` | `typesafe-native` | 1700 |
-| `openrouter` | `openrouter` | 166 |
+| `typesafe-api` | `typesafe-native` | 1701 |
+| `openrouter` | `openrouter` | 167 |
 | `self-hosted` | — | 134 |
 | `claude-code` | — | 116 |
-| `vercel-ai-gateway` | `vercel-eval`, `vercel-compat` | 86 |
+| `vercel-ai-gateway` | `vercel-eval`, `vercel-compat` | 87 |
 | `mcp` | — | 74 |
-| `cloudflare-workers-ai` | `cloudflare` | 17 |
+| `cloudflare-workers-ai` | `cloudflare` | 18 |
 | `vercel-ai-sdk` | `vercel-eval`, `ai-sdk-direct` | 13 |
 | `github` | — | 11 |
 | `opencode-zen` | — | 11 |
@@ -119,7 +119,7 @@ Rows of each kind per star band, from GitHub's count at the last weekly refresh;
 | Official docs (`official-docs`) | 31 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | ★1k+ |
 | Integration (`integration`) | 59 | 46 | 25 | 10 | 1 | 4 | 5 | 1 | under 10 |
 | Project (`project`) | 947 | 940 | 525 | 264 | 107 | 23 | 19 | 2 | under 10 |
-| Plugin (`plugin`) | 416 | 414 | 244 | 128 | 36 | 5 | 1 | 0 | under 10 |
+| Plugin (`plugin`) | 417 | 415 | 245 | 128 | 36 | 5 | 1 | 0 | under 10 |
 | SDK (`sdk`) | 170 | 169 | 130 | 29 | 7 | 2 | 1 | 0 | under 10 |
 | Snippet (`snippet`) | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Tutorial (`tutorial`) | 33 | 29 | 13 | 12 | 2 | 2 | 0 | 0 | ★10+ |
@@ -139,15 +139,15 @@ Rows per pattern recording each of the 6 most recorded languages; the rest share
 | [Tool selection](by-pattern/tool-selection.md) | 154 | 131 | 55 | 8 | 5 | 7 | 3 |
 | [Intent routing](by-pattern/intent-routing.md) | 42 | 27 | 6 | 1 | 2 | 2 | 5 |
 | [Context compaction](by-pattern/context-compaction.md) | 20 | 37 | 9 | 2 | 3 | 0 | 0 |
-| [Safety gating](by-pattern/safety-gating.md) | 86 | 98 | 37 | 8 | 10 | 1 | 7 |
-| [Output validation](by-pattern/output-validation.md) | 89 | 90 | 30 | 11 | 9 | 1 | 5 |
+| [Safety gating](by-pattern/safety-gating.md) | 86 | 99 | 37 | 8 | 10 | 1 | 7 |
+| [Output validation](by-pattern/output-validation.md) | 89 | 91 | 30 | 11 | 9 | 1 | 5 |
 | [Retry control](by-pattern/retry-control.md) | 4 | 6 | 1 | 1 | 0 | 1 | 1 |
 | [Human escalation](by-pattern/human-escalation.md) | 69 | 47 | 8 | 5 | 4 | 0 | 5 |
 | [Model routing](by-pattern/model-routing.md) | 44 | 72 | 20 | 7 | 3 | 1 | 1 |
 | [Speculative fan-out](by-pattern/fan-out.md) | 32 | 23 | 11 | 2 | 1 | 1 | 5 |
-| [Search & ranking](by-pattern/search-ranking.md) | 60 | 45 | 13 | 10 | 8 | 1 | 6 |
-| [Structured extraction](by-pattern/data-extraction.md) | 26 | 15 | 6 | 0 | 0 | 0 | 2 |
-| [Classification](by-pattern/classification.md) | 140 | 98 | 48 | 10 | 6 | 1 | 27 |
+| [Search & ranking](by-pattern/search-ranking.md) | 60 | 46 | 13 | 10 | 8 | 1 | 6 |
+| [Structured extraction](by-pattern/data-extraction.md) | 26 | 16 | 6 | 0 | 0 | 0 | 2 |
+| [Classification](by-pattern/classification.md) | 140 | 99 | 48 | 10 | 6 | 1 | 27 |
 | [ML feature extraction](by-pattern/feature-extraction.md) | 5 | 2 | 2 | 0 | 0 | 0 | 1 |
 | [Document triage](by-pattern/document-triage.md) | 12 | 6 | 7 | 2 | 1 | 0 | 0 |
 | [Support triage](by-pattern/support-triage.md) | 16 | 8 | 1 | 0 | 1 | 0 | 4 |
@@ -157,13 +157,13 @@ Rows per pattern recording each of the 6 most recorded languages; the rest share
 
 ## Patterns filed together
 
-640 rows are filed under more than one pattern. The 10 pairs most often filed on the same row:
+641 rows are filed under more than one pattern. The 10 pairs most often filed on the same row:
 
 | Patterns | Rows |
 | --- | --- |
 | [Classification](by-pattern/classification.md) + [Content scoring](by-pattern/content-scoring.md) | 74 |
-| [Safety gating](by-pattern/safety-gating.md) + [Output validation](by-pattern/output-validation.md) | 63 |
-| [Safety gating](by-pattern/safety-gating.md) + [Classification](by-pattern/classification.md) | 52 |
+| [Safety gating](by-pattern/safety-gating.md) + [Output validation](by-pattern/output-validation.md) | 64 |
+| [Safety gating](by-pattern/safety-gating.md) + [Classification](by-pattern/classification.md) | 53 |
 | [Tool selection](by-pattern/tool-selection.md) + [Safety gating](by-pattern/safety-gating.md) | 48 |
 | [Human escalation](by-pattern/human-escalation.md) + [Classification](by-pattern/classification.md) | 43 |
 | [Tool selection](by-pattern/tool-selection.md) + [Output validation](by-pattern/output-validation.md) | 38 |
@@ -174,7 +174,7 @@ Rows per pattern recording each of the 6 most recorded languages; the rest share
 
 ## Authors
 
-1844 rows name an author; they name 1677 different ones, compared by display name without regard to case. 1548 of them have one row here, 102 two, and 27 three or more; the most any one author has is 6. No author is named on this page: it shows how concentrated the catalogue is, not who contributes to it.
+1845 rows name an author; they name 1678 different ones, compared by display name without regard to case. 1549 of them have one row here, 102 two, and 27 three or more; the most any one author has is 6. No author is named on this page: it shows how concentrated the catalogue is, not who contributes to it.
 
 ## Over time
 

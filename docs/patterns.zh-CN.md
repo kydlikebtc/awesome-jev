@@ -98,7 +98,7 @@ Jev 1.14 还提供实验性 [Box](https://docs.typesafe.ai/primitives/box) 来�
 **何时不该用 —— 这一条请仔细读：** 概率性的闸门是**纵深防御，不是安全边界**。任何真正具有破坏性或不可逆的操作，都需要确定性的规则、权限系统或人。用决策模型去拦住粗心，而不是去围堵对抗：输入由攻击者挑选，一个 99% 的情况下都正确的模型，正是攻击者会去试探剩下那 1% 的模型。厂商的能力参差文档把对抗性内容列为已知弱项。
 
 <!-- catalogued-safety-gating:start -->
-目录中的**安全闸门**：共 246 条，[逐条列出并附警示](by-pattern/safety-gating.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh) · [实践综述（模型撰写，附中文要点）](practice/safety-gating.md)。
+目录中的**安全闸门**：共 247 条，[逐条列出并附警示](by-pattern/safety-gating.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh) · [实践综述（模型撰写，附中文要点）](practice/safety-gating.md)。
 <!-- catalogued-safety-gating:end -->
 
 ---
@@ -114,7 +114,7 @@ Jev 1.14 还提供实验性 [Box](https://docs.typesafe.ai/primitives/box) 来�
 **何时不该用：** 当缺陷需要被解释、而不只是被发现时。分数说明输出不好，却不说明怎么改。对被它拒掉的情况，配上一段生成式的点评。
 
 <!-- catalogued-output-validation:start -->
-目录中的**输出校验**：共 236 条，[逐条列出并附警示](by-pattern/output-validation.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)。
+目录中的**输出校验**：共 237 条，[逐条列出并附警示](by-pattern/output-validation.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)。
 <!-- catalogued-output-validation:end -->
 
 ---
@@ -192,7 +192,7 @@ Jev 1.14 还提供实验性 [Box](https://docs.typesafe.ai/primitives/box) 来�
 **何时不该用：** 把它当作你整个检索栈的时候。它重排的是短名单；它不能替代针对大型语料的索引。
 
 <!-- catalogued-search-ranking:start -->
-目录中的**检索与排序**：共 141 条，[逐条列出并附警示](by-pattern/search-ranking.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)。
+目录中的**检索与排序**：共 142 条，[逐条列出并附警示](by-pattern/search-ranking.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)。
 <!-- catalogued-search-ranking:end -->
 
 ---
@@ -208,7 +208,7 @@ Jev 1.14 还提供实验性 [Box](https://docs.typesafe.ai/primitives/box) 来�
 **何时不该用：** 没有任何东西能先列举出候选时。另外请注意，算术和日期比较是明确列出的弱项 —— 让模型先认出各个部分，再在代码里解析和校验日期。
 
 <!-- catalogued-data-extraction:start -->
-目录中的**结构化抽取**：共 49 条，[逐条列出并附警示](by-pattern/data-extraction.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=zh)。
+目录中的**结构化抽取**：共 50 条，[逐条列出并附警示](by-pattern/data-extraction.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=zh)。
 <!-- catalogued-data-extraction:end -->
 
 ---
@@ -224,7 +224,7 @@ Jev 1.14 还提供实验性 [Box](https://docs.typesafe.ai/primitives/box) 来�
 **何时不该用：** 当你的分类体系里有互相重叠的叶子节点时。先修好分类体系。
 
 <!-- catalogued-classification:start -->
-目录中的**分类**：共 331 条，[逐条列出并附警示](by-pattern/classification.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)。
+目录中的**分类**：共 332 条，[逐条列出并附警示](by-pattern/classification.zh-CN.md) · [站点筛选](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)。
 <!-- catalogued-classification:end -->
 
 ---

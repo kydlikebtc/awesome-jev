@@ -21,7 +21,7 @@ Rows a script has singled out for a person to read. Each entry is a machine sign
 | [Interfaces of alternatives nobody has read in the cited files · 人和模型都还没有在所引文件中读过的替代实现接口](#wire-unread) | 14 |
 | [Thresholds nobody has read in the cited file · 人和模型都还没有在所引文件中读过的阈值](#thresholds-unread) | 29 |
 | [Cited file shows an experimental Jev feature · 所引文件出现 Jev 的实验性功能](#experimental) | 75 |
-| [Read or written by a model, not yet checked by a person · 模型读过或撰写、尚无人核对](#model-read) | 1010 |
+| [Read or written by a model, not yet checked by a person · 模型读过或撰写、尚无人核对](#model-read) | 1011 |
 
 <a id="needs-person"></a>
 
@@ -1766,6 +1766,7 @@ To take a row off, check what the model read or wrote, correct anything it got w
 | [safer-with-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#safer-with-jev) |  | `call site` 2026-12-05 · `question_types` · `summary` |
 | [sapho](https://kydlikebtc.github.io/awesome-jev/?lang=en#sapho) |  | `call site` 2026-12-06 · `question_types` · `summary` |
 | [scientific-decision-eval](https://kydlikebtc.github.io/awesome-jev/?lang=en#scientific-decision-eval) |  | `call site` 2026-11-16 · `question_types` · `summary` |
+| [second-judge](https://kydlikebtc.github.io/awesome-jev/?lang=en#second-judge) |  | `patterns` 2026-12-16 · `call site` 2026-12-16 · `question_types` · `summary` |
 | [secondlayer](https://kydlikebtc.github.io/awesome-jev/?lang=en#secondlayer) |  | `patterns` 2026-12-17 |
 | [semantic-lint](https://kydlikebtc.github.io/awesome-jev/?lang=en#semantic-lint) |  | `call site` 2026-12-13 · `question_types` · `summary` |
 | [semble-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#semble-jev) |  | `call site` 2026-11-10 · `question_types` · `summary` |

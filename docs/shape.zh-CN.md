@@ -17,15 +17,15 @@
 | [工具选择](by-pattern/tool-selection.zh-CN.md) | 357 | 3 | 345 | 7 | 0 | 15 | 2 | 5 |
 | [意图路由](by-pattern/intent-routing.zh-CN.md) | 85 | 3 | 73 | 0 | 1 | 5 | 0 | 11 |
 | [上下文压缩](by-pattern/context-compaction.zh-CN.md) | 71 | 0 | 71 | 0 | 0 | 2 | 2 | 0 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 246 | 2 | 238 | 4 | 0 | 18 | 0 | 4 |
-| [输出校验](by-pattern/output-validation.zh-CN.md) | 236 | 2 | 231 | 1 | 0 | 15 | 1 | 4 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 247 | 2 | 239 | 4 | 0 | 18 | 0 | 4 |
+| [输出校验](by-pattern/output-validation.zh-CN.md) | 237 | 2 | 232 | 1 | 0 | 15 | 1 | 4 |
 | [重试控制](by-pattern/retry-control.zh-CN.md) | 14 | 0 | 13 | 1 | 0 | 0 | 0 | 0 |
 | [人工升级](by-pattern/human-escalation.zh-CN.md) | 141 | 7 | 126 | 5 | 0 | 11 | 1 | 10 |
 | [模型路由](by-pattern/model-routing.zh-CN.md) | 146 | 2 | 135 | 3 | 2 | 0 | 1 | 6 |
 | [并行扇出](by-pattern/fan-out.zh-CN.md) | 66 | 3 | 57 | 1 | 1 | 2 | 0 | 7 |
-| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 141 | 3 | 137 | 0 | 0 | 8 | 3 | 4 |
-| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 49 | 4 | 45 | 0 | 0 | 4 | 0 | 4 |
-| [分类](by-pattern/classification.zh-CN.md) | 331 | 4 | 319 | 3 | 0 | 32 | 2 | 9 |
+| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 142 | 3 | 138 | 0 | 0 | 8 | 3 | 4 |
+| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 50 | 4 | 46 | 0 | 0 | 4 | 0 | 4 |
+| [分类](by-pattern/classification.zh-CN.md) | 332 | 4 | 320 | 3 | 0 | 32 | 2 | 9 |
 | [机器学习特征抽取](by-pattern/feature-extraction.zh-CN.md) | 10 | 1 | 9 | 0 | 0 | 0 | 0 | 1 |
 | [文档分拣](by-pattern/document-triage.zh-CN.md) | 29 | 0 | 28 | 0 | 0 | 4 | 0 | 1 |
 | [工单分拣](by-pattern/support-triage.zh-CN.md) | 28 | 1 | 23 | 0 | 0 | 3 | 0 | 5 |
@@ -42,7 +42,7 @@
 | 语言 | 行数 |
 | --- | --- |
 | `python` | 815 |
-| `typescript` | 615 |
+| `typescript` | 616 |
 | `javascript` | 217 |
 | `rust` | 85 |
 | `go` | 79 |
@@ -68,7 +68,7 @@
 | 分组 | 行数 |
 | --- | --- |
 | 只有 `typesafe-api` | 1401 |
-| 至少有一个值对应[兼容性表](compatibility.md)中的其他接入面（网关、SDK 或框架），且不含 `self-hosted` | 248 |
+| 至少有一个值对应[兼容性表](compatibility.md)中的其他接入面（网关、SDK 或框架），且不含 `self-hosted` | 249 |
 | 除 `typesafe-api` 外只记录没有任何兼容性接入面对应的值（示例运行所在的主机、工具或框架，或该表未描述的路径），且不含 `self-hosted` | 149 |
 | 含 `self-hosted`，无论还记录了什么 | 134 |
 | 未记录任何值 | 28 |
@@ -77,13 +77,13 @@
 
 | 值 | 兼容性接入面 | 行数 |
 | --- | --- | --- |
-| `typesafe-api` | `typesafe-native` | 1700 |
-| `openrouter` | `openrouter` | 166 |
+| `typesafe-api` | `typesafe-native` | 1701 |
+| `openrouter` | `openrouter` | 167 |
 | `self-hosted` | — | 134 |
 | `claude-code` | — | 116 |
-| `vercel-ai-gateway` | `vercel-eval`, `vercel-compat` | 86 |
+| `vercel-ai-gateway` | `vercel-eval`, `vercel-compat` | 87 |
 | `mcp` | — | 74 |
-| `cloudflare-workers-ai` | `cloudflare` | 17 |
+| `cloudflare-workers-ai` | `cloudflare` | 18 |
 | `vercel-ai-sdk` | `vercel-eval`, `ai-sdk-direct` | 13 |
 | `github` | — | 11 |
 | `opencode-zen` | — | 11 |
@@ -121,7 +121,7 @@
 | 官方文档 (`official-docs`) | 31 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | ★1k+ |
 | 平台集成 (`integration`) | 59 | 46 | 25 | 10 | 1 | 4 | 5 | 1 | 不足 10 |
 | 开源项目 (`project`) | 947 | 940 | 525 | 264 | 107 | 23 | 19 | 2 | 不足 10 |
-| 插件 (`plugin`) | 416 | 414 | 244 | 128 | 36 | 5 | 1 | 0 | 不足 10 |
+| 插件 (`plugin`) | 417 | 415 | 245 | 128 | 36 | 5 | 1 | 0 | 不足 10 |
 | SDK (`sdk`) | 170 | 169 | 130 | 29 | 7 | 2 | 1 | 0 | 不足 10 |
 | 代码片段 (`snippet`) | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | 教程 (`tutorial`) | 33 | 29 | 13 | 12 | 2 | 2 | 0 | 0 | ★10+ |
@@ -141,15 +141,15 @@
 | [工具选择](by-pattern/tool-selection.zh-CN.md) | 154 | 131 | 55 | 8 | 5 | 7 | 3 |
 | [意图路由](by-pattern/intent-routing.zh-CN.md) | 42 | 27 | 6 | 1 | 2 | 2 | 5 |
 | [上下文压缩](by-pattern/context-compaction.zh-CN.md) | 20 | 37 | 9 | 2 | 3 | 0 | 0 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 86 | 98 | 37 | 8 | 10 | 1 | 7 |
-| [输出校验](by-pattern/output-validation.zh-CN.md) | 89 | 90 | 30 | 11 | 9 | 1 | 5 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) | 86 | 99 | 37 | 8 | 10 | 1 | 7 |
+| [输出校验](by-pattern/output-validation.zh-CN.md) | 89 | 91 | 30 | 11 | 9 | 1 | 5 |
 | [重试控制](by-pattern/retry-control.zh-CN.md) | 4 | 6 | 1 | 1 | 0 | 1 | 1 |
 | [人工升级](by-pattern/human-escalation.zh-CN.md) | 69 | 47 | 8 | 5 | 4 | 0 | 5 |
 | [模型路由](by-pattern/model-routing.zh-CN.md) | 44 | 72 | 20 | 7 | 3 | 1 | 1 |
 | [并行扇出](by-pattern/fan-out.zh-CN.md) | 32 | 23 | 11 | 2 | 1 | 1 | 5 |
-| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 60 | 45 | 13 | 10 | 8 | 1 | 6 |
-| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 26 | 15 | 6 | 0 | 0 | 0 | 2 |
-| [分类](by-pattern/classification.zh-CN.md) | 140 | 98 | 48 | 10 | 6 | 1 | 27 |
+| [检索与排序](by-pattern/search-ranking.zh-CN.md) | 60 | 46 | 13 | 10 | 8 | 1 | 6 |
+| [结构化抽取](by-pattern/data-extraction.zh-CN.md) | 26 | 16 | 6 | 0 | 0 | 0 | 2 |
+| [分类](by-pattern/classification.zh-CN.md) | 140 | 99 | 48 | 10 | 6 | 1 | 27 |
 | [机器学习特征抽取](by-pattern/feature-extraction.zh-CN.md) | 5 | 2 | 2 | 0 | 0 | 0 | 1 |
 | [文档分拣](by-pattern/document-triage.zh-CN.md) | 12 | 6 | 7 | 2 | 1 | 0 | 0 |
 | [工单分拣](by-pattern/support-triage.zh-CN.md) | 16 | 8 | 1 | 0 | 1 | 0 | 4 |
@@ -159,13 +159,13 @@
 
 ## 一起归档的模式
 
-有 640 行归入了不止一个模式。最常出现在同一行上的 10 对模式：
+有 641 行归入了不止一个模式。最常出现在同一行上的 10 对模式：
 
 | 模式 | 行数 |
 | --- | --- |
 | [分类](by-pattern/classification.zh-CN.md) + [内容评分](by-pattern/content-scoring.zh-CN.md) | 74 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [输出校验](by-pattern/output-validation.zh-CN.md) | 63 |
-| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [分类](by-pattern/classification.zh-CN.md) | 52 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [输出校验](by-pattern/output-validation.zh-CN.md) | 64 |
+| [安全闸门](by-pattern/safety-gating.zh-CN.md) + [分类](by-pattern/classification.zh-CN.md) | 53 |
 | [工具选择](by-pattern/tool-selection.zh-CN.md) + [安全闸门](by-pattern/safety-gating.zh-CN.md) | 48 |
 | [人工升级](by-pattern/human-escalation.zh-CN.md) + [分类](by-pattern/classification.zh-CN.md) | 43 |
 | [工具选择](by-pattern/tool-selection.zh-CN.md) + [输出校验](by-pattern/output-validation.zh-CN.md) | 38 |
@@ -176,7 +176,7 @@
 
 ## 作者
 
-有 1844 行写明了作者，共 1677 位不同的作者（按显示名比较，不区分大小写）。其中 1548 位在本目录只有一行，102 位有两行，27 位有三行或更多；单个作者最多有 6 行。本页不列出任何作者的名字：它显示的是目录的集中程度，而不是谁在贡献。
+有 1845 行写明了作者，共 1678 位不同的作者（按显示名比较，不区分大小写）。其中 1549 位在本目录只有一行，102 位有两行，27 位有三行或更多；单个作者最多有 6 行。本页不列出任何作者的名字：它显示的是目录的集中程度，而不是谁在贡献。
 
 ## 随时间的变化
 

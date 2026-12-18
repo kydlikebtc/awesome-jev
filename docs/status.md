@@ -12,18 +12,18 @@ table regenerated like the first half, each reading in it dated on its own.
 <!-- shape:start -->
 |  |  |
 | --- | --- |
-| Entries | 1960 |
-| Carrying code | 1928 |
+| Entries | 1961 |
+| Carrying code | 1929 |
 | Official (TypeSafe AI's own) | 38 |
 | Links with a dated 2xx response record | 1947 |
 | Most recent successful link-check date (dates vary by row) | 2026-12-16 |
-| Rows whose latest successful check is on that date | 1945 of 1960 |
-| Rows citing a file where the project calls Jev (`evidence`; not a CI pass count) | 1728 |
+| Rows whose latest successful check is on that date | 1945 of 1961 |
+| Rows citing a file where the project calls Jev (`evidence`; not a CI pass count) | 1729 |
 | Rows citing a file that speaks Jev's request shape rather than building on Jev (`evidence.kind` `wire-shape`) | 144 |
 | Rows citing only an example the project ships (`evidence.kind` `example-only`) | 2 |
 | Rows with code citing no file and giving no reason (neither `evidence` nor `evidence_none`) | 0 |
 | Rows naming the primitives a person read the code calling (`question_types`) | 106 |
-| Rows naming the primitives a model read the code calling (`question_types` on a row whose call site only a model has read, since 2026-10-24) | 656 |
+| Rows naming the primitives a model read the code calling (`question_types` on a row whose call site only a model has read, since 2026-10-24) | 657 |
 | Machine text signal: rows whose cited file contains a primitive's request or answer shape (`primitives_seen`; not a reading, never counted as `question_types`) | 1128 |
 | Of those, rows with no `question_types`: the text signal is all that is recorded about their primitives | 655 |
 | Machine text signal: rows whose cited file uses an experimental Jev feature, Box or an opt-in header (`experimental_seen`; not one of the three primitives; [review queue](review-queue.md#experimental)) | 75 |
@@ -40,21 +40,21 @@ table regenerated like the first half, each reading in it dated on its own.
 | Of those rows, rows whose thresholds were all read, some only by a model (`model_read_on`; [review queue](review-queue.md#model-read)) | 4 |
 | Negative results: rows whose own author measured Jev for the use and concluded against it (a benchmark's `measurement.direction` unfavourable, the `negative-result` flag on any other row; author-stated, not reproduced here; [listed below](#negative-results)) | 6 |
 | Patterns covered | 18 of 18 |
-| Rows whose `patterns` are exactly what the keyword rules suggest for their summary (agreement with the rules, not a review: any review of these rows was not recorded) | 635 of 1960 |
+| Rows whose `patterns` are exactly what the keyword rules suggest for their summary (agreement with the rules, not a review: any review of these rows was not recorded) | 635 of 1961 |
 | Rows whose patterns a person recorded reading (`patterns_reviewed`) | 1 |
-| Rows whose patterns only a model recorded reading (`patterns_model_read_on`, since 2026-10-24; shown as a model's reading; [review queue](review-queue.md#model-read)) | 196 |
-| Rows whose call site only a model recorded reading (`evidence.model_read_on`; [review queue](review-queue.md#model-read)) | 813 |
+| Rows whose patterns only a model recorded reading (`patterns_model_read_on`, since 2026-10-24; shown as a model's reading; [review queue](review-queue.md#model-read)) | 197 |
+| Rows whose call site only a model recorded reading (`evidence.model_read_on`; [review queue](review-queue.md#model-read)) | 814 |
 | Of a monthly sample of those rows, how many the month's check agreed with, and whether a person or a second model reading checked (`scripts/model_sample.py`, [docs/model-checks.json](model-checks.json); agreeing is not reading the file) | 18 of 20 (2026-12, checked by a second model reading) |
 | Alternatives whose interface records were read in every cited file, some only by a model (`wire.source[].model_read_on`; [review queue](review-queue.md#model-read)) | 0 |
 | Overview rows that are projects or plugins with code, listed apart as not yet indexed by pattern ([review queue](review-queue.md#unsorted-overview)) | 147 |
-| Summaries that are the project's own GitHub description (`summary_source` `upstream-description`) | 720 of 1960 |
+| Summaries that are the project's own GitHub description (`summary_source` `upstream-description`) | 720 of 1961 |
 | Summaries taken from that description that no longer match it (`upstream-description-stale`) | 32 |
 | Summaries marked as written for this catalogue by a person (`curated`) | 11 |
-| Summaries marked as written for this catalogue by a model (`model-written`, since 2026-10-24) | 885 |
-| Chinese summaries hand-written | 190 of 1960 |
-| Rows recording GitHub's creation date, last push and default-branch commit count for their repository (`repo_created_at`, `repo_pushed_at`, `repo_commits`; GitHub's facts at the last weekly refresh, not a judgement of upkeep) | 1875 of 1960 |
+| Summaries marked as written for this catalogue by a model (`model-written`, since 2026-10-24) | 886 |
+| Chinese summaries hand-written | 190 of 1961 |
+| Rows recording GitHub's creation date, last push and default-branch commit count for their repository (`repo_created_at`, `repo_pushed_at`, `repo_commits`; GitHub's facts at the last weekly refresh, not a judgement of upkeep) | 1875 of 1961 |
 | Rows flagged `single-commit`: one commit on the default branch (the refresh sets and clears it from `repo_commits`) | 91 |
-| Rows with a GitHub repository that at least one sibling directory links (`sources` citations, from the lists' READMEs at the last weekly read; a count of mentions, not a review) | 1861 of 1885 |
+| Rows with a GitHub repository that at least one sibling directory links (`sources` citations, from the lists' READMEs at the last weekly read; a count of mentions, not a review) | 1861 of 1886 |
 | Retired links | 54 |
 <!-- shape:end -->
 
@@ -87,7 +87,7 @@ project, and a repository no list links is not thereby worse.
 <!-- cited-by:start -->
 | Sibling directories linking the repository | Rows |
 | --- | --- |
-| 0 | 24 |
+| 0 | 25 |
 | 1 | 29 |
 | 2 | 117 |
 | 3–5 | 916 |
@@ -122,11 +122,11 @@ Every pattern has at least one entry.
 
 Thin — under 2.5% of the catalogue:
 
-- `recommendation` (8 of 1960) — The first example is a movie recommender: retrieval narrows the field, and Jev parses the request and chooses from the shortlist.
-- `feature-extraction` (10 of 1960)
-- `retry-control` (14 of 1960) — Most apparent matches are false positives: an HTTP client advertising "observable retries" is not a retry decision. The first real one was a semantic circuit breaker asking whether an HTTP 200 is a silent failure.
-- `support-triage` (28 of 1960)
-- `document-triage` (29 of 1960)
+- `recommendation` (8 of 1961) — The first example is a movie recommender: retrieval narrows the field, and Jev parses the request and chooses from the shortlist.
+- `feature-extraction` (10 of 1961)
+- `retry-control` (14 of 1961) — Most apparent matches are false positives: an HTTP client advertising "observable retries" is not a retry decision. The first real one was a semantic circuit breaker asking whether an HTTP 200 is a silent failure.
+- `support-triage` (28 of 1961)
+- `document-triage` (29 of 1961)
 <!-- gaps:end -->
 
 Two holes are in the research rather than the ecosystem: **Reddit** produced
