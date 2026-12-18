@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 357 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 359 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 345 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 347 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -621,6 +621,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[computer-use-jev](https://github.com/paulsmith/computer-use-jev)** — 以 Jev 为决策者的 macOS computer use。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · paulsmith · `Go` · 调用点 [`typesafe/client.go`](https://github.com/paulsmith/computer-use-jev/blob/HEAD/typesafe/client.go)，2026-09-22 阅读</sub>
 
+- **[Convoy](https://github.com/gokulnair2001/Convoy)** — 一个面向 iOS、Android 和 Web 的语义化端到端测试工具：你用自然语言描述每一步，它把实时无障碍树整理成元素表，询问 Jev 哪个控件符合意图并点击，再用同样方式检查预期结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · gokulnair2001 · `TS` · `choice` · `noul` · `score` · 调用点 [`src/jev/client.ts`](https://github.com/gokulnair2001/Convoy/blob/HEAD/src/jev/client.ts)，2026-12-18 模型阅读</sub>
+
 - **[Decisium](https://github.com/andletenkov/decisium)** — 用 Playwright 在真实浏览器里执行 Gherkin 测试步骤。每一轮它在一次请求里问 Jev 下一步操作哪个元素、怎么操作（两个 choice），以及这一步是否已完成（noul）；通过与否由代码判定，CI 回放录制结果，不再调用模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · andletenkov · `TS` · `choice` · `noul` · 调用点 [`src/model-decider.ts`](https://github.com/andletenkov/decisium/blob/HEAD/src/model-decider.ts)，2026-11-17 模型阅读</sub>
 
@@ -656,6 +659,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Flutter × Jev](https://github.com/chyiiiiiiiiiiii/flutter-jev)** — 用 Jev 驱动 Flutter 应用的实测实验：智能体循环读取屏幕，问 Jev 下一步该做什么并执行，需要输入的文字由 LLM 撰写，并在速度、成本和界面改名后的稳健性上与纯 LLM 智能体对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · chyiiiiiiiiiiii · `Py` · `choice` · 调用点 [`runner/jev.py`](https://github.com/chyiiiiiiiiiiii/flutter-jev/blob/HEAD/runner/jev.py)，2026-12-14 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[Forma](https://github.com/GPTchatly/Forma)** — 一个本地优先的网站和应用界面生成器：你描述想要的网站，Jev 用选择题挑选设计参数、组件变体、字段类型、面板和版块顺序；你再编辑结果并导出独立的 HTML。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · GPTchatly · `JS` · `choice` · 调用点 [`server/jev.mjs`](https://github.com/GPTchatly/Forma/blob/HEAD/server/jev.mjs)，2026-12-18 模型阅读</sub>
 
 - **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — 一组用 Claude 构建的浏览器游戏，由 Jev 替玩家做决定，包括俄罗斯方块、国际象棋和一款类大富翁游戏。Cloudflare Worker 在每日调用上限内把各游戏的请求转发给 Jev，并记录对局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · productowner-ro · `JS` · `choice` · `noul` · 调用点 [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js)，2026-12-13 模型阅读</sub>

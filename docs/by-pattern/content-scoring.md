@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 255 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 258 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 246 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 249 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -419,6 +419,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Elo Jev 4 Investment Ideas](https://github.com/didierrlopes/elo-jev-4-investment-ideas)** — Local round-robin tournament for deciding which investment ideas deserve more research: every idea meets every other on each of your weighted criteria, Jev chooses the stronger of the two on that criterion, and the results become Elo standings with a match matrix you can open. <sub>(written by a model)</sub>
   <sub>`Project` · didierrlopes · `JS` · `choice` · call site [`judge.mjs`](https://github.com/didierrlopes/elo-jev-4-investment-ideas/blob/HEAD/judge.mjs), read by a model 2026-11-29</sub>
 
+- **[ErisLint](https://github.com/Eriskii/ErisLint)** — Rust linter for code-quality rules you write in JSON: it asks Jev whether a function is needlessly complicated, a name is misleading or a comment adds anything, and maps the answers to warnings or errors by your thresholds. CLI with an optional VS Code extension. <sub>(written by a model)</sub>
+  <sub>`Project` · Eriskii · `Rs` · `choice` · call site [`src/jev.rs`](https://github.com/Eriskii/ErisLint/blob/HEAD/src/jev.rs), read by a model 2026-12-18</sub>
+
 - **[FeedGate](https://github.com/zsoxi/feedgate)** — Chrome extension that filters social feed noise: for each post it asks Jev yes/no estimates for unwanted advertising, feed spam, engagement bait, low-signal filler and scam-like content, and hides a post reversibly only past explicit thresholds; a post being promotional is not itself a reason. <sub>(written by a model)</sub>
   <sub>`Project` · zsoxi · `JS` · `noul` · call site [`src/typesafe.js`](https://github.com/zsoxi/feedgate/blob/HEAD/src/typesafe.js), read by a model 2026-12-16</sub>
 
@@ -439,6 +442,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Heliotrope](https://github.com/StellarieX/Heliotrope)** — Household and EV charging scheduler that compares charging plans on a shared feeder: when configured, Jev classifies each saved household load (how it can be scheduled, what kind it is) and scores how essential each appliance is, and the scheduler uses the answers. <sub>(written by a model)</sub>
   <sub>`Project` · StellarieX · `Py` · `choice` · `score` · call site [`backend/app/services/jev_client.py`](https://github.com/StellarieX/Heliotrope/blob/HEAD/backend/app/services/jev_client.py), read by a model 2026-12-12</sub>
+
+- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — Self-hosted helper for tricky conversations and everyday decisions: Jev analyzes a chat's intent, risk, emotion and needs, answers your own yes/no, choice and score questions, and ranks candidate replies that an LLM drafts. <sub>(written by a model)</sub>
+  <sub>`Project` · GuSheng107 · `Py` · `noul` · `choice` · `score` · call site [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py), read by a model 2026-12-18</sub>
 
 - **[heyreach-jev-bot](https://github.com/matthew004-web/heyreach-jev-bot)** — Outreach helper for HeyReach that asks Jev to score each LinkedIn lead's fit, score first-message variants and the chance of a reply, and choose the best message; it then writes lead lists and DRAFT campaigns back to HeyReach and never sends anything itself. <sub>(written by a model)</sub>
   <sub>`Project` · matthew004-web · `Py` · `score` · `noul` · `choice` · call site [`gtm_bot/jev.py`](https://github.com/matthew004-web/heyreach-jev-bot/blob/HEAD/gtm_bot/jev.py), read by a model 2026-11-14 · ⚠ `no licence` `3rd-party key`</sub>
@@ -718,6 +724,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Sael](https://github.com/cipherTing/sael)** — Text-review gateway in front of OpenAI- and Anthropic-format AI services: Jev answers a set of nouls and scores about each turn's user input, the gateway blocks or logs by the rules and thresholds you set in its console, and forwards the rest unchanged. <sub>(written by a model)</sub>
   <sub>`Project` · cipherTing · `Go` · `noul` · `score` · call site [`cli/internal/questions/moderation.go`](https://github.com/cipherTing/sael/blob/HEAD/cli/internal/questions/moderation.go), read by a model 2026-11-11</sub>
+
+- **[Sales Copilot](https://github.com/felipenunes07/playbook-sales-copilot)** — Copilot for sales calls: on every utterance it asks Jev about 37 questions in one request and updates the live probability of closing, the stage of the call and the next best play from a 15-move playbook with a suggested line. <sub>(written by a model)</sub>
+  <sub>`Project` · felipenunes07 · `Py` · `noul` · `choice` · `score` · call site [`copilot/jev_client.py`](https://github.com/felipenunes07/playbook-sales-copilot/blob/HEAD/copilot/jev_client.py), read by a model 2026-12-18 · ⚠ `no licence`</sub>
 
 - **[shady-town](https://github.com/tpaulshippy/shady-town)** — Shady Town: social-deduction party game for the living room TV, moderated by TypeSafe Jev <sub>(upstream description)</sub>
   <sub>`Project` · tpaulshippy · `Rb` · call site [`lib/shady_town/evaluator.rb`](https://github.com/tpaulshippy/shady-town/blob/HEAD/lib/shady_town/evaluator.rb), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>

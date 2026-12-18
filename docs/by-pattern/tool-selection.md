@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 357 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 359 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 345 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 347 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -621,6 +621,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[computer-use-jev](https://github.com/paulsmith/computer-use-jev)** — macOS computer use driven by Jev (TypeSafe System One) as the decision maker <sub>(upstream description)</sub>
   <sub>`Project` · paulsmith · `Go` · call site [`typesafe/client.go`](https://github.com/paulsmith/computer-use-jev/blob/HEAD/typesafe/client.go), read 2026-09-22</sub>
 
+- **[Convoy](https://github.com/gokulnair2001/Convoy)** — Semantic end-to-end testing for iOS, Android and web: you describe each step in plain language, it dumps the live accessibility tree into an element table, asks Jev which control matches the intent and taps it, and checks the expected outcome the same way. <sub>(written by a model)</sub>
+  <sub>`Project` · gokulnair2001 · `TS` · `choice` · `noul` · `score` · call site [`src/jev/client.ts`](https://github.com/gokulnair2001/Convoy/blob/HEAD/src/jev/client.ts), read by a model 2026-12-18</sub>
+
 - **[Decisium](https://github.com/andletenkov/decisium)** — Runs Gherkin test steps in a real browser with Playwright. Each turn it asks Jev in one request which element to act on and how (two choices) and whether the step is done (noul); code decides pass or fail, and CI replays the recordings with no model calls. <sub>(written by a model)</sub>
   <sub>`Project` · andletenkov · `TS` · `choice` · `noul` · call site [`src/model-decider.ts`](https://github.com/andletenkov/decisium/blob/HEAD/src/model-decider.ts), read by a model 2026-11-17</sub>
 
@@ -656,6 +659,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Flutter × Jev](https://github.com/chyiiiiiiiiiiii/flutter-jev)** — Measured experiments in driving a Flutter app with Jev: an agent loop reads the screen, asks Jev which action to take next and performs it, while an LLM writes any text, and runs compare this against LLM-only agents on speed, cost and robustness to UI renames. <sub>(written by a model)</sub>
   <sub>`Benchmark` · chyiiiiiiiiiiii · `Py` · `choice` · call site [`runner/jev.py`](https://github.com/chyiiiiiiiiiiii/flutter-jev/blob/HEAD/runner/jev.py), read by a model 2026-12-14 · ⚠ `vendor numbers`</sub>
+
+- **[Forma](https://github.com/GPTchatly/Forma)** — Local-first website and app UI builder: you describe a site, and Jev picks its design settings, component variants, typed fields, panels and section order with choice questions; you edit the result and export standalone HTML. <sub>(written by a model)</sub>
+  <sub>`Project` · GPTchatly · `JS` · `choice` · call site [`server/jev.mjs`](https://github.com/GPTchatly/Forma/blob/HEAD/server/jev.mjs), read by a model 2026-12-18</sub>
 
 - **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — Browser games built with Claude in which Jev makes the players' decisions, in Tetris, chess and a Monopoly-like game. A Cloudflare Worker passes each game's calls to Jev under a daily cap and logs the games. <sub>(written by a model)</sub>
   <sub>`Project` · productowner-ro · `JS` · `choice` · `noul` · call site [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js), read by a model 2026-12-13</sub>

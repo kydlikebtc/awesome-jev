@@ -4,11 +4,11 @@
 
 _Score or re-rank candidates from a cheaper retrieval step._
 
-Every catalogued example of this decision — 142 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 145 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#search-ranking): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 138 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 141 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -285,6 +285,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[unified-brain](https://github.com/DevLoops-ai/unified-brain)** — Evidence-gathering layer for coding agents over MCP: retrieval from a local SQLite memory finds candidate code and documents, then a decision model scores each skill, follows names through the code and decides which leads reach the writer, so any language model answers in one pass. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · DevLoops-ai · `Py` · `noul` · `choice` · `score` · call site [`codebase_qa_service.py`](https://github.com/DevLoops-ai/unified-brain/blob/HEAD/codebase_qa_service.py), read by a model 2026-11-27 · ⚠ `vendor numbers`</sub>
 
+- **[Ad Lab](https://github.com/artemnovitckii/ad-pattern-lab)** — Turns competitor ads into a searchable research library: Jev reads each creative image directly and classifies it along seven dimensions with choice and score questions, so you can filter and find examples worth studying before making your next ad. <sub>(written by a model)</sub>
+  <sub>`Project` · artemnovitckii · `JS` · `choice` · `score` · call site [`lib/providers.mjs`](https://github.com/artemnovitckii/ad-pattern-lab/blob/HEAD/lib/providers.mjs), read by a model 2026-12-18</sub>
+
 - **[agent-seek](https://github.com/Gitmaxd/agent-seek)** — Agent Seek — precision web recall for agents. You.com discover + TypeSafe Jev ranking. MCP + REST. Live demo: https://agentseek.dev <sub>(upstream description)</sub>
   <sub>`Plugin` · gitmaxd · `Py` · call site [`packages/core/rank/jev.py`](https://github.com/Gitmaxd/agent-seek/blob/HEAD/packages/core/rank/jev.py), read 2026-09-24</sub>
 
@@ -320,6 +323,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[genigrep](https://github.com/Cloudgeni-ai/genigrep)** — Code search for coding agents and people: ripgrep finds candidate files from a question and keywords, then Jev ranks the files and checks each passage with nouls (relevant? covers this part?), and only the passages that answer are printed. It is a CLI, an MCP server, a library and a skill. <sub>(written by a model)</sub>
   <sub>`Project` · Cloudgeni-ai · `TS` · `noul` · call site [`src/engine/client.ts`](https://github.com/Cloudgeni-ai/genigrep/blob/HEAD/src/engine/client.ts), read by a model 2026-11-18 · ⚠ `vendor numbers`</sub>
+
+- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — Self-hosted helper for tricky conversations and everyday decisions: Jev analyzes a chat's intent, risk, emotion and needs, answers your own yes/no, choice and score questions, and ranks candidate replies that an LLM drafts. <sub>(written by a model)</sub>
+  <sub>`Project` · GuSheng107 · `Py` · `noul` · `choice` · `score` · call site [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py), read by a model 2026-12-18</sub>
 
 - **[Jetriever](https://github.com/imlrz/Jetriever)** — Agent-memory retrieval service that ranks by usefulness rather than similarity: for every stored chunk of a user it asks Jev, through OpenRouter's decisions API, a noul question on whether the chunk is useful for the current query, and returns the five highest. <sub>(written by a model)</sub>
   <sub>`Project` · imlrz · `Py` · `noul` · call site [`app/jev.py`](https://github.com/imlrz/Jetriever/blob/HEAD/app/jev.py), read by a model 2026-12-05</sub>
@@ -443,6 +449,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[sift](https://github.com/tylergibbs1/sift)** — Chrome extension that re-ranks Google results with TypeSafe Jev and folds away sales pages and SEO filler. <sub>(upstream description)</sub>
   <sub>`Plugin` · tylergibbs1 · `TS` · call site [`src/jev/client.ts`](https://github.com/tylergibbs1/sift/blob/HEAD/src/jev/client.ts), read 2026-09-24</sub>
+
+- **[tokencrunch](https://github.com/eyaltoledano/tokencrunch)** — Keeps coding-agent context lean before compaction: it spills noisy logs to disk, guards repeat reads and loops, and narrows reads and searches with a local reranker, optionally asking Jev yes/no questions about which lines are relevant in hybrid or Jev-only mode. <sub>(written by a model)</sub>
+  <sub>`Project` · eyaltoledano · `Rs` · `noul` · call site [`src/jev.rs`](https://github.com/eyaltoledano/tokencrunch/blob/HEAD/src/jev.rs), read by a model 2026-12-18 · ⚠ `vendor numbers`</sub>
 
 - **[typesafe-as-a-judge](https://github.com/E-FL/typesafe-as-a-judge)** — Unofficial community MCP plugin for Codex and Claude Code using TypeSafe Jev for bounded routing, ranking, extraction, verification, and escalation <sub>(upstream description)</sub>
   <sub>`Plugin` · e-fl · `JS` · call site [`server/judge.mjs`](https://github.com/E-FL/typesafe-as-a-judge/blob/HEAD/server/judge.mjs), read 2026-09-22</sub>

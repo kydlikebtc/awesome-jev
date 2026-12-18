@@ -4,11 +4,11 @@
 
 _对来自廉价检索步骤的候选做打分或重排。_
 
-这个决策的全部已收录例子 —— 共 142 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 145 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#search-ranking)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#search-ranking)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 138 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 141 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -285,6 +285,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[unified-brain](https://github.com/DevLoops-ai/unified-brain)** — 一个通过 MCP 为编程智能体收集证据的层：先从本地 SQLite 记忆中检索候选代码和文档，再由决策模型给每个技能打分、顺着名字追踪代码，并决定哪些线索交给写作模型，让任意语言模型一次作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · DevLoops-ai · `Py` · `noul` · `choice` · `score` · 调用点 [`codebase_qa_service.py`](https://github.com/DevLoops-ai/unified-brain/blob/HEAD/codebase_qa_service.py)，2026-11-27 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[Ad Lab](https://github.com/artemnovitckii/ad-pattern-lab)** — 把竞争对手的广告整理成可检索的研究库：Jev 直接读取每张广告创意图片，用选择题和打分题从七个维度对其分类，方便你在制作下一条广告前筛选、找到值得研究的样例。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · artemnovitckii · `JS` · `choice` · `score` · 调用点 [`lib/providers.mjs`](https://github.com/artemnovitckii/ad-pattern-lab/blob/HEAD/lib/providers.mjs)，2026-12-18 模型阅读</sub>
+
 - **[agent-seek](https://github.com/Gitmaxd/agent-seek)** — Agent Seek——为智能体提供精准的网页召回：You.com 负责发现，TypeSafe Jev 负责排序。提供 MCP 与 REST。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · gitmaxd · `Py` · 调用点 [`packages/core/rank/jev.py`](https://github.com/Gitmaxd/agent-seek/blob/HEAD/packages/core/rank/jev.py)，2026-09-24 阅读</sub>
 
@@ -320,6 +323,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[genigrep](https://github.com/Cloudgeni-ai/genigrep)** — 面向编码智能体和人的代码搜索：ripgrep 根据问题和关键词找出候选文件，再由 Jev 用 noul 给文件排序并检查每段内容（是否相关、是否覆盖问题的这一部分），只输出能回答问题的段落。它有命令行、MCP 服务器、库和技能几种形式。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Cloudgeni-ai · `TS` · `noul` · 调用点 [`src/engine/client.ts`](https://github.com/Cloudgeni-ai/genigrep/blob/HEAD/src/engine/client.ts)，2026-11-18 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — 一个自托管的助手，帮你应对棘手对话和日常决策：Jev 分析聊天中的意图、风险、情绪和需求，回答你自己提出的是非、选择和打分问题，并对大模型起草的候选回复排序。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · GuSheng107 · `Py` · `noul` · `choice` · `score` · 调用点 [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py)，2026-12-18 模型阅读</sub>
 
 - **[Jetriever](https://github.com/imlrz/Jetriever)** — 一个按有用性而非相似度排序的代理记忆检索服务：对某个用户存储的每个片段，它经 OpenRouter 的决策 API 向 Jev 提一道是非题，问该片段对当前查询是否有用，并返回得分最高的五个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · imlrz · `Py` · `noul` · 调用点 [`app/jev.py`](https://github.com/imlrz/Jetriever/blob/HEAD/app/jev.py)，2026-12-05 模型阅读</sub>
@@ -443,6 +449,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[sift](https://github.com/tylergibbs1/sift)** — 用 TypeSafe Jev 重排 Google 搜索结果的 Chrome 扩展，并收起销售页面和 SEO 填充内容。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · tylergibbs1 · `TS` · 调用点 [`src/jev/client.ts`](https://github.com/tylergibbs1/sift/blob/HEAD/src/jev/client.ts)，2026-09-24 阅读</sub>
+
+- **[tokencrunch](https://github.com/eyaltoledano/tokencrunch)** — 在上下文压缩前就为编程智能体精简上下文：把冗长日志转存到磁盘，防止重复读取和循环，并用本地重排模型缩小读取与搜索范围；在混合或纯 Jev 模式下，还会就哪些行相关向 Jev 提是非题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · eyaltoledano · `Rs` · `noul` · 调用点 [`src/jev.rs`](https://github.com/eyaltoledano/tokencrunch/blob/HEAD/src/jev.rs)，2026-12-18 模型阅读 · ⚠ `厂商自报数据`</sub>
 
 - **[typesafe-as-a-judge](https://github.com/E-FL/typesafe-as-a-judge)** — 给 Codex 与 Claude Code 的非官方社区 MCP 插件，用 Jev 做有界路由。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · e-fl · `JS` · 调用点 [`server/judge.mjs`](https://github.com/E-FL/typesafe-as-a-judge/blob/HEAD/server/judge.mjs)，2026-09-22 阅读</sub>

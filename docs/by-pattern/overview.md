@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 595 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 599 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 430 · wire shape 125 · example only 0 · independent reports 35 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 433 · wire shape 126 · example only 0 · independent reports 36 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -848,6 +848,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Agent Tools](https://github.com/jkudish/jev-agent-tools)** — Node library with one ask() that sends your typed questions to Jev through TypeSafe, OpenRouter, Cloudflare or Vercel AI Gateway, picked from the environment, and validates every answer before returning it, so a malformed response comes back as a typed rejection instead of a verdict. <sub>(written by a model)</sub>
   <sub>`SDK` · jkudish · `TS` · `choice` · `score` · `noul` · call site [`src/transports/typesafe.ts`](https://github.com/jkudish/jev-agent-tools/blob/HEAD/src/transports/typesafe.ts), read by a model 2026-11-10</sub>
 
+- **[Jev Bush](https://github.com/artalis-io/jev-bush)** — CPU-first decision engine in C for DiffusionGemma that turns a state, a natural-language predicate and a candidate set into a probability distribution by reading candidate logits, and serves it over HTTP in Jev's /v1/systemone request shape. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · artalis-io · `C` · cited file [`src/serving/http/openjev.c`](https://github.com/artalis-io/jev-bush/blob/HEAD/src/serving/http/openjev.c), read by a model 2026-12-18 · ⚠ `not Jev itself`</sub>
+
 - **[Jev Decision](https://github.com/Coding-Dev-Tools/jev-decision)** — Portable client, CLI and MCP server that give coding-agent harnesses (Claude Code, Codex, Cursor, Gemini CLI, OpenCode and others) budgeted Jev decisions: yes/no, choice and score answers under a shared daily budget ledger. Results are advice only and never grant a permission. <sub>(written by a model)</sub>
   <sub>`SDK` · Coding-Dev-Tools · `Py` · call site [`jev_decision/client.py`](https://github.com/Coding-Dev-Tools/jev-decision/blob/HEAD/jev_decision/client.py), read by a model 2026-12-15</sub>
 
@@ -1049,6 +1052,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[judgment](https://github.com/chussenot/judgment)** — Rust crate and jud command line for typed judgments: a decision is written as a file of questions and thresholds, Jev answers it (noul, choice or score, images included), each answer can only be read as the type asked, and recorded answers let the decision be tested and tuned with no key. <sub>(written by a model)</sub>
   <sub>`SDK` · chussenot · `Rs` · `noul` · `choice` · `score` · call site [`src/client.rs`](https://github.com/chussenot/judgment/blob/HEAD/src/client.rs), read by a model 2026-11-25</sub>
 
+- **[judgy](https://github.com/feuersteiner/judgy)** — Zero-dependency TypeScript utilities for decision models, like Lodash where the callback is a sentence: filter, some, every, find, rank, tag and match a list by asking Jev about each item, with text, image, video or PDF context. <sub>(written by a model)</sub>
+  <sub>`SDK` · feuersteiner · `TS` · call site [`src/providers/systemone/index.ts`](https://github.com/feuersteiner/judgy/blob/HEAD/src/providers/systemone/index.ts), read by a model 2026-12-18</sub>
+
 - **[KLibJev](https://github.com/BoD/klibjev)** — Kotlin Multiplatform client for Jev: evaluate text or structured data with noul, choice and score questions and get typed answers with probabilities; since 1.1.0 it also sends images and Box questions. Published on Maven Central. <sub>(written by a model)</sub>
   <sub>`SDK` · BoD · `Kt` · `noul` · `choice` · `score` · call site [`library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt`](https://github.com/BoD/klibjev/blob/HEAD/library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt), read by a model 2026-11-23</sub>
 
@@ -1066,6 +1072,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[LLM Router](https://github.com/autremachine/bosco)** — OpenAI-compatible load balancer for LLM and embedding servers spread over a LAN (llama.cpp, Ollama, vLLM, LM Studio) with an admin console; it added a POST /v1/systemone route that forwards Jev-shaped requests to whichever machine serves the requested local decision model. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · autremachine · `Py` · cited file [`llm_router/api.py`](https://github.com/autremachine/bosco/blob/HEAD/llm_router/api.py), read by a model 2026-12-03 · ⚠ `not Jev itself`</sub>
+
+- **[mcps: TypeSafe server](https://github.com/foreverworks/mcps)** — MCP server, part of a collection for a company's everyday work, that lets an AI assistant ask Jev typed choice, score and yes/no questions over a state through TypeSafe's API, with plugins for Claude Code, Cursor and other clients. <sub>(written by a model)</sub>
+  <sub>`Integration` · foreverworks · `TS` · call site [`servers/typesafe/src/infra/typesafeApi.ts`](https://github.com/foreverworks/mcps/blob/HEAD/servers/typesafe/src/infra/typesafeApi.ts), read by a model 2026-12-18</sub>
 
 - **[Micdrop](https://github.com/Godefroy/micdrop)** — Open-source TypeScript SDK for real-time voice conversations with AI on your own Node server; its @micdrop/typesafe package classifies each user turn with Jev when it ends, asking the choice, score and noul questions the developer defines, with the turn before as history. <sub>(written by a model)</sub>
   <sub>`Integration` · Godefroy · `TS` · `choice` · `score` · `noul` · call site [`packages/typesafe/src/TypesafeClassifier.ts`](https://github.com/Godefroy/micdrop/blob/HEAD/packages/typesafe/src/TypesafeClassifier.ts), read by a model 2026-12-17</sub>
@@ -1318,6 +1327,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)** — Independent, source-linked research on TypeSafe AI's Jev (System One), with 947 rubric-scored public repositories, recurring patterns, datasets, and bilingual documentation. <sub>(upstream description)</sub>
   <sub>`Benchmark` · g0runmezadam · `Py`</sub>
+
+- **[what-the-jev?!](https://github.com/keta1930/what-the-jev)** — Experiment framework and showcase that runs Jev on many tasks at scale, from knowledge-cutoff probes to paper reading, ethics dilemmas and prompt-injection detection, and publishes the responses and findings on a bilingual site. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · keta1930 · `Py` · `choice` · `noul` · `score` · call site [`src/decision_models/runner.py`](https://github.com/keta1930/what-the-jev/blob/HEAD/src/decision_models/runner.py), read by a model 2026-12-18</sub>
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)** — Calibration benchmark for decision models on Chinese tasks (voice and support routing, urgency, scam detection, escalation): it asks Jev and open models choice, noul and score questions and reports accuracy, calibration error, option-order flips and Traditional Chinese flips. <sub>(written by a model)</sub>
   <sub>`Benchmark` · CodyQin · `Py` · `choice` · `noul` · `score` · call site [`src/jev_adapter.py`](https://github.com/CodyQin/zh-decision-bench/blob/HEAD/src/jev_adapter.py), read by a model 2026-11-15</sub>
