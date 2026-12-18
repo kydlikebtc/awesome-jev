@@ -110,7 +110,7 @@ Every launch of 2026-W46, with the votes discounted and why: [the week's page](h
 
 Products built on Jev, launched by their makers once a week, or hunted by anyone who found one. People vote with a thumbs-up on each launch's post in [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches); the week closes on Sunday 23:59 UTC with a rank. Votes say how many people cared; the evidence beside each launch says who read the code that calls Jev. The two are never added together, and a rank is not this catalogue's recommendation. [The board](https://kydlikebtc.github.io/awesome-jev/launches.html) has every week, a page per product and per maker, and the rising list.
 
-### ★ Rising: 2026-12-10 to 2026-12-17
+### ★ Rising: 2026-12-11 to 2026-12-18
 
 <table>
 <tr>
@@ -118,10 +118,10 @@ Products built on Jev, launched by their makers once a week, or hunted by anyone
 <td>
 
 **[Claude Model Router](https://kydlikebtc.github.io/awesome-jev/products/claude-router.html)** — Claude Code mod that picks the model and effort for each turn and each subagent from a classifier's advice. Jev is the default classifier: one choice for the tier and one for the turn's activity, re-asked every few requests. Clef, OpenAI or a local Ollama model can stand in. <sub>(written by a model)</sub><br>
-<sub>55 → 96 stars (+75%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=claude-router&title=Launch%3A%20Claude%20Model%20Router)</sub>
+<sub>55 → 97 stars (+76%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=claude-router&title=Launch%3A%20Claude%20Model%20Router)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+41</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+42</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html"><img src="https://github.com/flaviomartil.png?size=96" width="48" height="48" alt="Herdr-Jev"></a></td>
@@ -138,30 +138,30 @@ Products built on Jev, launched by their makers once a week, or hunted by anyone
 <td>
 
 **[tiptour-macos](https://kydlikebtc.github.io/awesome-jev/products/tiptour-macos.html)** — macOS menu-bar assistant driven by voice. With its JEV provider, two Jev choices pick, from your spoken command, one of at most 160 controls detected on screen and an action (click, double-click, right-click or point), and TipTour performs it. Only the transcript and control labels are sent. <sub>(written by a model)</sub><br>
-<sub>712 → 774 stars (+9%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=tiptour-macos&title=Launch%3A%20tiptour-macos)</sub>
+<sub>712 → 776 stars (+9%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=tiptour-macos&title=Launch%3A%20tiptour-macos)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+62</b><br><sub>stars</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
-<td>
-
-**[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — Agent memory server that can hand two jobs to a decision model: re-ranking a recall pool with one Noul per candidate, optionally dropping unhelpful and duplicate memories, and settling easy consolidation cases with Choice questions before the LLM sees them. <sub>(written by a model)</sub><br>
-<sub>69,385 → 74,211 stars (+7%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+4,826</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+64</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/openwhisper.html"><img src="https://github.com/Knuckles92.png?size=96" width="48" height="48" alt="openwhisper"></a></td>
 <td>
 
 **[openwhisper](https://kydlikebtc.github.io/awesome-jev/products/openwhisper.html)** — Local speech-to-text, dictation, and meetings with Whisper and OpenAI API. Optional Windows x64 engines: Parakeet, Qwen3-ASR, Nemotron Streaming, and Moonshine.<br>
-<sub>332 → 352 stars (+6%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=openwhisper&title=Launch%3A%20openwhisper)</sub>
+<sub>333 → 354 stars (+6%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=openwhisper&title=Launch%3A%20openwhisper)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+20</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+21</b><br><sub>stars</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
+<td>
+
+**[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — Agent memory server that can hand two jobs to a decision model: re-ranking a recall pool with one Noul per candidate, optionally dropping unhelpful and duplicate memories, and settling easy consolidation cases with Choice questions before the LLM sees them. <sub>(written by a model)</sub><br>
+<sub>70,609 → 74,618 stars (+6%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+4,009</b><br><sub>stars</sub></td>
 </tr>
 </table>
 
