@@ -14,3 +14,5 @@
 # catalogued or declined is shown as settled until the upkeep deletes it.
 apurvamisra/system_one_model_course  # course notebooks build the requests; no library or tool code calls Jev outside them
 ericjuta/omp-jevify  # no Jev call site in the plugin; judge_batch is the host agent's own tool and extraction goes through other providers
+abhinand5/meddecide  # trains and benchmarks its own open medical decision models; no TypeSafe call found, so whether it is an alternative in Jev's shape needs a closer read
+oteissonniere/rone  # provider-neutral /v1/systemone CLI and console; the code has no Jev preset, the user sets the endpoint
