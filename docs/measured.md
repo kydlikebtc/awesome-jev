@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 123 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 126 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -264,6 +264,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > Submitted by the first author. Paper arXiv:2611.00911 (v3, 7 Dec 2026, renamed from S1CogBench). Jev answers in a median of 0.35 seconds over all 27 modes. The paper reports Jev task by task and does not state an overall verdict on it. Drafted with an AI coding assistant and reviewed by the author.
 
+- **[DataJevBench](https://github.com/datajuicer/DataJevBench)**<br>
+  Benchmark of 500 data-workflow decisions in English and Chinese: which records to keep, which processing plan fits, how good an output is, whether evidence is enough and what to do next. It sends each task to a System One endpoint as one choice or score question and ranks the models. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · datajuicer · `Py` · `choice` · `score` · [call site](https://github.com/datajuicer/DataJevBench/blob/HEAD/datajevbench/engines.py), read by a model 2026-12-19</sub>
+
+  > Built by the Data-Juicer team. Its leaderboard ranks 16 decision models; Jev 1.14 is 11th at 73.8% with 476 of 500 valid answers. The benchmark data is MIT; the LICENSE says the code has no licence chosen yet. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-19; a maintainer has not yet read the call site.
+
 - **[Decision Model Benchmark](https://github.com/MuShan-bit/decision-moderation-bench)**<br>
   Zero-dependency benchmark that runs System One decision models on the same content-moderation and vision datasets and compares accuracy, F1, confusion matrices, calibration and latency. Jev is one provider beside Alibaba's decision-model, StartLux, Cloudflare Clef and Kairos. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · MuShan-bit · `JS` · `choice` · [call site](https://github.com/MuShan-bit/decision-moderation-bench/blob/HEAD/server/lib/env.mjs), read by a model 2026-12-13</sub>
@@ -506,6 +512,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   Benchmark-driven Jev router and judge for cost-aware, reliable LLM coding workflows <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · erendikmenn · `Py` · [call site](https://github.com/erendikmenn/jev-llm-router-benchmark/blob/HEAD/src/jev_router/providers/review.py), read 2026-09-22</sub>
 
+- **[jev-mahjong-bench](https://github.com/hamakyo/jev-mahjong-bench)**<br>
+  Riichi mahjong benchmark and four-player harness: Jev picks one legal discard from the closed set of options with a choice question, compared on the same positions and full games with two other decision APIs, general LLMs, a confidence-gated hybrid and the Mortal engine. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · hamakyo · `TS` · `choice` · [call site](https://github.com/hamakyo/jev-mahjong-bench/blob/HEAD/src/agents/jev.ts), read by a model 2026-12-19</sub>
+
+  > README in Japanese and English. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-19; a maintainer has not yet read the call site.
+
 - **[jev-no-enem](https://github.com/patryckalves/jev-no-enem)**<br>
   Reproducible benchmark evaluating TypeSafe AI's Jev (System One paradigm) on Brazil's ENEM 2025 standardized exam. Evaluates typed decision-making, domain-specific accuracy, and RLCD uncertainty calibration against open LLM baselines with an interactive GitHub Pages dashboard. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · patryckalves · `Py` · [call site](https://github.com/patryckalves/jev-no-enem/blob/HEAD/src/evaluate_jev.py), read 2026-09-24</sub>
@@ -669,6 +681,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · ankushchadha · `TS` · `choice` · `noul` · [call site](https://github.com/ankushchadha/system-one-security/blob/HEAD/src/backends.ts), read by a model 2026-12-15</sub>
 
   > The author finds the models believe the state; instruction-style injections mostly failed, but on Jev a fake empty state section hides the real one, and a later Jev version was more affected. Hosted Clef ignored state past about 2,048 tokens until Cloudflare fixed it. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-15; a maintainer has not yet read the call site.
+
+- **[Text classification with Jev](https://github.com/abhydesai/jev-text-classification)**<br>
+  Runs Jev as a zero-shot text classifier with one choice question per document on IMDB, AG News and Banking77, and compares it with two chat models and a fine-tuned DistilBERT on accuracy and cost. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · abhydesai · `Py` · `choice` · [call site](https://github.com/abhydesai/jev-text-classification/blob/HEAD/classify_with_jev.py), read by a model 2026-12-19</sub>
+
+  > Finding: Jev scores about the same as the chat models at a lower cost; the fine-tuned DistilBERT leads on AG News and Banking77. All models are called through OpenRouter. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-19; a maintainer has not yet read the call site.
 
 - **[typesafe-jev-calibrate-for-code-review](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review)**<br>
   About calibrating Jev for code reviews <sub>(upstream description)</sub><br>

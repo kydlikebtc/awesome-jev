@@ -4,11 +4,11 @@
 
 _在输出到达用户前，按评分标准检查模型产出。_
 
-这个决策的全部已收录例子 —— 共 240 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 243 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#output-validation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#output-validation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 235 · 接口形态 1 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 238 · 接口形态 1 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -383,6 +383,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Cribrix](https://github.com/david96182/cribrix)** — 一个精确优先的 RAG 编排器，让流程可以拒答：Jev 为每个问题选择路由，为检索到的每个片段的相关性打分，判断它是否回答了问题或夹带注入指令，并在返回前逐条核查草拟答案中的论断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · david96182 · `Py` · `choice` · `score` · `noul` · 调用点 [`cribrix/clients/jev.py`](https://github.com/david96182/cribrix/blob/HEAD/cribrix/clients/jev.py)，2026-12-07 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[DataJevBench](https://github.com/datajuicer/DataJevBench)** — 一个包含 500 道数据工作流决策题的中英文基准：保留哪些记录、选哪种处理方案、输出质量如何、证据是否充分以及下一步该做什么。它把每道题作为一个选择题或打分题发送到 System One 端点，并对各模型排名。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · datajuicer · `Py` · `choice` · `score` · 调用点 [`datajevbench/engines.py`](https://github.com/datajuicer/DataJevBench/blob/HEAD/datajevbench/engines.py)，2026-12-19 模型阅读</sub>
+
 - **[diffjury](https://github.com/raihankhan-rk/diffjury)** — PR 风险路由器兼代码审查教练。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · raihankhan-rk · `TS` · 调用点 [`src/lib/review.ts`](https://github.com/raihankhan-rk/diffjury/blob/HEAD/src/lib/review.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
@@ -409,6 +412,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Frontier Orchestration](https://github.com/bebecap/frontier-orchestration)** — 一个把高风险工作分派给 Claude、Codex 和 Gemini 的智能体技能：由 System One 模型为每项任务选模型，并把选择判为执行、升级或拒绝，同时定下复核级别和投入程度，结果再交给另一家厂商的模型复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · bebecap · `Py` · `choice` · `noul` · `score` · 调用点 [`skills/frontier-orchestration/scripts/fo_config.py`](https://github.com/bebecap/frontier-orchestration/blob/HEAD/skills/frontier-orchestration/scripts/fo_config.py)，2026-12-13 模型阅读</sub>
+
+- **[Gemini + Jev Bridge for Codex](https://github.com/helikirmi2/codex-gemini-jev-bridge)** — 一个本地 MCP 服务器，让 Codex 把常规的起草和分析工作交给 Gemini，再由 Jev 按每条验收标准以“通过、不通过、证据不足”的选择题检查草稿，之后由 Codex 审阅并应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · helikirmi2 · `JS` · `choice` · 调用点 [`core.mjs`](https://github.com/helikirmi2/codex-gemini-jev-bridge/blob/HEAD/core.mjs)，2026-12-19 模型阅读</sub>
 
 - **[GraphPaper](https://github.com/AronAxe/GraphPaper)** — 一个本地优先的写作工作室，面向非虚构、虚构和科学书稿，把资料变成知识图谱、写作角度、大纲和草稿；可选的 Jev 问题用于引导资料挑选、图谱探索、修改检查和研究分流，并展示答案的概率分布。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · AronAxe · `Py` · `noul` · `score` · `choice` · 调用点 [`graphpaper/jev_budget.py`](https://github.com/AronAxe/GraphPaper/blob/HEAD/graphpaper/jev_budget.py)，2026-11-29 模型阅读</sub>
@@ -667,6 +673,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>
+
+- **[openevals](https://github.com/memovai/openevals)** — 面向智能体的在线评估：用 Jev 问题给生产流量中的每条轨迹、每次工具调用或 LLM 步骤打分，例如这一步是否取得进展、是否偏离任务，并把分数写回 Langfuse。不确定的答案可交给 Claude 复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · memovai · `TS` · `noul` · `score` · `choice` · 调用点 [`src/eval/jev.ts`](https://github.com/memovai/openevals/blob/HEAD/src/eval/jev.ts)，2026-12-19 模型阅读</sub>
 
 - **[pi-jev-code](https://github.com/KamilPostrozny/pi-jev-code)** — 单智能体的 Pi 编程协处理器，带 Jev 语义闸门与基线对比 diff 审查。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kamilpostrozny · `TS` · 调用点 [`src/index.ts`](https://github.com/KamilPostrozny/pi-jev-code/blob/HEAD/src/index.ts)，2026-09-22 阅读</sub>

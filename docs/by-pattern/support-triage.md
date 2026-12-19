@@ -4,11 +4,11 @@
 
 _Route support tickets and conversations by intent and urgency._
 
-Every catalogued example of this decision — 29 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 31 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#support-triage): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 24 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 26 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -68,6 +68,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Fast decisions with Jev, slow thinking with an LLM](https://github.com/emiroberti77/jev-py-integration)** — Small support-ticket triage pipeline that explains System One and System Two: one Jev call per ticket asks three nouls (urgent, angry, needs a human) and an intent choice; plain if statements drop spam and send only urgent, angry or human-needed tickets to an LLM for a written reply. <sub>(written by a model)</sub>
   <sub>`Tutorial` · emiroberti77 · `Py` · `noul` · `choice` · call site [`code_2/app.py`](https://github.com/emiroberti77/jev-py-integration/blob/HEAD/code_2/app.py), read by a model 2026-11-24 · ⚠ `no licence`</sub>
 
+- **[Handoff Graph](https://github.com/aashish-g03/handoff-graph)** — Issue routing that remembers who hands what to whom: a learner records each handoff in a FalkorDB graph, and a router asks Jev one narrow question per candidate owner, then routes the issue, asks a second question or hands it to a human. <sub>(written by a model)</sub>
+  <sub>`Project` · aashish-g03 · `Py` · `noul` · `score` · `choice` · call site [`src/handoff_graph/decide.py`](https://github.com/aashish-g03/handoff-graph/blob/HEAD/src/handoff_graph/decide.py), read by a model 2026-12-19 · ⚠ `vendor numbers`</sub>
+
 - **[hermes-loopguard](https://github.com/DECRUX9812/hermes-loopguard)** — Hermes Agent plugin that keeps cron and kanban automations from waking a frontier model for nothing: one Jev call per item decides whether it changed, how to triage it and whether a failed task should retry, and the agent wakes only for admitted items. <sub>(written by a model)</sub>
   <sub>`Plugin` · DECRUX9812 · `Py` · `noul` · `choice` · `score` · call site [`src/hermes_loopguard/backends/typesafe.py`](https://github.com/DECRUX9812/hermes-loopguard/blob/HEAD/src/hermes_loopguard/backends/typesafe.py), read by a model 2026-12-18</sub>
 
@@ -112,6 +115,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[ResolveIQ-by-Jev](https://github.com/Tanish-o9/ResolveIQ-by-Jev)** — Customer-support triage hub: for each ticket it asks Jev which team should own it, how urgent it is, whether it is about a refund and whether a human should review it before any automated action, alongside PII masking and CRM enrichment. <sub>(written by a model)</sub>
   <sub>`Project` · Tanish-o9 · `Py` · `choice` · `score` · `noul` · call site [`services/jev_service.py`](https://github.com/Tanish-o9/ResolveIQ-by-Jev/blob/HEAD/services/jev_service.py), read by a model 2026-12-07</sub>
+
+- **[Switchboard](https://github.com/gauravlahoti/Switchboard)** — IT service desk agent with a fast and a slow model: Jev decides whether a message is a real IT request, whether the person has permission and whether an action needs approval, and Gemini is called only when that reasoning is needed. <sub>(written by a model)</sub>
+  <sub>`Project` · gauravlahoti · `Py` · `noul` · `choice` · `score` · call site [`app/jev.py`](https://github.com/gauravlahoti/Switchboard/blob/HEAD/app/jev.py), read by a model 2026-12-19</sub>
 
 - **[Support-routing benchmark: 100 held-out cases](https://decisionmodelhub.com/benchmarks/support-routing)** — Compares Jev with Clef, Clef Flash, OpenAI's Decisions API and a GPT-6 Luna structured-output baseline on 100 held-out fictional support messages, each routed to one of five team labels; every case and recorded answer can be downloaded.
   <sub>`Benchmark` · DecisionModelHub · ⚠ `self-submitted`</sub>

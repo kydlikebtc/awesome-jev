@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 148 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 150 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 137 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 139 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -453,6 +453,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[switchboard](https://github.com/aniruddh-krovvidi/switchboard)** — 基于 TypeSafe Jev（System One 模型）的 LLM 网关护栏与模型路由器，附带独立的准确率与校准评估。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aniruddh-krovvidi · `Py` · 调用点 [`jev.py`](https://github.com/aniruddh-krovvidi/switchboard/blob/HEAD/jev.py)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
 
+- **[Switchboard](https://github.com/gauravlahoti/Switchboard)** — 一个采用快慢双模型的 IT 服务台智能体：由 Jev 判断消息是否为真实的 IT 请求、请求者是否有权限、操作是否需要审批，只有需要推理时才调用 Gemini。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · gauravlahoti · `Py` · `noul` · `choice` · `score` · 调用点 [`app/jev.py`](https://github.com/gauravlahoti/Switchboard/blob/HEAD/app/jev.py)，2026-12-19 模型阅读</sub>
+
 - **[system-one-router](https://github.com/mmornati/system-one-router)** — 一个兼容 OpenAI 和 Anthropic 接口的网关：由 System One 模型为每条提示挑选 System Two 大模型；它向 Jev 询问提示的难度和风险，并路由到足够胜任的最便宜模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mmornati · `Go` · `score` · `choice` · `noul` · 调用点 [`internal/decision/decision.go`](https://github.com/mmornati/system-one-router/blob/HEAD/internal/decision/decision.go)，2026-12-18 模型阅读</sub>
 
@@ -464,6 +467,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[typesafe-cascade](https://github.com/monumei/typesafe-cascade)** — 一个 TypeScript 分类器：先向 Jev 提一个类型化选择题，置信度达到你的阈值就采用其标签；低于阈值、出错或超时，则把请求交给你的 System 2，例如大模型或规则引擎。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · monumei · `TS` · `choice` · 调用点 [`src/cascade.ts`](https://github.com/monumei/typesafe-cascade/blob/HEAD/src/cascade.ts)，2026-12-15 模型阅读</sub>
+
+- **[Veilgate](https://github.com/rajdeepratan/veilgate)** — 面向 LLM 流水线的个人信息与数据防泄漏脱敏防火墙：先用正则找出可疑片段，再由 Jev 用是非题和打分题判断每段（个人信息、密钥、受监管数据、敏感程度），然后放行、脱敏、转交本地模型或拦截，并在回复中还原。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · rajdeepratan · `TS` · `noul` · `score` · 调用点 [`packages/core/src/jev/adapter.ts`](https://github.com/rajdeepratan/veilgate/blob/HEAD/packages/core/src/jev/adapter.ts)，2026-12-19 模型阅读</sub>
 
 - **[XavierJev](https://github.com/liu-x27/XavierJev)** — Jev 形状的本地决策层：是非、选择和量表问题都从本地模型单个 token 的 logprob 读出答案；附带一个在留出命令集上测量过的 Claude Code 权限闸门。 <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · Xinyu Liu · `TS` · `noul` · `choice` · `score` · 引用文件 [`src/gate.ts`](https://github.com/liu-x27/XavierJev/blob/HEAD/src/gate.ts)，2026-09-25 阅读 · ⚠ `并非 Jev 本身` `疑似 AI 生成`</sub>

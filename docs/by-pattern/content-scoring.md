@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 258 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 260 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 249 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 251 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -467,6 +467,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev eSketcher](https://github.com/faizullah9181/jev-esketcher)** — Generative painting instrument: you select part of a line-art sketch and Jev decides, with choice questions, which palette, paint material and treatment it gets, drawing the probabilities on screen before the material flies onto the canvas. <sub>(written by a model)</sub>
   <sub>`Project` · faizullah9181 · `Py` · `choice` · call site [`backend/app/services/jev.py`](https://github.com/faizullah9181/jev-esketcher/blob/HEAD/backend/app/services/jev.py), read by a model 2026-12-07</sub>
 
+- **[Jev Flywheel](https://github.com/AnthusAI/Jev-Flywheel)** — Research demo for scoring text against a rubric: Jev answers a list of plain questions about each item in one request, a small readable model turns the answers into a verdict, and when a person disagrees the loop reweights the answers or proposes a new question to ask. <sub>(written by a model)</sub>
+  <sub>`Project` · AnthusAI · `Py` · `noul` · `choice` · `score` · call site [`jev_flywheel/jev.py`](https://github.com/AnthusAI/Jev-Flywheel/blob/HEAD/jev_flywheel/jev.py), read by a model 2026-12-19 · ⚠ `vendor numbers`</sub>
+
 - **[Jev for Google Sheets](https://github.com/Cab14bacc/jev-sheets)** — Google Sheets add-on whose formulas ask Jev about the text in a cell: JEV_IF and JEV_PROB ask a yes/no question, JEV_CHOICE picks one of your categories and JEV_SCORE places the text on your scale, returning UNSURE below a confidence you set. <sub>(written by a model)</sub>
   <sub>`Integration` · Cab14bacc · `TS` · call site [`src/core/protocol.ts`](https://github.com/Cab14bacc/jev-sheets/blob/HEAD/src/core/protocol.ts), read by a model 2026-12-15</sub>
 
@@ -688,6 +691,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — Jev-powered model-judged permission gate for OMP (TypeSafe System One) <sub>(upstream description)</sub>
   <sub>`Project` · strml · `TS` · call site [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts), read 2026-09-22 · ⚠ `archived`</sub>
+
+- **[openevals](https://github.com/memovai/openevals)** — Online evaluation for agents: it grades every trace and every tool call or LLM step of production traffic with Jev questions, such as whether a step made progress or stayed on task, and writes the scores back into Langfuse. Unsure answers can go to Claude for a second opinion. <sub>(written by a model)</sub>
+  <sub>`Project` · memovai · `TS` · `noul` · `score` · `choice` · call site [`src/eval/jev.ts`](https://github.com/memovai/openevals/blob/HEAD/src/eval/jev.ts), read by a model 2026-12-19</sub>
 
 - **[padflow-jev-evals](https://github.com/zsavage8/padflow-jev-evals)** — Typed-decision benchmark from PadFlow (land development SaaS): schemas, anonymized labeled rows, and a runner for confidence-calibrated models like TypeSafe Jev. <sub>(upstream description)</sub>
   <sub>`Benchmark` · zsavage8 · `Py` · call site [`scripts/run_baseline.py`](https://github.com/zsavage8/padflow-jev-evals/blob/HEAD/scripts/run_baseline.py), read 2026-09-22</sub>

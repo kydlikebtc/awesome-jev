@@ -4,11 +4,11 @@
 
 _在执行前判断一个动作是否安全。属纵深防御，绝不是安全边界。_
 
-这个决策的全部已收录例子 —— 共 248 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 252 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#safety-gating)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#safety-gating)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 240 · 接口形态 4 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 244 · 接口形态 4 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -464,6 +464,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-cognitive-mcp](https://github.com/zhand333/jev-cognitive-mcp)** — 为编程智能体提供建议性检查的 MCP 服务器：先用正则规则筛查命令和密钥，再由 Jev 以 noul 判断命令是否具破坏性、是否外泄数据或泄露密钥，为任务选择模型档位，审查声称已完成的工作并重排候选；由离线代码权衡是否上报。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · zhand333 · `Py` · `noul` · `choice` · `score` · 调用点 [`jev_kit/core.py`](https://github.com/zhand333/jev-cognitive-mcp/blob/HEAD/jev_kit/core.py)，2026-12-10 模型阅读 · ⚠ `营销内容`</sub>
 
+- **[jev-compactor](https://github.com/edwardyen724-g/jev-compactor)** — 不做摘要的智能体上下文压缩：Jev 判断每条消息与当前目标的相关性，无关消息被原样删除；同一次调用还会标记破坏性命令、数据外泄、反复空转和目标偏移。提供库、命令行和 MCP 服务器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · edwardyen724-g · `TS` · `noul` · `choice` · `score` · 调用点 [`packages/jev-compactor/src/jev.ts`](https://github.com/edwardyen724-g/jev-compactor/blob/HEAD/packages/jev-compactor/src/jev.ts)，2026-12-19 模型阅读</sub>
+
 - **[jev-decision-gate](https://github.com/iDiagoValeta/jev-decision-gate)** — 一个面向 OpenCode 智能体的权限闸门：常规工具调用直接放行，命中本地黑名单的命令被拒绝，其余调用连同对话目标交给 Jev，由它在允许、拒绝或交给人工之间选择，并判断这一步是否安全、风险有多高。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · iDiagoValeta · `Py` · `choice` · `noul` · `score` · 调用点 [`src/jev_gate/schemas.py`](https://github.com/iDiagoValeta/jev-decision-gate/blob/HEAD/src/jev_gate/schemas.py)，2026-11-29 模型阅读</sub>
 
@@ -611,6 +614,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[JevRAG](https://github.com/ajanm007/jevrag)** — Python 库：把 RAG 里的五个判断变成由 Jev 回答的 noul：已有证据是否足够、可以停止检索，块该在哪里切分，哪些段落值得放进上下文，答案是否有依据，缓存的答案能否安全复用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ajanm007 · `Py` · `noul` · 调用点 [`jevrag/decision.py`](https://github.com/ajanm007/jevrag/blob/HEAD/jevrag/decision.py)，2026-11-10 模型阅读</sub>
 
+- **[jevrail](https://github.com/samanx10/jevrail)** — 面向终端编程智能体的执行前守卫：在 Claude Code 或 Codex 运行 shell 命令前，询问 Jev 该命令有多大可能毁掉工作、触及生产环境或泄露数据，以及影响范围和类别，然后拦截、要求确认或放行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · samanx10 · `Go` · `noul` · `score` · `choice` · 调用点 [`internal/jev/client.go`](https://github.com/samanx10/jevrail/blob/HEAD/internal/jev/client.go)，2026-12-19 模型阅读</sub>
+
 - **[jevshield](https://github.com/lgy1027/jevshield)** — 亚 100 毫秒的智能体工具调用安全闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · lgy1027 · `Py` · 调用点 [`jevshield/client.py`](https://github.com/lgy1027/jevshield/blob/HEAD/jevshield/client.py)，2026-09-22 阅读</sub>
 
@@ -746,6 +752,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[switchboard](https://github.com/aniruddh-krovvidi/switchboard)** — 基于 TypeSafe Jev（System One 模型）的 LLM 网关护栏与模型路由器，附带独立的准确率与校准评估。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aniruddh-krovvidi · `Py` · 调用点 [`jev.py`](https://github.com/aniruddh-krovvidi/switchboard/blob/HEAD/jev.py)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
 
+- **[Switchboard](https://github.com/gauravlahoti/Switchboard)** — 一个采用快慢双模型的 IT 服务台智能体：由 Jev 判断消息是否为真实的 IT 请求、请求者是否有权限、操作是否需要审批，只有需要推理时才调用 Gemini。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · gauravlahoti · `Py` · `noul` · `choice` · `score` · 调用点 [`app/jev.py`](https://github.com/gauravlahoti/Switchboard/blob/HEAD/app/jev.py)，2026-12-19 模型阅读</sub>
+
 - **[system-one-security](https://github.com/ankushchadha/system-one-security)** — 针对 System One 决策模型（Jev 和 Cloudflare 的 Clef）的可复现安全实验：先询问 state 中的合成知识库是否支持某些说法，再修改 state 或注入指令，看判定是否随之改变。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · ankushchadha · `TS` · `choice` · `noul` · 调用点 [`src/backends.ts`](https://github.com/ankushchadha/system-one-security/blob/HEAD/src/backends.ts)，2026-12-15 模型阅读</sub>
 
@@ -760,6 +769,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Umby's Jev Stack](https://github.com/Umbylicus/umby-jev-stack)** — 一组共十四项、通过 HTTP 调用 Jev 的代理技能：仓库和 diff 审查针对每类缺陷提独立的是非题，其他技能筛查密钥泄露、破坏性变更、危险命令和提示注入，分诊 issue，在浏览器中测试网站，以及挑选站内链接目标。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Umbylicus · `JS` · `noul` · `choice` · `score` · 调用点 [`skills/umby-jev-link/lib.mjs`](https://github.com/Umbylicus/umby-jev-stack/blob/HEAD/skills/umby-jev-link/lib.mjs)，2026-12-08 模型阅读</sub>
+
+- **[Veilgate](https://github.com/rajdeepratan/veilgate)** — 面向 LLM 流水线的个人信息与数据防泄漏脱敏防火墙：先用正则找出可疑片段，再由 Jev 用是非题和打分题判断每段（个人信息、密钥、受监管数据、敏感程度），然后放行、脱敏、转交本地模型或拦截，并在回复中还原。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · rajdeepratan · `TS` · `noul` · `score` · 调用点 [`packages/core/src/jev/adapter.ts`](https://github.com/rajdeepratan/veilgate/blob/HEAD/packages/core/src/jev/adapter.ts)，2026-12-19 模型阅读</sub>
 
 - **[vigilant-heron](https://github.com/coo-quack/vigilant-heron)** — 一个反向代理路由器，在 Web 请求到达站点前进行筛查：明显的攻击由固定规则拦截，其余请求交给决策模型（默认是 Jev），问它经过清理的请求是不是攻击、是否在对 AI 下指令，以及属于哪类攻击。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · coo-quack · `Rs` · `noul` · `choice` · 调用点 [`src/backend/system_one.rs`](https://github.com/coo-quack/vigilant-heron/blob/HEAD/src/backend/system_one.rs)，2026-12-02 模型阅读</sub>

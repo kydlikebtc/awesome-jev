@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 123 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 126 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -262,6 +262,12 @@
 
   **注意:** `作者自荐`
 
+- **[DataJevBench](https://github.com/datajuicer/DataJevBench)**<br>
+  一个包含 500 道数据工作流决策题的中英文基准：保留哪些记录、选哪种处理方案、输出质量如何、证据是否充分以及下一步该做什么。它把每道题作为一个选择题或打分题发送到 System One 端点，并对各模型排名。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · datajuicer · `Py` · `choice` · `score` · [调用点](https://github.com/datajuicer/DataJevBench/blob/HEAD/datajevbench/engines.py)，2026-12-19 模型阅读</sub>
+
+  > 由 Data-Juicer 团队构建。排行榜列出 16 个决策模型，Jev 1.14 以 73.8% 排第 11，500 题中 476 题有效作答。基准数据为 MIT 许可；LICENSE 说明代码尚未选定许可。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-19 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[Decision Model Benchmark](https://github.com/MuShan-bit/decision-moderation-bench)**<br>
   一个零依赖的跑分台，让多个 System One 决策模型在同样的内容审核和视觉数据集上作答，比较准确率、F1、混淆矩阵、校准和延迟。经 TypeSafe 网关调用的 Jev 是其中一个提供方，其余还有阿里云 decision-model、StartLux、Cloudflare Clef 和 Kairos。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · MuShan-bit · `JS` · `choice` · [调用点](https://github.com/MuShan-bit/decision-moderation-bench/blob/HEAD/server/lib/env.mjs)，2026-12-13 模型阅读</sub>
@@ -502,6 +508,12 @@
   以基准驱动的 Jev 路由器与评判者，服务于成本可控的 LLM 编程流程。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · erendikmenn · `Py` · [调用点](https://github.com/erendikmenn/jev-llm-router-benchmark/blob/HEAD/src/jev_router/providers/review.py)，2026-09-22 阅读</sub>
 
+- **[jev-mahjong-bench](https://github.com/hamakyo/jev-mahjong-bench)**<br>
+  立直麻将基准与四人对局框架：Jev 用选择题从封闭的合法打牌集合中挑出一张，在相同局面和完整对局中，与另外两家决策 API、通用 LLM、带置信度门控的混合方案以及 Mortal 引擎比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · hamakyo · `TS` · `choice` · [调用点](https://github.com/hamakyo/jev-mahjong-bench/blob/HEAD/src/agents/jev.ts)，2026-12-19 模型阅读</sub>
+
+  > README 有日文和英文版。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-19 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[jev-no-enem](https://github.com/patryckalves/jev-no-enem)**<br>
   在巴西 2025 年 ENEM 标准化考试上评测 TypeSafe AI Jev（System One 范式）的可复现基准。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · patryckalves · `Py` · [调用点](https://github.com/patryckalves/jev-no-enem/blob/HEAD/src/evaluate_jev.py)，2026-09-24 阅读</sub>
@@ -663,6 +675,12 @@
   <sub>`基准测试` · ankushchadha · `TS` · `choice` · `noul` · [调用点](https://github.com/ankushchadha/system-one-security/blob/HEAD/src/backends.ts)，2026-12-15 模型阅读</sub>
 
   > 作者发现模型会相信 state；指令式注入大多失败，但在 Jev 上伪造一个空的 state 段落能遮住真实内容，且较新的 Jev 版本受影响更大。托管的 Clef 曾忽略约 2,048 个 token 之后的 state，后经 Cloudflare 修复。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-15 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[Text classification with Jev](https://github.com/abhydesai/jev-text-classification)**<br>
+  把 Jev 作为零样本文本分类器，对 IMDB、AG News 和 Banking77 的每篇文本提一个选择题，并在准确率和成本上与两个对话模型及一个微调的 DistilBERT 比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · abhydesai · `Py` · `choice` · [调用点](https://github.com/abhydesai/jev-text-classification/blob/HEAD/classify_with_jev.py)，2026-12-19 模型阅读</sub>
+
+  > 结论：Jev 得分与对话模型相当且成本更低；微调的 DistilBERT 在 AG News 和 Banking77 上领先。所有模型都通过 OpenRouter 调用。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-19 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[typesafe-jev-calibrate-for-code-review](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review)**<br>
   关于为代码审查校准 Jev 的研究。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

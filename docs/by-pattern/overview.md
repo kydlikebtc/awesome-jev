@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 599 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 601 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 433 · wire shape 126 · example only 0 · independent reports 36 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 435 · wire shape 126 · example only 0 · independent reports 36 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -1398,7 +1398,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 147 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 149 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1588,6 +1588,9 @@ Projects and plugins with code, 147 of them, whose only pattern is `overview` an
 
 - **[jev-demo](https://github.com/PenglongHuang/jev-demo)** — A zero-dependency web bench for TypeSafe Jev with three presets — browser actions, intent recognition and agent context pruning: send state and typed questions, get calibrated structured answers.
   <sub>`Project` · penglonghuang · `JS` · call site [`public/js/app.js`](https://github.com/PenglongHuang/jev-demo/blob/HEAD/public/js/app.js), read 2026-09-24</sub>
+
+- **[jev-eval](https://github.com/CMaintz/jev-eval)** — Measures and calibrates Jev on your own labelled data: give it a dataset and your Jev questions, and it reports per-question accuracy and whether the confidence can be trusted, then picks the cut-point for confidence-gated workflows in a form the SDKs can load. <sub>(written by a model)</sub>
+  <sub>`Project` · CMaintz · `Py` · call site [`src/jev_eval/provider.py`](https://github.com/CMaintz/jev-eval/blob/HEAD/src/jev_eval/provider.py), read by a model 2026-12-19</sub>
 
 - **[jev-evaluation](https://github.com/willkelly/jev-evaluation)** — An adversarial evaluation of TypeSafe's jev decision model: nine experiments and 28 predictions fixed before any data was collected. 123,805 requests, $12.69. <sub>(upstream description)</sub>
   <sub>`Project` · willkelly · `Py` · call site [`jeveval/config.py`](https://github.com/willkelly/jev-evaluation/blob/HEAD/jeveval/config.py), read 2026-09-22</sub>
@@ -1789,6 +1792,9 @@ Projects and plugins with code, 147 of them, whose only pattern is `overview` an
 
 - **[System One Playground](https://github.com/dasultras/systemone-playground)** — Web playground for asking atomic choice, noul and score questions and comparing up to three System One models side by side, hosted Jev or local models on Ollama or vLLM, with confidence, margin, entropy and a traffic-light verdict for each answer. <sub>(written by a model)</sub>
   <sub>`Project` · dasultras · `TS` · call site [`lib/backend.ts`](https://github.com/dasultras/systemone-playground/blob/HEAD/lib/backend.ts), read by a model 2026-12-13</sub>
+
+- **[system-one for Hermes Agent](https://github.com/salismt/hermes-system-one)** — Hermes Agent plugin that puts System One decision models behind one tool: the agent asks typed questions and gets calibrated probabilities, with Jev as the default provider. Switching to Liquid, Upstage, Azure or a local Ollama model is a setting, with spend caps checked before each call. <sub>(written by a model)</sub>
+  <sub>`Plugin` · salismt · `Py` · call site [`system_one/providers.py`](https://github.com/salismt/hermes-system-one/blob/HEAD/system_one/providers.py), read by a model 2026-12-19</sub>
 
 - **[system-one-chess](https://github.com/dperezcabrera/ai-chess-lab)** — Chess against Jev, TypeSafe AI's System One model, through OpenRouter. Built with the pico framework. <sub>(upstream description)</sub>
   <sub>`Project` · dperezcabrera · `Py` · call site [`ai_chess_lab/jev.py`](https://github.com/dperezcabrera/ai-chess-lab/blob/HEAD/ai_chess_lab/jev.py), read 2026-09-22</sub>

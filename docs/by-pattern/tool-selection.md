@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 359 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 361 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 347 · wire shape 7 · example only 0 · independent reports 15 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 349 · wire shape 7 · example only 0 · independent reports 16 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -603,6 +603,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[brojev](https://github.com/barockok/brojev)** — Fast browser agent for Claude Code in one Go binary with its own Chrome DevTools Protocol engine: its run command hands a browser sub-task to a loop in which Jev picks each next action and its target in one request, and brojev carries it out. <sub>(written by a model)</sub>
   <sub>`Plugin` · barockok · `Go` · `choice` · call site [`internal/jev/jev.go`](https://github.com/barockok/brojev/blob/HEAD/internal/jev/jev.go), read by a model 2026-12-12</sub>
 
+- **[Browser Use with Jev](https://github.com/garry-schuette/browser-use-with-jev)** — Lets Jev choose the next concrete browser action with a choice question while a host agent handles generation, recovery and final checks: in the Codex sidebar's in-app browser by default, or with the Browser Use engine through its Python SDK. <sub>(written by a model)</sub>
+  <sub>`Plugin` · garry-schuette · `JS` · `choice` · call site [`skills/browser-use-with-jev/sidebar-client.mjs`](https://github.com/garry-schuette/browser-use-with-jev/blob/HEAD/skills/browser-use-with-jev/sidebar-client.mjs), read by a model 2026-12-19</sub>
+
 - **[browser-use-olympics](https://github.com/eriestra/browser-use-olympics)** — Browser Use Olympics by Almond: one prompt, five events, one clock. Plus fast loop, a ~200-line browser computer-use agent (Chrome DevTools + TypeSafe Jev). <sub>(upstream description)</sub>
   <sub>`Project` · eriestra · `TS` · call site [`almond-fastloop.mjs`](https://github.com/eriestra/browser-use-olympics/blob/HEAD/almond-fastloop.mjs), read 2026-09-22</sub>
 
@@ -848,6 +851,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-llm-router-benchmark](https://github.com/erendikmenn/jev-llm-router-benchmark)** — Benchmark-driven Jev router and judge for cost-aware, reliable LLM coding workflows <sub>(upstream description)</sub>
   <sub>`Benchmark` · erendikmenn · `Py` · call site [`src/jev_router/providers/review.py`](https://github.com/erendikmenn/jev-llm-router-benchmark/blob/HEAD/src/jev_router/providers/review.py), read 2026-09-22</sub>
+
+- **[jev-mahjong-bench](https://github.com/hamakyo/jev-mahjong-bench)** — Riichi mahjong benchmark and four-player harness: Jev picks one legal discard from the closed set of options with a choice question, compared on the same positions and full games with two other decision APIs, general LLMs, a confidence-gated hybrid and the Mortal engine. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · hamakyo · `TS` · `choice` · call site [`src/agents/jev.ts`](https://github.com/hamakyo/jev-mahjong-bench/blob/HEAD/src/agents/jev.ts), read by a model 2026-12-19</sub>
 
 - **[jev-market-reflex](https://github.com/zzsong1023/jev-market-reflex)** — Fast typed AI decisions on live crypto markets using TypeSafe AI Jev. <sub>(upstream description)</sub>
   <sub>`Project` · zzsong1023 · `TS` · call site [`src/jev.ts`](https://github.com/zzsong1023/jev-market-reflex/blob/HEAD/src/jev.ts), read 2026-09-24 · ⚠ `one commit`</sub>

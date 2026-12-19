@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 359 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 361 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 347 · 接口形态 7 · 仅示例 0 · 独立报告 15 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 349 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -603,6 +603,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[brojev](https://github.com/barockok/brojev)** — 一个面向 Claude Code 的快速浏览器智能体，只有一个 Go 二进制文件，自带 Chrome DevTools Protocol 引擎：它的 run 命令把浏览器子任务交给一个循环，由 Jev 在一次请求里选出下一步操作及其目标，再由 brojev 执行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · barockok · `Go` · `choice` · 调用点 [`internal/jev/jev.go`](https://github.com/barockok/brojev/blob/HEAD/internal/jev/jev.go)，2026-12-12 模型阅读</sub>
 
+- **[Browser Use with Jev](https://github.com/garry-schuette/browser-use-with-jev)** — 让 Jev 用选择题挑选下一个具体的浏览器操作，由宿主智能体负责生成、恢复和最终核验：默认在 Codex 侧边栏的内置浏览器中运行，也可通过 Python SDK 配合 Browser Use 引擎使用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · garry-schuette · `JS` · `choice` · 调用点 [`skills/browser-use-with-jev/sidebar-client.mjs`](https://github.com/garry-schuette/browser-use-with-jev/blob/HEAD/skills/browser-use-with-jev/sidebar-client.mjs)，2026-12-19 模型阅读</sub>
+
 - **[browser-use-olympics](https://github.com/eriestra/browser-use-olympics)** — 浏览器操作奥运会：一个提示、五个项目、一块秒表。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · eriestra · `TS` · 调用点 [`almond-fastloop.mjs`](https://github.com/eriestra/browser-use-olympics/blob/HEAD/almond-fastloop.mjs)，2026-09-22 阅读</sub>
 
@@ -848,6 +851,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-llm-router-benchmark](https://github.com/erendikmenn/jev-llm-router-benchmark)** — 以基准驱动的 Jev 路由器与评判者，服务于成本可控的 LLM 编程流程。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · erendikmenn · `Py` · 调用点 [`src/jev_router/providers/review.py`](https://github.com/erendikmenn/jev-llm-router-benchmark/blob/HEAD/src/jev_router/providers/review.py)，2026-09-22 阅读</sub>
+
+- **[jev-mahjong-bench](https://github.com/hamakyo/jev-mahjong-bench)** — 立直麻将基准与四人对局框架：Jev 用选择题从封闭的合法打牌集合中挑出一张，在相同局面和完整对局中，与另外两家决策 API、通用 LLM、带置信度门控的混合方案以及 Mortal 引擎比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · hamakyo · `TS` · `choice` · 调用点 [`src/agents/jev.ts`](https://github.com/hamakyo/jev-mahjong-bench/blob/HEAD/src/agents/jev.ts)，2026-12-19 模型阅读</sub>
 
 - **[jev-market-reflex](https://github.com/zzsong1023/jev-market-reflex)** — 用 TypeSafe AI Jev 在实时加密市场上做快速的类型化决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zzsong1023 · `TS` · 调用点 [`src/jev.ts`](https://github.com/zzsong1023/jev-market-reflex/blob/HEAD/src/jev.ts)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>
