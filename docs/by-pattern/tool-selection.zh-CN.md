@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 361 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 364 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 349 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 352 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -684,6 +684,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jet](https://github.com/arczhi/jet)** — 原生面向 TypeSafe（Jev）的编码智能体，基于递归式 LLM 上下文分解，配有原生 macOS 客户端。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arczhi · `Py` · 调用点 [`src/jet/providers/typesafe_judge.py`](https://github.com/arczhi/jet/blob/HEAD/src/jet/providers/typesafe_judge.py)，2026-09-24 阅读</sub>
 
+- **[Jev + Graphify](https://github.com/gupolicarpo/jev-graphify)** — 一个面向编程智能体的 MCP 服务器：Graphify 在本地把代码聚类，Jev 为当前请求挑出智能体需要的模块、文件、记忆或技能，让智能体只读这些内容，而不必通读整个项目。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · gupolicarpo · `JS` · `choice` · `noul` · 调用点 [`src/jev.mjs`](https://github.com/gupolicarpo/jev-graphify/blob/HEAD/src/jev.mjs)，2026-12-20 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[JEV / Mesa de missão LUS-222](https://github.com/igrejaborabora/lus222-jev-challenge)** — 一个葡萄牙语的飞行演示，场景在波尔图上空：访客可以把飞机交给 Jev，它读取代码算好的分类文字（航线、高度、按钟点方位描述的威胁），选择任务动作和飞行意图，以 score 给出紧急程度和天气风险，并以 noul 判断跑道、燃油是否足够以及是否继续飞行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · igrejaborabora · `JS` · `choice` · `noul` · `score` · 调用点 [`api/jev.js`](https://github.com/igrejaborabora/lus222-jev-challenge/blob/HEAD/api/jev.js)，2026-11-25 模型阅读</sub>
 
@@ -816,6 +819,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-demos](https://github.com/mani-aiml/jev-demos)** — 作者系列视频背后的演示：在所引的演示里，Jev 为每个候选查询回答一个 noul，决定客服智能体要取哪些记录，然后由 Claude 一次性写出回答；其他演示让 Jev 与 Laya 给 500 条 AI 写的回答打分，并测试把 Jev 用作复核关卡时能否被提示注入攻破。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · mani-aiml · `Py` · `noul` · 调用点 [`jev-fetches-claude-writes/agent_jev_first.py`](https://github.com/mani-aiml/jev-demos/blob/HEAD/jev-fetches-claude-writes/agent_jev_first.py)，2026-11-08 模型阅读</sub>
 
+- **[jev-dom](https://github.com/eralabs-ai/jev-dom)** — 让 Jev 通过 DOM 操作任意网页：读取页面上的控件后，由 Jev 用选择题挑出要用的控件并填好参数；jev-webmcp-extension 做的是同样的事，但只适用于提供 WebMCP 工具的网站。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · eralabs-ai · `JS` · `choice` · `noul` · 调用点 [`src/jev.js`](https://github.com/eralabs-ai/jev-dom/blob/HEAD/src/jev.js)，2026-12-20 模型阅读</sub>
+
 - **[jev-flappy-bird](https://github.com/hosseintoussi/jev-flappy-bird)** — TypeSafe Jev 模型玩 Flappy Bird 的实时演示，每次只决定一件事：扇翅还是等待。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · hosseintoussi · `TS` · 调用点 [`server/jev.ts`](https://github.com/hosseintoussi/jev-flappy-bird/blob/HEAD/server/jev.ts)，2026-09-24 阅读</sub>
 
@@ -899,6 +905,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-ra](https://github.com/brnyxx/jev-ra)** — 给编程智能体的浏览器操作，号称比 browser-use 快 3–5 倍：每一步由 Jev 决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · brnyxx · `Py` · 调用点 [`jev_ra/config.py`](https://github.com/brnyxx/jev-ra/blob/HEAD/jev_ra/config.py)，2026-09-22 阅读</sub>
+
+- **[jev-reach](https://github.com/rashedInt32/jev-reach)** — 在 chrome-devtools-mcp 之上加一个工具：reach 把浏览器带到你想查看的位置，由 Jev 用选择题挑选每一步的元素和操作，并检查是否已达目标、遇到登录墙或不可逆步骤，让智能体在那里只调用一次 devtools，而不是每次点击都调用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · rashedInt32 · `TS` · `choice` · `noul` · 调用点 [`src/jev.ts`](https://github.com/rashedInt32/jev-reach/blob/HEAD/src/jev.ts)，2026-12-20 模型阅读</sub>
 
 - **[jev-robotics-demo](https://github.com/FazalAAli/jev-robotics-demo)** — Jev 对比某大模型：在 MuJoCo 里驾驶仿真机械臂。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · fazalaali · `Py` · 调用点 [`jev_agent.py`](https://github.com/FazalAAli/jev-robotics-demo/blob/HEAD/jev_agent.py)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>

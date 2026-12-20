@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 126 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 128 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -330,6 +330,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > It also tests Liquid's d1 and OpenAI's decisions model through Vercel AI Gateway, on MetaTool, HotpotQA, ECtHR and ChaosNLI. The paper is on arXiv. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-29; a maintainer has not yet read the call site.
 
+- **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)**<br>
+  Live side-by-side arena: Jev and Claude Opus each make the same decisions in four events, with real requests, real pages and paper-trading orders, and the real cost of every decision is shown. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · alanece · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py), read by a model 2026-12-20</sub>
+
+  > Both models are called through OpenRouter. README and interface in French. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-20; a maintainer has not yet read the call site.
+
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)**<br>
   Benchmark of rubric-based zero-shot classification, chained decision-tree execution and exam grading. Each document goes to Jev as one choice whose criteria are the rubric's folder descriptions, against two Claude models, OpenJev and open-weight decision models on accuracy, calibration and price. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · yididev · `Py` · `choice` · [call site](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py), read by a model 2026-11-18</sub>
@@ -479,6 +485,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   **Caveats:** `no licence`
 
   > The figures are the author's: 48 of 51 for Jev against 46 for the LLM judge, at a median 177 ms against 1,193 ms, and the author counts genuine errors as even. Jev is reached through LangChain's TypeSafe integration. No LICENSE file. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-19; a maintainer has not yet read the call site.
+
+- **[jev-imdb-benchmark](https://github.com/rahulbansalc6414/jev-imdb-benchmark)**<br>
+  Runs Jev on 5,000 IMDB movie reviews with three questions in one call: the review's sentiment, whether it contains spoilers and how well it is written, and reports accuracy, calibration, latency and cost. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · rahulbansalc6414 · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/rahulbansalc6414/jev-imdb-benchmark/blob/HEAD/jev_analyzer.py), read by a model 2026-12-20</sub>
+
+  > Finding: 87.0% exact accuracy and 98.5% when Jev's mixed answers count as right, at $0.14 for the run; correct answers averaged 0.93 confidence and wrong ones 0.63. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-20; a maintainer has not yet read the call site.
 
 - **[jev-korean-benchmark](https://github.com/mahlernim/jev-korean-benchmark)**<br>
   Reproducible early-access evaluation of Jev on Korean understanding and medical text, with runtime and cost evidence <sub>(upstream description)</sub><br>

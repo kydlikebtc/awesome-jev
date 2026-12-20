@@ -4,11 +4,11 @@
 
 _Route support tickets and conversations by intent and urgency._
 
-Every catalogued example of this decision — 31 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 32 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#support-triage): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 26 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 27 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -118,6 +118,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Switchboard](https://github.com/gauravlahoti/Switchboard)** — IT service desk agent with a fast and a slow model: Jev decides whether a message is a real IT request, whether the person has permission and whether an action needs approval, and Gemini is called only when that reasoning is needed. <sub>(written by a model)</sub>
   <sub>`Project` · gauravlahoti · `Py` · `noul` · `choice` · `score` · call site [`app/jev.py`](https://github.com/gauravlahoti/Switchboard/blob/HEAD/app/jev.py), read by a model 2026-12-19</sub>
+
+- **[Vonage Video API x TypeSafe Jev demo](https://github.com/Vonage-Community/demo-video-javascript-jev-starter)** — Support chat demo: Jev reads each customer message and judges sentiment, how frustrated the customer is and whether they ask for a human, and the app escalates the chat to a live Vonage video call with an employee when it should. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · Vonage-Community · `JS` · `choice` · `score` · `noul` · call site [`server.js`](https://github.com/Vonage-Community/demo-video-javascript-jev-starter/blob/HEAD/server.js), read by a model 2026-12-20</sub>
 
 - **[Support-routing benchmark: 100 held-out cases](https://decisionmodelhub.com/benchmarks/support-routing)** — Compares Jev with Clef, Clef Flash, OpenAI's Decisions API and a GPT-6 Luna structured-output baseline on 100 held-out fictional support messages, each routed to one of five team labels; every case and recorded answer can be downloaded.
   <sub>`Benchmark` · DecisionModelHub · ⚠ `self-submitted`</sub>

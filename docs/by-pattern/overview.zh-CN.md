@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 601 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 604 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 435 · 接口形态 126 · 仅示例 0 · 独立报告 36 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 438 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -848,6 +848,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Agent Tools](https://github.com/jkudish/jev-agent-tools)** — Node 库：一个 ask() 根据环境变量选择 TypeSafe、OpenRouter、Cloudflare 或 Vercel AI Gateway，把你的类型化问题发给 Jev，并在返回前校验每个答案，格式不对的响应会变成类型化的拒绝，而不是一个结论。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · jkudish · `TS` · `choice` · `score` · `noul` · 调用点 [`src/transports/typesafe.ts`](https://github.com/jkudish/jev-agent-tools/blob/HEAD/src/transports/typesafe.ts)，2026-11-10 模型阅读</sub>
 
+- **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)** — 一个实时并排对比的竞技场：Jev 和 Claude Opus 在四个项目中做相同的决策，使用真实请求、真实网页和模拟账户的交易订单，并显示每次决策的真实成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · alanece · `Py` · `choice` · `noul` · `score` · 调用点 [`arena/app/core/deciders.py`](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py)，2026-12-20 模型阅读</sub>
+
 - **[Jev Bush](https://github.com/artalis-io/jev-bush)** — 一个用 C 编写、优先在 CPU 上运行的 DiffusionGemma 决策引擎：通过读取候选项 logits，把 state、自然语言谓词和候选集合转换为概率分布，并通过 HTTP 以 Jev 的 /v1/systemone 请求格式提供服务。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · artalis-io · `C` · 引用文件 [`src/serving/http/openjev.c`](https://github.com/artalis-io/jev-bush/blob/HEAD/src/serving/http/openjev.c)，2026-12-18 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
@@ -871,6 +874,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Talks](https://github.com/zie1ony/jev-talks)** — 让不会写字的 Jev 用文字回答问题的实验：每一轮先用 choice 从 3,000 词的词表里找出可能的下一个词，再用 noul 判断 240 个候选短语接在后面是否通顺，最后用 score 给并行写出的三个答案打分，留下最好的一个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zie1ony · `Py` · `choice` · `noul` · `score` · 调用点 [`talk.py`](https://github.com/zie1ony/jev-talks/blob/HEAD/talk.py)，2026-11-10 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[Jev Workshop](https://github.com/fnusatvik07/jev-workshop)** — 一套学习或讲授 Jev 的工作坊：五个连接真实 API 运行的 notebook、一份带讲稿的 48 页幻灯片、若干小应用和现场构建示例，例如一个判断 RAG 回答是否忠实、相关、完整或属于拒答的评分器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · fnusatvik07 · `Py` · `noul` · `choice` · `score` · 调用点 [`live-builds/jev_evals.py`](https://github.com/fnusatvik07/jev-workshop/blob/HEAD/live-builds/jev_evals.py)，2026-12-20 模型阅读</sub>
 
 - **[JEV 调研报告 (JEV Research Report)](https://github.com/chorylee7/jev)** — 中文调研报告（附英文版），讲 Jev 是什么以及有哪些开源替代：按来源分级的价格、延迟、准确率和校准说法，场景选型指南和风险清单。其评估脚手架把你标注好的案例发给 Jev、Laya 或模拟后端，报告准确率、弃权率和 ECE。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`文章` · chorylee7 · `Py` · 调用点 [`eval/jev_client.py`](https://github.com/chorylee7/jev/blob/HEAD/eval/jev_client.py)，2026-11-19 模型阅读 · ⚠ `厂商自报数据`</sub>
@@ -1398,7 +1404,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 149 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 150 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1465,6 +1471,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[dgp](https://github.com/numerous-com/dgp)** — Numerous ApS 的决策图协议（DGP）：面向决策型 AI 智能体的开源契约，由 TypeSafe Jev 编排。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · numerous-com · `Py` · 调用点 [`dgp_demo/providers.py`](https://github.com/numerous-com/dgp/blob/HEAD/dgp_demo/providers.py)，2026-09-24 阅读 · ⚠ `已归档`</sub>
+
+- **[dsh-decide](https://github.com/calmzealA/dsh-decide)** — 面向 DeepSeek Harness 的决策模型工具：一对智能体工具，把状态和类型化问题发送到 TypeSafe Jev、TokenRhythm NeoHorse-Jev、OpenAI Decisions 或本地 System One 服务器，并返回概率、标签或分数。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · calmzealA · `JS` · 调用点 [`lib/providers.js`](https://github.com/calmzealA/dsh-decide/blob/HEAD/lib/providers.js)，2026-12-20 模型阅读</sub>
 
 - **[emoji-jev](https://github.com/colinmcdermott/emoji-jev)** — 跟得上打字速度的 emoji 自动补全。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · colinmcdermott · `TS` · 调用点 [`src/jev.ts`](https://github.com/colinmcdermott/emoji-jev/blob/HEAD/src/jev.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>

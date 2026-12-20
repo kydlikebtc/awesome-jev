@@ -11,10 +11,10 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 260 |
-| Citing one file in their repository (`evidence`) | 256 |
+| Filed under this pattern | 263 |
+| Citing one file in their repository (`evidence`) | 259 |
 | Of those, the file read by a person (`evidence.read_on`) | 166 |
-| Of those, read only by a model (`evidence.model_read_on`) | 90 |
+| Of those, read only by a model (`evidence.model_read_on`) | 93 |
 | Of those, no reading recorded (a script's match only) | 0 |
 <!-- readings:end -->
 
@@ -37,11 +37,11 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 <!-- primitives:start -->
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
-| `choice` | 14 | 61 | 57 |
-| `score` | 12 | 66 | 48 |
-| `noul` | 11 | 71 | 71 |
+| `choice` | 14 | 64 | 57 |
+| `score` | 12 | 68 | 48 |
+| `noul` | 11 | 74 | 71 |
 
-Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 62 · `noul` 9 · `score` + `noul` 8 · `choice` 6 · `choice` + `score` 4 · `score` 4 · `choice` + `noul` 3.
+Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 64 · `noul` 9 · `score` + `noul` 8 · `choice` 6 · `choice` + `noul` 4 · `choice` + `score` 4 · `score` 4.
 <!-- primitives:end -->
 
 All three primitives appear, and many rows record all three, because scoring projects tend to be toolkits that expose each one: a SQL extension, a set of workflow blocks, a command-line tool. Score is for an ordered scale whose levels you can describe; Noul is for one criterion at a time, when you want to know which rule failed; Choice is for categories with no order, like worldmonitor-shadow-mode's threat category.

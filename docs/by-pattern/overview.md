@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 601 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 604 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 435 · wire shape 126 · example only 0 · independent reports 36 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 438 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -848,6 +848,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Agent Tools](https://github.com/jkudish/jev-agent-tools)** — Node library with one ask() that sends your typed questions to Jev through TypeSafe, OpenRouter, Cloudflare or Vercel AI Gateway, picked from the environment, and validates every answer before returning it, so a malformed response comes back as a typed rejection instead of a verdict. <sub>(written by a model)</sub>
   <sub>`SDK` · jkudish · `TS` · `choice` · `score` · `noul` · call site [`src/transports/typesafe.ts`](https://github.com/jkudish/jev-agent-tools/blob/HEAD/src/transports/typesafe.ts), read by a model 2026-11-10</sub>
 
+- **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)** — Live side-by-side arena: Jev and Claude Opus each make the same decisions in four events, with real requests, real pages and paper-trading orders, and the real cost of every decision is shown. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · alanece · `Py` · `choice` · `noul` · `score` · call site [`arena/app/core/deciders.py`](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py), read by a model 2026-12-20</sub>
+
 - **[Jev Bush](https://github.com/artalis-io/jev-bush)** — CPU-first decision engine in C for DiffusionGemma that turns a state, a natural-language predicate and a candidate set into a probability distribution by reading candidate logits, and serves it over HTTP in Jev's /v1/systemone request shape. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · artalis-io · `C` · cited file [`src/serving/http/openjev.c`](https://github.com/artalis-io/jev-bush/blob/HEAD/src/serving/http/openjev.c), read by a model 2026-12-18 · ⚠ `not Jev itself`</sub>
 
@@ -871,6 +874,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Talks](https://github.com/zie1ony/jev-talks)** — Experiment that makes Jev answer questions in words although it cannot write: each round, choices scout likely next words from a 3,000-word vocabulary, nouls judge 240 candidate phrases as a continuation, and a score grades three parallel answers to keep the best. <sub>(written by a model)</sub>
   <sub>`Project` · zie1ony · `Py` · `choice` · `noul` · `score` · call site [`talk.py`](https://github.com/zie1ony/jev-talks/blob/HEAD/talk.py), read by a model 2026-11-10 · ⚠ `no licence`</sub>
+
+- **[Jev Workshop](https://github.com/fnusatvik07/jev-workshop)** — Workshop for learning or teaching Jev: five notebooks that run against the live API, a 48-slide deck with speaker notes, small apps and live builds such as a RAG answer grader that asks whether an answer is faithful, relevant, complete or a refusal. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · fnusatvik07 · `Py` · `noul` · `choice` · `score` · call site [`live-builds/jev_evals.py`](https://github.com/fnusatvik07/jev-workshop/blob/HEAD/live-builds/jev_evals.py), read by a model 2026-12-20</sub>
 
 - **[JEV 调研报告 (JEV Research Report)](https://github.com/chorylee7/jev)** — Chinese research report, with an English version, on Jev and its open alternatives: pricing, latency, accuracy and calibration claims graded by source, a scenario guide and risk checklists. Its eval scaffold runs labelled cases against Jev, Laya or a mock and reports accuracy, abstentions and ECE. <sub>(written by a model)</sub>
   <sub>`Article` · chorylee7 · `Py` · call site [`eval/jev_client.py`](https://github.com/chorylee7/jev/blob/HEAD/eval/jev_client.py), read by a model 2026-11-19 · ⚠ `vendor numbers`</sub>
@@ -1398,7 +1404,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 149 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 150 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1465,6 +1471,9 @@ Projects and plugins with code, 149 of them, whose only pattern is `overview` an
 
 - **[dgp](https://github.com/numerous-com/dgp)** — Decision Graph Protocol (DGP) by Numerous ApS: open-source contracts for decision-based AI agents, TypeSafe Jev orchestration, guarded actions, and assessment batching. <sub>(upstream description)</sub>
   <sub>`Project` · numerous-com · `Py` · call site [`dgp_demo/providers.py`](https://github.com/numerous-com/dgp/blob/HEAD/dgp_demo/providers.py), read 2026-09-24 · ⚠ `archived`</sub>
+
+- **[dsh-decide](https://github.com/calmzealA/dsh-decide)** — Decision-model tools for DeepSeek Harness: one pair of agent tools that send a state and typed questions to TypeSafe Jev, TokenRhythm NeoHorse-Jev, OpenAI Decisions or a local System One server and return probabilities, labels or scores. <sub>(written by a model)</sub>
+  <sub>`Plugin` · calmzealA · `JS` · call site [`lib/providers.js`](https://github.com/calmzealA/dsh-decide/blob/HEAD/lib/providers.js), read by a model 2026-12-20</sub>
 
 - **[emoji-jev](https://github.com/colinmcdermott/emoji-jev)** — Emoji autocomplete at the speed of typing. TypeSafe AI Jev on a Whop-hosted TanStack Start app. <sub>(upstream description)</sub>
   <sub>`Project` · colinmcdermott · `TS` · call site [`src/jev.ts`](https://github.com/colinmcdermott/emoji-jev/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `no licence`</sub>

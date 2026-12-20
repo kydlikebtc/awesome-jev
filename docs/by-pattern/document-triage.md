@@ -4,11 +4,11 @@
 
 _Classify and route incoming documents, invoices and forms._
 
-Every catalogued example of this decision — 29 of them. The same rows, with caveats, are in [the index](../../README.md#document-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 31 of them. The same rows, with caveats, are in [the index](../../README.md#document-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#document-triage): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 28 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 1. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 30 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 1. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -68,6 +68,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Cleaning and Tagging](https://github.com/ClehmanGit/jev-cleaning-and-tagging)** — Pipeline that turns a folder of unlabeled documents (manuals, drawings, scans, invoices) into a tagged library: it cleans each file to text, asks Jev one yes/no question per tag in your taxonomy, and writes the kept tags into the file's own metadata, then verifies the write. <sub>(written by a model)</sub>
   <sub>`Project` · ClehmanGit · `Py` · `noul` · call site [`jevtag/judge.py`](https://github.com/ClehmanGit/jev-cleaning-and-tagging/blob/HEAD/jevtag/judge.py), read by a model 2026-12-15</sub>
 
+- **[Jev Evaluation Lab](https://github.com/marchexe/jev-evaluation-lab)** — Research workspace for Jev: it analyzes AI-system descriptions, finds evidence in synthetic documents with Jev questions and compares the results with human reviews, including a documentary check demonstrator for regulatory assessments. <sub>(written by a model)</sub>
+  <sub>`Project` · marchexe · `JS` · `noul` · `choice` · `score` · call site [`src/system-one.js`](https://github.com/marchexe/jev-evaluation-lab/blob/HEAD/src/system-one.js), read by a model 2026-12-20 · ⚠ `no licence`</sub>
+
 - **[Jev Playwright](https://github.com/arthurfiorette/jev-playwright)** — Playwright reporter that asks Jev which existing end-to-end tests a code change could affect and skips the clearly unrelated ones before any browser starts. Sends changed paths, patches and test bodies by default; its README warns it can miss affected tests. <sub>(written by a model)</sub>
   <sub>`Project` · arthurfiorette · `TS` · call site [`src/config.ts`](https://github.com/arthurfiorette/jev-playwright/blob/HEAD/src/config.ts), read by a model 2026-10-24</sub>
 
@@ -103,6 +106,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[last-exit](https://github.com/0x963D/last-exit)** — A cyberpunk border encounter powered by TypeSafe Jev. Bluff the guard. Inspect the receipts. <sub>(upstream description)</sub>
   <sub>`Project` · 0x963d · `JS` · call site [`lib/hosted.mjs`](https://github.com/0x963D/last-exit/blob/HEAD/lib/hosted.mjs), read 2026-09-22</sub>
+
+- **[Neutron Email Triage](https://github.com/geneonosis/neutron-email-triage)** — Desktop app and CLI that triages a Proton Mail inbox through Proton Mail Bridge: Jev sorts each email into keep, archive, review, trash or other with one choice question, with review as the safe default when unsure. <sub>(written by a model)</sub>
+  <sub>`Project` · geneonosis · `TS` · `choice` · call site [`worker.ts`](https://github.com/geneonosis/neutron-email-triage/blob/HEAD/worker.ts), read by a model 2026-12-20</sub>
 
 - **[paperless-jev](https://github.com/PenDraga/paperless-jev)** — Docker service that classifies new documents in the Paperless-ngx inbox: Jev chooses the document type, correspondent and storage path from your existing Paperless metadata, picks the issue date and tags, and the results wait for review in a web UI. <sub>(written by a model)</sub>
   <sub>`Integration` · PenDraga · `Py` · `choice` · `noul` · call site [`src/paperless_jev/jev.py`](https://github.com/PenDraga/paperless-jev/blob/HEAD/src/paperless_jev/jev.py), read by a model 2026-11-28</sub>

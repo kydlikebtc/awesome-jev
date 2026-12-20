@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 260 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 263 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 251 · wire shape 5 · example only 0 · independent reports 14 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 254 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -464,6 +464,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)** — Benchmark of rubric-based zero-shot classification, chained decision-tree execution and exam grading. Each document goes to Jev as one choice whose criteria are the rubric's folder descriptions, against two Claude models, OpenJev and open-weight decision models on accuracy, calibration and price. <sub>(written by a model)</sub>
   <sub>`Benchmark` · yididev · `Py` · `choice` · call site [`arms/jev.py`](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py), read by a model 2026-11-18</sub>
 
+- **[Jev Bookmarks](https://github.com/kitepon/jev-bookmarks)** — CLI that keeps a small project-scoped address book: Jev picks a starting page from your Chrome history with a choice question, a browser agent opens it, and Jev judges with a yes/no question whether the page it reached is useful enough to keep. <sub>(written by a model)</sub>
+  <sub>`Project` · kitepon · `Py` · `choice` · `noul` · call site [`src/jev_bookmarks/typesafe.py`](https://github.com/kitepon/jev-bookmarks/blob/HEAD/src/jev_bookmarks/typesafe.py), read by a model 2026-12-20</sub>
+
 - **[Jev eSketcher](https://github.com/faizullah9181/jev-esketcher)** — Generative painting instrument: you select part of a line-art sketch and Jev decides, with choice questions, which palette, paint material and treatment it gets, drawing the probabilities on screen before the material flies onto the canvas. <sub>(written by a model)</sub>
   <sub>`Project` · faizullah9181 · `Py` · `choice` · call site [`backend/app/services/jev.py`](https://github.com/faizullah9181/jev-esketcher/blob/HEAD/backend/app/services/jev.py), read by a model 2026-12-07</sub>
 
@@ -544,6 +547,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-humanizer](https://github.com/snjrusmn/jev-humanizer)** — Anti-slop skill for AI agents such as Claude Code and Codex: instead of the model hunting for clichés itself, the audit script asks Jev yes/no questions about each passage, such as whether it holds bureaucratese, stock phrases or false emphasis, and the agent rewrites what Jev flags. <sub>(written by a model)</sub>
   <sub>`Plugin` · snjrusmn · `Py` · `noul` · call site [`jev_humanizer/audit.py`](https://github.com/snjrusmn/jev-humanizer/blob/HEAD/jev_humanizer/audit.py), read by a model 2026-12-12</sub>
+
+- **[jev-imdb-benchmark](https://github.com/rahulbansalc6414/jev-imdb-benchmark)** — Runs Jev on 5,000 IMDB movie reviews with three questions in one call: the review's sentiment, whether it contains spoilers and how well it is written, and reports accuracy, calibration, latency and cost. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · rahulbansalc6414 · `Py` · `choice` · `noul` · `score` · call site [`jev_analyzer.py`](https://github.com/rahulbansalc6414/jev-imdb-benchmark/blob/HEAD/jev_analyzer.py), read by a model 2026-12-20</sub>
 
 - **[jev-judgment](https://github.com/HyunjunJeon/jev-judgment)** — Agent Skill: send closed coding-agent judgments to TypeSafe Jev <sub>(upstream description)</sub>
   <sub>`Plugin` · hyunjunjeon · `Py` · call site [`skills/jev-judgment/scripts/jev.py`](https://github.com/HyunjunJeon/jev-judgment/blob/HEAD/skills/jev-judgment/scripts/jev.py), read 2026-09-22 · ⚠ `one commit`</sub>
@@ -745,6 +751,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[sloppy-jevs-extension](https://github.com/neddes/sloppy-jevs-extension)** — Open-source Chrome extension that filters AI-generated prose and ads with Jev <sub>(upstream description)</sub>
   <sub>`Plugin` · neddes · `JS` · call site [`background.js`](https://github.com/neddes/sloppy-jevs-extension/blob/HEAD/background.js), read 2026-09-22</sub>
+
+- **[Smart Actions for Eidos](https://github.com/eidos-space/eidos-smart-actions-plugin)** — Eidos plugin for reusable actions on table rows: you pick input fields, define rules and choose output fields, and Jev classifies requests, flags urgency and scores feedback, writing the answers back into your .eidos file. A chat model can draft an action for you to review. <sub>(written by a model)</sub>
+  <sub>`Plugin` · eidos-space · `TS` · `choice` · `noul` · `score` · call site [`src/core.ts`](https://github.com/eidos-space/eidos-smart-actions-plugin/blob/HEAD/src/core.ts), read by a model 2026-12-20</sub>
 
 - **[system-one-gemma](https://github.com/akash-kamat/system-one-gemma)** — Open-source Jev-style System One decision model. Gemma 3 270M with a scoring head — fast, calibrated decisions in a single forward pass. No text generation. Inspired by TypeSafe.ai's Jev. <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · akash-kamat · `Py` · cited file [`system_one.py`](https://github.com/akash-kamat/system-one-gemma/blob/HEAD/system_one.py), read 2026-09-22 · ⚠ `not Jev itself` `no licence`</sub>

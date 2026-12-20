@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 337 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 341 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 325 · 接口形态 3 · 仅示例 0 · 独立报告 34 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 329 · 接口形态 3 · 仅示例 0 · 独立报告 35 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -698,6 +698,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-humanizer](https://github.com/snjrusmn/jev-humanizer)** — 一个给 Claude Code、Codex 等 AI 智能体用的去“AI 腔”技能：不让模型自己找套话，而是由审查脚本就每段文字向 Jev 提是非题，例如是否有官腔、陈词滥调或虚假强调，再由智能体改写 Jev 标出的部分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · snjrusmn · `Py` · `noul` · 调用点 [`jev_humanizer/audit.py`](https://github.com/snjrusmn/jev-humanizer/blob/HEAD/jev_humanizer/audit.py)，2026-12-12 模型阅读</sub>
 
+- **[jev-imdb-benchmark](https://github.com/rahulbansalc6414/jev-imdb-benchmark)** — 让 Jev 处理 5,000 条 IMDB 影评，在一次调用中提三个问题：影评的情感倾向、是否含剧透以及写得好不好，并报告准确率、校准度、延迟和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · rahulbansalc6414 · `Py` · `choice` · `noul` · `score` · 调用点 [`jev_analyzer.py`](https://github.com/rahulbansalc6414/jev-imdb-benchmark/blob/HEAD/jev_analyzer.py)，2026-12-20 模型阅读</sub>
+
 - **[Jev-It](https://github.com/ElMehdiBen/Jev-It)** — 一个把对话变成已部署 Jev 分类器的工作室：AI 构建器起草可编辑的选择题、评分题和是非题，你可以用样例测试，再部署为不可变版本，通过一个分类接口发送到 TypeSafe API。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ElMehdiBen · `JS` · 调用点 [`server.js`](https://github.com/ElMehdiBen/Jev-It/blob/HEAD/server.js)，2026-12-07 模型阅读</sub>
 
@@ -754,6 +757,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-slop-guard](https://github.com/davertor/jev-slop-guard)** — Jev Slop Guard：一个 Chrome 扩展，在你浏览 X 和 LinkedIn 时为 AI 生成的垃圾内容打分并盖章。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · davertor · `JS` · 调用点 [`lib/jev.ts`](https://github.com/davertor/jev-slop-guard/blob/HEAD/lib/jev.ts)，2026-09-24 阅读</sub>
+
+- **[jev-table-import-mapper](https://github.com/DuvInc/jev-table-import-mapper)** — 把用户上传的 CSV 列映射到你自己的字段：Jev 用是非题判断哪一列对应哪个字段，库据此填好映射界面，并给出每个匹配的把握程度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · DuvInc · `JS` · `noul` · 调用点 [`lib/jev.mjs`](https://github.com/DuvInc/jev-table-import-mapper/blob/HEAD/lib/jev.mjs)，2026-12-20 模型阅读</sub>
 
 - **[jev-testing](https://github.com/mdmintz/jev-testing)** — 用 SeleniumBase 测试 Jev 识别验证码的能力：根据精简后的页面 HTML，Jev 回答是否存在验证码（noul）、以 0-100 表示的把握程度（score），以及验证码类型，例如 Turnstile、reCAPTCHA 或 hCaptcha（choice）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mdmintz · `Py` · `noul` · `score` · `choice` · 调用点 [`seleniumbase_jev.py`](https://github.com/mdmintz/jev-testing/blob/HEAD/seleniumbase_jev.py)，2026-11-18 模型阅读</sub>
@@ -890,6 +896,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[n8n-nodes-jev-classification](https://github.com/khmuhtadin/n8n-nodes-jev-classification)** — Jev 的 n8n 社区节点：带校准概率的文本分类、打分与检查。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · khmuhtadin · `TS` · 调用点 [`nodes/JevClassification/JevClassification.node.ts`](https://github.com/khmuhtadin/n8n-nodes-jev-classification/blob/HEAD/nodes/JevClassification/JevClassification.node.ts)，2026-09-22 阅读</sub>
 
+- **[Neutron Email Triage](https://github.com/geneonosis/neutron-email-triage)** — 一个通过 Proton Mail Bridge 整理 Proton Mail 收件箱的桌面应用和命令行工具：Jev 用一道选择题把每封邮件归为保留、归档、待复核、删除或其他，不确定时默认归为待复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · geneonosis · `TS` · `choice` · 调用点 [`worker.ts`](https://github.com/geneonosis/neutron-email-triage/blob/HEAD/worker.ts)，2026-12-20 模型阅读</sub>
+
 - **[notiq](https://github.com/chengyongru/notiq)** — 原生 Android 通知过滤，用自然语言写规则，由 Jev 或自托管的 FastJev 驱动。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · chengyongru · `Kt` · 调用点 [`app/src/main/java/dev/notiq/data/Settings.kt`](https://github.com/chengyongru/notiq/blob/HEAD/app/src/main/java/dev/notiq/data/Settings.kt)，2026-09-24 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
@@ -973,6 +982,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[slop-block](https://github.com/alexzomai/slop-block)** — 一个 Chrome 扩展，按你用自然语言写的标签过滤 YouTube 推荐流：对每张视频卡片，由 Jev 判断它是否符合每个已启用的标签，扩展据此只保留匹配的视频或把它们隐藏；每个判断最多缓存 30 天。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · alexzomai · `TS` · `noul` · 调用点 [`src/background/jev.ts`](https://github.com/alexzomai/slop-block/blob/HEAD/src/background/jev.ts)，2026-11-30 模型阅读</sub>
+
+- **[Smart Actions for Eidos](https://github.com/eidos-space/eidos-smart-actions-plugin)** — 一个 Eidos 插件，用于对表格行执行可复用的操作：你选择输入字段、定义规则并指定输出字段，Jev 对请求分类、标记紧急程度并给反馈打分，把答案写回 .eidos 文件。也可让对话模型起草操作供你审阅。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · eidos-space · `TS` · `choice` · `noul` · `score` · 调用点 [`src/core.ts`](https://github.com/eidos-space/eidos-smart-actions-plugin/blob/HEAD/src/core.ts)，2026-12-20 模型阅读</sub>
 
 - **[Social Risk · Qwen3-VL + Jev](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev)** — 关于中文图文表情包中厌女内容的研究项目：经过 LoRA 微调的 Qwen3-VL 把每条内容转成结构化证据，Jev 按固定政策回答一个 noul，判断内容是否攻击或贬低女性；代码再把概率分成风险等级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · TianJinWeiBoss520 · `Py` · `noul` · 调用点 [`experiments/v1/src/run_ltedi_jev_cloud20.py`](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev/blob/HEAD/experiments/v1/src/run_ltedi_jev_cloud20.py)，2026-11-10 模型阅读</sub>

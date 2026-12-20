@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 337 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 341 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 325 · wire shape 3 · example only 0 · independent reports 34 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 329 · wire shape 3 · example only 0 · independent reports 35 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -698,6 +698,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-humanizer](https://github.com/snjrusmn/jev-humanizer)** — Anti-slop skill for AI agents such as Claude Code and Codex: instead of the model hunting for clichés itself, the audit script asks Jev yes/no questions about each passage, such as whether it holds bureaucratese, stock phrases or false emphasis, and the agent rewrites what Jev flags. <sub>(written by a model)</sub>
   <sub>`Plugin` · snjrusmn · `Py` · `noul` · call site [`jev_humanizer/audit.py`](https://github.com/snjrusmn/jev-humanizer/blob/HEAD/jev_humanizer/audit.py), read by a model 2026-12-12</sub>
 
+- **[jev-imdb-benchmark](https://github.com/rahulbansalc6414/jev-imdb-benchmark)** — Runs Jev on 5,000 IMDB movie reviews with three questions in one call: the review's sentiment, whether it contains spoilers and how well it is written, and reports accuracy, calibration, latency and cost. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · rahulbansalc6414 · `Py` · `choice` · `noul` · `score` · call site [`jev_analyzer.py`](https://github.com/rahulbansalc6414/jev-imdb-benchmark/blob/HEAD/jev_analyzer.py), read by a model 2026-12-20</sub>
+
 - **[Jev-It](https://github.com/ElMehdiBen/Jev-It)** — Studio that turns a conversation into a deployed Jev classifier: an AI builder drafts choice, score and noul questions you can edit, test against examples and deploy as immutable versions behind a classify endpoint that sends them to TypeSafe's API. <sub>(written by a model)</sub>
   <sub>`Project` · ElMehdiBen · `JS` · call site [`server.js`](https://github.com/ElMehdiBen/Jev-It/blob/HEAD/server.js), read by a model 2026-12-07</sub>
 
@@ -754,6 +757,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-slop-guard](https://github.com/davertor/jev-slop-guard)** — Jev Slop Guard — a Chrome extension that scores and stamps AI slop on your X and LinkedIn feeds as you scroll <sub>(upstream description)</sub>
   <sub>`Plugin` · davertor · `JS` · call site [`lib/jev.ts`](https://github.com/davertor/jev-slop-guard/blob/HEAD/lib/jev.ts), read 2026-09-24</sub>
+
+- **[jev-table-import-mapper](https://github.com/DuvInc/jev-table-import-mapper)** — Maps the columns of a CSV a user uploads to your own fields: Jev answers yes/no questions about which column matches which field, and the library fills in the mapping screen with how sure it is about each match. <sub>(written by a model)</sub>
+  <sub>`Project` · DuvInc · `JS` · `noul` · call site [`lib/jev.mjs`](https://github.com/DuvInc/jev-table-import-mapper/blob/HEAD/lib/jev.mjs), read by a model 2026-12-20</sub>
 
 - **[jev-testing](https://github.com/mdmintz/jev-testing)** — Tests Jev at detecting CAPTCHAs with SeleniumBase: from a page's reduced HTML, Jev answers whether a CAPTCHA is present (noul), how confident it is on a 0-100 scale (score), and which kind it is, such as Turnstile, reCAPTCHA or hCaptcha (choice). <sub>(written by a model)</sub>
   <sub>`Project` · mdmintz · `Py` · `noul` · `score` · `choice` · call site [`seleniumbase_jev.py`](https://github.com/mdmintz/jev-testing/blob/HEAD/seleniumbase_jev.py), read by a model 2026-11-18</sub>
@@ -890,6 +896,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[n8n-nodes-jev-classification](https://github.com/khmuhtadin/n8n-nodes-jev-classification)** — n8n community node for Jev by TypeSafe AI: classify, score and check text with calibrated probabilities. Parallel requests and multi-item batching. <sub>(upstream description)</sub>
   <sub>`Project` · khmuhtadin · `TS` · call site [`nodes/JevClassification/JevClassification.node.ts`](https://github.com/khmuhtadin/n8n-nodes-jev-classification/blob/HEAD/nodes/JevClassification/JevClassification.node.ts), read 2026-09-22</sub>
 
+- **[Neutron Email Triage](https://github.com/geneonosis/neutron-email-triage)** — Desktop app and CLI that triages a Proton Mail inbox through Proton Mail Bridge: Jev sorts each email into keep, archive, review, trash or other with one choice question, with review as the safe default when unsure. <sub>(written by a model)</sub>
+  <sub>`Project` · geneonosis · `TS` · `choice` · call site [`worker.ts`](https://github.com/geneonosis/neutron-email-triage/blob/HEAD/worker.ts), read by a model 2026-12-20</sub>
+
 - **[notiq](https://github.com/chengyongru/notiq)** — Native Android notification filtering with natural-language rules, powered by Jev or self-hosted FastJev. <sub>(upstream description)</sub>
   <sub>`Project` · chengyongru · `Kt` · call site [`app/src/main/java/dev/notiq/data/Settings.kt`](https://github.com/chengyongru/notiq/blob/HEAD/app/src/main/java/dev/notiq/data/Settings.kt), read 2026-09-24 · ⚠ `one commit` `no licence`</sub>
 
@@ -973,6 +982,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[slop-block](https://github.com/alexzomai/slop-block)** — Chrome extension that filters the YouTube feed by tags you write in plain language: for each video card Jev answers whether it matches each enabled tag, and the extension keeps only matching videos or hides them, caching each decision for at most 30 days. <sub>(written by a model)</sub>
   <sub>`Plugin` · alexzomai · `TS` · `noul` · call site [`src/background/jev.ts`](https://github.com/alexzomai/slop-block/blob/HEAD/src/background/jev.ts), read by a model 2026-11-30</sub>
+
+- **[Smart Actions for Eidos](https://github.com/eidos-space/eidos-smart-actions-plugin)** — Eidos plugin for reusable actions on table rows: you pick input fields, define rules and choose output fields, and Jev classifies requests, flags urgency and scores feedback, writing the answers back into your .eidos file. A chat model can draft an action for you to review. <sub>(written by a model)</sub>
+  <sub>`Plugin` · eidos-space · `TS` · `choice` · `noul` · `score` · call site [`src/core.ts`](https://github.com/eidos-space/eidos-smart-actions-plugin/blob/HEAD/src/core.ts), read by a model 2026-12-20</sub>
 
 - **[Social Risk · Qwen3-VL + Jev](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev)** — Research project on misogyny in Chinese image-and-text memes: a LoRA-tuned Qwen3-VL turns each post into structured evidence, and Jev answers one noul under a fixed policy on whether the post attacks or demeans women; code turns the probability into risk bands. <sub>(written by a model)</sub>
   <sub>`Project` · TianJinWeiBoss520 · `Py` · `noul` · call site [`experiments/v1/src/run_ltedi_jev_cloud20.py`](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev/blob/HEAD/experiments/v1/src/run_ltedi_jev_cloud20.py), read by a model 2026-11-10</sub>

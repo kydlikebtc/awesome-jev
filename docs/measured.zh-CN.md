@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 126 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 128 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -326,6 +326,12 @@
 
   > 它还通过 Vercel AI Gateway 测试了 Liquid 的 d1 和 OpenAI 的决策模型，数据集为 MetaTool、HotpotQA、ECtHR 和 ChaosNLI。论文已发布在 arXiv 上。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)**<br>
+  一个实时并排对比的竞技场：Jev 和 Claude Opus 在四个项目中做相同的决策，使用真实请求、真实网页和模拟账户的交易订单，并显示每次决策的真实成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · alanece · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py)，2026-12-20 模型阅读</sub>
+
+  > 两个模型都通过 OpenRouter 调用。README 和界面为法文。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-20 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)**<br>
   基于评分细则的零样本分类、链式决策树执行和考试评分基准。每份文档以一个 choice 发给 Jev，criteria 是细则中各文件夹的完整描述，并与两个 Claude 模型、OpenJev 和其他开源权重决策模型比较准确率、校准和价格。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · yididev · `Py` · `choice` · [调用点](https://github.com/yididev/jev-benchmark/blob/HEAD/arms/jev.py)，2026-11-18 模型阅读</sub>
@@ -475,6 +481,12 @@
   **注意:** `无许可证`
 
   > 数据由作者自测：Jev 51 例中对 48 例，LLM 评判对 46 例；中位延迟分别为 177 毫秒和 1,193 毫秒，作者认为真正的错误数量持平。Jev 经由 LangChain 的 TypeSafe 集成调用。没有 LICENSE 文件。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-19 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[jev-imdb-benchmark](https://github.com/rahulbansalc6414/jev-imdb-benchmark)**<br>
+  让 Jev 处理 5,000 条 IMDB 影评，在一次调用中提三个问题：影评的情感倾向、是否含剧透以及写得好不好，并报告准确率、校准度、延迟和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · rahulbansalc6414 · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/rahulbansalc6414/jev-imdb-benchmark/blob/HEAD/jev_analyzer.py)，2026-12-20 模型阅读</sub>
+
+  > 结论：精确准确率 87.0%，把 Jev 的“褒贬参半”答案算作正确时为 98.5%，整次运行花费 $0.14；正确答案平均置信度 0.93，错误答案 0.63。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-20 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[jev-korean-benchmark](https://github.com/mahlernim/jev-korean-benchmark)**<br>
   可复现的早期访问评测：Jev 在韩语理解与医学文本上的表现，附运行时与成本证据。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 361 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 364 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 349 · wire shape 7 · example only 0 · independent reports 16 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 352 · wire shape 7 · example only 0 · independent reports 16 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -684,6 +684,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jet](https://github.com/arczhi/jet)** — A TypeSafe-native (Jev) coding agent built on Recursive LLM Context Decomposition (RLCD), with a native macOS client <sub>(upstream description)</sub>
   <sub>`Project` · arczhi · `Py` · call site [`src/jet/providers/typesafe_judge.py`](https://github.com/arczhi/jet/blob/HEAD/src/jet/providers/typesafe_judge.py), read 2026-09-24</sub>
 
+- **[Jev + Graphify](https://github.com/gupolicarpo/jev-graphify)** — MCP server for coding agents: Graphify clusters your code locally, and Jev picks the module, file, memory or skill the agent needs for the request, so the agent reads only that instead of the whole project. <sub>(written by a model)</sub>
+  <sub>`Integration` · gupolicarpo · `JS` · `choice` · `noul` · call site [`src/jev.mjs`](https://github.com/gupolicarpo/jev-graphify/blob/HEAD/src/jev.mjs), read by a model 2026-12-20 · ⚠ `vendor numbers`</sub>
+
 - **[JEV / Mesa de missão LUS-222](https://github.com/igrejaborabora/lus222-jev-challenge)** — Portuguese flight demo over Porto: a visitor can hand the plane to Jev, which reads categorised text computed in code (route, altitude, threats by clock position), picks the mission action and flight intent, scores urgency and weather risk, and answers nouls on runway, fuel and going on. <sub>(written by a model)</sub>
   <sub>`Project` · igrejaborabora · `JS` · `choice` · `noul` · `score` · call site [`api/jev.js`](https://github.com/igrejaborabora/lus222-jev-challenge/blob/HEAD/api/jev.js), read by a model 2026-11-25</sub>
 
@@ -816,6 +819,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-demos](https://github.com/mani-aiml/jev-demos)** — Demos behind the author's videos: in the cited one Jev decides, with a noul per candidate lookup, which records a support agent fetches, and Claude then writes the answer once; others grade 500 AI-written answers against Laya and test prompt injection on Jev as a review gate. <sub>(written by a model)</sub>
   <sub>`Tutorial` · mani-aiml · `Py` · `noul` · call site [`jev-fetches-claude-writes/agent_jev_first.py`](https://github.com/mani-aiml/jev-demos/blob/HEAD/jev-fetches-claude-writes/agent_jev_first.py), read by a model 2026-11-08</sub>
 
+- **[jev-dom](https://github.com/eralabs-ai/jev-dom)** — Lets Jev drive any web page through its DOM: it reads the page's controls, and Jev picks which one to use and fills its arguments with choice questions, the same job jev-webmcp-extension does only on sites that ship WebMCP tools. <sub>(written by a model)</sub>
+  <sub>`Project` · eralabs-ai · `JS` · `choice` · `noul` · call site [`src/jev.js`](https://github.com/eralabs-ai/jev-dom/blob/HEAD/src/jev.js), read by a model 2026-12-20</sub>
+
 - **[jev-flappy-bird](https://github.com/hosseintoussi/jev-flappy-bird)** — A live demo of TypeSafe's Jev model playing Flappy Bird, one flap-or-wait decision at a time. <sub>(upstream description)</sub>
   <sub>`Project` · hosseintoussi · `TS` · call site [`server/jev.ts`](https://github.com/hosseintoussi/jev-flappy-bird/blob/HEAD/server/jev.ts), read 2026-09-24</sub>
 
@@ -899,6 +905,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-ra](https://github.com/brnyxx/jev-ra)** — Browser use for coding agents, 3-5x faster than browser-use. MCP server + CLI; TypeSafe Jev decides every step in ~300 ms. <sub>(upstream description)</sub>
   <sub>`Plugin` · brnyxx · `Py` · call site [`jev_ra/config.py`](https://github.com/brnyxx/jev-ra/blob/HEAD/jev_ra/config.py), read 2026-09-22</sub>
+
+- **[jev-reach](https://github.com/rashedInt32/jev-reach)** — chrome-devtools-mcp plus one tool: reach walks the browser to the spot you want to inspect, with Jev picking each element and action by choice questions and checking for the goal, a login wall or an irreversible step, so the agent makes one devtools call there instead of one per click. <sub>(written by a model)</sub>
+  <sub>`Integration` · rashedInt32 · `TS` · `choice` · `noul` · call site [`src/jev.ts`](https://github.com/rashedInt32/jev-reach/blob/HEAD/src/jev.ts), read by a model 2026-12-20</sub>
 
 - **[jev-robotics-demo](https://github.com/FazalAAli/jev-robotics-demo)** — Jev (TypeSafe System One) vs Claude Opus 5 driving a simulated robot arm in MuJoCo <sub>(upstream description)</sub>
   <sub>`Project` · fazalaali · `Py` · call site [`jev_agent.py`](https://github.com/FazalAAli/jev-robotics-demo/blob/HEAD/jev_agent.py), read 2026-09-22 · ⚠ `one commit`</sub>

@@ -4,11 +4,11 @@
 
 _对进来的文档、发票、表单做分类和路由。_
 
-这个决策的全部已收录例子 —— 共 29 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#文档分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 31 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#文档分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#document-triage)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#document-triage)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 28 · 接口形态 0 · 仅示例 0 · 独立报告 4 · 负面结果 0 · 未引用文件 1。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 30 · 接口形态 0 · 仅示例 0 · 独立报告 4 · 负面结果 0 · 未引用文件 1。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -68,6 +68,9 @@ _对进来的文档、发票、表单做分类和路由。_
 - **[Jev Cleaning and Tagging](https://github.com/ClehmanGit/jev-cleaning-and-tagging)** — 一条把未标注文档文件夹（手册、图纸、扫描件、发票）变成带标签文库的流水线：先把每个文件清洗成文本，再按你的分类体系为每个标签向 Jev 提一个是非题，把保留的标签写入文件自身的元数据并回读校验。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ClehmanGit · `Py` · `noul` · 调用点 [`jevtag/judge.py`](https://github.com/ClehmanGit/jev-cleaning-and-tagging/blob/HEAD/jevtag/judge.py)，2026-12-15 模型阅读</sub>
 
+- **[Jev Evaluation Lab](https://github.com/marchexe/jev-evaluation-lab)** — 一个研究 Jev 的工作区：分析 AI 系统描述，用 Jev 问题在合成文档中查找证据，并把结果与人工审查比较；还包含一个用于法规评估的文档检查演示。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · marchexe · `JS` · `noul` · `choice` · `score` · 调用点 [`src/system-one.js`](https://github.com/marchexe/jev-evaluation-lab/blob/HEAD/src/system-one.js)，2026-12-20 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[Jev Playwright](https://github.com/arthurfiorette/jev-playwright)** — 一个 Playwright 报告器：在启动任何浏览器之前，询问 Jev 某次代码改动可能影响哪些现有端到端测试，并跳过明显无关的测试。默认会发送改动路径、补丁和测试代码；README 提醒它可能漏掉受影响的测试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arthurfiorette · `TS` · 调用点 [`src/config.ts`](https://github.com/arthurfiorette/jev-playwright/blob/HEAD/src/config.ts)，2026-10-24 模型阅读</sub>
 
@@ -103,6 +106,9 @@ _对进来的文档、发票、表单做分类和路由。_
 
 - **[last-exit](https://github.com/0x963D/last-exit)** — 由 Jev 驱动的赛博朋克边境遭遇战：忽悠守卫，检查凭据。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 0x963d · `JS` · 调用点 [`lib/hosted.mjs`](https://github.com/0x963D/last-exit/blob/HEAD/lib/hosted.mjs)，2026-09-22 阅读</sub>
+
+- **[Neutron Email Triage](https://github.com/geneonosis/neutron-email-triage)** — 一个通过 Proton Mail Bridge 整理 Proton Mail 收件箱的桌面应用和命令行工具：Jev 用一道选择题把每封邮件归为保留、归档、待复核、删除或其他，不确定时默认归为待复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · geneonosis · `TS` · `choice` · 调用点 [`worker.ts`](https://github.com/geneonosis/neutron-email-triage/blob/HEAD/worker.ts)，2026-12-20 模型阅读</sub>
 
 - **[paperless-jev](https://github.com/PenDraga/paperless-jev)** — 一个对 Paperless-ngx 收件箱中新文档进行分类的 Docker 服务：Jev 从你已有的 Paperless 元数据中选出文档类型、往来方和存储路径，并选出签发日期和标签，结果在网页界面中等待复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · PenDraga · `Py` · `choice` · `noul` · 调用点 [`src/paperless_jev/jev.py`](https://github.com/PenDraga/paperless-jev/blob/HEAD/src/paperless_jev/jev.py)，2026-11-28 模型阅读</sub>
