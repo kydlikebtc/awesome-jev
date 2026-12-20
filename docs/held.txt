@@ -16,3 +16,8 @@ apurvamisra/system_one_model_course  # course notebooks build the requests; no l
 ericjuta/omp-jevify  # no Jev call site in the plugin; judge_batch is the host agent's own tool and extraction goes through other providers
 abhinand5/meddecide  # trains and benchmarks its own open medical decision models; no TypeSafe call found, so whether it is an alternative in Jev's shape needs a closer read
 oteissonniere/rone  # provider-neutral /v1/systemone CLI and console; the code has no Jev preset, the user sets the endpoint
+j2launay/jev-decision-models-xai  # audits open-weight decision models served locally through Ollama; no call to Jev itself
+eliot5566/s1kit  # provider-neutral /v1/systemone toolkit; its starter config lists Jev only as a commented-out example
+abhishek944/pi-classifier  # archived; development moved to the abhishek944/astack monorepo (packages/pi-classifier), which is not catalogued
+rlisml/jev-cascade  # research on local Jev-like models through a vLLM endpoint; no call to Jev itself
+DmitryBMsk/thinkdial  # fork of the jev-model-router mod in catalogued davila7/claude-code-templates; adds effort routing
