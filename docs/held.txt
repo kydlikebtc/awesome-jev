@@ -21,3 +21,5 @@ eliot5566/s1kit  # provider-neutral /v1/systemone toolkit; its starter config li
 abhishek944/pi-classifier  # archived; development moved to the abhishek944/astack monorepo (packages/pi-classifier), which is not catalogued
 rlisml/jev-cascade  # research on local Jev-like models through a vLLM endpoint; no call to Jev itself
 DmitryBMsk/thinkdial  # fork of the jev-model-router mod in catalogued davila7/claude-code-templates; adds effort routing
+feiliuem/tetrajev  # builds a Jev-class decision layer from open-weight models and calls Jev only as a baseline; settle whether it is an alternative or a benchmark
+fal3/grokbot-jev-skills  # skills call a jev CLI that is not in the repository; no Jev call site in its own code
