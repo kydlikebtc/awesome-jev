@@ -54,61 +54,7 @@
 
 ## This week's launches
 
-### ▲ This week: 2026-W51
-
-In a shuffled order and without counts until the week closes, so nobody votes for whatever is on top.
-
-<table>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html"><img src="https://github.com/Vicente-MD.png?size=96" width="48" height="48" alt="jev-resilience"></a></td>
-<td>
-
-**[jev-resilience](https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html)** — Detect silent HTTP 200 failures in Spring WebFlux with decision models.<br>
-<sub>launched by its maker [Vicente-MD](https://github.com/Vicente-MD) · 🤖 a model read the call site, no person yet</sub>
-
-</td>
-<td align="center" width="80"><a href="https://github.com/kydlikebtc/awesome-jev/discussions/166"><b>▲</b><br><sub>VOTE</sub></a></td>
-</tr>
-</table>
-
-### Latest results: 2026-W46
-
-<table>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/agent-desktop.html"><img src="https://github.com/vercel-labs.png?size=96" width="48" height="48" alt="agent-desktop"></a></td>
-<td>
-
-**[agent-desktop](https://kydlikebtc.github.io/awesome-jev/products/agent-desktop.html)** — Desktop automation: Jev picks the button, menu or field to act on next<br>
-<sub>▲ 0 votes, 0.0 counted · hunted by [kydlikebtc](https://github.com/kydlikebtc) · no file cited</sub>
-
-</td>
-<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>votes</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/anydecisionmodel.html"><img src="https://github.com/mattt.png?size=96" width="48" height="48" alt="anydecisionmodel"></a></td>
-<td>
-
-**[anydecisionmodel](https://kydlikebtc.github.io/awesome-jev/products/anydecisionmodel.html)** — Swift package for typed choices, scores and probabilities from Jev or MLX<br>
-<sub>▲ 0 votes, 0.0 counted · hunted by [kydlikebtc](https://github.com/kydlikebtc) · 👤 a person read the call site</sub>
-
-</td>
-<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>votes</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-guard.html"><img src="https://github.com/leepokai.png?size=96" width="48" height="48" alt="jev-guard"></a></td>
-<td>
-
-**[jev-guard](https://kydlikebtc.github.io/awesome-jev/products/jev-guard.html)** — Hook for coding agents: Jev judges each tool call's risk before it runs<br>
-<sub>▲ 0 votes, 0.0 counted · hunted by [kydlikebtc](https://github.com/kydlikebtc) · 👤 a person read the call site</sub>
-
-</td>
-<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>votes</sub></td>
-</tr>
-</table>
-
-Every launch of 2026-W46, with the votes discounted and why: [the week's page](https://kydlikebtc.github.io/awesome-jev/weeks/2026-W46.html) · [results feed](https://kydlikebtc.github.io/awesome-jev/launches.xml)
-
-Products built on Jev, launched by their makers once a week, or hunted by anyone who found one. People vote with a thumbs-up on each launch's post in [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches); the week closes on Sunday 23:59 UTC with a rank. Votes say how many people cared; the evidence beside each launch says who read the code that calls Jev. The two are never added together, and a rank is not this catalogue's recommendation. [The board](https://kydlikebtc.github.io/awesome-jev/launches.html) has every week, a page per product and per maker, and the rising list.
+No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is filed on Friday and opens the next Monday: [launch a product](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml), yours or one you found, such as those rising below.
 
 ### ★ Rising: 2026-12-13 to 2026-12-20
 
@@ -167,6 +113,82 @@ Products built on Jev, launched by their makers once a week, or hunted by anyone
 
 <sub>The 10 products whose GitHub stars grew fastest between the two dates above (every product's stars are read each day, and the newest reading is compared with the one closest to a week before it), at least 10 stars gained, by the gain as a share of the stars before; the first 5 here. Stars are GitHub's count, a popularity signal, not a verdict, and nothing is awarded for rising. [All 10 on the board](https://kydlikebtc.github.io/awesome-jev/launches.html).</sub>
 
+### New in the catalogue: 2026-W52
+
+<table>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/antigravity-jev-skills.html"><img src="https://github.com/ajackti.png?size=96" width="48" height="48" alt="Antigravity + Jev Skills"></a></td>
+<td>
+
+**[Antigravity + Jev Skills](https://kydlikebtc.github.io/awesome-jev/products/antigravity-jev-skills.html)** — Agent skills where external Antigravity workers implement and fix code, Jev triages the evidence with typed questions, and independent reviewers plus a read-only Codex review check the result. Includes runners for bounded engineering tasks and for quant and risk review. <sub>(written by a model)</sub><br>
+<sub>🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=antigravity-jev-skills&title=Launch%3A%20Antigravity%20%2B%20Jev%20Skills)</sub>
+
+</td>
+<td align="center" width="80"><b>12-21</b><br><sub>added</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/dsh-auto-review-jev.html"><img src="https://github.com/xlennart.png?size=96" width="48" height="48" alt="dsh-auto-review-jev"></a></td>
+<td>
+
+**[dsh-auto-review-jev](https://kydlikebtc.github.io/awesome-jev/products/dsh-auto-review-jev.html)** — Permission mode for DeepSeek Harness: before every tool call, Jev decides with choice questions whether the request is authorized by the user and how risky the exact action is, so ordinary project work proceeds automatically and risky actions need confirmation or are denied. <sub>(written by a model)</sub><br>
+<sub>🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=dsh-auto-review-jev&title=Launch%3A%20dsh-auto-review-jev)</sub>
+
+</td>
+<td align="center" width="80"><b>12-21</b><br><sub>added</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/dsh-jev-thinking.html"><img src="https://github.com/kyan001.png?size=96" width="48" height="48" alt="dsh-jev-thinking"></a></td>
+<td>
+
+**[dsh-jev-thinking](https://kydlikebtc.github.io/awesome-jev/products/dsh-jev-thinking.html)** — DeepSeek Harness plugin that asks Jev one choice question for every message, how much internal reasoning the work needs, and writes the answer into the model request's reasoning effort. <sub>(written by a model)</sub><br>
+<sub>🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=dsh-jev-thinking&title=Launch%3A%20dsh-jev-thinking)</sub>
+
+</td>
+<td align="center" width="80"><b>12-21</b><br><sub>added</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/dsh-plugin-jev-compaction.html"><img src="https://github.com/yytbit.png?size=96" width="48" height="48" alt="dsh-plugin-jev-compaction"></a></td>
+<td>
+
+**[dsh-plugin-jev-compaction](https://kydlikebtc.github.io/awesome-jev/products/dsh-plugin-jev-compaction.html)** — Context compaction for DeepSeek Harness: when the window fills, Jev scores how much each message matters to the task, and the plugin keeps the important ones and compacts the rest instead of dropping the oldest first. <sub>(written by a model)</sub><br>
+<sub>🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=dsh-plugin-jev-compaction&title=Launch%3A%20dsh-plugin-jev-compaction)</sub>
+
+</td>
+<td align="center" width="80"><b>12-21</b><br><sub>added</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-agent-skill-frederico-kluser.html"><img src="https://github.com/frederico-kluser.png?size=96" width="48" height="48" alt="jev-agent-skill"></a></td>
+<td>
+
+**[jev-agent-skill](https://kydlikebtc.github.io/awesome-jev/products/jev-agent-skill-frederico-kluser.html)** — Agent skill for fast decisions with Jev: the agent sends a state and typed questions and gets calibrated probabilities with action bands back, with examples for ticket triage and a prompt-injection guard. OpenRouter is the recommended route. <sub>(written by a model)</sub><br>
+<sub>🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-agent-skill-frederico-kluser&title=Launch%3A%20jev-agent-skill)</sub>
+
+</td>
+<td align="center" width="80"><b>12-21</b><br><sub>added</sub></td>
+</tr>
+</table>
+
+<sub>14 products entered the catalogue in 2026-W52 so far; the first 5 here, those whose call site a person read first, then a model, then by star band and title. An order, not a ranking, and each can launch. [All of them on the board](https://kydlikebtc.github.io/awesome-jev/launches.html).</sub>
+
+### 🏆 Last week: 2026-W51
+
+<table>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html"><img src="https://github.com/Vicente-MD.png?size=96" width="48" height="48" alt="jev-resilience"></a></td>
+<td>
+
+**[jev-resilience](https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html)** — Detect silent HTTP 200 failures in Spring WebFlux with decision models.<br>
+<sub>▲ 0 votes, 0.0 counted · launched by its maker [Vicente-MD](https://github.com/Vicente-MD) · 🤖 a model read the call site, no person yet</sub>
+
+</td>
+<td align="center" width="80"><b>▲&nbsp;0.0</b><br><sub>votes</sub></td>
+</tr>
+</table>
+
+Every launch of 2026-W51, with the votes discounted and why: [the week's page](https://kydlikebtc.github.io/awesome-jev/weeks/2026-W51.html) · [results feed](https://kydlikebtc.github.io/awesome-jev/launches.xml)
+
+Products built on Jev, launched by their makers once a week, or hunted by anyone who found one. People vote with a thumbs-up on each launch's post in [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches); the week closes on Sunday 23:59 UTC with a rank. Votes say how many people cared; the evidence beside each launch says who read the code that calls Jev. The two are never added together, and a rank is not this catalogue's recommendation. [The board](https://kydlikebtc.github.io/awesome-jev/launches.html) has every week, a page per product and per maker, and the rising list.
+
 ## Launch your product
 
 Anything built on Jev with public code can launch: a project, plugin, SDK or integration whose row is in the catalogue ([add the row](https://github.com/kydlikebtc/awesome-jev/issues/new?template=new-entry.yml) first if it is not). Makers launch their own; anyone can hunt one they found. Nobody waits for a maintainer: every case has a rule, and the check on your issue says what it settled.
@@ -176,7 +198,7 @@ Anything built on Jev with public code can launch: a project, plugin, SDK or int
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/launch-week-en-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/launch-week-en-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/launch-week-en-dark.svg">
-  <img src="docs/assets/launch-week-en-light.svg" alt="How a launch week runs: launch by Thursday 23:59 UTC, filed on Friday, vote from Monday to Sunday, results the next Monday. Now: 2026-W51 · VOTES OPEN UNTIL SUNDAY 2026-12-20." width="100%">
+  <img src="docs/assets/launch-week-en-light.svg" alt="How a launch week runs: launch by Thursday 23:59 UTC, filed on Friday, vote from Monday to Sunday, results the next Monday. Now: TAKING LAUNCHES FOR NEXT WEEK." width="100%">
 </picture>
 
 | Step | When | What happens |
@@ -187,7 +209,7 @@ Anything built on Jev with public code can launch: a project, plugin, SDK or int
 
 Every product has a badge that keeps itself up to date: *listed*, then *launching*, then *vote this week*, then its place in a top three. One line in your README, never changed again:
 
-[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/jev-resilience.svg)](https://kydlikebtc.github.io/awesome-jev/products/jev-resilience.html) <sub>← as it reads today for `jev-resilience`</sub>
+[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/claude-router.svg)](https://kydlikebtc.github.io/awesome-jev/products/claude-router.html) <sub>← as it reads today for `claude-router`</sub>
 
 ```markdown
 [![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/your-slug.svg)](https://kydlikebtc.github.io/awesome-jev/products/your-slug.html)

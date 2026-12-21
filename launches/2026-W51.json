@@ -1,6 +1,10 @@
 {
   "week": "2026-W51",
-  "status": "open",
+  "status": "closed",
+  "closed_on": "2026-12-21",
+  "rules": "v2",
+  "voters": 0,
+  "returning_voters": 0,
   "launches": [
     {
       "product": "jev-resilience",
@@ -11,7 +15,13 @@
       "tagline": "Detect silent HTTP 200 failures in Spring WebFlux with decision models.",
       "status": "scheduled",
       "discussion": 166,
-      "tier_at_open": "model"
+      "tier_at_open": "model",
+      "result": {
+        "votes": 0,
+        "counted": 0.0,
+        "discounted": 0,
+        "rank": 1
+      }
     }
   ]
 }
