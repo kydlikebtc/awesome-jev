@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 150 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 153 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 139 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 142 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -243,6 +243,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[DOXA](https://github.com/docwilde/doxa)** — 一个面向编程智能体的 Rust 终端工作区：每个回合开始时，Jev 根据所有者写的描述选出由哪个已配置的模型或智能体 CLI 处理；在智能体编队中，Jev 还能用是非题审查每条同伴消息是否越界、是否要求改变权限、是否涉及密钥、是否需要人工复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · docwilde · `Rs` · `choice` · `noul` · 调用点 [`rust/doxa-router/src/lib.rs`](https://github.com/docwilde/doxa/blob/HEAD/rust/doxa-router/src/lib.rs)，2026-11-28 模型阅读</sub>
 
+- **[dsh-jev-thinking](https://github.com/kyan001/dsh-jev-thinking)** — 一个 DeepSeek Harness 插件：对每条消息向 Jev 提一道选择题，判断这项工作需要多少内部推理，并把答案写入模型请求的推理强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · kyan001 · `JS` · `choice` · 调用点 [`index.js`](https://github.com/kyan001/dsh-jev-thinking/blob/HEAD/index.js)，2026-12-21 模型阅读</sub>
+
 - **[dsh-plugin-jev-effort-selector](https://github.com/justhalfbit/dsh-plugin-jev-effort-selector)** — DeepSeek Harness (DSH) 推理等级自动选择插件：由 Jev System One 模型判断每条消息值多少思考量，按模型声明的等级自动推导档位，上下文信封让「继续」这类追问继承话题深度，低置信度向上取，任何失败都静默沿用原等级。 \| Jev-driven reasoning effort per message: per-model ladders derived from what each model advertises, a fixed-size context envelope so follow-ups inherit topic depth…
   <sub>`插件` · justhalfbit · `JS` · 调用点 [`lib/client.js`](https://github.com/justhalfbit/dsh-plugin-jev-effort-selector/blob/HEAD/lib/client.js)，2026-09-24 阅读</sub>
 
@@ -360,6 +363,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — 一个 Claude Code 模组：每条消息发出前，经 OpenRouter 问 Jev 这项任务需要多少推理力度（低、中或高，一个 choice 问题）。置信度达到 60% 时就在同一个模型上设定该力度，提示缓存得以保留；否则沿用应用自身的设置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · pyxl-dev · `TS` · `choice` · 调用点 [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx)，2026-11-24 模型阅读</sub>
 
+- **[jev-router (Claude Code mod)](https://github.com/bender-88/jev-router)** — 一个 Claude Code 模组：让 Jev 用选择题把每个子智能体任务和每轮主对话分为简单、标准或困难，再据此分别用 Haiku、Sonnet 或 Opus 运行，并在输入框上方的横条中显示 Jev 的最新决定。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · bender-88 · `TS` · `choice` · 调用点 [`hooks/register.tsx`](https://github.com/bender-88/jev-router/blob/HEAD/hooks/register.tsx)，2026-12-21 模型阅读</sub>
+
 - **[jev-router (hectorj2f)](https://github.com/hectorj2f/jev-router)** — 为 Claude Code 和 Codex 的每次子智能体派发挑选模型：它就任务向 Jev 提五个原子化问题，深度和广度用打分，是否机械性、不可逆或含糊用是非题，再在代码里结合你的成本容忍度得出结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hectorj2f · `Py` · `score` · `noul` · 调用点 [`jev.py`](https://github.com/hectorj2f/jev-router/blob/HEAD/jev.py)，2026-12-14 模型阅读 · ⚠ `厂商自报数据`</sub>
 
@@ -389,6 +395,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Mercury Agent](https://github.com/ms1963/Mercury-Agent-featuring-Jev)** — 一个自托管的 TypeScript 智能体平台，带命令行、网页界面、聊天网关和多智能体工作流，另有一个经 OpenRouter 调用、可选的 Jev 决策引擎，负责在模型间分派任务、判断风险、分拣来信并驱动反思。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ms1963 · `TS` · `choice` · `noul` · `score` · 调用点 [`packages/core/src/decision/jev.ts`](https://github.com/ms1963/Mercury-Agent-featuring-Jev/blob/HEAD/packages/core/src/decision/jev.ts)，2026-12-13 模型阅读</sub>
+
+- **[Model router for Claude Code](https://github.com/TechPreacher/model-router)** — 把每条 Claude Code 消息交给能胜任的最小模型：Jev 用选择题评估任务大小，再由运行在 Haiku、Sonnet、Opus 或 Fable 上的四个辅助智能体之一完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · TechPreacher · `Py` · `choice` · 调用点 [`files/router.py`](https://github.com/TechPreacher/model-router/blob/HEAD/files/router.py)，2026-12-21 模型阅读</sub>
 
 - **[model-effort-router](https://github.com/cmdaltctr/model-effort-router)** — 一个 Claude Code mod：请 Jev 为每条提示打分，再据此设定主对话的推理强度，以及每个子智能体启动时的模型和强度，并在提示页脚显示实际发送的内容。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · cmdaltctr · `TS` · `score` · `choice` · `noul` · 调用点 [`hooks/policy.ts`](https://github.com/cmdaltctr/model-effort-router/blob/HEAD/hooks/policy.ts)，2026-12-14 模型阅读</sub>

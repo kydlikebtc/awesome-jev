@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 341 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 342 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 329 · 接口形态 3 · 仅示例 0 · 独立报告 35 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 330 · 接口形态 3 · 仅示例 0 · 独立报告 35 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -886,6 +886,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[MinusPod](https://github.com/ttlequals0/MinusPod)** — 自托管服务器，可去除播客和 YouTube 节目中的广告：检测选用 System One 时，每个转录窗口作为一次请求发给 Jev，对每一行问一个 noul，判断它是否为广告；代码把概率转换成广告片段，再用一个 choice 判断每段广告的类别。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ttlequals0 · `Py` · `TS` · `noul` · `choice` · 调用点 [`src/systemone/protocol.py`](https://github.com/ttlequals0/MinusPod/blob/HEAD/src/systemone/protocol.py)，2026-12-17 模型阅读</sub>
+
+- **[Mood Pixels](https://github.com/mahshid/mood-pixels)** — 一个小型心情记录应用：你可以自己从五种心情中选一种，或让 Jev 根据你的记录用选择题推荐一种，并判断是否显示自我关怀提示，保存前由你确认。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · mahshid · `TS` · `choice` · `noul` · 调用点 [`src/app/api/jev/route.ts`](https://github.com/mahshid/mood-pixels/blob/HEAD/src/app/api/jev/route.ts)，2026-12-21 模型阅读</sub>
 
 - **[Multi-Decision (KiraAI plugin)](https://github.com/2skr1996-cloud/kira-ai-plugin-multi-decision)** — 一个 KiraAI 聊天插件，决定机器人在群聊里何时开口、每次带多少历史记录。它的 JEV 步骤让决策模型判断此刻是否回复：通过宿主发一道「回复 / 不回复」选择题，或向 System One 端点发一道是非题；之后由聊天模型写回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · 2skr1996-cloud · `Py` · `choice` · `noul` · 调用点 [`state/jev_phase.py`](https://github.com/2skr1996-cloud/kira-ai-plugin-multi-decision/blob/HEAD/state/jev_phase.py)，2026-11-30 模型阅读</sub>

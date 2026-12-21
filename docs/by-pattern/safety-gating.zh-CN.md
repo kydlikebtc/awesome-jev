@@ -4,11 +4,11 @@
 
 _在执行前判断一个动作是否安全。属纵深防御，绝不是安全边界。_
 
-这个决策的全部已收录例子 —— 共 253 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 256 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#safety-gating)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#safety-gating)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 245 · 接口形态 4 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 248 · 接口形态 4 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -356,6 +356,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[DOXA](https://github.com/docwilde/doxa)** — 一个面向编程智能体的 Rust 终端工作区：每个回合开始时，Jev 根据所有者写的描述选出由哪个已配置的模型或智能体 CLI 处理；在智能体编队中，Jev 还能用是非题审查每条同伴消息是否越界、是否要求改变权限、是否涉及密钥、是否需要人工复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · docwilde · `Rs` · `choice` · `noul` · 调用点 [`rust/doxa-router/src/lib.rs`](https://github.com/docwilde/doxa/blob/HEAD/rust/doxa-router/src/lib.rs)，2026-11-28 模型阅读</sub>
 
+- **[dsh-auto-review-jev](https://github.com/xlennart/dsh-auto-review-jev)** — 一个 DeepSeek Harness 权限模式：每次工具调用前，Jev 用选择题判断该请求是否得到用户授权、该操作风险有多高，使普通项目工作自动进行，高风险操作需确认或被拒绝。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · xlennart · `JS` · `choice` · 调用点 [`lib/reviewer.js`](https://github.com/xlennart/dsh-auto-review-jev/blob/HEAD/lib/reviewer.js)，2026-12-21 模型阅读</sub>
+
 - **[dsh-jev-advisor](https://github.com/gordan-code/dsh-jev-advisor)** — DeepSeek Harness 插件，把 Jev 的第二意见展示给你而不是智能体：对智能体的选择题给出推荐选项和概率，对工具审批建议“允许一次”或“拒绝”并附风险分，对计划给出就绪程度。在你采纳之前，什么都不会提交给 DeepSeek Harness。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · gordan-code · `JS` · `choice` · `noul` · `score` · 调用点 [`src/index.js`](https://github.com/gordan-code/dsh-jev-advisor/blob/HEAD/src/index.js)，2026-11-18 模型阅读</sub>
 
@@ -412,6 +415,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Advisor (orca-jev-advisor)](https://github.com/ab2webco/orca-jev-advisor)** — 一个 Orca Lab 插件（附 Claude Code 适配器），在代理执行每条命令之前做出判断：它问 Jev 团队策略是否覆盖该命令、是否容易撤销、影响是否会离开本机、出错后果有多严重，并为任务复杂度打分以分派模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ab2webco · `TS` · `choice` · `noul` · `score` · 调用点 [`src/core/decisions.ts`](https://github.com/ab2webco/orca-jev-advisor/blob/HEAD/src/core/decisions.ts)，2026-12-02 模型阅读 · ⚠ `无许可证` `厂商自报数据`</sub>
+
+- **[Jev as an LLM Safety Guardrail](https://github.com/anrgusc/llm-safe-jev)** — 一篇关于用 Jev 作为 LLM 安全护栏的论文的复现仓库：Jev 用是非题判断提示和回复是否有害，研究比较不同阈值下的输入过滤、选择性输出审查和过度拒答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`落地案例` · anrgusc · `Py` · `noul` · 调用点 [`src/jev_repro/protocol.py`](https://github.com/anrgusc/llm-safe-jev/blob/HEAD/src/jev_repro/protocol.py)，2026-12-21 模型阅读</sub>
 
 - **[Jev by Example](https://github.com/ReallyArtificial/jev-by-example)** — 十个可运行的 JavaScript 智能体决策，一个文件一个：新记忆与旧记忆冲突时该改还是该留、工具返回 200 是否真的完成了任务、写入超时后该重试还是该对账、上下文分块在预算内如何取舍、压缩后的交接是否丢掉了某条禁令。Jev 只回答带类型的问题，阈值和最终提案由普通代码决定。
   <sub>`开源项目` · Really Artificial · `JS` · `choice` · `score` · `noul` · 调用点 [`src/client.mjs`](https://github.com/ReallyArtificial/jev-by-example/blob/HEAD/src/client.mjs)，2026-09-22 阅读 · ⚠ `疑似 AI 生成`</sub>
@@ -694,6 +700,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[pi-jev-permit](https://github.com/kurihada/pi-jev-permit)** — 给 Pi 编程智能体的 Jev 权限闸门：审判每一次 bash 与写入。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kurihada · `TS` · 调用点 [`src/jev.ts`](https://github.com/kurihada/pi-jev-permit/blob/HEAD/src/jev.ts)，2026-09-22 阅读</sub>
+
+- **[pi-sieve](https://github.com/risingpresage/pi-sieve)** — 一组 Pi 编程智能体扩展：语义路由、由 Jev 或 Clef 决定保留哪些历史内容的上下文压缩、持久标签页和一套防护工具，把 Pi 的分类器问题映射为 Jev 的是非题、选择题和打分题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · risingpresage · `TS` · `noul` · `choice` · `score` · 调用点 [`src/classifier-adapter.ts`](https://github.com/risingpresage/pi-sieve/blob/HEAD/src/classifier-adapter.ts)，2026-12-21 模型阅读</sub>
 
 - **[pi-typesafe-approve](https://github.com/Davidasx/pi-typesafe-approve)** — Pi 编程智能体的扩展：先解开管道和编码过的内容，再问 Jev 这类 System One 模型一条 Bash 命令最主要属于哪个策略类别（choice）；常规命令直接运行，被标记的命令停下来询问用户。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Davidasx · `TS` · `choice` · 调用点 [`src/systemone.ts`](https://github.com/Davidasx/pi-typesafe-approve/blob/HEAD/src/systemone.ts)，2026-11-15 模型阅读</sub>

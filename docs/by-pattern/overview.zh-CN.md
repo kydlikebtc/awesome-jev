@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 604 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 609 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 438 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 443 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -893,6 +893,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-agent-failure-benchmark](https://github.com/TokenTrim/jev-agent-failure-benchmark)** — 在一个智能体失败归因基准上，把 Jev 与一个强 LLM 做对比测试。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · tokentrim · `Py` · 调用点 [`src/jevbench/backends/jev.py`](https://github.com/TokenTrim/jev-agent-failure-benchmark/blob/HEAD/src/jevbench/backends/jev.py)，2026-09-22 阅读</sub>
 
+- **[jev-answers](https://github.com/amooebrahim/jev-answers)** — 一个小型 MCP 服务器和命令行工具，只提供一个工具 jev_ask：把文件和类型化问题发送给 Jev，原样返回答案，并把每次请求的输入和响应保存在各自的会话文件夹中。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · amooebrahim · `JS` · 调用点 [`src/providers/typesafe.js`](https://github.com/amooebrahim/jev-answers/blob/HEAD/src/providers/typesafe.js)，2026-12-21 模型阅读</sub>
+
 - **[jev-benchmark](https://github.com/wondertwins/jev-benchmark)** — Jev 的基准与 playground：国际象棋，以及语音转写中的说话对象判定。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · wondertwins · `Py` · 调用点 [`jevcommon/client.py`](https://github.com/wondertwins/jev-benchmark/blob/HEAD/jevcommon/client.py)，2026-09-22 阅读 · 作者结论：好坏参半（作者自述，未经本仓库复现）</sub>
 
@@ -1076,11 +1079,17 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[laya-java](https://github.com/apscot/laya-java)** — 并非 Jev：在 JVM 内运行 Laya 的开源类型化决策模型，不需要 Python 或 GPU；其 JDK HTTP 服务器响应 Jev 的 POST /v1/systemone 和 OpenAI 风格的 /v1/decisions，另附一个小型 Java 客户端和 Gradle 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · apscot · `Java` · 引用文件 [`laya-api/src/main/java/io/github/apscot/laya/api/LayaHttpServer.java`](https://github.com/apscot/laya-java/blob/HEAD/laya-api/src/main/java/io/github/apscot/laya/api/LayaHttpServer.java)，2026-11-19 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
+- **[Light Decision MCP](https://github.com/light-cheng/Light-Decision-MCP)** — 一个不绑定厂商的 MCP 服务器和 Magpie 插件，面向 System One 决策模型：智能体通过本地 Magpie 网关，或直接向 TypeSafe Jev、Google、Perplexity、OpenAI 或本地服务器发送类型化问题，并得到统一格式的答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · light-cheng · `JS` · 调用点 [`src/backends/systemone.mjs`](https://github.com/light-cheng/Light-Decision-MCP/blob/HEAD/src/backends/systemone.mjs)，2026-12-21 模型阅读</sub>
+
 - **[LLM Router](https://github.com/autremachine/bosco)** — 面向局域网内多台 LLM 和嵌入模型服务器（llama.cpp、Ollama、vLLM、LM Studio）的 OpenAI 兼容负载均衡器，带管理控制台；它新增了 POST /v1/systemone 路由，把 Jev 格式的请求转发给提供所请求本地决策模型的那台机器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · autremachine · `Py` · 引用文件 [`llm_router/api.py`](https://github.com/autremachine/bosco/blob/HEAD/llm_router/api.py)，2026-12-03 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
 - **[mcps: TypeSafe server](https://github.com/foreverworks/mcps)** — 一个 MCP 服务器，属于一套处理公司日常工作的服务器合集，让 AI 助手通过 TypeSafe API 就某个 state 向 Jev 提出类型化的选择、打分和是非问题，并提供 Claude Code、Cursor 等客户端的插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · foreverworks · `TS` · 调用点 [`servers/typesafe/src/infra/typesafeApi.ts`](https://github.com/foreverworks/mcps/blob/HEAD/servers/typesafe/src/infra/typesafeApi.ts)，2026-12-18 模型阅读</sub>
+
+- **[metajev](https://github.com/YYTbit/metajev)** — 一个把决策模型的答案与后续处理分开的库：它以状态、问题和模型生成的键记录每个概率分布，阈值、复核区间、路由和花费上限则放在读取这些记录的独立策略中。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · YYTbit · `Py` · 调用点 [`src/metajev/providers/typesafe.py`](https://github.com/YYTbit/metajev/blob/HEAD/src/metajev/providers/typesafe.py)，2026-12-21 模型阅读</sub>
 
 - **[Micdrop](https://github.com/Godefroy/micdrop)** — 开源 TypeScript SDK，用于在你自己的 Node 服务器上与 AI 进行实时语音对话；其 @micdrop/typesafe 包在每个用户发言轮次结束时用 Jev 对其分类，提出开发者定义的 choice、score 和 noul 问题，并把上一轮作为历史上下文。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · Godefroy · `TS` · `choice` · `score` · `noul` · 调用点 [`packages/typesafe/src/TypesafeClassifier.ts`](https://github.com/Godefroy/micdrop/blob/HEAD/packages/typesafe/src/TypesafeClassifier.ts)，2026-12-17 模型阅读</sub>
@@ -1404,7 +1413,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 150 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 152 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1549,6 +1558,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-acp](https://github.com/formulahendry/jev-acp)** — 在任意 ACP（Agent Client Protocol）客户端或 IDE 里使用 Jev 类型化决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · formulahendry · `TS` · 调用点 [`src/engine.ts`](https://github.com/formulahendry/jev-acp/blob/HEAD/src/engine.ts)，2026-09-22 阅读</sub>
+
+- **[jev-agent-skill](https://github.com/frederico-kluser/jev-agent-skill)** — 一个用 Jev 做快速决策的智能体技能：智能体发送状态和类型化问题，得到带行动区间的校准概率，附有工单分诊和提示注入防护示例。推荐通过 OpenRouter 调用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · frederico-kluser · `JS` · 调用点 [`scripts/lib/client.mjs`](https://github.com/frederico-kluser/jev-agent-skill/blob/HEAD/scripts/lib/client.mjs)，2026-12-21 模型阅读</sub>
 
 - **[jev-agent-toolkit](https://github.com/reiswaffel78/jev-agent-toolkit)** — 一个智能体技能，教 Claude Code、Codex、Cursor 等编程智能体把 Jev 当作有边界的判断层来用，另附一个可选的 MCP 服务器，其 jev_evaluate 工具通过官方 SDK 把智能体自己的 state 和类型化问题发给 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · reiswaffel78 · `TS` · 调用点 [`mcp/jev/src/index.ts`](https://github.com/reiswaffel78/jev-agent-toolkit/blob/HEAD/mcp/jev/src/index.ts)，2026-12-12 模型阅读</sub>
@@ -1705,6 +1717,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevopt](https://github.com/Ramneet-Singh/jevopt)** — 用 Jev 做智能的编译器优化决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ramneet-singh · `Py` · 调用点 [`src/jevopt/cli.py`](https://github.com/Ramneet-Singh/jevopt/blob/HEAD/src/jevopt/cli.py)，2026-09-22 阅读</sub>
+
+- **[jevpad](https://github.com/agenteer/jevpad)** — 一个 Jev 问题草稿本：写下你想就某段文本得到回答的问题并运行，就能看到 Jev 被问了什么、答了什么，附有 HTML 报告，以及直连与网关两种路径的比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · agenteer · `Py` · 调用点 [`jevpad/jev.py`](https://github.com/agenteer/jevpad/blob/HEAD/jevpad/jev.py)，2026-12-21 模型阅读</sub>
 
 - **[jevscope](https://github.com/jeiel85/jevscope)** — 本地优先的可视化决策调试器与回归测试台，面向 TypeSafe AI Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jeiel85 · `TS` · 调用点 [`packages/provider-typesafe/src/index.ts`](https://github.com/jeiel85/jevscope/blob/HEAD/packages/provider-typesafe/src/index.ts)，2026-09-24 阅读</sub>

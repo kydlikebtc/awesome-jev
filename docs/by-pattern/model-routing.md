@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 150 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 153 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 139 · wire shape 3 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 142 · wire shape 3 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -243,6 +243,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[DOXA](https://github.com/docwilde/doxa)** — Rust terminal workspace for coding agents: at the start of each turn Jev chooses which configured model or agent CLI handles it, from owner-written descriptions, and in agent fleets Jev can also judge each peer message with yes/no questions about scope, authority changes, secrets and human review. <sub>(written by a model)</sub>
   <sub>`Project` · docwilde · `Rs` · `choice` · `noul` · call site [`rust/doxa-router/src/lib.rs`](https://github.com/docwilde/doxa/blob/HEAD/rust/doxa-router/src/lib.rs), read by a model 2026-11-28</sub>
 
+- **[dsh-jev-thinking](https://github.com/kyan001/dsh-jev-thinking)** — DeepSeek Harness plugin that asks Jev one choice question for every message, how much internal reasoning the work needs, and writes the answer into the model request's reasoning effort. <sub>(written by a model)</sub>
+  <sub>`Plugin` · kyan001 · `JS` · `choice` · call site [`index.js`](https://github.com/kyan001/dsh-jev-thinking/blob/HEAD/index.js), read by a model 2026-12-21</sub>
+
 - **[dsh-plugin-jev-effort-selector](https://github.com/justhalfbit/dsh-plugin-jev-effort-selector)** — A DeepSeek Harness plugin that picks the reasoning level automatically: Jev judges how much thought each message deserves, follow-ups inherit the topic's depth, low confidence rounds up, and any failure falls back silently.
   <sub>`Plugin` · justhalfbit · `JS` · call site [`lib/client.js`](https://github.com/justhalfbit/dsh-plugin-jev-effort-selector/blob/HEAD/lib/client.js), read 2026-09-24</sub>
 
@@ -360,6 +363,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — Mod for Claude Code that asks Jev, through OpenRouter, how much reasoning effort each message's task needs (low, medium or high, one choice question). At 60% confidence or more it sets that effort on the same model, so the prompt cache stays; otherwise the app's own setting applies. <sub>(written by a model)</sub>
   <sub>`Plugin` · pyxl-dev · `TS` · `choice` · call site [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx), read by a model 2026-11-24</sub>
 
+- **[jev-router (Claude Code mod)](https://github.com/bender-88/jev-router)** — Claude Code mod that has Jev classify each subagent task and each main turn as trivial, standard or hard with a choice question, then runs it on Haiku, Sonnet or Opus accordingly, and shows Jev's latest decision in a band above the prompt. <sub>(written by a model)</sub>
+  <sub>`Plugin` · bender-88 · `TS` · `choice` · call site [`hooks/register.tsx`](https://github.com/bender-88/jev-router/blob/HEAD/hooks/register.tsx), read by a model 2026-12-21</sub>
+
 - **[jev-router (hectorj2f)](https://github.com/hectorj2f/jev-router)** — Picks the model for each subagent dispatch in Claude Code and Codex: it asks Jev five atomic questions about the task, depth and breadth as scores and whether it is mechanical, irreversible or ambiguous, and combines the answers in code with your cost tolerance. <sub>(written by a model)</sub>
   <sub>`Plugin` · hectorj2f · `Py` · `score` · `noul` · call site [`jev.py`](https://github.com/hectorj2f/jev-router/blob/HEAD/jev.py), read by a model 2026-12-14 · ⚠ `vendor numbers`</sub>
 
@@ -389,6 +395,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Mercury Agent](https://github.com/ms1963/Mercury-Agent-featuring-Jev)** — Self-hosted TypeScript agent platform with a CLI, a web UI, chat gateways and multi-agent workflows, plus an optional Jev decision engine reached through OpenRouter that routes tasks between models, judges risk, triages incoming messages and drives reflection. <sub>(written by a model)</sub>
   <sub>`Project` · ms1963 · `TS` · `choice` · `noul` · `score` · call site [`packages/core/src/decision/jev.ts`](https://github.com/ms1963/Mercury-Agent-featuring-Jev/blob/HEAD/packages/core/src/decision/jev.ts), read by a model 2026-12-13</sub>
+
+- **[Model router for Claude Code](https://github.com/TechPreacher/model-router)** — Routes each Claude Code message to the smallest model that can do the job well: Jev sizes the job with a choice question, and one of four helper agents on Haiku, Sonnet, Opus or Fable does it. <sub>(written by a model)</sub>
+  <sub>`Plugin` · TechPreacher · `Py` · `choice` · call site [`files/router.py`](https://github.com/TechPreacher/model-router/blob/HEAD/files/router.py), read by a model 2026-12-21</sub>
 
 - **[model-effort-router](https://github.com/cmdaltctr/model-effort-router)** — Claude Code mod that asks Jev to rate each prompt and then sets the main conversation's reasoning effort and each subagent's model and effort when it starts, showing what was sent in the prompt footer. <sub>(written by a model)</sub>
   <sub>`Plugin` · cmdaltctr · `TS` · `score` · `choice` · `noul` · call site [`hooks/policy.ts`](https://github.com/cmdaltctr/model-effort-router/blob/HEAD/hooks/policy.ts), read by a model 2026-12-14</sub>
