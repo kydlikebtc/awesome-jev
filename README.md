@@ -56,38 +56,18 @@
 
 No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is filed on Friday and opens the next Monday: [launch a product](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml), yours or one you found, such as those rising below.
 
-### ★ Rising: 2026-12-14 to 2026-12-21
+### ★ Rising: 2026-12-15 to 2026-12-22
 
 <table>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/claude-router.html"><img src="https://github.com/alexei-led.png?size=96" width="48" height="48" alt="Claude Model Router"></a></td>
-<td>
-
-**[Claude Model Router](https://kydlikebtc.github.io/awesome-jev/products/claude-router.html)** — Claude Code mod that picks the model and effort for each turn and each subagent from a classifier's advice. Jev is the default classifier: one choice for the tier and one for the turn's activity, re-asked every few requests. Clef, OpenAI or a local Ollama model can stand in. <sub>(written by a model)</sub><br>
-<sub>63 → 98 stars (+56%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=claude-router&title=Launch%3A%20Claude%20Model%20Router)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+35</b><br><sub>stars</sub></td>
-</tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html"><img src="https://github.com/native-bond-lab.png?size=96" width="48" height="48" alt="Jev-Interaction"></a></td>
 <td>
 
 **[Jev-Interaction](https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html)** — Full-duplex voice framework that writes turn-taking as questions for Jev: from the live transcript it asks whether the user has finished, what their words over the agent's line mean, which pace the call is in and whether to wait, yield, cut in or say "mm-hm"; any language model writes the words. <sub>(written by a model)</sub><br>
-<sub>236 → 260 stars (+10%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-interaction&title=Launch%3A%20Jev-Interaction)</sub>
+<sub>239 → 262 stars (+10%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-interaction&title=Launch%3A%20Jev-Interaction)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+24</b><br><sub>stars</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/tiptour-macos.html"><img src="https://github.com/milind-soni.png?size=96" width="48" height="48" alt="tiptour-macos"></a></td>
-<td>
-
-**[tiptour-macos](https://kydlikebtc.github.io/awesome-jev/products/tiptour-macos.html)** — macOS menu-bar assistant driven by voice. With its JEV provider, two Jev choices pick, from your spoken command, one of at most 160 controls detected on screen and an action (click, double-click, right-click or point), and TipTour performs it. Only the transcript and control labels are sent. <sub>(written by a model)</sub><br>
-<sub>713 → 782 stars (+10%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=tiptour-macos&title=Launch%3A%20tiptour-macos)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+69</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+23</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/neurolink.html"><img src="https://github.com/juspay.png?size=96" width="48" height="48" alt="neurolink"></a></td>
@@ -100,14 +80,34 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 <td align="center" width="80"><b>★&nbsp;+13</b><br><sub>stars</sub></td>
 </tr>
 <tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/openwhisper.html"><img src="https://github.com/Knuckles92.png?size=96" width="48" height="48" alt="openwhisper"></a></td>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/rikkahub-sillytavern-android.html"><img src="https://github.com/MiaoWuNYA.png?size=96" width="48" height="48" alt="RikkaHub Plus · Lantern"></a></td>
 <td>
 
-**[openwhisper](https://kydlikebtc.github.io/awesome-jev/products/openwhisper.html)** — Local speech-to-text, dictation, and meetings with Whisper and OpenAI API. Optional Windows x64 engines: Parakeet, Qwen3-ASR, Nemotron Streaming, and Moonshine.<br>
-<sub>342 → 357 stars (+4%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=openwhisper&title=Launch%3A%20openwhisper)</sub>
+**[RikkaHub Plus · Lantern](https://kydlikebtc.github.io/awesome-jev/products/rikkahub-sillytavern-android.html)** — Android chat client for SillyTavern-style character roleplay, a Kotlin fork of RikkaHub. Optional Jev decisioning asks a `noul` per stored memory (is it relevant to this conversation?) in place of embedding search, and gives the main model a `judge` tool for yes/no, choice and score questions. <sub>(written by a model)</sub><br>
+<sub>294 → 308 stars (+5%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=rikkahub-sillytavern-android&title=Launch%3A%20RikkaHub%20Plus%20%C2%B7%20Lantern)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+15</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+14</b><br><sub>stars</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/tiptour-macos.html"><img src="https://github.com/milind-soni.png?size=96" width="48" height="48" alt="tiptour-macos"></a></td>
+<td>
+
+**[tiptour-macos](https://kydlikebtc.github.io/awesome-jev/products/tiptour-macos.html)** — macOS menu-bar assistant driven by voice. With its JEV provider, two Jev choices pick, from your spoken command, one of at most 160 controls detected on screen and an action (click, double-click, right-click or point), and TipTour performs it. Only the transcript and control labels are sent. <sub>(written by a model)</sub><br>
+<sub>752 → 784 stars (+4%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=tiptour-macos&title=Launch%3A%20tiptour-macos)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+32</b><br><sub>stars</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jcode-memory-recall.html"><img src="https://github.com/1jehuang.png?size=96" width="48" height="48" alt="jcode: memory recall without embeddings"></a></td>
+<td>
+
+**[jcode: memory recall without embeddings](https://kydlikebtc.github.io/awesome-jev/products/jcode-memory-recall.html)** — Replaces the whole retrieval stack for memory recall — no embeddings, no BM25, no reranker — with one batched Noul per candidate memory.<br>
+<sub>22,627 → 23,556 stars (+4%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jcode-memory-recall&title=Launch%3A%20jcode%3A%20memory%20recall%20without%20embeddings)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+929</b><br><sub>stars</sub></td>
 </tr>
 </table>
 
@@ -209,7 +209,7 @@ Anything built on Jev with public code can launch: a project, plugin, SDK or int
 
 Every product has a badge that keeps itself up to date: *listed*, then *launching*, then *vote this week*, then its place in a top three. One line in your README, never changed again:
 
-[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/claude-router.svg)](https://kydlikebtc.github.io/awesome-jev/products/claude-router.html) <sub>← as it reads today for `claude-router`</sub>
+[![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/jev-interaction.svg)](https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html) <sub>← as it reads today for `jev-interaction`</sub>
 
 ```markdown
 [![awesome-jev](https://kydlikebtc.github.io/awesome-jev/badges/your-slug.svg)](https://kydlikebtc.github.io/awesome-jev/products/your-slug.html)
