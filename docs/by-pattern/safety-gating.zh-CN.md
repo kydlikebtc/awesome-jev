@@ -4,11 +4,11 @@
 
 _在执行前判断一个动作是否安全。属纵深防御，绝不是安全边界。_
 
-这个决策的全部已收录例子 —— 共 256 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 257 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#safety-gating)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#safety-gating)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 248 · 接口形态 4 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 248 · 接口形态 5 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -316,6 +316,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Bouncer](https://github.com/clownware/bouncer)** — 面向 Claude Code 工具调用的判断层：PreToolUse 钩子按你自己的 YAML 策略，就每次拟议的调用向 Jev 提出白话问题，例如某条命令是否会毁掉难以恢复的工作；推送策略则会问提交说明是否与改动相符、是否遗留了调试代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · clownware · `TS` · `noul` · `choice` · `score` · 调用点 [`src/adapters/jev.ts`](https://github.com/clownware/bouncer/blob/HEAD/src/adapters/jev.ts)，2026-11-25 模型阅读</sub>
+
+- **[bouncer](https://github.com/Faycall1l/bouncer)** — 一个研究原型：为实时聊天审核微调的类型化决策模型，一次推理即可回答消息违反了哪条给定规则、危害与热度评分以及越狱和升级检查，再由门控决定删除、放行或升级。它还以 Jev 的 /v1/systemone 请求格式提供服务。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · Faycall1l · `Py` · `choice` · `score` · `noul` · 引用文件 [`src/gatekeeper/serve.py`](https://github.com/Faycall1l/bouncer/blob/HEAD/src/gatekeeper/serve.py)，2026-12-22 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain 的讲解兼集成实操：三种问题类型，加上模型路由、以及在高风险工具调用执行前拦截它。
   <sub>`文章` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `厂商自报数据`</sub>

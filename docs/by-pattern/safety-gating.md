@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 256 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 257 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 248 · wire shape 4 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 248 · wire shape 5 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -316,6 +316,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Bouncer](https://github.com/clownware/bouncer)** — Judgment layer for Claude Code tool calls: a PreToolUse hook asks Jev plain-English questions from a YAML policy you own about each proposed call, such as whether a command destroys hard-to-recover work, and a push policy asks whether commits match the diff or leave debugging code behind. <sub>(written by a model)</sub>
   <sub>`Plugin` · clownware · `TS` · `noul` · `choice` · `score` · call site [`src/adapters/jev.ts`](https://github.com/clownware/bouncer/blob/HEAD/src/adapters/jev.ts), read by a model 2026-11-25</sub>
+
+- **[bouncer](https://github.com/Faycall1l/bouncer)** — Research prototype of a fine-tuned typed decision model for live-chat moderation: one pass answers which supplied rule a message breaks, harm and hype scores, and jailbreak and escalation checks, then a gate deletes, allows or escalates. It also serves Jev's /v1/systemone request shape. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · Faycall1l · `Py` · `choice` · `score` · `noul` · cited file [`src/gatekeeper/serve.py`](https://github.com/Faycall1l/bouncer/blob/HEAD/src/gatekeeper/serve.py), read by a model 2026-12-22 · ⚠ `not Jev itself`</sub>
 
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain's explainer and integration walkthrough: the three question types, plus model routing and gating risky tool calls before they run.
   <sub>`Article` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `vendor numbers`</sub>

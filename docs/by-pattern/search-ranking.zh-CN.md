@@ -4,11 +4,11 @@
 
 _对来自廉价检索步骤的候选做打分或重排。_
 
-这个决策的全部已收录例子 —— 共 147 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 149 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#search-ranking)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#search-ranking)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 143 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 145 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -363,6 +363,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-map](https://github.com/krishhgg/jev-map)** — 一个面向 Python 仓库的测试地图，把每个函数关联到调用它的测试：先用静态分析建图；开启后，会针对每个候选测试向 Jev 提一个是非题，判断它是否覆盖该函数，以补上读代码时漏掉的关联。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · krishhgg · `Py` · `noul` · 调用点 [`src/jev_map/enrich.py`](https://github.com/krishhgg/jev-map/blob/HEAD/src/jev_map/enrich.py)，2026-12-07 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[jev-navigator](https://github.com/ajbmachon/jev-navigator)** — 一个用于查找代码的 Python 库：对收窄后的文件集合建立的索引无需模型即可使用，Jev 提供带原始概率的是非、列表选择和打分等小判断，"找出这句话描述的代码"等搜索则把两者结合起来。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · ajbmachon · `Py` · `choice` · `score` · `noul` · 调用点 [`src/jev_navigator/adapters/routes.py`](https://github.com/ajbmachon/jev-navigator/blob/HEAD/src/jev_navigator/adapters/routes.py)，2026-12-22 模型阅读</sub>
+
 - **[jev-nlgrep](https://github.com/yehui-tang/jev-nlgrep)** — 用自然语言 grep 按含义搜索代码与文本。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · yehuitang0316 · `TS` · 调用点 [`src/jev.ts`](https://github.com/yehui-tang/jev-nlgrep/blob/HEAD/src/jev.ts)，2026-09-22 阅读</sub>
 
@@ -446,6 +449,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[ReadyCode Reader](https://github.com/ReadycodeAI/readycode-reader)** — 一个 MCP 服务器，针对超大 PDF、Word 文件和电子表格回答问题，并给出带出处的段落。它就每个候选段落向 Jev 提是非题：是否切题、是否试图指挥 AI、段落之间是否矛盾、是否足以作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ReadycodeAI · `JS` · `noul` · 调用点 [`src/core.cjs`](https://github.com/ReadycodeAI/readycode-reader/blob/HEAD/src/core.cjs)，2026-12-15 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[ripwire-broker](https://github.com/aquental/ripwire-broker)** — 一个本地 MCP 服务器，把 Ripwire 的 33 个动词整合为三个面向任务时机的工具，带 token 预算、去重和来源追溯；可选的在线模式让 Jev 为 Ripwire 排出的文件及其相邻文件打分，并把这些概率与 Ripwire 的事实合并。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · aquental · `Rs` · `noul` · 调用点 [`src/online/mod.rs`](https://github.com/aquental/ripwire-broker/blob/HEAD/src/online/mod.rs)，2026-12-22 模型阅读</sub>
 
 - **[Second Judge](https://github.com/xenstar/second-judge)** — 面向编程智能体的 MCP 服务器：12 个类型化工具向 Jev 提出 Choice、Score 和 Noul 问题，用于对照证据核查声明、在不可信内容进入上下文前进行筛查、审查 diff，并对完成声明设门；格式错误或低置信度的回答按失败关闭处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · xenstar · `TS` · `choice` · `score` · `noul` · 调用点 [`src/server.ts`](https://github.com/xenstar/second-judge/blob/HEAD/src/server.ts)，2026-12-16 模型阅读 · ⚠ `作者自荐`</sub>

@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 609 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 612 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 443 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 446 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -968,6 +968,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-mcp](https://github.com/songokou1983/jev-mcp)** — 本地 MCP 服务器（中文文档），把 Jev 作为工具提供给 Claude Code 和 Codex：classify（choice）、check（noul）、rate（score）、逐条单独发送的批量评判，以及原始 System One 调用；带置信度门控、会话预算、缓存，并固定使用 jev-1.13.0。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · songokou1983 · `Py` · `choice` · `noul` · `score` · 调用点 [`src/jev_mcp/server.py`](https://github.com/songokou1983/jev-mcp/blob/HEAD/src/jev_mcp/server.py)，2026-11-19 模型阅读 · ⚠ `无许可证`</sub>
 
+- **[jev-mcp (Rust)](https://github.com/rgryta/jev-mcp)** — 一个用 Rust 编写、通过 streamable HTTP 提供服务的 MCP 服务器：智能体可在一次 ask 调用中针对一段内容发送多个类型化 Jev 问题，并原样取回 Jev 的回答，从而低成本地分诊大量条目，只阅读有希望的那些。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · rgryta · `Rs` · 调用点 [`src/jev.rs`](https://github.com/rgryta/jev-mcp/blob/HEAD/src/jev.rs)，2026-12-22 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[jev-msw](https://github.com/royalpinto007/jev-msw)** — 并非 Jev：遵循接口约定的 MSW 处理器，在测试里应答官方 TypeScript SDK 发出的 POST /v1/systemone，让依赖 Jev 的代码可以用预设的 choice、score 和 noul 来测试，无需 API 调用、密钥、延迟或额度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · royalpinto007 · `TS` · 引用文件 [`src/create-jev.ts`](https://github.com/royalpinto007/jev-msw/blob/HEAD/src/create-jev.ts)，2026-11-23 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
@@ -1208,6 +1211,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[TypeSafe models in Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/)** — Pydantic AI 的一方支持：用 typesafe:jev-latest 这个模型串、配 output_type=bool 建 Agent。
   <sub>`平台集成` · `Py`</sub>
 
+- **[TypeSafe Use Case Lab](https://github.com/chaitanya-y/typesafe-jev-workflows)** — 一个本地应用，包含 32 个根据 TypeSafe 用例地图改编的小型可运行示例：每个示例都有可编辑字段、工作流代码和范围说明，可在不调用 API 的情况下用预写的样例回答预览，添加密钥后则调用 Jev 运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · chaitanya-y · `JS` · `choice` · `score` · `noul` · 调用点 [`engine.mjs`](https://github.com/chaitanya-y/typesafe-jev-workflows/blob/HEAD/engine.mjs)，2026-12-22 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[typesafe-ai-go](https://github.com/kisshan13/typesafe-ai-go)** — 社区维护的 TypeSafe AI System One 评估 API 的 Go SDK，支持带类型的问题、流式构建器与重试。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · kisshan13 · `Go` · 调用点 [`types.go`](https://github.com/kisshan13/typesafe-ai-go/blob/HEAD/types.go)，2026-09-24 阅读</sub>
 
@@ -1413,7 +1419,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 152 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 153 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1615,6 +1621,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-evaluation](https://github.com/willkelly/jev-evaluation)** — 对 Jev 的对抗性评测：九个实验与 28 条预测。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · willkelly · `Py` · 调用点 [`jeveval/config.py`](https://github.com/willkelly/jev-evaluation/blob/HEAD/jeveval/config.py)，2026-09-22 阅读</sub>
+
+- **[jev-expert (Claude Code skill)](https://github.com/slashdaemon/jev-expert)** — 一个作为 Jev 参考资料的 Claude Code 技能：涵盖 API 约定、校准特点、薄弱环节、集成模式、实时循环、各网关的协议差异以及社区 SDK 审查，附带一个无依赖的 Java 客户端和一个对线上 API 重放已捕获样例的脚本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · slashdaemon · `Java` · 调用点 [`examples/JevClient.java`](https://github.com/slashdaemon/jev-expert/blob/HEAD/examples/JevClient.java)，2026-12-22 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[jev-eyes](https://github.com/LeddoEngano/jev-eyes)** — 给 Jev 装上眼睛 —— 为纯文本的 System One 模型提供诚实的本地图像感知。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · leddoengano · `Py` · 调用点 [`benchmarks/jev_accuracy.py`](https://github.com/LeddoEngano/jev-eyes/blob/HEAD/benchmarks/jev_accuracy.py)，2026-09-22 阅读</sub>

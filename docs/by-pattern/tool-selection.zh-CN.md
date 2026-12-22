@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 364 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 368 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 352 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 356 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -594,6 +594,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Astra + Jev: Fallout: New Vegas](https://github.com/0mis/astra-jev-new-vegas)** — 一个受监督的智能体控制器，用普通键鼠输入把《辐射：新维加斯》主线打到了结局：频繁而有边界的游戏内选择（路线、对话、VATS、装备、Pip-Boy）由 Jev 以 choice 问题做出，Astra 则搭建控制器、规划路线并修复循环。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 0mis · `Py` · `choice` · 调用点 [`jev_bridge.py`](https://github.com/0mis/astra-jev-new-vegas/blob/HEAD/jev_bridge.py)，2026-11-23 模型阅读</sub>
 
+- **[Baton](https://github.com/Gane2506/baton)** — 一个智能体编排器，借助 Claude Code 和 Codex CLI 智能体把想法变成经过审查和测试的代码：Jev 用选择题回答工作流中的每个决策点，选项恰好是允许的答案；当 Jev 失败或不确定时由规则调度器接管。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Gane2506 · `Py` · `choice` · 调用点 [`src/jev_agent/dispatch/jev.py`](https://github.com/Gane2506/baton/blob/HEAD/src/jev_agent/dispatch/jev.py)，2026-12-22 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[Beat Jev](https://github.com/ojusave/beat-jev)** — 一个与 Jev 对战的点球大战游戏，有 TypeScript 和 Python 两个版本：双方轮流射门和守门，Jev 根据球的飞行轨迹决定扑向哪边或射向哪里，比赛由 Render Workflows 任务驱动，比分保存在 Render Postgres 中。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ojusave · `TS` · `choice` · 调用点 [`typescript/src/keeper.ts`](https://github.com/ojusave/beat-jev/blob/HEAD/typescript/src/keeper.ts)，2026-12-14 模型阅读</sub>
 
@@ -737,6 +740,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev skills for Claude Code, Codex, Cursor and Grok](https://github.com/aitofy-dev/jev-awesome-skills)** — 一个面向编程智能体的 Jev 技能 npm 包，基于同一个客户端：由 Jev 判断是继续、询问用户还是停下，并用同样的判断来选技能、拦截命令、核实说法、分拣记录或审查 diff。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · aitofy-dev · `TS` · `choice` · `noul` · `score` · 调用点 [`src/defaults.ts`](https://github.com/aitofy-dev/jev-awesome-skills/blob/HEAD/src/defaults.ts)，2026-12-12 模型阅读</sub>
+
+- **[Jev 棋馆 (gomoku)](https://github.com/tripodxu/board-games)** — 一个五子棋对弈网站，由 Jev 走子，支持自由规则和连珠禁手规则，另有本地 Rapfi WASM 引擎作为对手；一个带 D1 的 Cloudflare Worker 保存棋谱、实验归档、跨对局统计和排行榜。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · tripodxu · `TS` · `choice` · `score` · `noul` · 调用点 [`src/core/jev/client.ts`](https://github.com/tripodxu/board-games/blob/HEAD/src/core/jev/client.ts)，2026-12-22 模型阅读</sub>
 
 - **[jev-A-share-trader](https://github.com/Eric-Zhou-0302/jev-A-share-trader)** — 由 Jev 驱动的中国 A 股技术分析工作台，支持 AKShare/Tushare、市场扫描以及买入/持有/卖出建议。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · eric-zhou-0302 · `Py` · 调用点 [`src/jev_trader/jev.py`](https://github.com/Eric-Zhou-0302/jev-A-share-trader/blob/HEAD/src/jev_trader/jev.py)，2026-09-24 阅读</sub>
@@ -1008,6 +1014,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jevvium](https://github.com/AndresCarreonDiaz/jevvium)** — 把用平实语言写的测试计划变成 Appium 测试：每一步由 Jev 从屏幕控件中挑选下一次点击、输入或滚动，决定每个输入框填什么，并判断目标是否已达成，探索出的路径随后生成测试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · AndresCarreonDiaz · `TS` · `choice` · `noul` · 调用点 [`src/providers/jev.ts`](https://github.com/AndresCarreonDiaz/jevvium/blob/HEAD/src/providers/jev.ts)，2026-12-08 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[jevway](https://github.com/AbdallahAHO/jevway)** — 一个 MCP 服务器兼 CLI：从编程智能体接收浏览器目标，返回一份简短且经过核对的总结；每一步它读取页面，用选择题询问 Jev 下一步该点击、输入还是选择，并在 Chrome 中执行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · AbdallahAHO · `TS` · `choice` · 调用点 [`src/jev/model.ts`](https://github.com/AbdallahAHO/jevway/blob/HEAD/src/jev/model.ts)，2026-12-22 模型阅读</sub>
+
 - **[langchain-skill-router](https://github.com/deyna256/langchain-skill-router)** — 为 LangChain 与 deepagents 智能体按轮选择技能：由快速的裁判挑出本轮需要的少数技能，让上百个技能的目录不必塞进提示词。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · deyna256 · `Py` · 调用点 [`src/langchain_skill_router/providers/jev.py`](https://github.com/deyna256/langchain-skill-router/blob/HEAD/src/langchain_skill_router/providers/jev.py)，2026-09-24 阅读</sub>
 
@@ -1097,6 +1106,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[toolhunch](https://github.com/dfm88/toolhunch)** — 面向大型工具目录的智能体工具检索：它不在每次调用时发送全部工具定义，而是先检索目录，再让 Jev 这类快速决策模型从候选中为请求选出工具，或回答“没有合适的”。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dfm88 · `Py` · `choice` · 调用点 [`src/toolhunch/decision/jev_wire.py`](https://github.com/dfm88/toolhunch/blob/HEAD/src/toolhunch/decision/jev_wire.py)，2026-11-29 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[toolscout (Claude Code mod)](https://github.com/adapt-to-it/toolscout)** — 一个面向连接大量 MCP 服务器会话的 Claude Code 模组：把延迟加载的工具列表压缩为每个服务器一行，用每个工具组一个是非题询问 Jev 每条消息需要哪些组，并在提示中加入简短提示。工具组定义和阈值会针对 Jev 调校。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · adapt-to-it · `TS` · `noul` · 调用点 [`hooks/routing/jev.ts`](https://github.com/adapt-to-it/toolscout/blob/HEAD/hooks/routing/jev.ts)，2026-12-22 模型阅读</sub>
 
 - **[tsai-civ2](https://github.com/phyous/tsai-civ2)** — 让 Jev 在浏览器里玩初代《文明 II》，实时展示动作概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · phyous · `Py` · 调用点 [`civ2/typesafe.py`](https://github.com/phyous/tsai-civ2/blob/HEAD/civ2/typesafe.py)，2026-09-22 阅读</sub>

@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 128 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 129 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -323,6 +323,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · AlperKartkaya · `Py` · `choice` · [call site](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py), read by a model 2026-11-16</sub>
 
   > The Codex and other LLM controllers, the Ollama and locally served decision models, and the baseline are not Jev. The scores are the author's runs: Jev 1.14 scored 80.5 and the LLMs landed only in lockstep. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-16; a maintainer has not yet read the call site.
+
+- **[GeoDecisions](https://github.com/cruiseresearchgroup/geodecisions)**<br>
+  Research benchmark of decision models' spatial awareness and geographic bias: geo-aware image classification of satellite, everyday and species photos from image, coordinates or both, and rating 2,000 world locations on objective and subjective topics. Jev is one of the models tested. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · cruiseresearchgroup · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/cruiseresearchgroup/geodecisions/blob/HEAD/src/modules/typesafe_jev.py), read by a model 2026-12-22</sub>
+
+  > Jev 1.14 ran on 2,000-sample subsets of the classification sets, for example 62.0% top-1 on YFCC images against 64.4% for the best open model; closed models get no geo-bias scores. Paper on arXiv. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-22; a maintainer has not yet read the call site.
 
 - **[gr-jev](https://github.com/Rushab1/gr-jev)**<br>
   Code for a paper on what decision models do when several choices are correct: given passages that are both needed, or identical options, Jev puts most of the probability on one, so a threshold for picking several choices misses some; the paper measures this across tasks. <sub>(written by a model)</sub><br>

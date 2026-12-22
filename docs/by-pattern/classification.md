@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 342 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 345 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 330 · wire shape 3 · example only 0 · independent reports 35 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 333 · wire shape 3 · example only 0 · independent reports 36 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -509,6 +509,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[discoprint](https://github.com/lirantal/discoprint)** — Classify an artist's discography by theme, mood, and lyrical complexity with Jev (TypeSafe AI), and view it as a colorful terminal dashboard <sub>(upstream description)</sub>
   <sub>`Project` · lirantal · `JS` · call site [`src/jev.ts`](https://github.com/lirantal/discoprint/blob/HEAD/src/jev.ts), read 2026-09-22</sub>
 
+- **[Donjon](https://github.com/game-design-projects/donjon)** — Hand-drawn Godot dungeon crawler with Undertale-style fights where you can talk to the monsters: Jev reads each encounter and answers how the monster feels with a choice question, whether it would accept mercy, and how hard it presses its next attack. <sub>(written by a model)</sub>
+  <sub>`Project` · game-design-projects · `choice` · `score` · `noul` · call site [`src/mind/jev_mind.gd`](https://github.com/game-design-projects/donjon/blob/HEAD/src/mind/jev_mind.gd), read by a model 2026-12-22 · ⚠ `no licence`</sub>
+
 - **[dsh-fact-check](https://github.com/7starsseeker/dsh-fact-check)** — Fact-check skill for DeepSeek Harness whose optional Jev layer asks factual nouls, such as whether the evidence supports a claim, whether it is enough to stop searching, and whether a source is primary; Jev may only downgrade a claim's tier, never raise it. <sub>(written by a model)</sub>
   <sub>`Plugin` · 7starsseeker · `JS` · `noul` · call site [`tools/jev-verdict.mjs`](https://github.com/7starsseeker/dsh-fact-check/blob/HEAD/tools/jev-verdict.mjs), read by a model 2026-11-11</sub>
 
@@ -541,6 +544,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Fault Diagnosis PoC](https://github.com/meddle-connect/jev-fault-diagnosis-poc)** — Proof of concept that replays compressor telemetry through an emulated Modbus device: code spots suspicious behaviour, then Jev answers which fault from the machine's manual explains it (or none), how severe it is and how sure, and the answer is checked against review and ticket thresholds. <sub>(written by a model)</sub>
   <sub>`Project` · meddle-connect · `TS` · `choice` · `noul` · `score` · call site [`apps/backend/src/decision/jev/index.ts`](https://github.com/meddle-connect/jev-fault-diagnosis-poc/blob/HEAD/apps/backend/src/decision/jev/index.ts), read by a model 2026-12-12</sub>
+
+- **[GeoDecisions](https://github.com/cruiseresearchgroup/geodecisions)** — Research benchmark of decision models' spatial awareness and geographic bias: geo-aware image classification of satellite, everyday and species photos from image, coordinates or both, and rating 2,000 world locations on objective and subjective topics. Jev is one of the models tested. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · cruiseresearchgroup · `Py` · `choice` · `score` · `noul` · call site [`src/modules/typesafe_jev.py`](https://github.com/cruiseresearchgroup/geodecisions/blob/HEAD/src/modules/typesafe_jev.py), read by a model 2026-12-22</sub>
 
 - **[github-issue-classification-using-jev](https://github.com/KalyanM45/GitHub-Issue-Classification-Using-Jev)** — This repository contains a GitHub issue classifier built on Jev, TypeSafe AI's System One model. It labels every new issue with typed values and calibrated confidence in milliseconds, labelling what it is sure about and escalating what it is not. Three guardrail layers guard every write, and a
   <sub>`Project` · kalyanm45 · `Py` · call site [`src/ghtriage/adapters/typesafe.py`](https://github.com/KalyanM45/GitHub-Issue-Classification-Using-Jev/blob/HEAD/src/ghtriage/adapters/typesafe.py), read 2026-09-22 · ⚠ `one commit`</sub>
@@ -652,6 +658,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)** — Two pre-registered studies: Jev classifies customer intents on CLINC150 and Banking77 as a choice, as the gate of an escalation cascade, against LLMs and a supervised encoder; the second asks whether, under prompt injection, Jev's confidence separates hijacked decisions from resisted ones. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ickma2311 · `Py` · `choice` · `noul` · call site [`code/common.py`](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py), read by a model 2026-11-10</sub>
+
+- **[Jev World Map](https://github.com/TheHazeEffect/jev-world-map)** — Type a yes/no statement such as "drives on the left" and a Cloudflare Worker asks Jev, in one request with one question per country, whether it is true for each of the 193 UN member states from that country's data; the map colours each country by the answer and shades it by confidence. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · TheHazeEffect · `JS` · `noul` · call site [`worker/jev.js`](https://github.com/TheHazeEffect/jev-world-map/blob/HEAD/worker/jev.js), read by a model 2026-12-22</sub>
 
 - **[Jev X Blocker](https://github.com/bit-cook/Jev-X-Blocker)** — Chrome extension that filters noise and harassment in X replies: for each reply it asks Jev one noul question per rule you set, such as spam, bait or abuse, and hides what matches, judging meaning rather than keywords. <sub>(written by a model)</sub>
   <sub>`Project` · bit-cook · `JS` · `noul` · call site [`src/shared/core.js`](https://github.com/bit-cook/Jev-X-Blocker/blob/HEAD/src/shared/core.js), read by a model 2026-12-08</sub>

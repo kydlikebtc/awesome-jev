@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 263 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 264 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 254 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 255 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -802,6 +802,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[vgi-typesafe](https://github.com/Query-farm/vgi-typesafe)** — A VGI worker exposing TypeSafe System One questions (choice, noul, score) to DuckDB/SQL as LATERAL-joinable table functions <sub>(upstream description)</sub>
   <sub>`Project` · query-farm · `Py` · call site [`vgi_typesafe/typesafe_api.py`](https://github.com/Query-farm/vgi-typesafe/blob/HEAD/vgi_typesafe/typesafe_api.py), read 2026-09-22</sub>
+
+- **[Viva Recall](https://github.com/jacquescogal/viva-recall)** — Desktop flashcard app where you answer in your own words: an LLM turns the expected answer into small yes/no checks, Jev answers each check with a calibrated probability, code turns them into a verdict, and FSRS schedules the next review. An appeal agent can revise the checks. <sub>(written by a model)</sub>
+  <sub>`Project` · jacquescogal · `TS` · `noul` · call site [`src/main/marker/jev.ts`](https://github.com/jacquescogal/viva-recall/blob/HEAD/src/main/marker/jev.ts), read by a model 2026-12-22 · ⚠ `3rd-party key`</sub>
 
 - **[wagtail-jev](https://github.com/rinti/wagtail-jev)** — Wagtail CMS add-on with two editor buttons: one asks Jev, tag by tag, whether each of the site's tags applies to the page and adds those that do, and one rates the page or a field on a quality the editor defines, such as readability or mood. <sub>(written by a model)</sub>
   <sub>`Integration` · rinti · `Py` · `noul` · `score` · call site [`src/wagtail_jev/client.py`](https://github.com/rinti/wagtail-jev/blob/HEAD/src/wagtail_jev/client.py), read by a model 2026-12-09</sub>

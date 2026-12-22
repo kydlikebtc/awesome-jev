@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 609 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 612 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 443 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 446 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -968,6 +968,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-mcp](https://github.com/songokou1983/jev-mcp)** — Local MCP server, documented in Chinese, that gives Claude Code and Codex Jev as tools: classify (a choice), check (a noul), rate (a score), a batch judge that sends each item alone and a raw System One call, with a confidence gate, a session budget, a cache and a pinned jev-1.13.0. <sub>(written by a model)</sub>
   <sub>`Plugin` · songokou1983 · `Py` · `choice` · `noul` · `score` · call site [`src/jev_mcp/server.py`](https://github.com/songokou1983/jev-mcp/blob/HEAD/src/jev_mcp/server.py), read by a model 2026-11-19 · ⚠ `no licence`</sub>
 
+- **[jev-mcp (Rust)](https://github.com/rgryta/jev-mcp)** — MCP server in Rust over streamable HTTP that lets an agent send one piece of content with several typed Jev questions in a single ask call and returns Jev's answers unchanged, so the agent can triage many items cheaply and read only the promising ones. <sub>(written by a model)</sub>
+  <sub>`Integration` · rgryta · `Rs` · call site [`src/jev.rs`](https://github.com/rgryta/jev-mcp/blob/HEAD/src/jev.rs), read by a model 2026-12-22 · ⚠ `no licence`</sub>
+
 - **[jev-msw](https://github.com/royalpinto007/jev-msw)** — Not Jev: contract-aware MSW handlers that answer the official TypeScript SDK's POST /v1/systemone in tests, so Jev-driven code can be tested with set choices, scores and nouls and no API calls, key, latency or credits. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · royalpinto007 · `TS` · cited file [`src/create-jev.ts`](https://github.com/royalpinto007/jev-msw/blob/HEAD/src/create-jev.ts), read by a model 2026-11-23 · ⚠ `not Jev itself`</sub>
 
@@ -1208,6 +1211,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[TypeSafe models in Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/)** — First-party Pydantic AI support: an Agent with output_type=bool over the typesafe:jev-latest model string.
   <sub>`Integration` · `Py`</sub>
 
+- **[TypeSafe Use Case Lab](https://github.com/chaitanya-y/typesafe-jev-workflows)** — Local app with 32 small working adaptations of TypeSafe's use case map: each example has editable fields, its workflow code and a scope statement, previews against authored sample answers without a call, and runs against Jev once you add a key. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · chaitanya-y · `JS` · `choice` · `score` · `noul` · call site [`engine.mjs`](https://github.com/chaitanya-y/typesafe-jev-workflows/blob/HEAD/engine.mjs), read by a model 2026-12-22 · ⚠ `no licence`</sub>
+
 - **[typesafe-ai-go](https://github.com/kisshan13/typesafe-ai-go)** — Community-maintained Go SDK for the TypeSafe AI System One evaluation API, with typed questions, fluent builders, retries, and examples. <sub>(upstream description)</sub>
   <sub>`SDK` · kisshan13 · `Go` · call site [`types.go`](https://github.com/kisshan13/typesafe-ai-go/blob/HEAD/types.go), read 2026-09-24</sub>
 
@@ -1413,7 +1419,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 152 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 153 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1615,6 +1621,9 @@ Projects and plugins with code, 152 of them, whose only pattern is `overview` an
 
 - **[jev-evaluation](https://github.com/willkelly/jev-evaluation)** — An adversarial evaluation of TypeSafe's jev decision model: nine experiments and 28 predictions fixed before any data was collected. 123,805 requests, $12.69. <sub>(upstream description)</sub>
   <sub>`Project` · willkelly · `Py` · call site [`jeveval/config.py`](https://github.com/willkelly/jev-evaluation/blob/HEAD/jeveval/config.py), read 2026-09-22</sub>
+
+- **[jev-expert (Claude Code skill)](https://github.com/slashdaemon/jev-expert)** — Claude Code skill that serves as a reference for Jev: the API contract, calibration quirks, weak spots, integration patterns, real-time loops, gateway dialects and an audit of community SDKs, with a dependency-free Java client and a script that replays captured fixtures against the live API. <sub>(written by a model)</sub>
+  <sub>`Plugin` · slashdaemon · `Java` · call site [`examples/JevClient.java`](https://github.com/slashdaemon/jev-expert/blob/HEAD/examples/JevClient.java), read by a model 2026-12-22 · ⚠ `no licence`</sub>
 
 - **[jev-eyes](https://github.com/LeddoEngano/jev-eyes)** — Give Jev eyes — honest, local image perception for TypeSafe's text-only System One model. OCR + spatial layout → Jev state. CLI, MCP server, agent skill. <sub>(upstream description)</sub>
   <sub>`Plugin` · leddoengano · `Py` · call site [`benchmarks/jev_accuracy.py`](https://github.com/LeddoEngano/jev-eyes/blob/HEAD/benchmarks/jev_accuracy.py), read 2026-09-22</sub>

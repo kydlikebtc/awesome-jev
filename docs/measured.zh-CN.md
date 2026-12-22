@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 128 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 129 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -319,6 +319,12 @@
   <sub>`基准测试` · AlperKartkaya · `Py` · `choice` · [调用点](https://github.com/AlperKartkaya/FlightBench/blob/HEAD/flightbench/controllers.py)，2026-11-16 模型阅读</sub>
 
   > Codex 等 LLM 控制器、Ollama 和本地部署的决策模型以及基线控制器都不是 Jev。分数来自作者自己的运行：Jev 1.14 得 80.5 分，LLM 只在逐步暂停模式下着陆。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-16 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[GeoDecisions](https://github.com/cruiseresearchgroup/geodecisions)**<br>
+  一个研究型基准，评估决策模型的空间意识和地理偏差：根据图像、坐标或两者对卫星、日常和物种照片做地理感知分类，并就客观与主观主题为 2000 个世界地点打分。Jev 是受测模型之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · cruiseresearchgroup · `Py` · `choice` · `score` · `noul` · [调用点](https://github.com/cruiseresearchgroup/geodecisions/blob/HEAD/src/modules/typesafe_jev.py)，2026-12-22 模型阅读</sub>
+
+  > Jev 1.14 在分类数据集的 2000 样本子集上评测，例如在 YFCC 图像上 top-1 为 62.0%，最好的开源模型为 64.4%；闭源模型没有地理偏差分数。论文发表于 arXiv。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-22 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[gr-jev](https://github.com/Rushab1/gr-jev)**<br>
   一篇论文的代码，研究当多个选项都正确时决策模型会怎样：面对同样必要的段落或完全相同的选项，Jev 把大部分概率压在其中一个上，因此用阈值挑选多个选项时会漏选；论文在多个任务上测量了这一现象。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

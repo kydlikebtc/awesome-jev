@@ -4,11 +4,11 @@
 
 _Score or re-rank candidates from a cheaper retrieval step._
 
-Every catalogued example of this decision — 147 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 149 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#search-ranking): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 143 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 145 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -363,6 +363,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-map](https://github.com/krishhgg/jev-map)** — Test map for Python repositories that links each function to the tests that call it: static analysis builds the map, and when turned on, Jev is asked a noul question per candidate test on whether it exercises the function, to add links the code reading missed. <sub>(written by a model)</sub>
   <sub>`Project` · krishhgg · `Py` · `noul` · call site [`src/jev_map/enrich.py`](https://github.com/krishhgg/jev-map/blob/HEAD/src/jev_map/enrich.py), read by a model 2026-12-07 · ⚠ `vendor numbers`</sub>
 
+- **[jev-navigator](https://github.com/ajbmachon/jev-navigator)** — Python library for finding code: an index over a narrowed set of files works without a model, Jev adds small yes/no, pick-from-list and score judgments with their raw probabilities, and searches such as "find the code this sentence describes" combine both. <sub>(written by a model)</sub>
+  <sub>`SDK` · ajbmachon · `Py` · `choice` · `score` · `noul` · call site [`src/jev_navigator/adapters/routes.py`](https://github.com/ajbmachon/jev-navigator/blob/HEAD/src/jev_navigator/adapters/routes.py), read by a model 2026-12-22</sub>
+
 - **[jev-nlgrep](https://github.com/yehui-tang/jev-nlgrep)** — Search code and text by meaning with natural-language grep, powered by Jev. <sub>(upstream description)</sub>
   <sub>`Project` · yehuitang0316 · `TS` · call site [`src/jev.ts`](https://github.com/yehui-tang/jev-nlgrep/blob/HEAD/src/jev.ts), read 2026-09-22</sub>
 
@@ -446,6 +449,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[ReadyCode Reader](https://github.com/ReadycodeAI/readycode-reader)** — MCP server that answers questions about huge PDFs, Word files and spreadsheets with cited passages. It asks Jev yes/no questions about each candidate passage: whether it addresses the question, whether it tries to instruct the AI, whether passages conflict and whether they are enough. <sub>(written by a model)</sub>
   <sub>`Project` · ReadycodeAI · `JS` · `noul` · call site [`src/core.cjs`](https://github.com/ReadycodeAI/readycode-reader/blob/HEAD/src/core.cjs), read by a model 2026-12-15 · ⚠ `vendor numbers`</sub>
+
+- **[ripwire-broker](https://github.com/aquental/ripwire-broker)** — Local MCP server that turns Ripwire's 33 verbs into three task-moment tools with a token budget, deduplication and provenance; an optional online mode has Jev rate the files Ripwire ranked and their siblings, and merges those probabilities with Ripwire's facts. <sub>(written by a model)</sub>
+  <sub>`Integration` · aquental · `Rs` · `noul` · call site [`src/online/mod.rs`](https://github.com/aquental/ripwire-broker/blob/HEAD/src/online/mod.rs), read by a model 2026-12-22</sub>
 
 - **[Second Judge](https://github.com/xenstar/second-judge)** — MCP server for coding agents: 12 typed tools ask Jev Choice, Score, and Noul questions to verify claims against evidence, screen untrusted content before it enters context, review diffs, and gate completion claims; malformed or low-confidence answers fail closed. <sub>(written by a model)</sub>
   <sub>`Plugin` · xenstar · `TS` · `choice` · `score` · `noul` · call site [`src/server.ts`](https://github.com/xenstar/second-judge/blob/HEAD/src/server.ts), read by a model 2026-12-16 · ⚠ `self-submitted`</sub>

@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 364 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 368 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 352 · wire shape 7 · example only 0 · independent reports 16 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 356 · wire shape 7 · example only 0 · independent reports 16 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -594,6 +594,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Astra + Jev: Fallout: New Vegas](https://github.com/0mis/astra-jev-new-vegas)** — Supervised agent controller that played Fallout: New Vegas's main story to its ending with keyboard and mouse input: Jev made the frequent bounded gameplay choices (routes, dialogue, VATS, equipment, Pip-Boy) as choice questions, while Astra built the controller, planned routes and fixed loops. <sub>(written by a model)</sub>
   <sub>`Project` · 0mis · `Py` · `choice` · call site [`jev_bridge.py`](https://github.com/0mis/astra-jev-new-vegas/blob/HEAD/jev_bridge.py), read by a model 2026-11-23</sub>
 
+- **[Baton](https://github.com/Gane2506/baton)** — Agent orchestrator that takes an idea to reviewed, tested code with Claude Code and Codex CLI agents: Jev answers each decision point in the workflow with a choice question whose options are exactly the allowed answers, and a rules dispatcher takes over when Jev fails or is unsure. <sub>(written by a model)</sub>
+  <sub>`Project` · Gane2506 · `Py` · `choice` · call site [`src/jev_agent/dispatch/jev.py`](https://github.com/Gane2506/baton/blob/HEAD/src/jev_agent/dispatch/jev.py), read by a model 2026-12-22 · ⚠ `vendor numbers`</sub>
+
 - **[Beat Jev](https://github.com/ojusave/beat-jev)** — Penalty shootout game against Jev with TypeScript and Python versions: you take turns shooting and keeping goal, and Jev picks where to dive or shoot from the ball's flight, while a Render Workflows task runs the match and Render Postgres keeps the scores. <sub>(written by a model)</sub>
   <sub>`Project` · ojusave · `TS` · `choice` · call site [`typescript/src/keeper.ts`](https://github.com/ojusave/beat-jev/blob/HEAD/typescript/src/keeper.ts), read by a model 2026-12-14</sub>
 
@@ -737,6 +740,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev skills for Claude Code, Codex, Cursor and Grok](https://github.com/aitofy-dev/jev-awesome-skills)** — npm package of Jev skills for coding agents, built on one client: Jev decides whether to proceed, ask the user or stop, and the same judgment routes a skill, guards a command, verifies a claim, triages a record or reviews a diff. <sub>(written by a model)</sub>
   <sub>`Plugin` · aitofy-dev · `TS` · `choice` · `noul` · `score` · call site [`src/defaults.ts`](https://github.com/aitofy-dev/jev-awesome-skills/blob/HEAD/src/defaults.ts), read by a model 2026-12-12</sub>
+
+- **[Jev 棋馆 (gomoku)](https://github.com/tripodxu/board-games)** — Gomoku site where Jev plays the moves, under free-style or renju rules, with a local Rapfi WASM engine as another opponent; a Cloudflare Worker with D1 keeps game records, experiment archives, cross-game stats and a leaderboard. <sub>(written by a model)</sub>
+  <sub>`Project` · tripodxu · `TS` · `choice` · `score` · `noul` · call site [`src/core/jev/client.ts`](https://github.com/tripodxu/board-games/blob/HEAD/src/core/jev/client.ts), read by a model 2026-12-22</sub>
 
 - **[jev-A-share-trader](https://github.com/Eric-Zhou-0302/jev-A-share-trader)** — A Jev-powered technical analysis workspace for China A-shares, supporting AKShare/Tushare, market scans, and Buy/Hold/Sell assessments with time horizons and traceable evidence. <sub>(upstream description)</sub>
   <sub>`Project` · eric-zhou-0302 · `Py` · call site [`src/jev_trader/jev.py`](https://github.com/Eric-Zhou-0302/jev-A-share-trader/blob/HEAD/src/jev_trader/jev.py), read 2026-09-24</sub>
@@ -1008,6 +1014,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevvium](https://github.com/AndresCarreonDiaz/jevvium)** — Turns a plain-language test plan into an Appium test: at each step Jev picks the next tap, keystroke or scroll from the screen's controls and what to type into each field, and judges whether the goal is reached, and the explored path becomes a test. <sub>(written by a model)</sub>
   <sub>`Project` · AndresCarreonDiaz · `TS` · `choice` · `noul` · call site [`src/providers/jev.ts`](https://github.com/AndresCarreonDiaz/jevvium/blob/HEAD/src/providers/jev.ts), read by a model 2026-12-08 · ⚠ `vendor numbers`</sub>
 
+- **[jevway](https://github.com/AbdallahAHO/jevway)** — MCP server and CLI that takes a browser goal from a coding agent and returns one short, checked summary: on each step it reads the page, asks Jev with choice questions which click, type or select to do next, and acts in Chrome. <sub>(written by a model)</sub>
+  <sub>`Integration` · AbdallahAHO · `TS` · `choice` · call site [`src/jev/model.ts`](https://github.com/AbdallahAHO/jevway/blob/HEAD/src/jev/model.ts), read by a model 2026-12-22</sub>
+
 - **[langchain-skill-router](https://github.com/deyna256/langchain-skill-router)** — Per-turn skill selection for LangChain and deepagents agents: a fast judge picks the few skills a turn needs, so a catalog of hundreds stays out of the prompt. <sub>(upstream description)</sub>
   <sub>`Plugin` · deyna256 · `Py` · call site [`src/langchain_skill_router/providers/jev.py`](https://github.com/deyna256/langchain-skill-router/blob/HEAD/src/langchain_skill_router/providers/jev.py), read 2026-09-24</sub>
 
@@ -1097,6 +1106,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[toolhunch](https://github.com/dfm88/toolhunch)** — Tool search for agents with large catalogs: instead of sending every tool definition on every call, toolhunch searches the catalog, then lets a fast decision model such as Jev choose the tool for the request from the candidates, or answer none. <sub>(written by a model)</sub>
   <sub>`Project` · dfm88 · `Py` · `choice` · call site [`src/toolhunch/decision/jev_wire.py`](https://github.com/dfm88/toolhunch/blob/HEAD/src/toolhunch/decision/jev_wire.py), read by a model 2026-11-29 · ⚠ `vendor numbers`</sub>
+
+- **[toolscout (Claude Code mod)](https://github.com/adapt-to-it/toolscout)** — Claude Code mod for sessions with many MCP servers: it compacts the deferred tool list to one line per server, asks Jev with one yes/no question per tool group which groups each message needs, and adds a short hint to the prompt. Group definitions and the threshold are tuned against Jev. <sub>(written by a model)</sub>
+  <sub>`Plugin` · adapt-to-it · `TS` · `noul` · call site [`hooks/routing/jev.ts`](https://github.com/adapt-to-it/toolscout/blob/HEAD/hooks/routing/jev.ts), read by a model 2026-12-22</sub>
 
 - **[tsai-civ2](https://github.com/phyous/tsai-civ2)** — TypeSafe Jev plays original Civilization II in a browser, with live action probabilities. Experimental full-game harness. <sub>(upstream description)</sub>
   <sub>`Project` · phyous · `Py` · call site [`civ2/typesafe.py`](https://github.com/phyous/tsai-civ2/blob/HEAD/civ2/typesafe.py), read 2026-09-22</sub>
