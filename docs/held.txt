@@ -23,3 +23,5 @@ rlisml/jev-cascade  # research on local Jev-like models through a vLLM endpoint;
 DmitryBMsk/thinkdial  # fork of the jev-model-router mod in catalogued davila7/claude-code-templates; adds effort routing
 feiliuem/tetrajev  # builds a Jev-class decision layer from open-weight models and calls Jev only as a baseline; settle whether it is an alternative or a benchmark
 fal3/grokbot-jev-skills  # skills call a jev CLI that is not in the repository; no Jev call site in its own code
+arwin-k/open-model-gateway  # the current router runs local models through Ollama (Nemotron decision model, DistilBERT fallback); its Jev runs are kept only as historical evidence, with no Jev call in the runtime
+ezcodelab/libreharness  # archived; its changelog records removing the Jev clients and then the remaining Jev scripts, and no file in the repository calls Jev now
