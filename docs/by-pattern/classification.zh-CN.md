@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 345 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 348 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 333 · 接口形态 3 · 仅示例 0 · 独立报告 36 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 336 · 接口形态 3 · 仅示例 0 · 独立报告 36 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -422,6 +422,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[agent-fastpath](https://github.com/abhishekswe/agent-fastpath)** — Jev MCP server：给编程智能体的决策层。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · abhishekswe · `TS` · 调用点 [`packages/provider-typesafe/src/client.ts`](https://github.com/abhishekswe/agent-fastpath/blob/HEAD/packages/provider-typesafe/src/client.ts)，2026-09-22 阅读</sub>
 
+- **[agentmailguard](https://github.com/ivanrvpereira/agentmailguard)** — 一个位于 AI 智能体与 Microsoft 365 或 Gmail 邮件和日历之间的守护进程：在智能体看到邮件之前，Jev 用是非题筛查每封邮件是否含提示注入或涉及账户安全，可用选择题挑选文件夹，并由策略决定每次写操作是执行、暂缓还是拒绝。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ivanrvpereira · `Go` · `noul` · `choice` · 调用点 [`internal/screening/screening.go`](https://github.com/ivanrvpereira/agentmailguard/blob/HEAD/internal/screening/screening.go)，2026-12-23 模型阅读</sub>
+
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — 本地 AI 智能体监控：链路级恶意智能体检测。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · carlosedm10 · `Py` · 调用点 [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
@@ -664,6 +667,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev X Blocker](https://github.com/bit-cook/Jev-X-Blocker)** — 一个过滤 X 回复区噪音和骚扰的 Chrome 扩展：对每条回复，按你设定的每条规则（如垃圾信息、钓鱼引流或辱骂）向 Jev 提一个是非题，隐藏符合的内容，按语义而不是关键词判断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · bit-cook · `JS` · `noul` · 调用点 [`src/shared/core.js`](https://github.com/bit-cook/Jev-X-Blocker/blob/HEAD/src/shared/core.js)，2026-12-08 模型阅读</sub>
+
+- **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — 一个加密市场终端：针对你选的币种，汇总价格、成交量、RSI、资金费率、持仓量以及 50 到 1000 条推文，由 Jev 用选择题给出买入、卖出、持有或止盈的决定和数据质量评级，并以卡片显示入场、止损和目标价位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · aikeluargalee-archive · `Py` · `choice` · 调用点 [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py)，2026-12-23 模型阅读 · ⚠ `已归档`</sub>
 
 - **[jev-agent-skill](https://github.com/yuyang2230/jev-agent-skill)** — 给 AI 智能体的免费类型化判断：把分类／筛查／打分／校验卸载给 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · yuyang2230 · `Py` · 调用点 [`jev.py`](https://github.com/yuyang2230/jev-agent-skill/blob/HEAD/jev.py)，2026-09-22 阅读</sub>
@@ -946,6 +952,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[pm-decisions](https://github.com/geektuhin123/pm-decisions)** — 一个 Claude Code 插件兼 MCP 服务器，把九种产品管理决策作为工具交给 Claude：每种决策（如分拣反馈、查找重复的待办项、检查用户故事是否就绪）都拆成给 Jev 的选择题、评分题和是非题，低置信度的答案交还给产品经理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · geektuhin123 · `Py` · `choice` · `score` · `noul` · 调用点 [`src/pm_jev/engine.py`](https://github.com/geektuhin123/pm-decisions/blob/HEAD/src/pm_jev/engine.py)，2026-12-02 模型阅读</sub>
+
+- **[pm-jev](https://github.com/unbraind/pm-jev)** — 一个 pm-cli 扩展：针对项目管理条目提出类型化的选择、打分和是非题，只写入概率超过设定阈值的字段，并为每项附上回执注释；候选排序、优先级映射和历史仍由代码处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · unbraind · `TS` · `choice` · `noul` · `score` · 调用点 [`index.ts`](https://github.com/unbraind/pm-jev/blob/HEAD/index.ts)，2026-12-23 模型阅读</sub>
 
 - **[Press O'Clock](https://github.com/alvillalta/press-oclock)** — 一个面向记者的智能体式 RAG 助手，收集邮件中的新闻稿并回答相关问题。Jev 通过 LangChain 的 TypeSafe 分类器对来信做分拣：正文内容是否足够、是否为垃圾邮件或有害内容。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · alvillalta · `Py` · `noul` · 调用点 [`backend/app/integrations/typesafe_client.py`](https://github.com/alvillalta/press-oclock/blob/HEAD/backend/app/integrations/typesafe_client.py)，2026-12-13 模型阅读</sub>

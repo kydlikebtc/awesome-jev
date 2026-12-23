@@ -4,11 +4,11 @@
 
 _Pull typed fields out of messy text by choosing among candidates rather than generating them._
 
-Every catalogued example of this decision — 54 of them. The same rows, with caveats, are in [the index](../../README.md#structured-extraction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 55 of them. The same rows, with caveats, are in [the index](../../README.md#structured-extraction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#data-extraction): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 50 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 51 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -133,6 +133,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-dom](https://github.com/eralabs-ai/jev-dom)** — Lets Jev drive any web page through its DOM: it reads the page's controls, and Jev picks which one to use and fills its arguments with choice questions, the same job jev-webmcp-extension does only on sites that ship WebMCP tools. <sub>(written by a model)</sub>
   <sub>`Project` · eralabs-ai · `JS` · `choice` · `noul` · call site [`src/jev.js`](https://github.com/eralabs-ai/jev-dom/blob/HEAD/src/jev.js), read by a model 2026-12-20</sub>
+
+- **[jev-dynamic-ui](https://github.com/felixglush/jev-dynamic-ui)** — Banking chat UI that opens the right prebuilt form and fills it in from what the customer typed: Jev picks one of fourteen actions and fills the choice fields with choice questions, a fine-tuned model fills the free-text fields, and anything the message does not say stays blank. <sub>(written by a model)</sub>
+  <sub>`Project` · felixglush · `TS` · `choice` · `score` · call site [`src/lib/jev/classify.ts`](https://github.com/felixglush/jev-dynamic-ui/blob/HEAD/src/lib/jev/classify.ts), read by a model 2026-12-23 · ⚠ `no licence`</sub>
 
 - **[jev-information-extraction](https://github.com/abhishekmamdapure/jev-information-extraction)** — Parsing the PDF and extracting the relevant information <sub>(upstream description)</sub>
   <sub>`Project` · abhishekmamdapure · `Py` · call site [`backend/main.py`](https://github.com/abhishekmamdapure/jev-information-extraction/blob/HEAD/backend/main.py), read 2026-09-22 · ⚠ `no licence`</sub>

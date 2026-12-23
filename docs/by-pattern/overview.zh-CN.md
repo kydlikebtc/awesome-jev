@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 612 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 616 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 446 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 450 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -740,6 +740,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[adk-go-typesafe](https://github.com/craigh33/adk-go-typesafe)** — 面向 Google Agent Development Kit（adk-go）的 TypeSafe System One Go 集成：提供支持 choice、score、noul 和图片定位框问题的类型化 HTTP 客户端、一个 ADK 函数工具、一个分类与路由智能体、评估回调和动态上下文过滤。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · craigh33 · `Go` · `choice` · `score` · `noul` · 调用点 [`typesafe/client.go`](https://github.com/craigh33/adk-go-typesafe/blob/HEAD/typesafe/client.go)，2026-11-22 模型阅读</sub>
 
+- **[Agent Decision Lab](https://github.com/Sandeep-BA/agent-decision-lab)** — 100 个可运行的 Java 示例，覆盖有界的审查和路由任务，共用一个护栏运行时，附合成样例和架构文章系列；可选的适配器把每个示例的决策作为选择题、在其允许的选项中交给 Jev 回答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · Sandeep-BA · `Java` · `choice` · 调用点 [`src/main/java/com/belgavi/agents/JevClient.java`](https://github.com/Sandeep-BA/agent-decision-lab/blob/HEAD/src/main/java/com/belgavi/agents/JevClient.java)，2026-12-23 模型阅读</sub>
+
 - **[Agent Development Kit (ADK) for Python](https://github.com/google/adk-python)** — Google 开源的 Python 版智能体开发套件（ADK）：其 TypesafeClassifier 经 POST /v1/systemone 把 choice、binary 和 score 问题发给 Jev（默认 jev-latest），binary 问题以 noul 形式发送；实验性的 ClassifierNode 根据答案为工作流选择分支。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · google · `Py` · `choice` · `noul` · `score` · 调用点 [`src/google/adk/integrations/typesafe/_typesafe_classifier.py`](https://github.com/google/adk-python/blob/HEAD/src/google/adk/integrations/typesafe/_typesafe_classifier.py)，2026-12-17 模型阅读</sub>
 
@@ -763,6 +766,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[can-jev-bayes](https://github.com/TomRichner/can-jev-bayes)** — Jev 会贝叶斯吗？把 TypeSafe AI 的 Jev 与贝叶斯最优策略对比，并测试它能否有效使用贝叶斯推理。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · tomrichner · `Py` · 调用点 [`src/jevbandits/client.py`](https://github.com/TomRichner/can-jev-bayes/blob/HEAD/src/jevbandits/client.py)，2026-09-24 阅读</sub>
+
+- **[cap-decisions](https://github.com/hendrik77/cap-decisions)** — 一个为 SAP CAP Node.js 应用添加内部决策服务的插件：通过任何支持 Jev 协议的端点，针对一段文本或 JSON 状态评估选择、打分和是非问题，并内置 TypeSafe 的 Jev 预设。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · hendrik77 · `TS` · 调用点 [`package.json`](https://github.com/hendrik77/cap-decisions/blob/HEAD/package.json)，2026-12-23 模型阅读</sub>
 
 - **[chat2jev](https://github.com/Chandler-Sun/chat2jev)** — 把传统的 chat completion API 请求转换为 TypeSafe Jev API 请求。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · chandler-sun · `TS` · 调用点 [`src/lib/typesafe.ts`](https://github.com/Chandler-Sun/chat2jev/blob/HEAD/src/lib/typesafe.ts)，2026-09-24 阅读</sub>
@@ -1142,6 +1148,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — 把 S1 模型的“测量”（以及随之而来的坍缩）变成 Ruby 的一个基本操作。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · 调用点 [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>
 
+- **[s1flow](https://github.com/gotalab/s1flow)** — 一个工具包：在你自己的标注案例上衡量 Jev、Clef、d1 或 OpenAI Decisions API 等各个决策模型在所需准确率下能接手多少工作，再在你的应用中运行选定的配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · gotalab · `Py` · 调用点 [`src/s1flow/client/providers/typesafe.py`](https://github.com/gotalab/s1flow/blob/HEAD/src/s1flow/client/providers/typesafe.py)，2026-12-23 模型阅读</sub>
+
 - **[Sapho](https://github.com/agent-ix/sapho)** — 一个用于复合决策的 Rust 库和命令行工具：把一个决策拆成若干简单的是非题、选择题和评分题，逐一询问 Jev 等 System One 模型，再用你编写的规则组合答案并记录每个中间值；分层配置可把没把握的答案升级给更大的模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · agent-ix · `Rs` · `noul` · `choice` · `score` · 调用点 [`crates/sapho-jev/src/lib.rs`](https://github.com/agent-ix/sapho/blob/HEAD/crates/sapho-jev/src/lib.rs)，2026-12-06 模型阅读</sub>
 
@@ -1255,6 +1264,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[typesafe-go](https://github.com/Shubham510/typesafe-go)** — TypeSafe AI System One API（Jev）的非官方 Go SDK。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · shubham510 · `Go` · 调用点 [`client.go`](https://github.com/Shubham510/typesafe-go/blob/HEAD/client.go)，2026-09-24 阅读</sub>
+
+- **[typesafe-java](https://github.com/dfa1/typesafe-java)** — 一个面向 TypeSafe API 的 Java 21 客户端和 CLI：发送状态及 noul、choice、score 问题，取回类型化回答；另有本地客户端，可改在 CPU 上运行 Laya、Clef 或小型 Qwen 模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · dfa1 · `Java` · 调用点 [`client-http/src/main/java/io/github/dfa1/typesafe/client/http/DefaultTypeSafeClient.java`](https://github.com/dfa1/typesafe-java/blob/HEAD/client-http/src/main/java/io/github/dfa1/typesafe/client/http/DefaultTypeSafeClient.java)，2026-12-23 模型阅读</sub>
 
 - **[typesafe-jev (Ruby)](https://github.com/dtheofr/typesafe-jev-ruby)** — 一个无运行时依赖的 Ruby 版 Jev 客户端：通过 Net::HTTP 把 state 和是非题、选择题、评分题发送到 TypeSafe 的 System One API，为纯 Ruby 或 Rails 返回类型化的概率答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · dtheofr · `Rb` · `noul` · `choice` · `score` · 调用点 [`lib/typesafe/client.rb`](https://github.com/dtheofr/typesafe-jev-ruby/blob/HEAD/lib/typesafe/client.rb)，2026-12-08 模型阅读</sub>

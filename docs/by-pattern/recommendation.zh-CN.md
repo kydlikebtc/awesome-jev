@@ -4,11 +4,11 @@
 
 _选择下一步呈现什么，快到能用在实时会话里。_
 
-这个决策的全部已收录例子 —— 共 10 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#实时推荐)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=recommendation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 11 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#实时推荐)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=recommendation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#recommendation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#recommendation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 10 · 接口形态 0 · 仅示例 0 · 独立报告 1 · 负面结果 0 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 11 · 接口形态 0 · 仅示例 0 · 独立报告 1 · 负面结果 0 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -41,6 +41,9 @@ _选择下一步呈现什么，快到能用在实时会话里。_
 
 - **[Jev job-matching experiment](https://github.com/kaucap08/jev-job-matching)** — 一项用 Jev 把 400 条真实招聘信息与 30 份虚构简历匹配的实验：每条招聘信息一次请求，为每位候选人提一道评估匹配度的评分题，另有关于全职、远程、工作地点等岗位事实的是非题，结果与手工整理的标准答案对照。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · kaucap08 · `Py` · `score` · `noul` · 调用点 [`rodar_jev.py`](https://github.com/kaucap08/jev-job-matching/blob/HEAD/rodar_jev.py)，2026-12-05 模型阅读 · ⚠ `仅一次提交`</sub>
+
+- **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — 一个加密市场终端：针对你选的币种，汇总价格、成交量、RSI、资金费率、持仓量以及 50 到 1000 条推文，由 Jev 用选择题给出买入、卖出、持有或止盈的决定和数据质量评级，并以卡片显示入场、止损和目标价位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · aikeluargalee-archive · `Py` · `choice` · 调用点 [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py)，2026-12-23 模型阅读 · ⚠ `已归档`</sub>
 
 - **[Jevflix](https://github.com/ArielBubis/Jevflix)** — 电影推荐器：FAISS 与 BM25 检索把 4,800 部电影缩成短名单，Jev 读出请求里的约束（片长、不要血腥画面）供代码过滤，再由一次覆盖最多 250 个候选的 Jev choice 选出一部影片。没有把握时，由 LLM 权衡前五名或追问一个问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arielbubis · `Py` · 调用点 [`movie_rec/jev_client.py`](https://github.com/ArielBubis/Jevflix/blob/HEAD/movie_rec/jev_client.py)，2026-09-24 阅读</sub>

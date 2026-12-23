@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 612 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 616 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 446 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 450 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -740,6 +740,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[adk-go-typesafe](https://github.com/craigh33/adk-go-typesafe)** — Go integration of TypeSafe System One for Google's Agent Development Kit (adk-go): a typed HTTP client for choice, score, noul and image box questions, an ADK function tool, a classification and routing agent, assessment callbacks and dynamic context filtering. <sub>(written by a model)</sub>
   <sub>`Integration` · craigh33 · `Go` · `choice` · `score` · `noul` · call site [`typesafe/client.go`](https://github.com/craigh33/adk-go-typesafe/blob/HEAD/typesafe/client.go), read by a model 2026-11-22</sub>
 
+- **[Agent Decision Lab](https://github.com/Sandeep-BA/agent-decision-lab)** — 100 runnable Java recipes for bounded review and routing tasks on one guardrail runtime, with synthetic fixtures and an architecture article series; an optional adapter asks Jev each recipe's decision as a choice question over its allowed choices. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · Sandeep-BA · `Java` · `choice` · call site [`src/main/java/com/belgavi/agents/JevClient.java`](https://github.com/Sandeep-BA/agent-decision-lab/blob/HEAD/src/main/java/com/belgavi/agents/JevClient.java), read by a model 2026-12-23</sub>
+
 - **[Agent Development Kit (ADK) for Python](https://github.com/google/adk-python)** — Google's open-source Agent Development Kit for Python: its TypesafeClassifier sends choice, binary and score questions to Jev (jev-latest by default) on POST /v1/systemone, a binary question as a noul, and the experimental ClassifierNode routes a workflow on the answers. <sub>(written by a model)</sub>
   <sub>`Integration` · google · `Py` · `choice` · `noul` · `score` · call site [`src/google/adk/integrations/typesafe/_typesafe_classifier.py`](https://github.com/google/adk-python/blob/HEAD/src/google/adk/integrations/typesafe/_typesafe_classifier.py), read by a model 2026-12-17</sub>
 
@@ -763,6 +766,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[can-jev-bayes](https://github.com/TomRichner/can-jev-bayes)** — Jev Bayes, No? Testing TypeSafe AI's Jev against Bayesian-optimal strategies, and testing if Jev can effectivly use Bayesian priors. <sub>(upstream description)</sub>
   <sub>`Benchmark` · tomrichner · `Py` · call site [`src/jevbandits/client.py`](https://github.com/TomRichner/can-jev-bayes/blob/HEAD/src/jevbandits/client.py), read 2026-09-24</sub>
+
+- **[cap-decisions](https://github.com/hendrik77/cap-decisions)** — Plugin that adds an internal decision service to SAP CAP Node.js applications: it evaluates choice, score and yes/no questions against one text or JSON state through any endpoint that speaks Jev's protocol, with TypeSafe's Jev as a preset. <sub>(written by a model)</sub>
+  <sub>`Integration` · hendrik77 · `TS` · call site [`package.json`](https://github.com/hendrik77/cap-decisions/blob/HEAD/package.json), read by a model 2026-12-23</sub>
 
 - **[chat2jev](https://github.com/Chandler-Sun/chat2jev)** — Convert legacy chat completion API request to Typesafe jev API <sub>(upstream description)</sub>
   <sub>`SDK` · chandler-sun · `TS` · call site [`src/lib/typesafe.ts`](https://github.com/Chandler-Sun/chat2jev/blob/HEAD/src/lib/typesafe.ts), read 2026-09-24</sub>
@@ -1142,6 +1148,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[s1_ruby](https://github.com/innocentdiaz/s1_ruby)** — Makes S1-model 'measurement' (and the collapse that follows it) a Ruby primitive. <sub>(upstream description)</sub>
   <sub>`SDK` · innocentdiaz · `Rb` · call site [`lib/s1/providers/typesafe.rb`](https://github.com/innocentdiaz/s1_ruby/blob/HEAD/lib/s1/providers/typesafe.rb), read 2026-09-24 · ⚠ `one commit`</sub>
 
+- **[s1flow](https://github.com/gotalab/s1flow)** — Toolkit that measures on your own labeled cases how much work each decision model, such as Jev, Clef, d1 or OpenAI's Decisions API, can take over at the accuracy you need, then runs the chosen setup in your app. <sub>(written by a model)</sub>
+  <sub>`SDK` · gotalab · `Py` · call site [`src/s1flow/client/providers/typesafe.py`](https://github.com/gotalab/s1flow/blob/HEAD/src/s1flow/client/providers/typesafe.py), read by a model 2026-12-23</sub>
+
 - **[Sapho](https://github.com/agent-ix/sapho)** — Rust library and CLI for compound decisions: it splits a decision into simple noul, choice and score questions, asks a System One model such as Jev each one, and combines the answers with rules you write, recording every value; layered setups escalate unsure answers to a larger model. <sub>(written by a model)</sub>
   <sub>`SDK` · agent-ix · `Rs` · `noul` · `choice` · `score` · call site [`crates/sapho-jev/src/lib.rs`](https://github.com/agent-ix/sapho/blob/HEAD/crates/sapho-jev/src/lib.rs), read by a model 2026-12-06</sub>
 
@@ -1255,6 +1264,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[typesafe-go](https://github.com/Shubham510/typesafe-go)** — Unofficial Go SDK for TypeSafe AI's System One API (Jev). <sub>(upstream description)</sub>
   <sub>`SDK` · shubham510 · `Go` · call site [`client.go`](https://github.com/Shubham510/typesafe-go/blob/HEAD/client.go), read 2026-09-24</sub>
+
+- **[typesafe-java](https://github.com/dfa1/typesafe-java)** — Java 21 client and CLI for the TypeSafe API: send a state with noul, choice and score questions and get typed answers back, with local clients that run Laya, Clef or a small Qwen model on the CPU instead. <sub>(written by a model)</sub>
+  <sub>`SDK` · dfa1 · `Java` · call site [`client-http/src/main/java/io/github/dfa1/typesafe/client/http/DefaultTypeSafeClient.java`](https://github.com/dfa1/typesafe-java/blob/HEAD/client-http/src/main/java/io/github/dfa1/typesafe/client/http/DefaultTypeSafeClient.java), read by a model 2026-12-23</sub>
 
 - **[typesafe-jev (Ruby)](https://github.com/dtheofr/typesafe-jev-ruby)** — Ruby client for Jev with no runtime dependencies: it sends a state and noul, choice and score questions to TypeSafe's System One API through Net::HTTP and returns typed, probabilistic answers for plain Ruby or Rails. <sub>(written by a model)</sub>
   <sub>`SDK` · dtheofr · `Rb` · `noul` · `choice` · `score` · call site [`lib/typesafe/client.rb`](https://github.com/dtheofr/typesafe-jev-ruby/blob/HEAD/lib/typesafe/client.rb), read by a model 2026-12-08</sub>

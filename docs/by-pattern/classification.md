@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 345 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 348 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 333 · wire shape 3 · example only 0 · independent reports 36 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 336 · wire shape 3 · example only 0 · independent reports 36 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -422,6 +422,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[agent-fastpath](https://github.com/abhishekswe/agent-fastpath)** — Jev MCP server: a decision layer for coding agents, built on TypeSafe Jev (System One model). Ship gates, risk checks, file triage that keeps files out of context, and a safe headless browser, with calibrated confidence. For Claude Code, Codex, Cursor. <sub>(upstream description)</sub>
   <sub>`Plugin` · abhishekswe · `TS` · call site [`packages/provider-typesafe/src/client.ts`](https://github.com/abhishekswe/agent-fastpath/blob/HEAD/packages/provider-typesafe/src/client.ts), read 2026-09-22</sub>
 
+- **[agentmailguard](https://github.com/ivanrvpereira/agentmailguard)** — Daemon between an AI agent and Microsoft 365 or Gmail mail and calendars: Jev screens every message for prompt injection and account-security mail with yes/no questions before the agent sees it, can pick a folder with a choice question, and a policy runs, holds or refuses each write. <sub>(written by a model)</sub>
+  <sub>`Project` · ivanrvpereira · `Go` · `noul` · `choice` · call site [`internal/screening/screening.go`](https://github.com/ivanrvpereira/agentmailguard/blob/HEAD/internal/screening/screening.go), read by a model 2026-12-23</sub>
+
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — AGI JEV Detection — local AI agent monitor: chain-level malicious-agent detection (TypeSafe Jev + Sentinel), escalate-only L1–L5 containment, Neo4j forensics, AngryRobot dashboard. HackSpain 2026. <sub>(upstream description)</sub>
   <sub>`Project` · carlosedm10 · `Py` · call site [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py), read 2026-09-22 · ⚠ `no licence`</sub>
 
@@ -664,6 +667,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev X Blocker](https://github.com/bit-cook/Jev-X-Blocker)** — Chrome extension that filters noise and harassment in X replies: for each reply it asks Jev one noul question per rule you set, such as spam, bait or abuse, and hides what matches, judging meaning rather than keywords. <sub>(written by a model)</sub>
   <sub>`Project` · bit-cook · `JS` · `noul` · call site [`src/shared/core.js`](https://github.com/bit-cook/Jev-X-Blocker/blob/HEAD/src/shared/core.js), read by a model 2026-12-08</sub>
+
+- **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — Crypto market terminal: for a coin you pick it gathers price, volume, RSI, funding and open interest plus 50 to 1,000 tweets, and Jev returns a buy, sell, hold or take-profit decision and a data-quality grade as choice questions, shown as a card with entry, stop and target levels. <sub>(written by a model)</sub>
+  <sub>`Project` · aikeluargalee-archive · `Py` · `choice` · call site [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py), read by a model 2026-12-23 · ⚠ `archived`</sub>
 
 - **[jev-agent-skill](https://github.com/yuyang2230/jev-agent-skill)** — Free typed judgments for AI agents: offload classify/screen/score/verify to Jev (TypeSafe System One) via OpenCode Zen. Claude Code / ZCode skill. 给AI代理省token的免费决策分流技能 <sub>(upstream description)</sub>
   <sub>`Plugin` · yuyang2230 · `Py` · call site [`jev.py`](https://github.com/yuyang2230/jev-agent-skill/blob/HEAD/jev.py), read 2026-09-22</sub>
@@ -946,6 +952,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pm-decisions](https://github.com/geektuhin123/pm-decisions)** — Claude Code plugin and MCP server that gives Claude nine product-management decisions as tools: each, such as triaging feedback, finding backlog duplicates or checking a story is ready, becomes choice, score and noul questions for Jev, and low-confidence answers go back to the PM. <sub>(written by a model)</sub>
   <sub>`Plugin` · geektuhin123 · `Py` · `choice` · `score` · `noul` · call site [`src/pm_jev/engine.py`](https://github.com/geektuhin123/pm-decisions/blob/HEAD/src/pm_jev/engine.py), read by a model 2026-12-02</sub>
+
+- **[pm-jev](https://github.com/unbraind/pm-jev)** — Extension for pm-cli that asks typed choice, score and yes/no questions about project-management items and writes only fields whose probability clears a set threshold, each with a receipt comment; code keeps candidate ranking, priority mapping and history. <sub>(written by a model)</sub>
+  <sub>`Plugin` · unbraind · `TS` · `choice` · `noul` · `score` · call site [`index.ts`](https://github.com/unbraind/pm-jev/blob/HEAD/index.ts), read by a model 2026-12-23</sub>
 
 - **[Press O'Clock](https://github.com/alvillalta/press-oclock)** — Agentic RAG assistant for journalists that collects press releases from email and answers questions about them. Jev, through LangChain's TypeSafe classifier, triages incoming mail: whether the body has enough content, and whether it is spam or toxic. <sub>(written by a model)</sub>
   <sub>`Project` · alvillalta · `Py` · `noul` · call site [`backend/app/integrations/typesafe_client.py`](https://github.com/alvillalta/press-oclock/blob/HEAD/backend/app/integrations/typesafe_client.py), read by a model 2026-12-13</sub>

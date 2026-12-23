@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 153 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 155 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 142 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 144 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -345,6 +345,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-harness-router](https://github.com/JoacoMarc/jev-harness-router)** — 面向智能体框架的逐轮路由器：一次约 350 毫秒的 Jev 调用选出模型档位、推理力度、工具与技能，并有硬性兜底。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · joacomarc · `TS` · 调用点 [`src/jev.ts`](https://github.com/JoacoMarc/jev-harness-router/blob/HEAD/src/jev.ts)，2026-09-24 阅读</sub>
 
+- **[jev-hooks (commit reviewer)](https://github.com/7hemas7er/jev-hooks)** — 一个审查每次 git commit 的 Claude Code 插件：把 diff 切成块，由 Jev 回答检查文件中的问题，再由策略文件把概率转为拦截、安全审查、小问题或合并。可选的路由器根据七个问题设定每一轮的推理强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · 7hemas7er · `TS` · `noul` · `choice` · `score` · 调用点 [`src/core/backend.ts`](https://github.com/7hemas7er/jev-hooks/blob/HEAD/src/core/backend.ts)，2026-12-23 模型阅读</sub>
+
 - **[jev-laya-dsh](https://github.com/alexdoandev/jev-laya-dsh)** — 并非 Jev：基于开源模型 Laya、为 DeepSeek Harness 智能体加上的本地 System One 层。每一步之前，它问一个任务类型的 choice、一个是否需要动代码的 noul 和一个紧急程度的 score；有风险的工具调用之前，再用三个 noul 问它是否具有破坏性、是否不可逆、是否影响全局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · alexdoandev · `JS` · 引用文件 [`packages/dsh-jev-router/lib/index.js`](https://github.com/alexdoandev/jev-laya-dsh/blob/HEAD/packages/dsh-jev-router/lib/index.js)，2026-11-19 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
@@ -362,6 +365,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — 一个 Claude Code 模组：每条消息发出前，经 OpenRouter 问 Jev 这项任务需要多少推理力度（低、中或高，一个 choice 问题）。置信度达到 60% 时就在同一个模型上设定该力度，提示缓存得以保留；否则沿用应用自身的设置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · pyxl-dev · `TS` · `choice` · 调用点 [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx)，2026-11-24 模型阅读</sub>
+
+- **[jev-router (Anthropic-compatible gateway)](https://github.com/covre81/jev-router)** — 一个面向 Claude Code 的本地 Anthropic 兼容网关：让 Jev 对每轮对话分类，再把简单和中等的轮次经 Antigravity CLI 交给 Gemini Flash 或 Argon，把编码轮次交给 Cursor CLI，有风险的工作或较便宜档位失败的内容则原样交给 Claude。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · covre81 · `TS` · `noul` · `score` · 调用点 [`src/config.ts`](https://github.com/covre81/jev-router/blob/HEAD/src/config.ts)，2026-12-23 模型阅读</sub>
 
 - **[jev-router (Claude Code mod)](https://github.com/bender-88/jev-router)** — 一个 Claude Code 模组：让 Jev 用选择题把每个子智能体任务和每轮主对话分为简单、标准或困难，再据此分别用 Haiku、Sonnet 或 Opus 运行，并在输入框上方的横条中显示 Jev 的最新决定。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · bender-88 · `TS` · `choice` · 调用点 [`hooks/register.tsx`](https://github.com/bender-88/jev-router/blob/HEAD/hooks/register.tsx)，2026-12-21 模型阅读</sub>

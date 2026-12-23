@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 257 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 262 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 248 · wire shape 5 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 252 · wire shape 6 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -296,6 +296,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[agent-reflex](https://github.com/psygreg/cardinal)** — OpenCode plugin using a System One decision model for two checks: a shell guardrail asks a noul on blocking a command and, when unsure, a choice of its risk (safe, risky, destructive or exfiltration); a confidence tool asks whether the agent's plan is circular. An embeddings model runs the rest. <sub>(written by a model)</sub>
   <sub>`Plugin` · psygreg · `TS` · `noul` · `choice` · call site [`plugins/opencode/decision.ts`](https://github.com/psygreg/cardinal/blob/HEAD/plugins/opencode/decision.ts), read by a model 2026-12-03</sub>
 
+- **[agentmailguard](https://github.com/ivanrvpereira/agentmailguard)** — Daemon between an AI agent and Microsoft 365 or Gmail mail and calendars: Jev screens every message for prompt injection and account-security mail with yes/no questions before the agent sees it, can pick a folder with a choice question, and a policy runs, holds or refuses each write. <sub>(written by a model)</sub>
+  <sub>`Project` · ivanrvpereira · `Go` · `noul` · `choice` · call site [`internal/screening/screening.go`](https://github.com/ivanrvpereira/agentmailguard/blob/HEAD/internal/screening/screening.go), read by a model 2026-12-23</sub>
+
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — AGI JEV Detection — local AI agent monitor: chain-level malicious-agent detection (TypeSafe Jev + Sentinel), escalate-only L1–L5 containment, Neo4j forensics, AngryRobot dashboard. HackSpain 2026. <sub>(upstream description)</sub>
   <sub>`Project` · carlosedm10 · `Py` · call site [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py), read 2026-09-22 · ⚠ `no licence`</sub>
 
@@ -328,6 +331,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[claude-code-jev](https://github.com/RahulBalakavi/claude-code-jev)** — Experimental Jev permission gate for Claude Code via OpenRouter, with reproducible latency and cost benchmarks <sub>(upstream description)</sub>
   <sub>`Plugin` · rahulbalakavi · `Py` · call site [`src/jev_auto_mode/cli.py`](https://github.com/RahulBalakavi/claude-code-jev/blob/HEAD/src/jev_auto_mode/cli.py), read 2026-09-24 · ⚠ `one commit`</sub>
+
+- **[claude-jev-advisor](https://github.com/delt96/claude-jev-advisor)** — Claude Code hooks that ask Jev yes/no questions: one suggests /compact or /clear at the end of a turn when the conversation is large and the work has reached a stopping point, the other asks before a command deletes real files that cannot be restored. <sub>(written by a model)</sub>
+  <sub>`Plugin` · delt96 · `TS` · `noul` · call site [`src/jev.ts`](https://github.com/delt96/claude-jev-advisor/blob/HEAD/src/jev.ts), read by a model 2026-12-23</sub>
 
 - **[claude-jev-plugin](https://github.com/dr-dimitru/claude-jev-plugin)** — TypeSafe Jev semantic guardrails for Claude Code <sub>(upstream description)</sub>
   <sub>`Plugin` · dr-dimitru · `TS` · call site [`dist/client.d.ts`](https://github.com/dr-dimitru/claude-jev-plugin/blob/HEAD/dist/client.d.ts), read 2026-09-22</sub>
@@ -517,6 +523,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-harness](https://github.com/Talya1412/jev-harness)** — Fourteen packages that put Jev into agent harnesses (Oh My Pi, Pi, Claude Code, any MCP client), GitHub Actions, CLIs and a VS Code extension, on a core of 23 patterns: a destructive-command gate, skill and effort routing, tool picks, ranking, injection checks and step verification. <sub>(written by a model)</sub>
   <sub>`Plugin` · Talya1412 · `TS` · `choice` · `noul` · `score` · call site [`packages/core/src/patterns.ts`](https://github.com/Talya1412/jev-harness/blob/HEAD/packages/core/src/patterns.ts), read by a model 2026-12-02 · ⚠ `vendor numbers` `archived`</sub>
+
+- **[jev-hooks (commit reviewer)](https://github.com/7hemas7er/jev-hooks)** — Claude Code plugin that reviews each git commit: the diff is split into chunks, Jev answers the questions in a checks file, and a policy file turns the probabilities into block, security review, nits or merge. An optional router sets each turn's effort from seven questions. <sub>(written by a model)</sub>
+  <sub>`Plugin` · 7hemas7er · `TS` · `noul` · `choice` · `score` · call site [`src/core/backend.ts`](https://github.com/7hemas7er/jev-hooks/blob/HEAD/src/core/backend.ts), read by a model 2026-12-23</sub>
 
 - **[jev-laya-dsh](https://github.com/alexdoandev/jev-laya-dsh)** — Not Jev: a local System One layer for DeepSeek Harness agents on Laya, an open model. Before each step it asks a choice of task type, a noul on whether code is needed and a score of urgency; before a risky tool call, three nouls on whether it is destructive, irreversible or global. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · alexdoandev · `JS` · cited file [`packages/dsh-jev-router/lib/index.js`](https://github.com/alexdoandev/jev-laya-dsh/blob/HEAD/packages/dsh-jev-router/lib/index.js), read by a model 2026-11-19 · ⚠ `not Jev itself`</sub>
@@ -728,6 +737,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[reflex](https://github.com/ursuciprian/reflex)** — Pre-execution hook for Claude Code, Codex CLI, opencode and pi. Before a tool runs it can ask Jev whether the call mutates, exfiltrates or strays off task (nouls), its blast radius (score) and environment (choice); it also guards against prompt injection and picks a LiteLLM model. <sub>(written by a model)</sub>
   <sub>`Plugin` · ursuciprian · `JS` · `noul` · `score` · `choice` · call site [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs), read by a model 2026-11-14</sub>
 
+- **[rwxlite](https://github.com/hamr0/rwxlite)** — Small local classifier, 23 MB and about 20 ms, that says whether an API operation reads, writes or cannot be undone. It takes Jev-shaped requests and answers two yes/no questions, isX and changes, as arithmetic on its three class probabilities. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · hamr0 · `JS` · `noul` · cited file [`src/answerer.js`](https://github.com/hamr0/rwxlite/blob/HEAD/src/answerer.js), read by a model 2026-12-23 · ⚠ `not Jev itself`</sub>
+
 - **[s1s](https://github.com/cpaczek/s1s)** — System One Search: navigate and trace code with TypeSafe judgments and repository evidence <sub>(upstream description)</sub>
   <sub>`Project` · cpaczek · `TS` · call site [`src/client.ts`](https://github.com/cpaczek/s1s/blob/HEAD/src/client.ts), read 2026-09-22</sub>
 
@@ -796,6 +808,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[XavierJev](https://github.com/liu-x27/XavierJev)** — A local decision layer in Jev's shape: yes/no, choice and rubric questions read off one token's logprobs from a local model, with a Claude Code permission gate measured on held-out command sets.
   <sub>`Jev-like alternative` · Xinyu Liu · `TS` · `noul` · `choice` · `score` · cited file [`src/gate.ts`](https://github.com/liu-x27/XavierJev/blob/HEAD/src/gate.ts), read 2026-09-25 · ⚠ `not Jev itself` `AI-written`</sub>
+
+- **[your-cto-jev](https://github.com/hierichhsu/your-cto-jev)** — A sharp-tongued CTO for git commit and for Claude Code, Cursor, Gemini CLI and Codex: before a commit, a shell command or an agent's "done", it asks Jev a few yes/no questions, such as a leaked credential, a destructive command or a retry loop, and blocks, warns or stays silent. <sub>(written by a model)</sub>
+  <sub>`Plugin` · hierichhsu · `TS` · `noul` · `score` · call site [`src/api.ts`](https://github.com/hierichhsu/your-cto-jev/blob/HEAD/src/api.ts), read by a model 2026-12-23</sub>
 
 - **[zcode-jev](https://github.com/Zahrannnn/zcode-jev)** — Typed judgment layer for coding agents — gates from PRD to ship. Jev-ready, provider-agnostic. <sub>(upstream description)</sub>
   <sub>`Integration` · zahrannnn · `TS` · call site [`src/backends/jev.ts`](https://github.com/Zahrannnn/zcode-jev/blob/HEAD/src/backends/jev.ts), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>

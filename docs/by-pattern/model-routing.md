@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 153 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 155 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 142 · wire shape 3 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 144 · wire shape 3 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -345,6 +345,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-harness-router](https://github.com/JoacoMarc/jev-harness-router)** — Per-turn router for agent harnesses: one 350ms Jev call picks the model tier, effort, tools and skill, behind a hard deadline with a regex fallback. Claude Agent SDK adapter included. <sub>(upstream description)</sub>
   <sub>`SDK` · joacomarc · `TS` · call site [`src/jev.ts`](https://github.com/JoacoMarc/jev-harness-router/blob/HEAD/src/jev.ts), read 2026-09-24</sub>
 
+- **[jev-hooks (commit reviewer)](https://github.com/7hemas7er/jev-hooks)** — Claude Code plugin that reviews each git commit: the diff is split into chunks, Jev answers the questions in a checks file, and a policy file turns the probabilities into block, security review, nits or merge. An optional router sets each turn's effort from seven questions. <sub>(written by a model)</sub>
+  <sub>`Plugin` · 7hemas7er · `TS` · `noul` · `choice` · `score` · call site [`src/core/backend.ts`](https://github.com/7hemas7er/jev-hooks/blob/HEAD/src/core/backend.ts), read by a model 2026-12-23</sub>
+
 - **[jev-laya-dsh](https://github.com/alexdoandev/jev-laya-dsh)** — Not Jev: a local System One layer for DeepSeek Harness agents on Laya, an open model. Before each step it asks a choice of task type, a noul on whether code is needed and a score of urgency; before a risky tool call, three nouls on whether it is destructive, irreversible or global. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · alexdoandev · `JS` · cited file [`packages/dsh-jev-router/lib/index.js`](https://github.com/alexdoandev/jev-laya-dsh/blob/HEAD/packages/dsh-jev-router/lib/index.js), read by a model 2026-11-19 · ⚠ `not Jev itself`</sub>
 
@@ -362,6 +365,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-router](https://github.com/pyxl-dev/jev-router)** — Mod for Claude Code that asks Jev, through OpenRouter, how much reasoning effort each message's task needs (low, medium or high, one choice question). At 60% confidence or more it sets that effort on the same model, so the prompt cache stays; otherwise the app's own setting applies. <sub>(written by a model)</sub>
   <sub>`Plugin` · pyxl-dev · `TS` · `choice` · call site [`hooks/register.tsx`](https://github.com/pyxl-dev/jev-router/blob/HEAD/hooks/register.tsx), read by a model 2026-11-24</sub>
+
+- **[jev-router (Anthropic-compatible gateway)](https://github.com/covre81/jev-router)** — Local Anthropic-compatible gateway for Claude Code that has Jev classify each turn, then sends simple and medium turns to Gemini Flash or Argon through the Antigravity CLI, coding turns to the Cursor CLI, and risky work or anything the cheaper tiers fail on to Claude unchanged. <sub>(written by a model)</sub>
+  <sub>`Project` · covre81 · `TS` · `noul` · `score` · call site [`src/config.ts`](https://github.com/covre81/jev-router/blob/HEAD/src/config.ts), read by a model 2026-12-23</sub>
 
 - **[jev-router (Claude Code mod)](https://github.com/bender-88/jev-router)** — Claude Code mod that has Jev classify each subagent task and each main turn as trivial, standard or hard with a choice question, then runs it on Haiku, Sonnet or Opus accordingly, and shows Jev's latest decision in a band above the prompt. <sub>(written by a model)</sub>
   <sub>`Plugin` · bender-88 · `TS` · `choice` · call site [`hooks/register.tsx`](https://github.com/bender-88/jev-router/blob/HEAD/hooks/register.tsx), read by a model 2026-12-21</sub>
