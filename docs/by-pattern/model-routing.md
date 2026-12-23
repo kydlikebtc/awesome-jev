@@ -117,6 +117,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[james_library](https://github.com/topherchris420/james_library)** — R.A.I.N. Lab is an experimental scientific-agent architecture that separates fast local judgment, independent probabilistic evaluation, multi-agent deliberation, evidence, and authorization into distinct computational layers.🐙(Predates Karpathy's AutoResearch) <sub>(earlier upstream description)</sub>
   <sub>`Project` · ★10+ · topherchris420 · `Rs` · call site [`james_library/judgment/typesafe.py`](https://github.com/topherchris420/james_library/blob/HEAD/james_library/judgment/typesafe.py), read 2026-09-24 · ⚠ `archived`</sub>
 
+- **[Jev Agent auto Orchestration (JAO)](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration)** — Claude Code plugin that asks Jev about each prompt before sending it, deciding where, by whom, with which model and how deeply it is handled: light turns go to a small model, ordinary edits to a mid model, and hard questions stay with the model you chose, in a separate session. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · ysu7120-lab · `TS` · `noul` · `choice` · `score` · call site [`plugins/jao-orchestrator/hooks/jev.ts`](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration/blob/HEAD/plugins/jao-orchestrator/hooks/jev.ts), read by a model 2026-12-18</sub>
+
 - **[jev-auto-router](https://github.com/miniLV/Jev-Auto-Router)** — Jev Auto Router (Jev Router): experimental per-call GPT model routing for Codex via TypeSafe Jev and a local Responses proxy, with independent task verification. <sub>(earlier upstream description)</sub>
   <sub>`Plugin` · ★10+ · minilv · `TS` · call site [`src/codex-router/jev.ts`](https://github.com/miniLV/Jev-Auto-Router/blob/HEAD/src/codex-router/jev.ts), read by a model 2026-11-05</sub>
 
@@ -186,6 +189,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[omo-jev-plugin](https://github.com/brianhong-dev/omo-jev-plugin)** — Plugin for the OmO and senpi coding agents that asks Jev which loaded skill and next tool fit the task, whether recent results repeat a failure and whether the work looks complete; in act mode also which model and thinking level to use and whether to block a tool call. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · brianhong-dev · `TS` · `noul` · `choice` · `score` · call site [`src/decision.ts`](https://github.com/brianhong-dev/omo-jev-plugin/blob/HEAD/src/decision.ts), read by a model 2026-11-01</sub>
 
+- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>
+
 - **[optim-jev](https://github.com/Oqura-ai/optim-jev)** — Claude Code plugin (Codex too) with three Jev tools: jev-compacter asks which stale tool calls and outputs can be dropped when context is compacted, jev-router picks a model and effort for each subagent, and jev-skills sends a short relevant skill list per prompt instead of the whole catalog. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · Oqura-ai · `Py` · `noul` · call site [`src/optim_jev/tools/jev_compacter/jev.py`](https://github.com/Oqura-ai/optim-jev/blob/HEAD/src/optim_jev/tools/jev_compacter/jev.py), read by a model 2026-10-30</sub>
 
@@ -200,6 +206,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-jev-router](https://github.com/mejiasd3v/pi-jev-router)** — Automatic model routing for Pi using TypeSafe's Jev through Vercel AI Gateway <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · mejiasd3v · `JS` · call site [`index.ts`](https://github.com/mejiasd3v/pi-jev-router/blob/HEAD/index.ts), read 2026-09-22</sub>
+
+- **[pi-jewter](https://github.com/bobuk/pi-jewter)** — Pi extension that picks a model for each agent step: with jewter/auto selected, before each step it asks Jev what kind of task it is and how much capability it needs, then chooses one of your configured models and a thinking level. It also offers optional context compaction. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · bobuk · `TS` · `choice` · `score` · call site [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts), read by a model 2026-12-11</sub>
 
 - **[pi-model-router](https://github.com/alexei-led/pi-model-router)** — Model router for the Pi coding agent that can ask a classifier registered in Pi, Jev 1.14 in its reference config, up to four choices in one request: whether the request starts a new task, which configured route fits the work underway, the task's goal and its phase. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · alexei-led · `TS` · `choice` · cited file [`docs/examples/classifier-catalog.ts`](https://github.com/alexei-led/pi-model-router/blob/HEAD/docs/examples/classifier-catalog.ts), read by a model 2026-11-19</sub>
@@ -235,7 +244,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Plugin` · guanghuang · `TS` · `score` · `choice` · call site [`src/router.ts`](https://github.com/guanghuang/coding-router-jev/blob/HEAD/src/router.ts), read by a model 2026-11-22</sub>
 
 - **[Decision Router](https://github.com/frankievalentine/claude-decision-router)** — Claude Code plugin that picks the Claude model for each message: a decision model rates how hard the prompt is, how much code it involves and whether it touches security, and the answers choose the model so a subscription goes further; Jev on TypeSafe's API is one of four backends. <sub>(written by a model)</sub>
-  <sub>`Plugin` · frankievalentine · `TS` · `score` · `choice` · `noul` · call site [`plugin/src/classifier.ts`](https://github.com/frankievalentine/claude-decision-router/blob/HEAD/plugin/src/classifier.ts), read by a model 2026-12-08 · ⚠ `no licence`</sub>
+  <sub>`Plugin` · frankievalentine · `TS` · `score` · `choice` · `noul` · call site [`plugin/src/classifier.ts`](https://github.com/frankievalentine/claude-decision-router/blob/HEAD/plugin/src/classifier.ts), read by a model 2026-12-08</sub>
 
 - **[DESIGN:OS Generative UI](https://github.com/jangtrinh/design-os-generative-ui)** — Streaming UI runtime for AI agents that renders live HTML, charts and WebGL widgets. Its composer first asks a local Laya model which widget and layout fit a request (choices) and whether it is about dashboards, landing pages or alerts (nouls), and asks Jev the same when Laya is unsure. <sub>(written by a model)</sub>
   <sub>`Plugin` · jangtrinh · `TS` · `choice` · `noul` · call site [`src/engine/jev-adapter.ts`](https://github.com/jangtrinh/design-os-generative-ui/blob/HEAD/src/engine/jev-adapter.ts), read by a model 2026-11-18</sub>
@@ -244,7 +253,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · docwilde · `Rs` · `choice` · `noul` · call site [`rust/doxa-router/src/lib.rs`](https://github.com/docwilde/doxa/blob/HEAD/rust/doxa-router/src/lib.rs), read by a model 2026-11-28</sub>
 
 - **[dsh-jev-thinking](https://github.com/kyan001/dsh-jev-thinking)** — DeepSeek Harness plugin that asks Jev one choice question for every message, how much internal reasoning the work needs, and writes the answer into the model request's reasoning effort. <sub>(written by a model)</sub>
-  <sub>`Plugin` · kyan001 · `JS` · `choice` · call site [`index.js`](https://github.com/kyan001/dsh-jev-thinking/blob/HEAD/index.js), read by a model 2026-12-21</sub>
+  <sub>`Plugin` · kyan001 · `JS` · `choice` · call site [`index.js`](https://github.com/kyan001/dsh-jev-thinking/blob/HEAD/index.js), read by a model 2026-12-21 · ⚠ `archived`</sub>
 
 - **[dsh-plugin-jev-effort-selector](https://github.com/justhalfbit/dsh-plugin-jev-effort-selector)** — A DeepSeek Harness plugin that picks the reasoning level automatically: Jev judges how much thought each message deserves, follow-ups inherit the topic's depth, low confidence rounds up, and any failure falls back silently.
   <sub>`Plugin` · justhalfbit · `JS` · call site [`lib/client.js`](https://github.com/justhalfbit/dsh-plugin-jev-effort-selector/blob/HEAD/lib/client.js), read 2026-09-24</sub>
@@ -284,9 +293,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Advisor (orca-jev-advisor)](https://github.com/ab2webco/orca-jev-advisor)** — Orca Lab plugin, with Claude Code adapters, that judges each command an agent is about to run: it asks Jev whether a team policy covers it, whether it is easy to reverse, whether its effect leaves the machine and how bad a mistake would be, and scores task complexity to route models. <sub>(written by a model)</sub>
   <sub>`Plugin` · ab2webco · `TS` · `choice` · `noul` · `score` · call site [`src/core/decisions.ts`](https://github.com/ab2webco/orca-jev-advisor/blob/HEAD/src/core/decisions.ts), read by a model 2026-12-02 · ⚠ `no licence` `vendor numbers`</sub>
-
-- **[Jev Agent auto Orchestration (JAO)](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration)** — Claude Code plugin that asks Jev about each prompt before sending it, deciding where, by whom, with which model and how deeply it is handled: light turns go to a small model, ordinary edits to a mid model, and hard questions stay with the model you chose, in a separate session. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ysu7120-lab · `TS` · `noul` · `choice` · `score` · call site [`plugins/jao-orchestrator/hooks/jev.ts`](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration/blob/HEAD/plugins/jao-orchestrator/hooks/jev.ts), read by a model 2026-12-18</sub>
 
 - **[Jev AI Skill](https://github.com/King4s/Jev-AI-Skill)** — One skill plus an MCP server for Claude Code, Codex and Hermes. Its Gate tools ask Jev whether an event needs an agent at all, which review findings the evidence closes, which route to take (choice), whether work is done and whether to ask the owner (nouls). <sub>(written by a model)</sub>
   <sub>`Plugin` · King4s · `Py` · `choice` · `noul` · call site [`jev_mcp.py`](https://github.com/King4s/Jev-AI-Skill/blob/HEAD/jev_mcp.py), read by a model 2026-11-14</sub>
@@ -423,9 +429,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[omp-maestro](https://github.com/hsmoviich/omp-maestro)** — Plugin and skill bundle for the oh-my-pi coding agent whose own part is a Jev router: Jev picks the worker class for a task and whether to delegate it, and for each prompt the model tier, how complex it is and whether a cheaper model is safe. <sub>(written by a model)</sub>
   <sub>`Plugin` · hsmoviich · `TS` · `choice` · `noul` · `score` · call site [`extensions/jev-router.ts`](https://github.com/hsmoviich/omp-maestro/blob/HEAD/extensions/jev-router.ts), read by a model 2026-12-09</sub>
 
-- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
-  <sub>`Plugin` · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>
-
 - **[opencode-jev-pre-llm](https://github.com/murilogteixeira/opencode-jev-pre-llm)** — OpenCode plugin that asks Jev about each prompt before the LLM reasons: whether it has a single objectively correct answer, how deterministic it is, and whether a direct answer or reasoning is needed, then injects that hint into the session. It fails open when Jev is offline. <sub>(written by a model)</sub>
   <sub>`Plugin` · murilogteixeira · `TS` · `noul` · `score` · `choice` · call site [`src/jev/client.ts`](https://github.com/murilogteixeira/opencode-jev-pre-llm/blob/HEAD/src/jev/client.ts), read by a model 2026-12-15</sub>
 
@@ -437,9 +440,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-jev-router (Caph-dev)](https://github.com/Caph-dev/pi-jev-router)** — Extension for the pi coding agent that registers one virtual model and routes each request to a configured model: Jev is asked whether the prompt is standard or complex work, and the answer, with the execution phase, picks the slot while routine follow-ups stay on the implementation model. <sub>(written by a model)</sub>
   <sub>`Plugin` · Caph-dev · `TS` · `choice` · call site [`extensions/lib/classifier.ts`](https://github.com/Caph-dev/pi-jev-router/blob/HEAD/extensions/lib/classifier.ts), read by a model 2026-12-08</sub>
-
-- **[pi-jewter](https://github.com/bobuk/pi-jewter)** — Pi extension that picks a model for each agent step: with jewter/auto selected, before each step it asks Jev what kind of task it is and how much capability it needs, then chooses one of your configured models and a thinking level. It also offers optional context compaction. <sub>(written by a model)</sub>
-  <sub>`Plugin` · bobuk · `TS` · `choice` · `score` · call site [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts), read by a model 2026-12-11</sub>
 
 - **[pi-typesafe-router](https://github.com/jekozyra/pi-typesafe-router)** — A Pi extension that has Jev classify each request and route it to the right model, off until you configure the mappings.
   <sub>`Plugin` · jekozyra · `TS` · call site [`src/config.ts`](https://github.com/jekozyra/pi-typesafe-router/blob/HEAD/src/config.ts), read 2026-09-24</sub>

@@ -162,6 +162,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[狗头军师 Jev Chat](https://github.com/shengjidaguai-china/goutoujunshi-chat)** — Chat-reply assistant (desktop overlay, Android floating assistant, iOS keyboard) built on Jev Android. From the visible chat or a screenshot it asks Jev the literal question, the other person's intent, a danger level, whether to reply now and the best action, then has Jev pick among drafted replies. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · shengjidaguai-china · `Kt` · `choice` · `score` · `noul` · call site [`integrations/jev_android/app/src/main/java/com/jev/probe/jev/JevQuestions.kt`](https://github.com/shengjidaguai-china/goutoujunshi-chat/blob/HEAD/integrations/jev_android/app/src/main/java/com/jev/probe/jev/JevQuestions.kt), read by a model 2026-10-26 · ⚠ `3rd-party key`</sub>
 
+- **[Ad Lab](https://github.com/artemnovitckii/ad-pattern-lab)** — Turns competitor ads into a searchable research library: Jev reads each creative image directly and classifies it along seven dimensions with choice and score questions, so you can filter and find examples worth studying before making your next ad. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · artemnovitckii · `JS` · `choice` · `score` · call site [`lib/providers.mjs`](https://github.com/artemnovitckii/ad-pattern-lab/blob/HEAD/lib/providers.mjs), read by a model 2026-12-18</sub>
+
 - **[App Store Indexor](https://github.com/soloiaros/archies-appstore-lookup)** — Finds App Store apps from a loose description: embeddings and keywords shortlist at most 120, then one Jev request through OpenRouter asks a noul per app on whether it fits; apps under 30% are dropped, and when the best is under 65% one more request adds apps sharing the hits' tags. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · soloiaros · `TS` · `noul` · call site [`lib/jev/score.ts`](https://github.com/soloiaros/archies-appstore-lookup/blob/HEAD/lib/jev/score.ts), read by a model 2026-12-10</sub>
 
@@ -170,6 +173,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[grev](https://github.com/aurorainfra/grev)** — Unix filters that ask questions instead of matching patterns: `grev 'is a vegan meal' menu.txt` keeps the lines Jev says yes to, with related tools that use a choice's confidence or a path score. Pins jev-1.13.0 because thresholds are tuned per model version. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · aurorainfra · `Go` · call site [`internal/jev/price.go`](https://github.com/aurorainfra/grev/blob/HEAD/internal/jev/price.go), read by a model 2026-10-24</sub>
+
+- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — Self-hosted helper for tricky conversations and everyday decisions: Jev analyzes a chat's intent, risk, emotion and needs, answers your own yes/no, choice and score questions, and ranks candidate replies that an LLM drafts. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · GuSheng107 · `Py` · `noul` · `choice` · `score` · call site [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py), read by a model 2026-12-18</sub>
 
 - **[Hermes Switchyard](https://github.com/bgrablin/hermes-switchyard)** — Hermes Agent plugin that hands a session's small decisions to Jev and acts on the answers within limits you set: the reasoning effort each turn needs, which skill to load, which control to click in computer use, and re-ranking past-session search, with a local receipt of each. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · bgrablin · `Py` · `choice` · `noul` · `score` · call site [`hermes_switchyard/client.py`](https://github.com/bgrablin/hermes-switchyard/blob/HEAD/hermes_switchyard/client.py), read by a model 2026-11-07</sub>
@@ -264,6 +270,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[oko](https://github.com/bartlomein/oko)** — Code retrieval over MCP for Codex, Claude Code and OpenCode: hands an agent the relevant source snippets so it reads less irrelevant code.
   <sub>`Plugin` · ★10+ · bartlomein · `Rs` · call site [`scripts/benchmark-public/replay/replay.py`](https://github.com/bartlomein/oko/blob/HEAD/scripts/benchmark-public/replay/replay.py), read 2026-09-24 · ⚠ `unverified claims`</sub>
 
+- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>
+
 - **[Parallax](https://github.com/zilize/parallax-dsh)** — DeepSeek Harness plugin for finding the arXiv papers on a topic in a local SQLite corpus: the agent recalls by keyword and combines sets, then Jev screens each paper against the inclusion criteria with a noul (kept at p ≥ 0.5) and sorts papers into topics with nouls or a choice. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · zilize · `TS` · `noul` · `choice` · call site [`src/sets/jev.ts`](https://github.com/zilize/parallax-dsh/blob/HEAD/src/sets/jev.ts), read by a model 2026-11-06</sub>
 
@@ -284,9 +293,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[unified-brain](https://github.com/DevLoops-ai/unified-brain)** — Evidence-gathering layer for coding agents over MCP: retrieval from a local SQLite memory finds candidate code and documents, then a decision model scores each skill, follows names through the code and decides which leads reach the writer, so any language model answers in one pass. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · DevLoops-ai · `Py` · `noul` · `choice` · `score` · call site [`codebase_qa_service.py`](https://github.com/DevLoops-ai/unified-brain/blob/HEAD/codebase_qa_service.py), read by a model 2026-11-27 · ⚠ `vendor numbers`</sub>
-
-- **[Ad Lab](https://github.com/artemnovitckii/ad-pattern-lab)** — Turns competitor ads into a searchable research library: Jev reads each creative image directly and classifies it along seven dimensions with choice and score questions, so you can filter and find examples worth studying before making your next ad. <sub>(written by a model)</sub>
-  <sub>`Project` · artemnovitckii · `JS` · `choice` · `score` · call site [`lib/providers.mjs`](https://github.com/artemnovitckii/ad-pattern-lab/blob/HEAD/lib/providers.mjs), read by a model 2026-12-18</sub>
 
 - **[agent-seek](https://github.com/Gitmaxd/agent-seek)** — Agent Seek — precision web recall for agents. You.com discover + TypeSafe Jev ranking. MCP + REST. Live demo: https://agentseek.dev <sub>(upstream description)</sub>
   <sub>`Plugin` · gitmaxd · `Py` · call site [`packages/core/rank/jev.py`](https://github.com/Gitmaxd/agent-seek/blob/HEAD/packages/core/rank/jev.py), read 2026-09-24</sub>
@@ -323,9 +329,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[genigrep](https://github.com/Cloudgeni-ai/genigrep)** — Code search for coding agents and people: ripgrep finds candidate files from a question and keywords, then Jev ranks the files and checks each passage with nouls (relevant? covers this part?), and only the passages that answer are printed. It is a CLI, an MCP server, a library and a skill. <sub>(written by a model)</sub>
   <sub>`Project` · Cloudgeni-ai · `TS` · `noul` · call site [`src/engine/client.ts`](https://github.com/Cloudgeni-ai/genigrep/blob/HEAD/src/engine/client.ts), read by a model 2026-11-18 · ⚠ `vendor numbers`</sub>
-
-- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — Self-hosted helper for tricky conversations and everyday decisions: Jev analyzes a chat's intent, risk, emotion and needs, answers your own yes/no, choice and score questions, and ranks candidate replies that an LLM drafts. <sub>(written by a model)</sub>
-  <sub>`Project` · GuSheng107 · `Py` · `noul` · `choice` · `score` · call site [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py), read by a model 2026-12-18</sub>
 
 - **[Jetriever](https://github.com/imlrz/Jetriever)** — Agent-memory retrieval service that ranks by usefulness rather than similarity: for every stored chunk of a user it asks Jev, through OpenRouter's decisions API, a noul question on whether the chunk is useful for the current query, and returns the five highest. <sub>(written by a model)</sub>
   <sub>`Project` · imlrz · `Py` · `noul` · call site [`app/jev.py`](https://github.com/imlrz/Jetriever/blob/HEAD/app/jev.py), read by a model 2026-12-05</sub>
@@ -440,9 +443,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Morning AI Brief (You.com and Jev for n8n)](https://github.com/youdotcom-oss/n8n-ai-brief-workflow)** — n8n workflow that posts a weekday AI news brief to Slack: You.com finds fresh coverage and writes cited briefs, and Jev judges every article, whether it reports a new development, whether it is about the topic and how much the team should care, to decide what is posted. <sub>(written by a model)</sub>
   <sub>`Integration` · youdotcom-oss · `Py` · `noul` · `score` · call site [`workflow.json`](https://github.com/youdotcom-oss/n8n-ai-brief-workflow/blob/HEAD/workflow.json), read by a model 2026-12-16</sub>
-
-- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
-  <sub>`Plugin` · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>
 
 - **[pijev](https://github.com/tonyzdev/pijev)** — PiJev: a terminal coding agent with Jev in the loop — Jev ranks the repository's files before the first call, picks skills and triages failures; your coding model writes the code. Built on Pi. <sub>(upstream description)</sub>
   <sub>`Project` · tonyzdev · `TS` · call site [`src/jev.ts`](https://github.com/tonyzdev/pijev/blob/HEAD/src/jev.ts), read 2026-09-24</sub>

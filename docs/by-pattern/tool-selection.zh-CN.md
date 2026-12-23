@@ -87,6 +87,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[agent](https://github.com/AgentiLoop/Agent)** — 面向 Mac 的自主智能体 harness。 <sub>(机翻)</sub>
   <sub>`平台集成` · ★100+ · agentiloop · `Swift` · 调用点 [`Agent/Services/JevAdvisor.swift`](https://github.com/AgentiLoop/Agent/blob/HEAD/Agent/Services/JevAdvisor.swift)，2026-11-19 模型阅读</sub>
 
+- **[AI Stock](https://github.com/EthanAlgoX/AIStock)** — 带模拟交易的股票研究工作台：其可选的 JEV 策略在一次请求中，依据近期行情 K 线和策略自定的条件，为每只股票向 Jev 提一个 choice（买入、卖出或持有），再由代码在账户限额内按固定调仓比例调整每个仓位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★100+ · EthanAlgoX · `Py` · `TS` · `choice` · 调用点 [`src/services/jev_decision_service.py`](https://github.com/EthanAlgoX/AIStock/blob/HEAD/src/services/jev_decision_service.py)，2026-12-17 模型阅读</sub>
+
 - **[arc-cua](https://github.com/shhivv/arc-cua)** — 面向计算机操作智能体的 macOS 动作循环：规划方交出一个有边界的桌面子任务，Jev 以 `choice` 问题从窗口实际提供的元素中选出下一步界面操作及其目标，并对每条成功标准再问一个 `choice`；字面文本只来自规划方。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · shhivv · `Py` · `choice` · 调用点 [`src/arc_cua/policies/typesafe.py`](https://github.com/shhivv/arc-cua/blob/HEAD/src/arc_cua/policies/typesafe.py)，2026-10-29 模型阅读</sub>
 
@@ -192,9 +195,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[mobile-jev](https://github.com/droidrun/mobilerun-agents)** — 移动端 computer use：由 Jev 决定手机屏幕上的下一个动作。
   <sub>`开源项目` · ★100+ · droidrun · `Py` · 调用点 [`src/mobilerun_agents/agent/action_selector/decision_model/typesafe.py`](https://github.com/droidrun/mobilerun-agents/blob/HEAD/src/mobilerun_agents/agent/action_selector/decision_model/typesafe.py)，2026-12-17 模型阅读</sub>
 
-- **[multi-uav-jev](https://github.com/yongld/multi-uav-jev)** — 不是 Jev：一个 MuJoCo 无人机编队仿真，每架飞机的工作线程按自身角色（跟踪、拦阻、截击、支援）措辞，把关于下一个机动动作的 Jev 格式 Choice 问题发给本地 NeoHorse-Jev-4B 端点；导航、制动和间隔保持仍由确定性代码负责。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`Jev 替代实现` · ★100+ · yongld · `Py` · `choice` · 引用文件 [`sim/duel_tactics.py`](https://github.com/yongld/multi-uav-jev/blob/HEAD/sim/duel_tactics.py)，2026-11-05 模型阅读 · ⚠ `并非 Jev 本身`</sub>
-
 - **[neo4jev](https://github.com/jexp/neo4jev)** — 把 Jev 塞进知识图谱。每走到一个节点，判断下一条最值得走的边，再一路找下去。
   <sub>`开源项目` · ★100+ · `Py` · `choice` · 调用点 [`src/neo4jev/navigator.py`](https://github.com/jexp/neo4jev/blob/HEAD/src/neo4jev/navigator.py)，2026-09-22 阅读</sub>
 
@@ -284,6 +284,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Flick](https://github.com/bgivenb/flick-computer-use)** — 本地 stdio MCP 服务器，可执行完整的浏览器和 macOS 任务：每一步“观察—决定—行动”都向 Jev 问一个 choice，选项是以观测到的元素 ID 为键的动作；另有几个 choice 决定填哪个字段、填什么值。浏览器用 Playwright 驱动，macOS 用 Swift 辅助功能驱动。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · bgivenb · `TS` · `Swift` · `choice` · `noul` · 调用点 [`src/providers/typesafe.ts`](https://github.com/bgivenb/flick-computer-use/blob/HEAD/src/providers/typesafe.ts)，2026-10-24 模型阅读</sub>
+
+- **[Forma](https://github.com/GPTchatly/Forma)** — 一个本地优先的网站和应用界面生成器：你描述想要的网站，Jev 用选择题挑选设计参数、组件变体、字段类型、面板和版块顺序；你再编辑结果并导出独立的 HTML。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · GPTchatly · `JS` · `choice` · 调用点 [`server/jev.mjs`](https://github.com/GPTchatly/Forma/blob/HEAD/server/jev.mjs)，2026-12-18 模型阅读</sub>
 
 - **[gpui-agent](https://github.com/stolinski/gpui-agent)** — 让 Jev 朝着一个目标操作原生 GPUI 应用：运行器读取 GPUI 的无障碍树，就当前快照支持的动作（点击、输入预先给定的值、滚动）向 Jev 提一个 Choice 问题，发送真实的原生输入，并在检查通过、达到限制或置信度过低时停止。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · stolinski · `Rs` · `Py` · `TS` · `choice` · 调用点 [`python/gpui_agent/jev.py`](https://github.com/stolinski/gpui-agent/blob/HEAD/python/gpui_agent/jev.py)，2026-11-01 模型阅读 · ⚠ `仅一次提交`</sub>
@@ -441,8 +444,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jevalyn](https://github.com/Ray-Hughes/jevalyn)** — 给 Rails 应用的决策层：对 Jev System One API 的 Rails 原生封装。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · ray-hughes · `Rb` · 调用点 [`lib/jevalyn/configuration.rb`](https://github.com/Ray-Hughes/jevalyn/blob/HEAD/lib/jevalyn/configuration.rb)，2026-09-22 阅读</sub>
 
-- **[Jevbridge](https://github.com/tacticocc/Jevbridge)** — 把 TypeSafe Jev 与任意 LLM 连起来的 ACP 与 MCP 适配器：在 Codex、Claude 等旁边提供电脑操作和带类型的决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · ★10+ · gamesonrblx · `TS` · 调用点 [`src/types.ts`](https://github.com/tacticocc/Jevbridge/blob/HEAD/src/types.ts)，2026-09-24 阅读</sub>
+- **[Jevbridge](https://github.com/tacticodotai/Jevbridge)** — 把 TypeSafe Jev 与任意 LLM 连起来的 ACP 与 MCP 适配器：在 Codex、Claude 等旁边提供电脑操作和带类型的决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · gamesonrblx · `TS` · 调用点 [`src/types.ts`](https://github.com/tacticodotai/Jevbridge/blob/HEAD/src/types.ts)，2026-09-24 阅读</sub>
 
 - **[jevcraft](https://github.com/mrubens/jevcraft)** — 从全新生存世界开始通关 Minecraft 的机器人：每一步由代码列出机器人当下真能执行的至多十五个带价格的选项（生命值和时间成本、对目标的收益、已尝试过什么），由 Jev 选出一个；另用 noul 和 score 做检查，比如建筑是否符合玩家的要求。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · mrubens · `JS` · `choice` · `noul` · `score` · 调用点 [`src/typesafe.js`](https://github.com/mrubens/jevcraft/blob/HEAD/src/typesafe.js)，2026-11-07 模型阅读</sub>
@@ -500,6 +503,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[mario-jev](https://github.com/shantanugoel/mario-jev)** — 一个玩《超级马力欧兄弟》的原型：Jev 读取结构化的内存观测，回答关于移动与跳跃的具体问题，再由代码把答案组合成手柄按键。 <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · shantanugoel · `Py` · 调用点 [`src/mario_jev/policy.py`](https://github.com/shantanugoel/mario-jev/blob/HEAD/src/mario_jev/policy.py)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
+
+- **[multi-uav-jev](https://github.com/yongld/multi-uav-jev)** — 不是 Jev：一个 MuJoCo 无人机编队仿真，每架飞机的工作线程按自身角色（跟踪、拦阻、截击、支援）措辞，把关于下一个机动动作的 Jev 格式 Choice 问题发给本地 NeoHorse-Jev-4B 端点；导航、制动和间隔保持仍由确定性代码负责。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · ★10+ · yongld · `Py` · `choice` · 引用文件 [`sim/duel_tactics.py`](https://github.com/yongld/multi-uav-jev/blob/HEAD/sim/duel_tactics.py)，2026-11-05 模型阅读 · ⚠ `并非 Jev 本身`</sub>
 
 - **[OmniJev](https://github.com/shapsider/OmniJev)** — OmniJev：多模态的有限选项决策接口与 MuJoCo 具身工作台，提供轨迹回放与决策概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · shapsider · `Py` · 调用点 [`embodied/src/embodied_jev/policies.py`](https://github.com/shapsider/OmniJev/blob/HEAD/embodied/src/embodied_jev/policies.py)，2026-09-24 阅读</sub>
@@ -581,9 +587,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — 本地 AI 智能体监控：链路级恶意智能体检测。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · carlosedm10 · `Py` · 调用点 [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
-- **[AI Stock](https://github.com/EthanAlgoX/AIStock)** — 带模拟交易的股票研究工作台：其可选的 JEV 策略在一次请求中，依据近期行情 K 线和策略自定的条件，为每只股票向 Jev 提一个 choice（买入、卖出或持有），再由代码在账户限额内按固定调仓比例调整每个仓位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · EthanAlgoX · `Py` · `TS` · `choice` · 调用点 [`src/services/jev_decision_service.py`](https://github.com/EthanAlgoX/AIStock/blob/HEAD/src/services/jev_decision_service.py)，2026-12-17 模型阅读</sub>
 
 - **[android-jev](https://github.com/FZ2000/android-jev)** — 一个通过 adb 控制安卓手机的 MCP 工具：每一步先读取屏幕，再问 Jev 下一步的操作、目标和应用（choice），目标是否已完成，以及这一步是否后果重大、是否已获授权（noul），最后核对结果，再如实报告是否成功。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · FZ2000 · `Py` · `choice` · `noul` · 调用点 [`src/phone_control/jev.py`](https://github.com/FZ2000/android-jev/blob/HEAD/src/phone_control/jev.py)，2026-11-24 模型阅读</sub>
@@ -668,9 +671,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Flutter × Jev](https://github.com/chyiiiiiiiiiiii/flutter-jev)** — 用 Jev 驱动 Flutter 应用的实测实验：智能体循环读取屏幕，问 Jev 下一步该做什么并执行，需要输入的文字由 LLM 撰写，并在速度、成本和界面改名后的稳健性上与纯 LLM 智能体对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · chyiiiiiiiiiiii · `Py` · `choice` · 调用点 [`runner/jev.py`](https://github.com/chyiiiiiiiiiiii/flutter-jev/blob/HEAD/runner/jev.py)，2026-12-14 模型阅读 · ⚠ `厂商自报数据`</sub>
-
-- **[Forma](https://github.com/GPTchatly/Forma)** — 一个本地优先的网站和应用界面生成器：你描述想要的网站，Jev 用选择题挑选设计参数、组件变体、字段类型、面板和版块顺序；你再编辑结果并导出独立的 HTML。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · GPTchatly · `JS` · `choice` · 调用点 [`server/jev.mjs`](https://github.com/GPTchatly/Forma/blob/HEAD/server/jev.mjs)，2026-12-18 模型阅读</sub>
 
 - **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — 一组用 Claude 构建的浏览器游戏，由 Jev 替玩家做决定，包括俄罗斯方块、国际象棋和一款类大富翁游戏。Cloudflare Worker 在每日调用上限内把各游戏的请求转发给 Jev，并记录对局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · productowner-ro · `JS` · `choice` · `noul` · 调用点 [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js)，2026-12-13 模型阅读</sub>
@@ -1056,8 +1056,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[ps2-ai-agent](https://github.com/opaielsheikh/ps2-ai-agent)** — 自主的 PS2 AI 智能体，带实时视觉遥测 HUD。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · opaielsheikh · `Py` · 调用点 [`agent_bridge.py`](https://github.com/opaielsheikh/ps2-ai-agent/blob/HEAD/agent_bridge.py)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
-- **[Qualixar Jev Decision Layer](https://github.com/qualixar/jev-decision-layer)** — 插件加本地 MCP 服务器：让智能体每次把一个封闭问题交给 Jev，比如该用哪个工具、技能或格式，草稿是否符合要求，请求该归哪个团队，共 55 个配方；本地策略关卡检查每个类型化答案并记录凭据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · qualixar · `Py` · `choice` · `score` · `noul` · 调用点 [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/jev-decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py)，2026-11-10 模型阅读</sub>
+- **[Qualixar Jev Decision Layer](https://github.com/qualixar/decision-layer)** — 插件加本地 MCP 服务器：让智能体每次把一个封闭问题交给 Jev，比如该用哪个工具、技能或格式，草稿是否符合要求，请求该归哪个团队，共 55 个配方；本地策略关卡检查每个类型化答案并记录凭据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · qualixar · `Py` · `choice` · `score` · `noul` · 调用点 [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py)，2026-11-10 模型阅读</sub>
 
 - **[question-kit](https://github.com/Engid/question-kit)** — 面向 Jev 的 TypeScript 构件库，Python 移植版在预览中；其中包括一个服务智能体：你把服务描述成数据，由代码执行流程，Jev 读取客户的每一轮发言，判断意图、某一步需要的值以及流程没写明的判断，每个结论都要过置信度关卡。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · Engid · `TS` · `choice` · `noul` · `score` · 调用点 [`packages/question-kit/core/typesafe.ts`](https://github.com/Engid/question-kit/blob/HEAD/packages/question-kit/core/typesafe.ts)，2026-11-11 模型阅读</sub>

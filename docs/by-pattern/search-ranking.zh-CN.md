@@ -162,6 +162,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[狗头军师 Jev Chat](https://github.com/shengjidaguai-china/goutoujunshi-chat)** — 聊天回复助手（桌面悬浮窗、Android 悬浮助手、iOS 键盘），基于 Jev Android。它根据可见对话或截图向 Jev 询问字面问题、对方意图、危险程度、是否现在回复以及最佳行动，再让 Jev 在起草的回复中挑选。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · shengjidaguai-china · `Kt` · `choice` · `score` · `noul` · 调用点 [`integrations/jev_android/app/src/main/java/com/jev/probe/jev/JevQuestions.kt`](https://github.com/shengjidaguai-china/goutoujunshi-chat/blob/HEAD/integrations/jev_android/app/src/main/java/com/jev/probe/jev/JevQuestions.kt)，2026-10-26 模型阅读 · ⚠ `需第三方密钥`</sub>
 
+- **[Ad Lab](https://github.com/artemnovitckii/ad-pattern-lab)** — 把竞争对手的广告整理成可检索的研究库：Jev 直接读取每张广告创意图片，用选择题和打分题从七个维度对其分类，方便你在制作下一条广告前筛选、找到值得研究的样例。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · artemnovitckii · `JS` · `choice` · `score` · 调用点 [`lib/providers.mjs`](https://github.com/artemnovitckii/ad-pattern-lab/blob/HEAD/lib/providers.mjs)，2026-12-18 模型阅读</sub>
+
 - **[App Store Indexor](https://github.com/soloiaros/archies-appstore-lookup)** — 根据一句模糊的描述查找 App Store 应用：先用嵌入和关键词筛出至多 120 个，再经 OpenRouter 向 Jev 发一次请求，对每个应用问一个 noul，判断它是否符合描述；概率低于 30% 的应用会被剔除；最高概率低于 65% 时，再发一次请求，加入与命中应用标签相同的应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · soloiaros · `TS` · `noul` · 调用点 [`lib/jev/score.ts`](https://github.com/soloiaros/archies-appstore-lookup/blob/HEAD/lib/jev/score.ts)，2026-12-10 模型阅读</sub>
 
@@ -170,6 +173,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[grev](https://github.com/aurorainfra/grev)** — 用提问代替模式匹配的 Unix 过滤工具：`grev 'is a vegan meal' menu.txt` 只保留 Jev 回答“是”的行；配套工具还会用到 choice 的置信度或路径分数。默认固定 jev-1.13.0，因为阈值是按模型版本调的。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · aurorainfra · `Go` · 调用点 [`internal/jev/price.go`](https://github.com/aurorainfra/grev/blob/HEAD/internal/jev/price.go)，2026-10-24 模型阅读</sub>
+
+- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — 一个自托管的助手，帮你应对棘手对话和日常决策：Jev 分析聊天中的意图、风险、情绪和需求，回答你自己提出的是非、选择和打分问题，并对大模型起草的候选回复排序。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · GuSheng107 · `Py` · `noul` · `choice` · `score` · 调用点 [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py)，2026-12-18 模型阅读</sub>
 
 - **[Hermes Switchyard](https://github.com/bgrablin/hermes-switchyard)** — Hermes Agent 插件，把会话中的小决策交给 Jev，并在你设定的范围内依据答案行动：每一轮需要多少推理力度、加载哪个技能、计算机操作中点击哪个控件，以及对历史会话搜索结果重新排序；每次决策都会留下本地记录。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · bgrablin · `Py` · `choice` · `noul` · `score` · 调用点 [`hermes_switchyard/client.py`](https://github.com/bgrablin/hermes-switchyard/blob/HEAD/hermes_switchyard/client.py)，2026-11-07 模型阅读</sub>
@@ -264,6 +270,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[oko](https://github.com/bartlomein/oko)** — 通过 MCP 为 Codex、Claude Code 与 OpenCode 做代码检索：直接给出相关源码片段，让智能体少读无关代码。 <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · bartlomein · `Rs` · 调用点 [`scripts/benchmark-public/replay/replay.py`](https://github.com/bartlomein/oko/blob/HEAD/scripts/benchmark-public/replay/replay.py)，2026-09-24 阅读 · ⚠ `宣称未核实`</sub>
 
+- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>
+
 - **[Parallax](https://github.com/zilize/parallax-dsh)** — DeepSeek Harness 插件，用于在本地 SQLite 语料库中查找某个主题的 arXiv 论文：智能体按关键词召回并组合集合，然后由 Jev 用一个 noul 按纳入标准筛选每篇论文（p ≥ 0.5 保留），再用多个 noul 或一个 choice 把论文分到各主题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · zilize · `TS` · `noul` · `choice` · 调用点 [`src/sets/jev.ts`](https://github.com/zilize/parallax-dsh/blob/HEAD/src/sets/jev.ts)，2026-11-06 模型阅读</sub>
 
@@ -284,9 +293,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[unified-brain](https://github.com/DevLoops-ai/unified-brain)** — 一个通过 MCP 为编程智能体收集证据的层：先从本地 SQLite 记忆中检索候选代码和文档，再由决策模型给每个技能打分、顺着名字追踪代码，并决定哪些线索交给写作模型，让任意语言模型一次作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · DevLoops-ai · `Py` · `noul` · `choice` · `score` · 调用点 [`codebase_qa_service.py`](https://github.com/DevLoops-ai/unified-brain/blob/HEAD/codebase_qa_service.py)，2026-11-27 模型阅读 · ⚠ `厂商自报数据`</sub>
-
-- **[Ad Lab](https://github.com/artemnovitckii/ad-pattern-lab)** — 把竞争对手的广告整理成可检索的研究库：Jev 直接读取每张广告创意图片，用选择题和打分题从七个维度对其分类，方便你在制作下一条广告前筛选、找到值得研究的样例。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · artemnovitckii · `JS` · `choice` · `score` · 调用点 [`lib/providers.mjs`](https://github.com/artemnovitckii/ad-pattern-lab/blob/HEAD/lib/providers.mjs)，2026-12-18 模型阅读</sub>
 
 - **[agent-seek](https://github.com/Gitmaxd/agent-seek)** — Agent Seek——为智能体提供精准的网页召回：You.com 负责发现，TypeSafe Jev 负责排序。提供 MCP 与 REST。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · gitmaxd · `Py` · 调用点 [`packages/core/rank/jev.py`](https://github.com/Gitmaxd/agent-seek/blob/HEAD/packages/core/rank/jev.py)，2026-09-24 阅读</sub>
@@ -323,9 +329,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[genigrep](https://github.com/Cloudgeni-ai/genigrep)** — 面向编码智能体和人的代码搜索：ripgrep 根据问题和关键词找出候选文件，再由 Jev 用 noul 给文件排序并检查每段内容（是否相关、是否覆盖问题的这一部分），只输出能回答问题的段落。它有命令行、MCP 服务器、库和技能几种形式。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Cloudgeni-ai · `TS` · `noul` · 调用点 [`src/engine/client.ts`](https://github.com/Cloudgeni-ai/genigrep/blob/HEAD/src/engine/client.ts)，2026-11-18 模型阅读 · ⚠ `厂商自报数据`</sub>
-
-- **[HelpMe JEV](https://github.com/GuSheng107/helpme-jev)** — 一个自托管的助手，帮你应对棘手对话和日常决策：Jev 分析聊天中的意图、风险、情绪和需求，回答你自己提出的是非、选择和打分问题，并对大模型起草的候选回复排序。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · GuSheng107 · `Py` · `noul` · `choice` · `score` · 调用点 [`app/clients/jev_client.py`](https://github.com/GuSheng107/helpme-jev/blob/HEAD/app/clients/jev_client.py)，2026-12-18 模型阅读</sub>
 
 - **[Jetriever](https://github.com/imlrz/Jetriever)** — 一个按有用性而非相似度排序的代理记忆检索服务：对某个用户存储的每个片段，它经 OpenRouter 的决策 API 向 Jev 提一道是非题，问该片段对当前查询是否有用，并返回得分最高的五个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · imlrz · `Py` · `noul` · 调用点 [`app/jev.py`](https://github.com/imlrz/Jetriever/blob/HEAD/app/jev.py)，2026-12-05 模型阅读</sub>
@@ -440,9 +443,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Morning AI Brief (You.com and Jev for n8n)](https://github.com/youdotcom-oss/n8n-ai-brief-workflow)** — 一个 n8n 工作流，每个工作日向 Slack 发送 AI 新闻简报：You.com 搜索最新报道并撰写带引用的简报，Jev 对每篇文章做判断（是否报道了新进展、是否切题、团队应有多关注），决定发布哪些内容。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · youdotcom-oss · `Py` · `noul` · `score` · 调用点 [`workflow.json`](https://github.com/youdotcom-oss/n8n-ai-brief-workflow/blob/HEAD/workflow.json)，2026-12-16 模型阅读</sub>
-
-- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>
 
 - **[pijev](https://github.com/tonyzdev/pijev)** — PiJev：Jev 参与循环的终端编码智能体——在第一次调用前由 Jev 给仓库文件排序，并挑选技能。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · tonyzdev · `TS` · 调用点 [`src/jev.ts`](https://github.com/tonyzdev/pijev/blob/HEAD/src/jev.ts)，2026-09-24 阅读</sub>

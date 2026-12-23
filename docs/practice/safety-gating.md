@@ -40,8 +40,8 @@ A gate asks whether something an agent is about to do (a shell command, a tool c
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
 | `choice` | 11 | 97 | 48 |
-| `score` | 9 | 66 | 34 |
-| `noul` | 14 | 120 | 64 |
+| `score` | 9 | 66 | 35 |
+| `noul` | 14 | 120 | 65 |
 
 Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 67 · `choice` + `noul` 32 · `noul` 27 · `choice` 9 · `score` + `noul` 8.
 <!-- primitives:end -->

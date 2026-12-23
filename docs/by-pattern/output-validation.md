@@ -113,6 +113,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[vexjoy-agent](https://github.com/notque/vexjoy-agent)** — Toolkit of 44 agents, 63 skills and 79 hooks routed from plain-English requests. Its /d router asks Jev to classify a request and gates dispatch on whether the route keeps the requested outcome; its auto-compact plugin, past 60% context, asks three nouls per unclear tool call and prunes verbatim. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · notque · `Py` · call site [`plugins/jev-auto-compact/hooks/jev-auto-compact.mjs`](https://github.com/notque/vexjoy-agent/blob/HEAD/plugins/jev-auto-compact/hooks/jev-auto-compact.mjs), read 2026-09-22</sub>
 
+- **[/slopgap](https://github.com/OptikToolsGit/Slopgap)** — Supervisor skill for coding agents that runs about 225 fast Jev checks on the agent's live thinking, chat and tool calls, flags drift to a separate monitor chat, and nudges, stops or logs an agent that misbehaves. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · OptikToolsGit · `JS` · `noul` · `choice` · `score` · call site [`slopgap/skill/scripts/slopgap_config.mjs`](https://github.com/OptikToolsGit/Slopgap/blob/HEAD/slopgap/skill/scripts/slopgap_config.mjs), read by a model 2026-12-18</sub>
+
 - **[adhere](https://github.com/darkmatter/adhere)** — Linter for rules a normal linter cannot check, written as Markdown with should and should-not examples. It asks Jev whether each file breaks each rule and reports those above a threshold with the part of the file Jev points at; adhere validate flags rules a linter could check or that contradict. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · darkmatter · `TS` · `noul` · `choice` · call site [`src/providers/jev.ts`](https://github.com/darkmatter/adhere/blob/HEAD/src/providers/jev.ts), read by a model 2026-11-06</sub>
 
@@ -140,11 +143,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[cultivar](https://github.com/pinecone-io/cultivar)** — Use cultivar to test your Agent Skills and Docs by running them in sandboxes, and across different agents. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · pinecone-io · `Py` · call site [`evals/framework/typesafe_grader.py`](https://github.com/pinecone-io/cultivar/blob/HEAD/evals/framework/typesafe_grader.py), read 2026-09-22</sub>
 
+- **[diffjury](https://github.com/raihankhan-rk/diffjury)** — DiffJury — TypeSafe Jev PR risk router + code review coach <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · raihankhan-rk · `TS` · call site [`src/lib/review.ts`](https://github.com/raihankhan-rk/diffjury/blob/HEAD/src/lib/review.ts), read 2026-09-22 · ⚠ `no licence`</sub>
+
 - **[dsh-jev-plugin](https://github.com/jackie-cqz/dsh-jev-plugin)** — DeepSeek Harness plugin that gives agents Jev's noul, choice and score as tools, and can also use Jev as a pre-execution risk gate (a score over risk levels that denies a tool call, asks for approval or lets it run), a review of tool results and a model router. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · jackie-cqz · `TS` · `noul` · `choice` · `score` · call site [`src/client.ts`](https://github.com/jackie-cqz/dsh-jev-plugin/blob/HEAD/src/client.ts), read by a model 2026-11-08</sub>
 
 - **[dsh-jev-tools](https://github.com/HorusJiang/dsh-jev-tools)** — DeepSeek Harness plugin asking Jev, before tool output enters the context, which segments of a long read or fetch matter (kept by rank, not threshold), whether a fetched page holds instructions aimed at an AI (warned at 0.75, left unchanged), which skill to suggest, and if a done claim has evidence. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · horusjiang · `TS` · call site [`src/config.ts`](https://github.com/HorusJiang/dsh-jev-tools/blob/HEAD/src/config.ts), read 2026-09-24</sub>
+
+- **[ErisLint](https://github.com/Eriskii/ErisLint)** — Rust linter for code-quality rules you write in JSON: it asks Jev whether a function is needlessly complicated, a name is misleading or a comment adds anything, and maps the answers to warnings or errors by your thresholds. CLI with an optional VS Code extension. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · Eriskii · `Rs` · `choice` · call site [`src/jev.rs`](https://github.com/Eriskii/ErisLint/blob/HEAD/src/jev.rs), read by a model 2026-12-18</sub>
 
 - **[Gallant](https://github.com/madxmike/gallant)** — Go linter whose rules are questions for a decision model about a file's text, answered as noul, choice or score against a confidence threshold. By default it asks Jev through OpenCode Zen's free Jev model; other providers serve Liquid's, Cloudflare's or local models. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · madxmike · `Go` · `noul` · `choice` · `score` · call site [`eval/opencode/opencode.go`](https://github.com/madxmike/gallant/blob/HEAD/eval/opencode/opencode.go), read by a model 2026-11-06</sub>
@@ -284,6 +293,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[lintus](https://github.com/virolea/lintus)** — A linter whose rules are written in plain language. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · virolea · `Rs` · call site [`crates/jev/src/client.rs`](https://github.com/virolea/lintus/blob/HEAD/crates/jev/src/client.rs), read 2026-09-24</sub>
 
+- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>
+
 - **[patdown](https://github.com/tyler-dot-earth/patdown)** — Block, steer, and "fuzzy lint" with Jev to make agents follow your rules and conventions. CLI, github action, pi package, and more. Built with Effect.
   <sub>`Project` · ★10+ · tyler-dot-earth · `TS` · call site [`apps/patdown/src/typesafe-judge.ts`](https://github.com/tyler-dot-earth/patdown/blob/HEAD/apps/patdown/src/typesafe-judge.ts), read 2026-09-22</sub>
 
@@ -295,6 +307,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-quiet-ask](https://github.com/HyunjunJeon/pi-quiet-ask)** — TypeSafe Jev as the pi coding agent's quiet decision layer <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · hyunjunjeon · `TS` · call site [`bench/src/jev_bench/providers/jev.py`](https://github.com/HyunjunJeon/pi-quiet-ask/blob/HEAD/bench/src/jev_bench/providers/jev.py), read 2026-09-22</sub>
+
+- **[riff](https://github.com/scale-venture-partners/riff)** — A small, fast prose linter: ruff-style rule codes for writing, backed by TypeSafe's Jev model <sub>(upstream description)</sub>
+  <sub>`Project` · ★10+ · scale-venture-partners · `Py` · call site [`src/riff/backend.py`](https://github.com/scale-venture-partners/riff/blob/HEAD/src/riff/backend.py), read by a model 2026-11-05</sub>
 
 - **[RLCDAlignBench (Just Ask Jev)](https://github.com/sumleo/rlcdalignbench)** — Benchmark and paper code (arXiv 2609.29429) testing Jev as a zero-shot detector of AI alignment failures: 7,193 labelled model outputs across 44 benchmarks and ten failure types, from sycophancy and jailbreaks to reward hacking. Each sample goes to Jev in one request with a set of typed questions. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ★10+ · sumleo · `Py` · `noul` · `choice` · `score` · call site [`code/run_jev.py`](https://github.com/sumleo/rlcdalignbench/blob/HEAD/code/run_jev.py), read by a model 2026-11-01</sub>
@@ -331,9 +346,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[yoshi](https://github.com/compozy/yoshi)** — Context-pruning proxy for Claude Code and Codex: Jev judges which history is still needed, measured not claimed. POC here now, heading soon into https://github.com/compozy/compozy <sub>(upstream description)</sub>
   <sub>`Plugin` · ★10+ · compozy · `TS` · call site [`benchmarks/jev-calibrate.ts`](https://github.com/compozy/yoshi/blob/HEAD/benchmarks/jev-calibrate.ts), read 2026-09-22</sub>
-
-- **[/slopgap](https://github.com/OptikToolsGit/Slopgap)** — Supervisor skill for coding agents that runs about 225 fast Jev checks on the agent's live thinking, chat and tool calls, flags drift to a separate monitor chat, and nudges, stops or logs an agent that misbehaves. <sub>(written by a model)</sub>
-  <sub>`Plugin` · OptikToolsGit · `JS` · `noul` · `choice` · `score` · call site [`slopgap/skill/scripts/slopgap_config.mjs`](https://github.com/OptikToolsGit/Slopgap/blob/HEAD/slopgap/skill/scripts/slopgap_config.mjs), read by a model 2026-12-18</sub>
 
 - **[agent-gate-loop](https://github.com/Ripwords/agent-gate-loop)** — Reusable GitHub Action: agent fix loop gated by checks, an AI reviewer, and TypeSafe Jev <sub>(upstream description)</sub>
   <sub>`Project` · ripwords · `TS` · call site [`src/jev.ts`](https://github.com/Ripwords/agent-gate-loop/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `no licence`</sub>
@@ -389,9 +401,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[DataJevBench](https://github.com/datajuicer/DataJevBench)** — Benchmark of 500 data-workflow decisions in English and Chinese: which records to keep, which processing plan fits, how good an output is, whether evidence is enough and what to do next. It sends each task to a System One endpoint as one choice or score question and ranks the models. <sub>(written by a model)</sub>
   <sub>`Benchmark` · datajuicer · `Py` · `choice` · `score` · call site [`datajevbench/engines.py`](https://github.com/datajuicer/DataJevBench/blob/HEAD/datajevbench/engines.py), read by a model 2026-12-19</sub>
 
-- **[diffjury](https://github.com/raihankhan-rk/diffjury)** — DiffJury — TypeSafe Jev PR risk router + code review coach <sub>(upstream description)</sub>
-  <sub>`Project` · raihankhan-rk · `TS` · call site [`src/lib/review.ts`](https://github.com/raihankhan-rk/diffjury/blob/HEAD/src/lib/review.ts), read 2026-09-22 · ⚠ `no licence`</sub>
-
 - **[dinostomp](https://github.com/collapseindex/dinostomp)** — A verification layer for AI evaluations. Checks the instrument, not just the score: data, scorer, runs, numbers, claims, and itself. <sub>(upstream description)</sub>
   <sub>`Project` · collapseindex · `Py` · call site [`audits/xstest-refusal-guards/compare.py`](https://github.com/collapseindex/dinostomp/blob/HEAD/audits/xstest-refusal-guards/compare.py), read 2026-09-24</sub>
 
@@ -403,9 +412,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[dsh-jev-verify](https://github.com/xienda/dsh-jev-verify)** — Jev (TypeSafe System One) decision tools + live verification benchmark for DeepSeek Harness: jev_decision (choice/score/noul) and jev_verify, honest by design. <sub>(earlier upstream description)</sub>
   <sub>`Benchmark` · xienda · `JS` · call site [`lib/index.js`](https://github.com/xienda/dsh-jev-verify/blob/HEAD/lib/index.js), read 2026-09-22</sub>
-
-- **[ErisLint](https://github.com/Eriskii/ErisLint)** — Rust linter for code-quality rules you write in JSON: it asks Jev whether a function is needlessly complicated, a name is misleading or a comment adds anything, and maps the answers to warnings or errors by your thresholds. CLI with an optional VS Code extension. <sub>(written by a model)</sub>
-  <sub>`Project` · Eriskii · `Rs` · `choice` · call site [`src/jev.rs`](https://github.com/Eriskii/ErisLint/blob/HEAD/src/jev.rs), read by a model 2026-12-18</sub>
 
 - **[evalr](https://github.com/alexnodeland/lattice/tree/main/packages/evalr)** — Python library for typed evaluation of agent systems: a decision evaluator turns each field of a Pydantic verdict type into a yes/no or choice question for Jev through pydantic-ai, and hands the input to a language-model judge when pydantic-ai hands off or a field's confidence is too low. <sub>(written by a model)</sub>
   <sub>`Project` · alexnodeland · `Py` · `noul` · `choice` · call site [`packages/evalr/src/evalr/decision/evaluators.py`](https://github.com/alexnodeland/lattice/blob/HEAD/packages/evalr/src/evalr/decision/evaluators.py), read by a model 2026-12-03</sub>
@@ -680,9 +686,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[openclaw-typesafe-ai](https://github.com/Olli0103/openclaw-typesafe-ai)** — Optional typed TypeSafe AI Jev decisions for OpenClaw, with SecretRef credentials and strict API validation. <sub>(upstream description)</sub>
   <sub>`Project` · olli0103 · `TS` · call site [`src/client.ts`](https://github.com/Olli0103/openclaw-typesafe-ai/blob/HEAD/src/client.ts), read 2026-09-22</sub>
 
-- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning. <sub>(written by a model)</sub>
-  <sub>`Plugin` · atvari-eu · `TS` · `noul` · `choice` · `score` · call site [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts), read by a model 2026-11-20</sub>
-
 - **[openevals](https://github.com/memovai/openevals)** — Online evaluation for agents: it grades every trace and every tool call or LLM step of production traffic with Jev questions, such as whether a step made progress or stayed on task, and writes the scores back into Langfuse. Unsure answers can go to Claude for a second opinion. <sub>(written by a model)</sub>
   <sub>`Project` · memovai · `TS` · `noul` · `score` · `choice` · call site [`src/eval/jev.ts`](https://github.com/memovai/openevals/blob/HEAD/src/eval/jev.ts), read by a model 2026-12-19</sub>
 
@@ -707,17 +710,14 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[pytest-jev](https://github.com/allebee/pytest-jev)** — Semantic assertions for pytest: test what your LLM app's output means, judged by TypeSafe's Jev.
   <sub>`Plugin` · allebee · `Py` · call site [`src/pytest_jev/judge.py`](https://github.com/allebee/pytest-jev/blob/HEAD/src/pytest_jev/judge.py), read 2026-09-22</sub>
 
-- **[Qualixar Jev Decision Layer](https://github.com/qualixar/jev-decision-layer)** — Plugin and local MCP server that lets an agent hand Jev one closed question at a time, such as which tool, skill or format fits, whether a draft meets its brief, or which team a request belongs to, from 55 recipes; local policy gates check each typed answer and record a receipt. <sub>(written by a model)</sub>
-  <sub>`Plugin` · qualixar · `Py` · `choice` · `score` · `noul` · call site [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/jev-decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py), read by a model 2026-11-10</sub>
+- **[Qualixar Jev Decision Layer](https://github.com/qualixar/decision-layer)** — Plugin and local MCP server that lets an agent hand Jev one closed question at a time, such as which tool, skill or format fits, whether a draft meets its brief, or which team a request belongs to, from 55 recipes; local policy gates check each typed answer and record a receipt. <sub>(written by a model)</sub>
+  <sub>`Plugin` · qualixar · `Py` · `choice` · `score` · `noul` · call site [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py), read by a model 2026-11-10</sub>
 
 - **[ReadyCode Reader](https://github.com/ReadycodeAI/readycode-reader)** — MCP server that answers questions about huge PDFs, Word files and spreadsheets with cited passages. It asks Jev yes/no questions about each candidate passage: whether it addresses the question, whether it tries to instruct the AI, whether passages conflict and whether they are enough. <sub>(written by a model)</sub>
   <sub>`Project` · ReadycodeAI · `JS` · `noul` · call site [`src/core.cjs`](https://github.com/ReadycodeAI/readycode-reader/blob/HEAD/src/core.cjs), read by a model 2026-12-15 · ⚠ `vendor numbers`</sub>
 
 - **[reflex-computer-use](https://github.com/8itlab/reflex-computer-use)** — Computer-use MCP server for coding agents on macOS, Windows or a remote Windows machine that reads the accessibility tree and hands the small decisions to Jev: which element a goal means (choice), and whether something is on screen, worked or finished loading (noul), optionally from a screenshot. <sub>(written by a model)</sub>
   <sub>`Plugin` · 8itlab · `Py` · `choice` · `noul` · call site [`reflexcu/core.py`](https://github.com/8itlab/reflex-computer-use/blob/HEAD/reflexcu/core.py), read by a model 2026-11-15</sub>
-
-- **[riff](https://github.com/scale-venture-partners/riff)** — A small, fast prose linter: ruff-style rule codes for writing, backed by TypeSafe's Jev model <sub>(upstream description)</sub>
-  <sub>`Project` · scale-venture-partners · `Py` · call site [`src/riff/backend.py`](https://github.com/scale-venture-partners/riff/blob/HEAD/src/riff/backend.py), read by a model 2026-11-05</sub>
 
 - **[Second Judge](https://github.com/xenstar/second-judge)** — MCP server for coding agents: 12 typed tools ask Jev Choice, Score, and Noul questions to verify claims against evidence, screen untrusted content before it enters context, review diffs, and gate completion claims; malformed or low-confidence answers fail closed. <sub>(written by a model)</sub>
   <sub>`Plugin` · xenstar · `TS` · `choice` · `score` · `noul` · call site [`src/server.ts`](https://github.com/xenstar/second-judge/blob/HEAD/src/server.ts), read by a model 2026-12-16 · ⚠ `self-submitted`</sub>

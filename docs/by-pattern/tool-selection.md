@@ -87,6 +87,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[agent](https://github.com/AgentiLoop/Agent)** — AgentiLoop Agent! An Autonomous Agentic Agent for Mac, and exclusive Apple only harnesss. Supports automation, scripting, coding, build anything and more. Powered by 21 LLM providers across local and cloud platforms. Dark or Light Mode UI.
   <sub>`Integration` · ★100+ · agentiloop · `Swift` · call site [`Agent/Services/JevAdvisor.swift`](https://github.com/AgentiLoop/Agent/blob/HEAD/Agent/Services/JevAdvisor.swift), read by a model 2026-11-19</sub>
 
+- **[AI Stock](https://github.com/EthanAlgoX/AIStock)** — Stock research workspace with simulated trading: its optional JEV strategy asks Jev, in one request, a buy, sell or hold choice for each stock from recent price bars and the strategy's own conditions, and code moves each position by a fixed allocation step within account limits. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · EthanAlgoX · `Py` · `TS` · `choice` · call site [`src/services/jev_decision_service.py`](https://github.com/EthanAlgoX/AIStock/blob/HEAD/src/services/jev_decision_service.py), read by a model 2026-12-17</sub>
+
 - **[arc-cua](https://github.com/shhivv/arc-cua)** — macOS action loop for computer-use agents: a planner hands off a bounded desktop subtask, and Jev picks each next UI operation and target from what the window exposes, as `choice` questions, with one more `choice` per success criterion; literal text only ever comes from the planner. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · shhivv · `Py` · `choice` · call site [`src/arc_cua/policies/typesafe.py`](https://github.com/shhivv/arc-cua/blob/HEAD/src/arc_cua/policies/typesafe.py), read by a model 2026-10-29</sub>
 
@@ -192,9 +195,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[mobile-jev](https://github.com/droidrun/mobilerun-agents)** — Mobile computer use: Jev picks the next on-screen action on a phone.
   <sub>`Project` · ★100+ · droidrun · `Py` · call site [`src/mobilerun_agents/agent/action_selector/decision_model/typesafe.py`](https://github.com/droidrun/mobilerun-agents/blob/HEAD/src/mobilerun_agents/agent/action_selector/decision_model/typesafe.py), read by a model 2026-12-17</sub>
 
-- **[multi-uav-jev](https://github.com/yongld/multi-uav-jev)** — Not Jev: a MuJoCo simulation of a drone fleet in which each aircraft's worker sends Jev-shaped Choice questions about its next manoeuvre, worded for its role (track, block, intercept, support), to a local NeoHorse-Jev-4B endpoint; deterministic code keeps navigation, braking and separation. <sub>(written by a model)</sub>
-  <sub>`Jev-like alternative` · ★100+ · yongld · `Py` · `choice` · cited file [`sim/duel_tactics.py`](https://github.com/yongld/multi-uav-jev/blob/HEAD/sim/duel_tactics.py), read by a model 2026-11-05 · ⚠ `not Jev itself`</sub>
-
 - **[neo4jev](https://github.com/jexp/neo4jev)** — Puts Jev inside a knowledge graph traversal: at each node it decides which edge is most worth following.
   <sub>`Project` · ★100+ · `Py` · `choice` · call site [`src/neo4jev/navigator.py`](https://github.com/jexp/neo4jev/blob/HEAD/src/neo4jev/navigator.py), read 2026-09-22</sub>
 
@@ -284,6 +284,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Flick](https://github.com/bgivenb/flick-computer-use)** — Local stdio MCP server that runs whole browser and macOS goals: each observe-decide-act step asks Jev a choice over actions keyed by observed element IDs, plus choices for which field and value to fill. Playwright browser driver and a Swift Accessibility driver. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · bgivenb · `TS` · `Swift` · `choice` · `noul` · call site [`src/providers/typesafe.ts`](https://github.com/bgivenb/flick-computer-use/blob/HEAD/src/providers/typesafe.ts), read by a model 2026-10-24</sub>
+
+- **[Forma](https://github.com/GPTchatly/Forma)** — Local-first website and app UI builder: you describe a site, and Jev picks its design settings, component variants, typed fields, panels and section order with choice questions; you edit the result and export standalone HTML. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · GPTchatly · `JS` · `choice` · call site [`server/jev.mjs`](https://github.com/GPTchatly/Forma/blob/HEAD/server/jev.mjs), read by a model 2026-12-18</sub>
 
 - **[gpui-agent](https://github.com/stolinski/gpui-agent)** — Lets Jev drive a native GPUI app toward a goal: the runner reads GPUI's accessibility tree, asks Jev one Choice over the actions the snapshot supports (click, type a supplied value, scroll), sends real native input and stops on a check, a limit or low confidence. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · stolinski · `Rs` · `Py` · `TS` · `choice` · call site [`python/gpui_agent/jev.py`](https://github.com/stolinski/gpui-agent/blob/HEAD/python/gpui_agent/jev.py), read by a model 2026-11-01 · ⚠ `one commit`</sub>
@@ -441,8 +444,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevalyn](https://github.com/Ray-Hughes/jevalyn)** — The decision layer for your Rails app. A Rails-native wrapper around TypeSafe's Jev System One API: typed, calibrated decisions in your control flow. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · ray-hughes · `Rb` · call site [`lib/jevalyn/configuration.rb`](https://github.com/Ray-Hughes/jevalyn/blob/HEAD/lib/jevalyn/configuration.rb), read 2026-09-22</sub>
 
-- **[Jevbridge](https://github.com/tacticocc/Jevbridge)** — ACP and MCP adapter that bridges TypeSafe Jev with any LLM — computer use and typed decisions alongside Codex, Claude, Grok, and OpenCode. <sub>(upstream description)</sub>
-  <sub>`Plugin` · ★10+ · gamesonrblx · `TS` · call site [`src/types.ts`](https://github.com/tacticocc/Jevbridge/blob/HEAD/src/types.ts), read 2026-09-24</sub>
+- **[Jevbridge](https://github.com/tacticodotai/Jevbridge)** — ACP and MCP adapter that bridges TypeSafe Jev with any LLM — computer use and typed decisions alongside Codex, Claude, Grok, and OpenCode. <sub>(upstream description)</sub>
+  <sub>`Plugin` · ★10+ · gamesonrblx · `TS` · call site [`src/types.ts`](https://github.com/tacticodotai/Jevbridge/blob/HEAD/src/types.ts), read 2026-09-24</sub>
 
 - **[jevcraft](https://github.com/mrubens/jevcraft)** — Minecraft bot that beat the game from a fresh Survival world: at each step code lists up to fifteen priced options the bot can really take (cost in health and time, gain toward the goal, what was tried) and Jev picks one, with nouls and scores for checks such as whether a build fits a request. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · mrubens · `JS` · `choice` · `noul` · `score` · call site [`src/typesafe.js`](https://github.com/mrubens/jevcraft/blob/HEAD/src/typesafe.js), read by a model 2026-11-07</sub>
@@ -500,6 +503,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[mario-jev](https://github.com/shantanugoel/mario-jev)** — A prototype that plays Super Mario Bros.: Jev reads structured RAM observations and answers focused questions about moving and jumping, and code turns the answers into controller buttons.
   <sub>`Project` · ★10+ · shantanugoel · `Py` · call site [`src/mario_jev/policy.py`](https://github.com/shantanugoel/mario-jev/blob/HEAD/src/mario_jev/policy.py), read 2026-09-24 · ⚠ `no licence`</sub>
+
+- **[multi-uav-jev](https://github.com/yongld/multi-uav-jev)** — Not Jev: a MuJoCo simulation of a drone fleet in which each aircraft's worker sends Jev-shaped Choice questions about its next manoeuvre, worded for its role (track, block, intercept, support), to a local NeoHorse-Jev-4B endpoint; deterministic code keeps navigation, braking and separation. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · ★10+ · yongld · `Py` · `choice` · cited file [`sim/duel_tactics.py`](https://github.com/yongld/multi-uav-jev/blob/HEAD/sim/duel_tactics.py), read by a model 2026-11-05 · ⚠ `not Jev itself`</sub>
 
 - **[OmniJev](https://github.com/shapsider/OmniJev)** — OmniJev — multimodal finite-choice decision interface and MuJoCo embodied workbench: trajectory replays, decision probes, benchmark panels, 60s walkthrough. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · shapsider · `Py` · call site [`embodied/src/embodied_jev/policies.py`](https://github.com/shapsider/OmniJev/blob/HEAD/embodied/src/embodied_jev/policies.py), read 2026-09-24</sub>
@@ -581,9 +587,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — AGI JEV Detection — local AI agent monitor: chain-level malicious-agent detection (TypeSafe Jev + Sentinel), escalate-only L1–L5 containment, Neo4j forensics, AngryRobot dashboard. HackSpain 2026. <sub>(upstream description)</sub>
   <sub>`Project` · carlosedm10 · `Py` · call site [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py), read 2026-09-22 · ⚠ `no licence`</sub>
-
-- **[AI Stock](https://github.com/EthanAlgoX/AIStock)** — Stock research workspace with simulated trading: its optional JEV strategy asks Jev, in one request, a buy, sell or hold choice for each stock from recent price bars and the strategy's own conditions, and code moves each position by a fixed allocation step within account limits. <sub>(written by a model)</sub>
-  <sub>`Project` · EthanAlgoX · `Py` · `TS` · `choice` · call site [`src/services/jev_decision_service.py`](https://github.com/EthanAlgoX/AIStock/blob/HEAD/src/services/jev_decision_service.py), read by a model 2026-12-17</sub>
 
 - **[android-jev](https://github.com/FZ2000/android-jev)** — MCP tool that controls an Android phone over adb: at each step it reads the screen and asks Jev which operation, target and app come next (choices), whether the goal is done, and whether the step is consequential and authorised (nouls), then checks the result before saying whether it worked. <sub>(written by a model)</sub>
   <sub>`Project` · FZ2000 · `Py` · `choice` · `noul` · call site [`src/phone_control/jev.py`](https://github.com/FZ2000/android-jev/blob/HEAD/src/phone_control/jev.py), read by a model 2026-11-24</sub>
@@ -668,9 +671,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Flutter × Jev](https://github.com/chyiiiiiiiiiiii/flutter-jev)** — Measured experiments in driving a Flutter app with Jev: an agent loop reads the screen, asks Jev which action to take next and performs it, while an LLM writes any text, and runs compare this against LLM-only agents on speed, cost and robustness to UI renames. <sub>(written by a model)</sub>
   <sub>`Benchmark` · chyiiiiiiiiiiii · `Py` · `choice` · call site [`runner/jev.py`](https://github.com/chyiiiiiiiiiiii/flutter-jev/blob/HEAD/runner/jev.py), read by a model 2026-12-14 · ⚠ `vendor numbers`</sub>
-
-- **[Forma](https://github.com/GPTchatly/Forma)** — Local-first website and app UI builder: you describe a site, and Jev picks its design settings, component variants, typed fields, panels and section order with choice questions; you edit the result and export standalone HTML. <sub>(written by a model)</sub>
-  <sub>`Project` · GPTchatly · `JS` · `choice` · call site [`server/jev.mjs`](https://github.com/GPTchatly/Forma/blob/HEAD/server/jev.mjs), read by a model 2026-12-18</sub>
 
 - **[Games (productowner.ro)](https://github.com/productowner-ro/games)** — Browser games built with Claude in which Jev makes the players' decisions, in Tetris, chess and a Monopoly-like game. A Cloudflare Worker passes each game's calls to Jev under a daily cap and logs the games. <sub>(written by a model)</sub>
   <sub>`Project` · productowner-ro · `JS` · `choice` · `noul` · call site [`worker/src/index.js`](https://github.com/productowner-ro/games/blob/HEAD/worker/src/index.js), read by a model 2026-12-13</sub>
@@ -1056,8 +1056,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[ps2-ai-agent](https://github.com/opaielsheikh/ps2-ai-agent)** — Autonomous PlayStation 2 AI Agent with real-time visual telemetry HUD powered by TypeSafe Jev System One <sub>(upstream description)</sub>
   <sub>`Project` · opaielsheikh · `Py` · call site [`agent_bridge.py`](https://github.com/opaielsheikh/ps2-ai-agent/blob/HEAD/agent_bridge.py), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
 
-- **[Qualixar Jev Decision Layer](https://github.com/qualixar/jev-decision-layer)** — Plugin and local MCP server that lets an agent hand Jev one closed question at a time, such as which tool, skill or format fits, whether a draft meets its brief, or which team a request belongs to, from 55 recipes; local policy gates check each typed answer and record a receipt. <sub>(written by a model)</sub>
-  <sub>`Plugin` · qualixar · `Py` · `choice` · `score` · `noul` · call site [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/jev-decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py), read by a model 2026-11-10</sub>
+- **[Qualixar Jev Decision Layer](https://github.com/qualixar/decision-layer)** — Plugin and local MCP server that lets an agent hand Jev one closed question at a time, such as which tool, skill or format fits, whether a draft meets its brief, or which team a request belongs to, from 55 recipes; local policy gates check each typed answer and record a receipt. <sub>(written by a model)</sub>
+  <sub>`Plugin` · qualixar · `Py` · `choice` · `score` · `noul` · call site [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py), read by a model 2026-11-10</sub>
 
 - **[question-kit](https://github.com/Engid/question-kit)** — TypeScript library of building blocks for Jev, with a Python port in preview, including a service agent: you describe a service as data, code runs the procedure, and Jev reads each customer turn for the intent, the values a step needs and the judgement calls, each behind a confidence gate. <sub>(written by a model)</sub>
   <sub>`SDK` · Engid · `TS` · `choice` · `noul` · `score` · call site [`packages/question-kit/core/typesafe.ts`](https://github.com/Engid/question-kit/blob/HEAD/packages/question-kit/core/typesafe.ts), read by a model 2026-11-11</sub>

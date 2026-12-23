@@ -226,6 +226,12 @@
   一个模仿其结构化输出形状的网关，用于与之对比测试。<br>
   <sub>`基准测试` · ★10+ · iammrduncan · `TS` · [调用点](https://github.com/iammrduncan/inference-benchmarks/blob/HEAD/packages/decisions/src/jev.ts)，2026-09-22 阅读 · 作者结论：好坏参半（作者自述，未经本仓库复现）</sub>
 
+- **[what-the-jev?!](https://github.com/keta1930/what-the-jev)**<br>
+  一个实验框架和展示站点：大规模地用 Jev 跑各种任务，从知识截止时间探测到论文阅读、伦理困境和提示注入检测，并在中英双语网站上公布回答和结论。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · ★10+ · keta1930 · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/keta1930/what-the-jev/blob/HEAD/src/decision_models/runner.py)，2026-12-18 模型阅读</sub>
+
+  > 作者根据每个版本 1,680 道新闻题，估计两个 Jev 版本的知识截止时间在 2025 年初。实验通过 OpenRouter 运行。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-18 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)**<br>
   论文《When Jev Helps and Hurts》的配套代码：在 OfficeQA Pro、ALFWorld 和 SpreadsheetBench 的智能体工作流中，把部分高层决策（如选择下一步动作、检查结果）交给 Jev，其余由主 LLM 完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · ★10+ · 0xCavaliers · `Py` · `choice` · `noul` · [调用点](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py)，2026-12-11 模型阅读</sub>
@@ -711,12 +717,6 @@
   <sub>`基准测试` · g0runmezadam · `Py`</sub>
 
   > 这是对生态的研究，而不是 API 的调用者，因此没有调用点证据。
-
-- **[what-the-jev?!](https://github.com/keta1930/what-the-jev)**<br>
-  一个实验框架和展示站点：大规模地用 Jev 跑各种任务，从知识截止时间探测到论文阅读、伦理困境和提示注入检测，并在中英双语网站上公布回答和结论。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-  <sub>`基准测试` · keta1930 · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/keta1930/what-the-jev/blob/HEAD/src/decision_models/runner.py)，2026-12-18 模型阅读</sub>
-
-  > 作者根据每个版本 1,680 道新闻题，估计两个 Jev 版本的知识截止时间在 2025 年初。实验通过 OpenRouter 运行。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-18 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)**<br>
   面向中文任务的决策模型校准基准（语音和客服路由、紧急程度、诈骗识别、上报）：向 Jev 和开源模型提出 choice、noul、score 问题，报告准确率、校准误差、选项顺序翻转率和繁体中文翻转率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

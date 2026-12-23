@@ -95,6 +95,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 - **[omp-jev-compaction](https://github.com/jerryfane/omp-jev-compaction)** — 给 omp 做的逐字保留式 Jev 打分上下文削减。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · jerryfane · `TS` · 调用点 [`src/vendor/fast-jev/request.ts`](https://github.com/jerryfane/omp-jev-compaction/blob/HEAD/src/vendor/fast-jev/request.ts)，2026-09-22 阅读</sub>
 
+- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>
+
 - **[optim-jev](https://github.com/Oqura-ai/optim-jev)** — Claude Code 插件（也支持 Codex），包含三个向 Jev 提问的工具：jev-compacter 在压缩上下文时判断哪些过期的工具调用和输出可以丢弃，jev-router 为每个子智能体选择模型和推理强度，jev-skills 为每条提示只发送一份简短且相关的技能列表，而不是整个目录。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · Oqura-ai · `Py` · `noul` · 调用点 [`src/optim_jev/tools/jev_compacter/jev.py`](https://github.com/Oqura-ai/optim-jev/blob/HEAD/src/optim_jev/tools/jev_compacter/jev.py)，2026-10-30 模型阅读</sub>
 
@@ -106,6 +109,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
 - **[pi-jev-context](https://github.com/Nyarlathoteppppp/pi-jev-context)** — 一个 Pi 扩展：感知新鲜度的读取去重、Jev 日志过滤，模型表现优先、省 token 其次。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · nyarlathoteppppp · `TS` · 调用点 [`bench/experimental/jev.ts`](https://github.com/Nyarlathoteppppp/pi-jev-context/blob/HEAD/bench/experimental/jev.ts)，2026-09-22 阅读</sub>
+
+- **[pi-jewter](https://github.com/bobuk/pi-jewter)** — 一个 Pi 扩展，为智能体的每一步挑选模型：选中 jewter/auto 后，每一步之前它都会问 Jev 这是什么任务、需要多强的能力，再从你配置的模型中选一个并设定思考强度。它还提供可选的上下文压缩。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · bobuk · `TS` · `choice` · `score` · 调用点 [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts)，2026-12-11 模型阅读</sub>
 
 - **[save-token-jev-clean](https://github.com/IAmUnbounded/save-token-jev-clean)** — 为编码智能体提供可移植的、由 Jev 引导的上下文压缩：不让另一个 LLM 把旧上下文改写成有损摘要，而是由 Jev 判断哪些工具调用和结果仍然重要，用户与助手的文字保持原样。 <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · iamunbounded · `TS` · 调用点 [`src/cli.ts`](https://github.com/IAmUnbounded/save-token-jev-clean/blob/HEAD/src/cli.ts)，2026-09-24 阅读</sub>
@@ -213,10 +219,7 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
   <sub>`插件` · d3d0n · `TS` · `noul` · 调用点 [`src/index.ts`](https://github.com/d3d0n/omp-statify/blob/HEAD/src/index.ts)，2026-12-21 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[OpenCode Jev Compaction](https://github.com/christian-taillon/opencode-jev-compactor)** — 一个接入 OpenCode 原生会话压缩的插件：它读取对话记录，就其中的工具证据向 Jev 提几个范围很窄的问题，并可能在 OpenCode 自己的压缩提示后追加简短指引。摘要本身从不由 Jev 撰写。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · christian-taillon · `TS` · `choice` · `score` · `noul` · 调用点 [`src/plugin/options.ts`](https://github.com/christian-taillon/opencode-jev-compactor/blob/HEAD/src/plugin/options.ts)，2026-12-11 模型阅读</sub>
-
-- **[OpenCode plugin for decision models](https://github.com/atvari-eu/opencode-decisions)** — OpenCode 插件，由 Jev 筛查工具结果中的垃圾内容和提示注入、审查权限请求、为每一轮选择模型和推理强度、在上下文压缩时决定保留或丢弃工具调用、检查智能体是否过早停下，并按语义搜索代码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · atvari-eu · `TS` · `noul` · `choice` · `score` · 调用点 [`src/index.ts`](https://github.com/atvari-eu/opencode-decisions/blob/HEAD/src/index.ts)，2026-11-20 模型阅读</sub>
+  <sub>`插件` · christian-taillon · `TS` · `choice` · `score` · `noul` · 调用点 [`src/plugin/options.ts`](https://github.com/christian-taillon/opencode-jev-compactor/blob/HEAD/src/plugin/options.ts)，2026-12-11 模型阅读 · ⚠ `已归档`</sub>
 
 - **[opencode-jev-safe-compact](https://github.com/lewistouchtech/opencode-jev-safe-compact)** — 一个 OpenCode 插件，其 /jev-compact 命令修剪会话中的工具历史：它就每次工具调用向 Jev 提是非题，仍有用的输出原样保留，其余缩成首尾片段，调用本身从不删除。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · lewistouchtech · `TS` · `noul` · 调用点 [`src/jev.ts`](https://github.com/lewistouchtech/opencode-jev-safe-compact/blob/HEAD/src/jev.ts)，2026-12-15 模型阅读</sub>
@@ -235,9 +238,6 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
 - **[pi-jev-context-curator](https://github.com/Shashank-H/pi-jev-context-curator)** — 基于 Jev 的 pi 上下文整理器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · shashank-h · `TS` · 调用点 [`extensions/curator-jev/config.ts`](https://github.com/Shashank-H/pi-jev-context-curator/blob/HEAD/extensions/curator-jev/config.ts)，2026-09-24 阅读</sub>
-
-- **[pi-jewter](https://github.com/bobuk/pi-jewter)** — 一个 Pi 扩展，为智能体的每一步挑选模型：选中 jewter/auto 后，每一步之前它都会问 Jev 这是什么任务、需要多强的能力，再从你配置的模型中选一个并设定思考强度。它还提供可选的上下文压缩。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · bobuk · `TS` · `choice` · `score` · 调用点 [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts)，2026-12-11 模型阅读</sub>
 
 - **[pi-sieve](https://github.com/risingpresage/pi-sieve)** — 一组 Pi 编程智能体扩展：语义路由、由 Jev 或 Clef 决定保留哪些历史内容的上下文压缩、持久标签页和一套防护工具，把 Pi 的分类器问题映射为 Jev 的是非题、选择题和打分题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · risingpresage · `TS` · `noul` · `choice` · `score` · 调用点 [`src/classifier-adapter.ts`](https://github.com/risingpresage/pi-sieve/blob/HEAD/src/classifier-adapter.ts)，2026-12-21 模型阅读</sub>

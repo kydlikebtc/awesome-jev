@@ -144,6 +144,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[hono-jev-router](https://github.com/yusukebe/hono-jev-router)** — Routes HTTP requests by meaning — a semantic router for a web framework.
   <sub>`Project` · ★10+ · yusukebe · `TS` · call site [`src/index.ts`](https://github.com/yusukebe/hono-jev-router/blob/HEAD/src/index.ts), read 2026-09-22</sub>
 
+- **[Jev Agent auto Orchestration (JAO)](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration)** — Claude Code plugin that asks Jev about each prompt before sending it, deciding where, by whom, with which model and how deeply it is handled: light turns go to a small model, ordinary edits to a mid model, and hard questions stay with the model you chose, in a separate session. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · ysu7120-lab · `TS` · `noul` · `choice` · `score` · call site [`plugins/jao-orchestrator/hooks/jev.ts`](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration/blob/HEAD/plugins/jao-orchestrator/hooks/jev.ts), read by a model 2026-12-18</sub>
+
 - **[Jev Chat Jarvis (iOS keyboard)](https://github.com/jev-chat/jev-chat-jarvis-ios)** — iOS keyboard version of Jev Chat Jarvis: copy a message in any chat app and the custom keyboard shows Jev's read of its intent (a `choice`) and risk (a `score`), plus drafted replies that Jev ranks with another `choice`; one tap inserts a reply. An optional extension reads the screen by local OCR. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · jev-chat · `Swift` · `choice` · `score` · call site [`Shared/JevJudge.swift`](https://github.com/jev-chat/jev-chat-jarvis-ios/blob/HEAD/Shared/JevJudge.swift), read by a model 2026-10-30 · ⚠ `3rd-party key`</sub>
 
@@ -233,9 +236,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jauvex](https://github.com/reindent/jauvex)** — Electron desktop app for running Claude Code, Codex and Grok sessions side by side by voice: Jev makes the voice channel's quick decisions, such as whether an utterance is small talk, whether the user wants to restart or is pausing, and which folder or agent they mean. <sub>(written by a model)</sub>
   <sub>`Project` · reindent · `TS` · `choice` · `noul` · call site [`electron/jev.ts`](https://github.com/reindent/jauvex/blob/HEAD/electron/jev.ts), read by a model 2026-12-12</sub>
-
-- **[Jev Agent auto Orchestration (JAO)](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration)** — Claude Code plugin that asks Jev about each prompt before sending it, deciding where, by whom, with which model and how deeply it is handled: light turns go to a small model, ordinary edits to a mid model, and hard questions stay with the model you chose, in a separate session. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ysu7120-lab · `TS` · `noul` · `choice` · `score` · call site [`plugins/jao-orchestrator/hooks/jev.ts`](https://github.com/ysu7120-lab/Jev-Agent-auto-orchestration/blob/HEAD/plugins/jao-orchestrator/hooks/jev.ts), read by a model 2026-12-18</sub>
 
 - **[Jev Agent Control](https://github.com/krzysztof-cieslak/jev-agent-control)** — OpenCode plugin that routes each request between Plan, Build and your own primary agents: in one request Jev picks the agent for the next unfinished step and says whether the requested work is still actionable, waiting for the user or complete, so finished steps hand off until the work is done. <sub>(written by a model)</sub>
   <sub>`Plugin` · krzysztof-cieslak · `TS` · `choice` · call site [`src/jev.ts`](https://github.com/krzysztof-cieslak/jev-agent-control/blob/HEAD/src/jev.ts), read by a model 2026-11-19</sub>

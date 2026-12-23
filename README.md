@@ -168,7 +168,7 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 </tr>
 </table>
 
-<sub>38 products entered the catalogue in 2026-W52 so far; the first 5 here, those whose call site a person read first, then a model, then by star band and title. An order, not a ranking, and each can launch. [All of them on the board](https://kydlikebtc.github.io/awesome-jev/launches.html).</sub>
+<sub>33 products entered the catalogue in 2026-W52 so far; the first 5 here, those whose call site a person read first, then a model, then by star band and title. An order, not a ranking, and each can launch. [All of them on the board](https://kydlikebtc.github.io/awesome-jev/launches.html).</sub>
 
 ### 🏆 Last week: 2026-W51
 
@@ -689,6 +689,10 @@ _Decide whether a failed step is worth retrying._
 <details>
 <summary>7 more examples</summary>
 
+- **[jev-resilience](https://github.com/Vicente-MD/jev-resilience)**<br>
+  Spring Boot starter for WebFlux: @SemanticCircuitBreaker methods send each emitted body to Jev by default (other decision models or a heuristic are opt-in) as a noul on whether an HTTP 200 hides an error; above the 0.85 default threshold it raises an exception circuit breakers count. Fails open. <sub>(written by a model)</sub><br>
+  <sub>`Plugin` · ★10+ · vicente-md · `Java` · `noul` · [call site](https://github.com/Vicente-MD/jev-resilience/blob/HEAD/src/main/java/ai/jev/resilience/client/JevEvaluationService.java), read by a model 2026-12-09</sub>
+
 - **[pi-quiet-ask](https://github.com/HyunjunJeon/pi-quiet-ask)**<br>
   TypeSafe Jev as the pi coding agent's quiet decision layer <sub>(upstream description)</sub><br>
   <sub>`Project` · ★10+ · hyunjunjeon · `TS` · [call site](https://github.com/HyunjunJeon/pi-quiet-ask/blob/HEAD/bench/src/jev_bench/providers/jev.py), read 2026-09-22</sub>
@@ -714,12 +718,6 @@ _Decide whether a failed step is worth retrying._
 - **[hermes-loopguard](https://github.com/DECRUX9812/hermes-loopguard)**<br>
   Hermes Agent plugin that keeps cron and kanban automations from waking a frontier model for nothing: one Jev call per item decides whether it changed, how to triage it and whether a failed task should retry, and the agent wakes only for admitted items. <sub>(written by a model)</sub><br>
   <sub>`Plugin` · DECRUX9812 · `Py` · `noul` · `choice` · `score` · [call site](https://github.com/DECRUX9812/hermes-loopguard/blob/HEAD/src/hermes_loopguard/backends/typesafe.py), read by a model 2026-12-18</sub>
-
-- **[Jev by Example](https://github.com/ReallyArtificial/jev-by-example)**<br>
-  Ten runnable JavaScript agent decisions, one file each: reconciling a new memory against a stored one, gating whether an HTTP 200 really satisfied the task, retry vs. reconcile after an uncertain write, scoring context against a budget, checking a handoff for dropped prohibitions.<br>
-  <sub>`Project` · Really Artificial · `JS` · `choice` · `score` · `noul` · [call site](https://github.com/ReallyArtificial/jev-by-example/blob/HEAD/src/client.mjs), read 2026-09-22</sub>
-
-  **Caveats:** `AI-written`
 
 </details>
 
@@ -872,6 +870,10 @@ _Pack many questions — including speculative ones — into one request and let
   A graded course from a first call through each primitive, state shapes and criteria, to ticket triage and a multi-step workflow, mirroring all four official patterns.<br>
   <sub>`Tutorial` · ★1k+ · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/daveebbelaar/ai-cookbook/blob/HEAD/models/jev/06-criteria.py), read 2026-09-22</sub>
 
+- **[AI Stock](https://github.com/EthanAlgoX/AIStock)**<br>
+  Stock research workspace with simulated trading: its optional JEV strategy asks Jev, in one request, a buy, sell or hold choice for each stock from recent price bars and the strategy's own conditions, and code moves each position by a fixed allocation step within account limits. <sub>(written by a model)</sub><br>
+  <sub>`Project` · ★100+ · EthanAlgoX · `Py` · `TS` · `choice` · [call site](https://github.com/EthanAlgoX/AIStock/blob/HEAD/src/services/jev_decision_service.py), read by a model 2026-12-17</sub>
+
 - **[dasheng](https://github.com/wquguru/dasheng)**<br>
   Read-aloud trainer for English: a streaming ASR model transcribes, alignment picks the words that differ, and Jev judges only those, a noul on whether it is the same word, a choice of error type, and a 1–5 score of whether the sentence kept its meaning. Pronunciation is not scored. <sub>(written by a model)</sub><br>
   <sub>`Project` · ★100+ · wquguru · `JS` · [call site](https://github.com/wquguru/dasheng/blob/HEAD/lib/jev.js), read 2026-09-22</sub>
@@ -883,10 +885,6 @@ _Pack many questions — including speculative ones — into one request and let
   <sub>`Project` · ★100+ · henryklunaris · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/henryklunaris/hey-jev/blob/HEAD/siri.py), read by a model 2026-10-29</sub>
 
   **Caveats:** `no licence` · `3rd-party key`
-
-- **[jev-chat-windows](https://github.com/jev-chat/jev-chat-windows)**<br>
-  微信（Windows 4.x）旁挂的回复辅助：窗口截图 + 本地离线 OCR 读对方消息 → Jev 判断意图 → 3 条候选一键填入，发送永远手动<br>
-  <sub>`Project` · ★100+ · jev-chat · `Py` · [call site](https://github.com/jev-chat/jev-chat-windows/blob/HEAD/core/jev_client.py), read 2026-09-22</sub>
 
 </details>
 
@@ -1316,6 +1314,12 @@ _Choose what to surface next, fast enough for a live conversation._
   Two Minds, One Trip. https://jev-trip.vercel.app/ <sub>(earlier upstream description)</sub><br>
   <sub>`Project` · ★10+ · liaoyuhua · `TS` · [call site](https://github.com/liaoyuhua/jev-trip/blob/HEAD/lib/providers/jev.ts), read 2026-09-24</sub>
 
+- **[Sales Copilot](https://github.com/felipenunes07/playbook-sales-copilot)**<br>
+  Copilot for sales calls: on every utterance it asks Jev about 37 questions in one request and updates the live probability of closing, the stage of the call and the next best play from a 15-move playbook with a suggested line. <sub>(written by a model)</sub><br>
+  <sub>`Project` · ★10+ · felipenunes07 · `Py` · `noul` · `choice` · `score` · [call site](https://github.com/felipenunes07/playbook-sales-copilot/blob/HEAD/copilot/jev_client.py), read by a model 2026-12-18</sub>
+
+  **Caveats:** `no licence`
+
 - **[1 Million Emojis](https://github.com/cwdx/1-million-emojis)**<br>
   A shared 1,000 × 1,000 emoji canvas where Jev paints next to people: after each stroke one request asks a choice of emoji-and-placement options and a noul on whether the stroke looks unfinished, through Vercel AI Gateway with TypeSafe direct as fallback. <sub>(written by a model)</sub><br>
   <sub>`Project` · cwdx · `TS` · `choice` · `noul` · [call site](https://github.com/cwdx/1-million-emojis/blob/HEAD/packages/jev/src/index.ts), read by a model 2026-10-24</sub>
@@ -1341,12 +1345,6 @@ _Choose what to surface next, fast enough for a live conversation._
 - **[Mood Pixels](https://github.com/mahshid/mood-pixels)**<br>
   Small mood tracker: you pick one of five moods yourself or ask Jev to suggest one from your note with a choice question, plus whether to show a self-care nudge, and review the suggestion before saving. <sub>(written by a model)</sub><br>
   <sub>`Project` · mahshid · `TS` · `choice` · `noul` · [call site](https://github.com/mahshid/mood-pixels/blob/HEAD/src/app/api/jev/route.ts), read by a model 2026-12-21</sub>
-
-- **[Sales Copilot](https://github.com/felipenunes07/playbook-sales-copilot)**<br>
-  Copilot for sales calls: on every utterance it asks Jev about 37 questions in one request and updates the live probability of closing, the stage of the call and the next best play from a 15-move playbook with a suggested line. <sub>(written by a model)</sub><br>
-  <sub>`Project` · felipenunes07 · `Py` · `noul` · `choice` · `score` · [call site](https://github.com/felipenunes07/playbook-sales-copilot/blob/HEAD/copilot/jev_client.py), read by a model 2026-12-18</sub>
-
-  **Caveats:** `no licence`
 
 </details>
 
@@ -1440,7 +1438,7 @@ The parts that are not the catalog.
 <details>
 <summary><b>Preview the searchable catalogue</b></summary>
 
-<a href="https://kydlikebtc.github.io/awesome-jev/?lang=en"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-en.png?v=d79c632da058e7af" alt="Searchable Jev catalogue with curated paths, filters, dated source evidence and entry cards" width="760"></a>
+<a href="https://kydlikebtc.github.io/awesome-jev/?lang=en"><img src="https://kydlikebtc.github.io/awesome-jev/img/site-en.png?v=2e1880a748ec4a0f" alt="Searchable Jev catalogue with curated paths, filters, dated source evidence and entry cards" width="760"></a>
 
 <sub>Filter by clicking a bar. Two more views: <a href="https://kydlikebtc.github.io/awesome-jev/?view=prims">primitives</a> · <a href="https://kydlikebtc.github.io/awesome-jev/?view=compat">compatibility</a>. Every filter and entry is a shareable URL. Also as plain pages: <a href="https://kydlikebtc.github.io/awesome-jev/patterns/">one per pattern</a> · <a href="https://kydlikebtc.github.io/awesome-jev/new.html">what's new each week</a> (<a href="https://kydlikebtc.github.io/awesome-jev/feed.xml">Atom feed</a>). Products with code also launch on <a href="https://kydlikebtc.github.io/awesome-jev/launches.html">the weekly launch board</a> (<a href="docs/launches.md">how it works</a>).</sub>
 
@@ -1467,7 +1465,7 @@ The parts that are not the catalog.
 
 ## What is verified, and what is not
 
-- **Link checks** — 1947 rows carry an HTTP 2xx response and a `checked` date; 104 carry no dated success record. Dates vary by row and a past success does not guarantee availability today. Stars and licences are repository metadata snapshots.
+- **Link checks** — 2048 rows carry an HTTP 2xx response and a `checked` date; 3 carry no dated success record. Dates vary by row and a past success does not guarantee availability today. Stars and licences are repository metadata snapshots.
 
 - **Source and code review** — `evidence.path` cites the file read, `evidence.read_on` records the reported review date, `evidence.model_read_on` a model's reading, shown apart, and `evidence_none` explains missing file evidence. Reading a call site is separate from running it. Summaries include source descriptions and machine translations; see the [method and its limits](docs/method.md).
 
@@ -1477,7 +1475,7 @@ The parts that are not the catalog.
 
 - **Call-site text checks** — 1816 rows record in `evidence` a file where the project calls Jev, and strings matched in it. Another 147 record a file that shows a project speaking Jev's request shape rather than building on Jev (every `alternative`, whether it serves that shape or sends Jev the same request to compare, and adapters backed by other models), and 2 only an example the project ships; `evidence.kind` says which. The weekly [claims job](https://github.com/kydlikebtc/awesome-jev/actions/workflows/claims.yml) checks that those strings remain on the default branch and reports missing text or files. These counts measure recorded evidence, **not latest CI passes**. A text match does not prove that a call executes, the API is compatible, or the result is correct. Citations a script marks for a person to re-read are listed in the [review queue](docs/review-queue.md).
 
-- **Which primitives** — 106 rows name in `question_types` the primitives a person read the code calling, and 731 more the primitives a model read there, on rows whose call site only a model has read (`evidence.model_read_on`). Apart from those, 1128 rows carry `primitives_seen`, a machine text signal: the weekly refresh found a primitive's request or answer shape (`"type": "choice"`, `Noul(`, `.noul`) in the one file the row cites. A shape in a file is not a call, and 655 of those rows carry no `question_types`, so the signal is all that is recorded about their primitives. No filter, count or rule here reads the signal as a primitive claim.
+- **Which primitives** — 106 rows name in `question_types` the primitives a person read the code calling, and 731 more the primitives a model read there, on rows whose call site only a model has read (`evidence.model_read_on`). Apart from those, 1185 rows carry `primitives_seen`, a machine text signal: the weekly refresh found a primitive's request or answer shape (`"type": "choice"`, `Noul(`, `.noul`) in the one file the row cites. A shape in a file is not a call, and 658 of those rows carry no `question_types`, so the signal is all that is recorded about their primitives. No filter, count or rule here reads the signal as a primitive claim.
 
 - **Runtime and performance not independently tested here** — treat every catalogue entry as untested by this repository, including entries without `code-untested`. Linked benchmarks describe their authors' measurements; this catalogue has not reproduced them. Repository build checks and package smoke tests do not exercise those integrations or the live Jev API, and inclusion is not a security review.
 

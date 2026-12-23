@@ -226,6 +226,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   A gateway that mimics the structured-output shape, used to benchmark against it.<br>
   <sub>`Benchmark` · ★10+ · iammrduncan · `TS` · [call site](https://github.com/iammrduncan/inference-benchmarks/blob/HEAD/packages/decisions/src/jev.ts), read 2026-09-22 · author's conclusion: mixed (author-stated, not reproduced here)</sub>
 
+- **[what-the-jev?!](https://github.com/keta1930/what-the-jev)**<br>
+  Experiment framework and showcase that runs Jev on many tasks at scale, from knowledge-cutoff probes to paper reading, ethics dilemmas and prompt-injection detection, and publishes the responses and findings on a bilingual site. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · ★10+ · keta1930 · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/keta1930/what-the-jev/blob/HEAD/src/decision_models/runner.py), read by a model 2026-12-18</sub>
+
+  > The authors estimate the knowledge cutoff of two Jev versions at early 2025 from 1,680 news questions per version. Runs go through OpenRouter. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-18; a maintainer has not yet read the call site.
+
 - **[When Jev Helps and Hurts](https://github.com/0xCavaliers/Jev_Workflow)**<br>
   Code for the paper "When Jev Helps and Hurts", which hands selected high-level decisions in OfficeQA Pro, ALFWorld and SpreadsheetBench agent workflows to Jev, such as picking the next action or checking a result, while the host LLM does the rest. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · ★10+ · 0xCavaliers · `Py` · `choice` · `noul` · [call site](https://github.com/0xCavaliers/Jev_Workflow/blob/HEAD/skillopt/model/jev_client.py), read by a model 2026-12-11</sub>
@@ -717,12 +723,6 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · g0runmezadam · `Py`</sub>
 
   > Research about the ecosystem rather than a caller of the API, so it carries no call-site evidence.
-
-- **[what-the-jev?!](https://github.com/keta1930/what-the-jev)**<br>
-  Experiment framework and showcase that runs Jev on many tasks at scale, from knowledge-cutoff probes to paper reading, ethics dilemmas and prompt-injection detection, and publishes the responses and findings on a bilingual site. <sub>(written by a model)</sub><br>
-  <sub>`Benchmark` · keta1930 · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/keta1930/what-the-jev/blob/HEAD/src/decision_models/runner.py), read by a model 2026-12-18</sub>
-
-  > The authors estimate the knowledge cutoff of two Jev versions at early 2025 from 1,680 news questions per version. Runs go through OpenRouter. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-18; a maintainer has not yet read the call site.
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)**<br>
   Calibration benchmark for decision models on Chinese tasks (voice and support routing, urgency, scam detection, escalation): it asks Jev and open models choice, noul and score questions and reports accuracy, calibration error, option-order flips and Traditional Chinese flips. <sub>(written by a model)</sub><br>

@@ -19,12 +19,13 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 
 ## Every machine translation at ★100+ · ★100+ 的全部机翻
 
-189 rows, most-starred band first, then the rows more signals flag. A dash means no signal fires, not that the translation is right. · 共 189 行，按星标区间从高到低，再按命中信号的多少排列。破折号表示没有信号触发，不代表译文无误。
+194 rows, most-starred band first, then the rows more signals flag. A dash means no signal fires, not that the translation is right. · 共 194 行，按星标区间从高到低，再按命中信号的多少排列。破折号表示没有信号触发，不代表译文无误。
 
 | Row · 行 | Stars · 星标 | Signals · 信号 |
 | --- | --- | --- |
 | [langchain](https://kydlikebtc.github.io/awesome-jev/?lang=en#langchain) | ★100k+ | — |
 | [ai](https://kydlikebtc.github.io/awesome-jev/?lang=en#ai) | ★10k+ | `short` 0.24 · `ascii` 0.67 |
+| [adk-python](https://kydlikebtc.github.io/awesome-jev/?lang=en#adk-python) | ★10k+ | `ascii` 0.70 |
 | [agentscope](https://kydlikebtc.github.io/awesome-jev/?lang=en#agentscope) | ★10k+ | `ascii` 0.61 |
 | [ai-hedge-fund](https://kydlikebtc.github.io/awesome-jev/?lang=en#ai-hedge-fund) | ★10k+ | — |
 | [hindsight](https://kydlikebtc.github.io/awesome-jev/?lang=en#hindsight) | ★10k+ | — |
@@ -79,6 +80,8 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [332-lab-jev-chat](https://kydlikebtc.github.io/awesome-jev/?lang=en#332-lab-jev-chat) | ★100+ | — |
 | [abide](https://kydlikebtc.github.io/awesome-jev/?lang=en#abide) | ★100+ | — |
 | [agent-router](https://kydlikebtc.github.io/awesome-jev/?lang=en#agent-router) | ★100+ | — |
+| [ai-backends](https://kydlikebtc.github.io/awesome-jev/?lang=en#ai-backends) | ★100+ | — |
+| [aistock](https://kydlikebtc.github.io/awesome-jev/?lang=en#aistock) | ★100+ | — |
 | [ai-cli](https://kydlikebtc.github.io/awesome-jev/?lang=en#ai-cli) | ★100+ | — |
 | [aiavatarkit](https://kydlikebtc.github.io/awesome-jev/?lang=en#aiavatarkit) | ★100+ | — |
 | [apple-rag-mcp](https://kydlikebtc.github.io/awesome-jev/?lang=en#apple-rag-mcp) | ★100+ | — |
@@ -168,8 +171,9 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [llm2jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#llm2jev) | ★100+ | — |
 | [localjev](https://kydlikebtc.github.io/awesome-jev/?lang=en#localjev) | ★100+ | — |
 | [macbrow](https://kydlikebtc.github.io/awesome-jev/?lang=en#macbrow) | ★100+ | — |
+| [micdrop](https://kydlikebtc.github.io/awesome-jev/?lang=en#micdrop) | ★100+ | — |
+| [minuspod](https://kydlikebtc.github.io/awesome-jev/?lang=en#minuspod) | ★100+ | — |
 | [mu](https://kydlikebtc.github.io/awesome-jev/?lang=en#mu) | ★100+ | — |
-| [multi-uav-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#multi-uav-jev) | ★100+ | — |
 | [neurolink](https://kydlikebtc.github.io/awesome-jev/?lang=en#neurolink) | ★100+ | — |
 | [onejev](https://kydlikebtc.github.io/awesome-jev/?lang=en#onejev) | ★100+ | — |
 | [onlyread](https://kydlikebtc.github.io/awesome-jev/?lang=en#onlyread) | ★100+ | — |
@@ -182,6 +186,7 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [os1-her](https://kydlikebtc.github.io/awesome-jev/?lang=en#os1-her) | ★100+ | — |
 | [oxlint-plugin-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#oxlint-plugin-jev) | ★100+ | — |
 | [phocinae-largha](https://kydlikebtc.github.io/awesome-jev/?lang=en#phocinae-largha) | ★100+ | — |
+| [pi-durable-news-agent](https://kydlikebtc.github.io/awesome-jev/?lang=en#pi-durable-news-agent) | ★100+ | — |
 | [pi-fabric](https://kydlikebtc.github.io/awesome-jev/?lang=en#pi-fabric) | ★100+ | — |
 | [practical-data](https://kydlikebtc.github.io/awesome-jev/?lang=en#practical-data) | ★100+ | — |
 | [quicksilver](https://kydlikebtc.github.io/awesome-jev/?lang=en#quicksilver) | ★100+ | — |
@@ -217,7 +222,7 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 
 ## Other machine translations a signal flags · 被信号标出的其他机翻
 
-413 rows below ★100+, in the same order. · 共 413 行，低于 ★100+，顺序同上。
+412 rows below ★100+, in the same order. · 共 412 行，低于 ★100+，顺序同上。
 
 | Row · 行 | Stars · 星标 | Signals · 信号 |
 | --- | --- | --- |
@@ -241,6 +246,7 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [clash-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#clash-jev) | ★10+ | `short` 0.27 |
 | [cultivar](https://kydlikebtc.github.io/awesome-jev/?lang=en#cultivar) | ★10+ | `short` 0.22 |
 | [dejevu](https://kydlikebtc.github.io/awesome-jev/?lang=en#dejevu) | ★10+ | `short` 0.27 |
+| [diffjury](https://kydlikebtc.github.io/awesome-jev/?lang=en#diffjury) | ★10+ | `short` 0.27 |
 | [diffusion-jev-sglang](https://kydlikebtc.github.io/awesome-jev/?lang=en#diffusion-jev-sglang) | ★10+ | `ascii` 0.63 |
 | [discern](https://kydlikebtc.github.io/awesome-jev/?lang=en#discern) | ★10+ | `short` 0.17 |
 | [dsh-jev-buberlo](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-jev-buberlo) | ★10+ | `ascii` 0.64 |
@@ -384,7 +390,6 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [typesafe-sdk-go-valksor](https://kydlikebtc.github.io/awesome-jev/?lang=en#typesafe-sdk-go-valksor) |  | `numbers` `1` · `ascii` 0.78 |
 | [typesafe-sdk-php-valksor](https://kydlikebtc.github.io/awesome-jev/?lang=en#typesafe-sdk-php-valksor) |  | `numbers` `1` · `ascii` 0.79 |
 | [actiongate-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#actiongate-jev) |  | `short` 0.17 |
-| [adk-python](https://kydlikebtc.github.io/awesome-jev/?lang=en#adk-python) |  | `ascii` 0.70 |
 | [agent-fastpath](https://kydlikebtc.github.io/awesome-jev/?lang=en#agent-fastpath) |  | `short` 0.10 |
 | [agent-handoff-gate](https://kydlikebtc.github.io/awesome-jev/?lang=en#agent-handoff-gate) |  | `short` 0.17 |
 | [agent-jev-tetris](https://kydlikebtc.github.io/awesome-jev/?lang=en#agent-jev-tetris) |  | `short` 0.27 |
@@ -410,7 +415,6 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [decision-circuits](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-circuits) |  | `short` 0.24 |
 | [decision-model-sdk-rust](https://kydlikebtc.github.io/awesome-jev/?lang=en#decision-model-sdk-rust) |  | `ascii` 0.68 |
 | [deepseek-harness-jev-pre-compaction](https://kydlikebtc.github.io/awesome-jev/?lang=en#deepseek-harness-jev-pre-compaction) |  | `short` 0.12 |
-| [diffjury](https://kydlikebtc.github.io/awesome-jev/?lang=en#diffjury) |  | `short` 0.27 |
 | [discoprint](https://kydlikebtc.github.io/awesome-jev/?lang=en#discoprint) |  | `short` 0.27 |
 | [draftpulse](https://kydlikebtc.github.io/awesome-jev/?lang=en#draftpulse) |  | `short` 0.26 |
 | [dsh-decide](https://kydlikebtc.github.io/awesome-jev/?lang=en#dsh-decide) |  | `ascii` 0.63 |
@@ -421,5 +425,6 @@ Chinese summaries a model translated (`zh_machine: true`), for a person to repla
 | [everything-about-jev](https://kydlikebtc.github.io/awesome-jev/?lang=en#everything-about-jev) |  | `short` 0.27 |
 | [ex-typesafe-ai](https://kydlikebtc.github.io/awesome-jev/?lang=en#ex-typesafe-ai) |  | `ascii` 0.62 |
 | [extremely-specific-council](https://kydlikebtc.github.io/awesome-jev/?lang=en#extremely-specific-council) |  | `short` 0.20 |
+| [fast-compaction-dsh](https://kydlikebtc.github.io/awesome-jev/?lang=en#fast-compaction-dsh) |  | `short` 0.19 |
 
-…and 213 more, in the same order; `python3 scripts/zh_audit.py --json` lists every machine translation. · 另有 213 行未列出，顺序相同；`python3 scripts/zh_audit.py --json` 会列出全部机翻。
+…and 212 more, in the same order; `python3 scripts/zh_audit.py --json` lists every machine translation. · 另有 212 行未列出，顺序相同；`python3 scripts/zh_audit.py --json` 会列出全部机翻。

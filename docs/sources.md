@@ -16,8 +16,8 @@ list by list below.
 <!-- sources:start -->
 | Source | URL | Rows |
 | --- | --- | --- |
+| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1959 |
 | sibling-list aggregate (docs/sibling-lists.txt) | <https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt> | 1876 |
-| Sibling directories linking the row's repository (one `owner/name` item per list, read weekly) | [each list, below](#sibling-directories-linking-catalogued-repositories) | 1861 |
 | GitHub code search | <https://github.com/search> | 51 |
 | TypeSafe AI docs index | <https://docs.typesafe.ai/llms.txt> | 36 |
 | author submission | various | 29 |
@@ -71,47 +71,48 @@ same README under each, and it is counted once, under the name listed first.
 <!-- citations:start -->
 | Sibling directory | Catalogued rows whose repository its README links |
 | --- | --- |
-| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1457 |
-| [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1168 |
-| [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1086 |
-| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 866 |
-| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 722 |
-| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 653 |
+| [Omrigotlieb/awesome-jev](https://github.com/Omrigotlieb/awesome-jev) | 1547 |
+| [hellogumbo/awesome-jev](https://github.com/hellogumbo/awesome-jev) | 1192 |
+| [daftAI2026/awesome-jev](https://github.com/daftAI2026/awesome-jev) | 1136 |
+| [AppitStudio/awesome-jev](https://github.com/AppitStudio/awesome-jev) | 940 |
+| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 725 |
+| [RadRebelSam/awesome-jev](https://github.com/RadRebelSam/awesome-jev) | 666 |
 | [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | 604 |
-| [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 544 |
-| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 408 |
-| [ozers/jevsome-projects](https://github.com/ozers/jevsome-projects) | 391 |
-| [robokrunch/awesome-jev](https://github.com/robokrunch/awesome-jev) | 366 |
-| [wh000wh000/awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live) | 354 |
-| [jqueryscript/awesome-jev](https://github.com/jqueryscript/awesome-jev) | 337 |
-| [valentynkit/awesome-jev-typesafe](https://github.com/valentynkit/awesome-jev-typesafe) | 286 |
-| [hdjekuue/awesome-jev](https://github.com/hdjekuue/awesome-jev) | 278 |
-| [tanxarx/awesome-jev](https://github.com/tanxarx/awesome-jev) | 236 |
-| [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | 229 |
+| [MrJev/awesome-jev](https://github.com/MrJev/awesome-jev) | 571 |
+| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 409 |
+| [ozers/jevsome-projects](https://github.com/ozers/jevsome-projects) | 401 |
+| [robokrunch/awesome-jev](https://github.com/robokrunch/awesome-jev) | 392 |
+| [wh000wh000/awesome-jev-live](https://github.com/wh000wh000/awesome-jev-live) | 359 |
+| [jqueryscript/awesome-jev](https://github.com/jqueryscript/awesome-jev) | 347 |
+| [valentynkit/awesome-jev-typesafe](https://github.com/valentynkit/awesome-jev-typesafe) | 284 |
+| [hdjekuue/awesome-jev](https://github.com/hdjekuue/awesome-jev) | 276 |
+| [tanxarx/awesome-jev](https://github.com/tanxarx/awesome-jev) | 237 |
+| [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | 233 |
 | [stefanwebb/meta-awesome-jev](https://github.com/stefanwebb/meta-awesome-jev) | 221 |
+| [AnotiaWang/awesome-jev](https://github.com/AnotiaWang/awesome-jev) | 205 |
 | [AbdelStark/awesome-typesafe-jev](https://github.com/AbdelStark/awesome-typesafe-jev) | 204 |
-| [AnotiaWang/awesome-jev](https://github.com/AnotiaWang/awesome-jev) | 204 |
 | [JohnDotOwl/awesome-jev](https://github.com/JohnDotOwl/awesome-jev) | 194 |
 | [BeatAPI/awesome-jev](https://github.com/BeatAPI/awesome-jev) | 169 |
-| [fatwang2/awesome-jev](https://github.com/fatwang2/awesome-jev) | 167 |
-| [onlyoasis/awesome-jev-cases](https://github.com/onlyoasis/awesome-jev-cases) | 154 |
-| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | 153 |
+| [fatwang2/awesome-jev](https://github.com/fatwang2/awesome-jev) | 166 |
+| [onlyoasis/awesome-jev-cases](https://github.com/onlyoasis/awesome-jev-cases) | 161 |
 | [yzfly/awesome-jev-zh](https://github.com/yzfly/awesome-jev-zh) | 153 |
+| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | 152 |
 | [Gerry9000/awesome-jev](https://github.com/Gerry9000/awesome-jev) | 138 |
-| [kraayenjon/awesome-jev](https://github.com/kraayenjon/awesome-jev) | 136 |
+| [kraayenjon/awesome-jev](https://github.com/kraayenjon/awesome-jev) | 135 |
 | [Eurekaleo/awesome-jev-survey](https://github.com/Eurekaleo/awesome-jev-survey) | 106 |
-| [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) | 98 |
+| [OmniJev/awesome-jev-gallery](https://github.com/OmniJev/awesome-jev-gallery) | 101 |
+| [punk2898/awesome-jev-verified](https://github.com/punk2898/awesome-jev-verified) | 101 |
 | [Anil-matcha/awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | 97 |
-| [jtnkminimal/awesome-jev](https://github.com/jtnkminimal/awesome-jev) | 92 |
-| [sontakey/awesome-jev](https://github.com/sontakey/awesome-jev) | 92 |
+| [jtnkminimal/awesome-jev](https://github.com/jtnkminimal/awesome-jev) | 94 |
+| [sontakey/awesome-jev](https://github.com/sontakey/awesome-jev) | 94 |
 | [rhc98/awesome-jev](https://github.com/rhc98/awesome-jev) | 87 |
-| [charetterat/awesome-jev-essentials](https://github.com/charetterat/awesome-jev-essentials) | 79 |
+| [charetterat/awesome-jev-essentials](https://github.com/charetterat/awesome-jev-essentials) | 78 |
 | [anandi1989/awesome-jev-usecases](https://github.com/anandi1989/awesome-jev-usecases) | 68 |
-| [seeapi/awesome-jev-use-cases](https://github.com/seeapi/awesome-jev-use-cases) | 60 |
+| [seeapi/awesome-jev-use-cases](https://github.com/seeapi/awesome-jev-use-cases) | 59 |
 | [Li-Evan/awesome-jev](https://github.com/Li-Evan/awesome-jev) | 55 |
-| [Ai-trainee/awesome-jev](https://github.com/Ai-trainee/awesome-jev) | 50 |
+| [Ai-trainee/awesome-jev](https://github.com/Ai-trainee/awesome-jev) | 49 |
 | [Amal-David/awesome-jev](https://github.com/Amal-David/awesome-jev) | 49 |
-| [wuyoscar/jev-skill](https://github.com/wuyoscar/jev-skill) | 46 |
+| [wuyoscar/jev-skill](https://github.com/wuyoscar/jev-skill) | 47 |
 | [JingHao-Leon/awesome-jev-apps](https://github.com/JingHao-Leon/awesome-jev-apps) | 43 |
 | [Yifan-Lan/awesome-jev-robustness](https://github.com/Yifan-Lan/awesome-jev-robustness) | 41 |
 | [Promethe-us/awesome-jev](https://github.com/Promethe-us/awesome-jev) | 29 |
@@ -127,7 +128,6 @@ same README under each, and it is counted once, under the name listed first.
 | [Hiwoniu/Jev-Case](https://github.com/Hiwoniu/Jev-Case) | 0 |
 | [mizzlelover/jev-hub](https://github.com/mizzlelover/jev-hub) | 0 |
 | [OmniJev/awesome-jev](https://github.com/OmniJev/awesome-jev) | 0 |
-| [punk2898/awesome-jev-verified](https://github.com/punk2898/awesome-jev-verified) | 0 |
 | [theSekyi/jevusecases](https://github.com/theSekyi/jevusecases) | 0 |
 <!-- citations:end -->
 
@@ -163,10 +163,10 @@ Declared licences across the catalog's linked repositories:
 <!-- licences:start -->
 | Licence | Repositories |
 | --- | --- |
-| MIT | 1284 |
-| Apache-2.0 | 285 |
-| None declared | 269 |
-| NOASSERTION (non-standard terms) | 79 |
+| MIT | 1281 |
+| Apache-2.0 | 284 |
+| None declared | 266 |
+| NOASSERTION (non-standard terms) | 91 |
 | AGPL-3.0 | 26 |
 | GPL-3.0 | 11 |
 | BSD-3-Clause | 4 |
@@ -174,12 +174,11 @@ Declared licences across the catalog's linked repositories:
 | GPL-2.0 | 4 |
 | CC-BY-4.0 | 2 |
 | 0BSD | 1 |
-| CC-BY-NC-4.0 | 1 |
 | LGPL-2.1 | 1 |
 | LGPL-3.0 | 1 |
 <!-- licences:end -->
 
-In all, <!--n:no_licence-->269<!--/n--> linked projects declare no licence. If you
+In all, <!--n:no_licence-->266<!--/n--> linked projects declare no licence. If you
 plan to reuse code from one, that is a blocker, not a detail — check before you
 copy.
 

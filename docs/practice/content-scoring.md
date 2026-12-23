@@ -37,9 +37,9 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 <!-- primitives:start -->
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
-| `choice` | 14 | 64 | 57 |
-| `score` | 12 | 68 | 48 |
-| `noul` | 11 | 75 | 71 |
+| `choice` | 14 | 64 | 56 |
+| `score` | 12 | 68 | 49 |
+| `noul` | 11 | 75 | 72 |
 
 Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 64 · `noul` 10 · `score` + `noul` 8 · `choice` 6 · `choice` + `noul` 4 · `choice` + `score` 4 · `score` 4.
 <!-- primitives:end -->
