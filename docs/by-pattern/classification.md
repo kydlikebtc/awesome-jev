@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 348 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 356 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 336 · wire shape 3 · example only 0 · independent reports 36 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 343 · wire shape 4 · example only 0 · independent reports 36 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -455,6 +455,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Basura Vision](https://github.com/sipelepis/basura-vision)** — Windows app and pipeline that finds waste in video and sorts each item into the four bins Philippine law requires: a local detector or Jev's own box search proposes regions, and Jev checks each crop is a separate solid object and picks its material, asked in two option orders. <sub>(written by a model)</sub>
   <sub>`Project` · sipelepis · `JS` · `choice` · `noul` · call site [`src/questions.js`](https://github.com/sipelepis/basura-vision/blob/HEAD/src/questions.js), read by a model 2026-11-30 · ⚠ `no licence` `vendor numbers`</sub>
 
+- **[btc-jev-signal](https://github.com/WebGrga/btc-jev-signal)** — Experimental multi-horizon BTC signal generator using TypeSafe Jev probabilities and Binance market data. <sub>(earlier upstream description)</sub>
+  <sub>`Project` · webgrga · `TS` · call site [`src/experiment-jev.ts`](https://github.com/WebGrga/btc-jev-signal/blob/HEAD/src/experiment-jev.ts), read 2026-09-22 · ⚠ `no licence`</sub>
+
 - **[btx-skill-jev-judge](https://github.com/bitranox/btx-skill-jev-judge)** — Claude Code plugin with one skill, jev-judge: when the same judgment repeats over many items, such as labelling 600 support tickets, Claude hands it to Jev through a tested command-line tool that asks each item a noul, choice or score instead of reading every item into its own context. <sub>(written by a model)</sub>
   <sub>`Plugin` · bitranox · `Py` · `noul` · `choice` · `score` · call site [`src/btx_skill_jev_judge/adapters/jev/client.py`](https://github.com/bitranox/btx-skill-jev-judge/blob/HEAD/src/btx_skill_jev_judge/adapters/jev/client.py), read by a model 2026-11-25</sub>
 
@@ -554,6 +557,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Email classifier bake-off: spaCy vs Jev vs Claude](https://github.com/oluies/jev-vs-spacy)** — Braintrust eval that runs spaCy text classifiers, Jev, the open Laya model and Claude on the same two email tasks, spam detection and support routing in English and Swedish, with the same test rows and scorers. Jev is reached through Pydantic AI. <sub>(written by a model)</sub>
   <sub>`Benchmark` · oluies · `Py` · `choice` · call site [`settings.py`](https://github.com/oluies/jev-vs-spacy/blob/HEAD/settings.py), read by a model 2026-12-12</sub>
 
+- **[emoji-jev](https://github.com/colinmcdermott/emoji-jev)** — Emoji autocomplete at the speed of typing. TypeSafe AI Jev on a Whop-hosted TanStack Start app. <sub>(upstream description)</sub>
+  <sub>`Project` · colinmcdermott · `TS` · call site [`src/jev.ts`](https://github.com/colinmcdermott/emoji-jev/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `no licence`</sub>
+
 - **[ex-regex](https://github.com/nothans/ex-regex)** — Python library shaped like the re module whose find, replace, split, filter and extract decide each match by meaning: Jev judges candidate spans of the input, so every match is a verbatim slice with its offsets, never invented text. <sub>(written by a model)</sub>
   <sub>`Project` · nothans · `Py` · `noul` · `choice` · `score` · call site [`src/exregex/backends.py`](https://github.com/nothans/ex-regex/blob/HEAD/src/exregex/backends.py), read by a model 2026-11-11</sub>
 
@@ -583,6 +589,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Heliotrope](https://github.com/StellarieX/Heliotrope)** — Household and EV charging scheduler that compares charging plans on a shared feeder: when configured, Jev classifies each saved household load (how it can be scheduled, what kind it is) and scores how essential each appliance is, and the scheduler uses the answers. <sub>(written by a model)</sub>
   <sub>`Project` · StellarieX · `Py` · `choice` · `score` · call site [`backend/app/services/jev_client.py`](https://github.com/StellarieX/Heliotrope/blob/HEAD/backend/app/services/jev_client.py), read by a model 2026-12-12</sub>
+
+- **[hermes-jev-curator](https://github.com/anpicasso/hermes-jev-curator)** — Typed Jev relation governance and safe archive plans for Hermes Curator <sub>(upstream description)</sub>
+  <sub>`Project` · anpicasso · `Py` · call site [`plugin/transport.py`](https://github.com/anpicasso/hermes-jev-curator/blob/HEAD/plugin/transport.py), read 2026-09-24</sub>
 
 - **[himalaya-jev-mail-classify](https://github.com/initrd/himalaya-jev-mail-classify)** — Label and prioritise Gmail with a language model. Reads mail through himalaya, classifies each thread with Jev (TypeSafe) over OpenRouter, and applies Gmail labels and colours. Dry run by default, idempotent, no state file. <sub>(upstream description)</sub>
   <sub>`Project` · initrd · `Py` · call site [`mail_classify.py`](https://github.com/initrd/himalaya-jev-mail-classify/blob/HEAD/mail_classify.py), read 2026-09-24</sub>
@@ -800,6 +809,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-vs-pii](https://github.com/alanviollier/jev-vs-pii)** — Measures how well Jev finds personal information to mask, against Presidio, GLiNER, regex and current LLMs, on court judgments and synthetic text. Jev reads each passage with noul and choice questions about which words identify someone and what kind of information they are. <sub>(written by a model)</sub>
   <sub>`Benchmark` · alanviollier · `Py` · `noul` · `choice` · call site [`jev_vs_pii/clients/decisions.py`](https://github.com/alanviollier/jev-vs-pii/blob/HEAD/jev_vs_pii/clients/decisions.py), read by a model 2026-11-17</sub>
 
+- **[jev-wingman](https://github.com/1104480426-hash/jev-wingman)** — 基于 Jev 的聊天决策辅助，不挑 App（QQ / 微信 / 飞书皆可）· An on-device chat co-pilot that returns typed verdicts instead of prose, built on Jev
+  <sub>`Project` · 1104480426-hash · `Java` · call site [`app/src/ai/jev/assist/Prefs.java`](https://github.com/1104480426-hash/jev-wingman/blob/HEAD/app/src/ai/jev/assist/Prefs.java), read 2026-09-22</sub>
+
 - **[jev-yt-time-saver](https://github.com/jaibhasin/jev-yt-time-saver)** — A Chrome extension that covers distracting YouTube videos with Jev. Show anyway whenever you want. <sub>(upstream description)</sub>
   <sub>`Plugin` · jaibhasin · `JS` · call site [`background/background.js`](https://github.com/jaibhasin/jev-yt-time-saver/blob/HEAD/background/background.js), read 2026-09-22 · ⚠ `no licence`</sub>
 
@@ -841,6 +853,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevmod](https://github.com/ohernandezdev/jevmod)** — Moderation for communities and apps, powered by Jev (TypeSafe): probabilities per category, thresholds you own. Discord/Telegram/Reddit bots, CLI, Python, npm, HTTP API, MCP. <sub>(upstream description)</sub>
   <sub>`Plugin` · ohernandezdev · `Py` · call site [`jevmod/judge.py`](https://github.com/ohernandezdev/jevmod/blob/HEAD/jevmod/judge.py), read 2026-09-24</sub>
+
+- **[jevopt](https://github.com/Ramneet-Singh/jevopt)** — Making intelligent compiler optimisation decisions with Jev <sub>(upstream description)</sub>
+  <sub>`Project` · ramneet-singh · `Py` · call site [`src/jevopt/cli.py`](https://github.com/Ramneet-Singh/jevopt/blob/HEAD/src/jevopt/cli.py), read 2026-09-22</sub>
 
 - **[jevskill](https://github.com/lazniak/jevskill)** — Agent skill for Claude Code, Codex and 20 other agents that hands big tool output to Jev instead of the main model: it splits a log into blocks, asks Jev which ones matter, and passes only the few relevant lines on. Its script also asks any noul, choice or score question from the command line. <sub>(written by a model)</sub>
   <sub>`Plugin` · lazniak · `Py` · `noul` · `choice` · `score` · call site [`skills/jev/scripts/jev_query.py`](https://github.com/lazniak/jevskill/blob/HEAD/skills/jev/scripts/jev_query.py), read by a model 2026-11-15 · ⚠ `vendor numbers`</sub>
@@ -899,6 +914,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Mechanical Jev](https://github.com/Lasimeri/Mechanical-Jev)** — Rust client, command line and terminal interface for System One questions. Besides one-off queries, its gate acts, asks for review or escalates on each answer, label and rank run questions over many inputs, and a Claude Code hook asks you before a shell command it reads as risky. <sub>(written by a model)</sub>
   <sub>`SDK` · Lasimeri · `Rs` · `noul` · `choice` · `score` · call site [`src/client.rs`](https://github.com/Lasimeri/Mechanical-Jev/blob/HEAD/src/client.rs), read by a model 2026-11-17 · ⚠ `vendor numbers`</sub>
 
+- **[MedDecide](https://github.com/abhinand5/MedDecide)** — Not Jev: Osler-9B and Osler-4B, open medical decision models that return calibrated probabilities for noul, choice and score questions about a clinical state, asked in Jev's request shape through a system_one method, plus MedDecide-Bench, a 14-model benchmark the authors' Osler-9B tops. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · abhinand5 · `Py` · `noul` · `choice` · `score` · cited file [`scripts/bench/eval_public_bench.py`](https://github.com/abhinand5/MedDecide/blob/HEAD/scripts/bench/eval_public_bench.py), read by a model 2026-12-24 · ⚠ `not Jev itself` `no licence` `vendor numbers`</sub>
+
 - **[Medplum Provider + Jev](https://github.com/vintasoftware/medplum-provider-jev)** — Guided demo in the Medplum Provider App: when a follow-up visit is finished, a Medplum Bot asks Jev whether the note's dose of each medication agrees with the outside discharge summary (choice), which sentence states it (choice) and whether the note mentions the hospital stay (noul). <sub>(written by a model)</sub>
   <sub>`Project` · vintasoftware · `TS` · `choice` · `noul` · call site [`provider/bots/consistency.ts`](https://github.com/vintasoftware/medplum-provider-jev/blob/HEAD/provider/bots/consistency.ts), read by a model 2026-11-15 · ⚠ `no licence` `vendor numbers`</sub>
 
@@ -931,6 +949,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — Jev-powered model-judged permission gate for OMP (TypeSafe System One) <sub>(upstream description)</sub>
   <sub>`Project` · strml · `TS` · call site [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts), read 2026-09-22 · ⚠ `archived`</sub>
+
+- **[omp-jevify](https://github.com/ericjuta/omp-jevify)** — Oh My Pi plugin with a jevify skill and an extraction tool: it prepares source-backed evidence, then has Jev judge repeated rubric questions through the host's judge_batch, such as whether changed hunks match a stated contract or review findings match the cited code. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ericjuta · `Py` · call site [`skills/jevify/jevify.py`](https://github.com/ericjuta/omp-jevify/blob/HEAD/skills/jevify/jevify.py), read by a model 2026-12-24</sub>
 
 - **[one-system](https://github.com/rawwerks/one-system)** — Use local and hosted classifiers aka decision models aka Jev-like models, all through a single TypeSafe API <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · rawwerks · `TS` · cited file [`examples/public_release_review.py`](https://github.com/rawwerks/one-system/blob/HEAD/examples/public_release_review.py), read 2026-09-22 · ⚠ `not Jev itself`</sub>
@@ -1018,6 +1039,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[tab-bouncer](https://github.com/MANISH007700/tab-bouncer)** — Chrome extension that closes the tabs you don't need, judged by TypeSafe's Jev in one call. Tell it what you're doing; it shows the rest the door. <sub>(upstream description)</sub>
   <sub>`Plugin` · manish007700 · `JS` · call site [`judge.js`](https://github.com/MANISH007700/tab-bouncer/blob/HEAD/judge.js), read 2026-09-24</sub>
+
+- **[TetraJev](https://github.com/feiliuem/tetrajev)** — Benchmark of TetraJev, a decision layer that reads two frozen open-weight Qwen3.5 models four ways with no fine-tuning or distillation, against Jev 1.13 on decision, classification and reranking suites; its scripts send Jev the same items through /v1/systemone for the comparison. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · feiliuem · `Py` · `choice` · call site [`scripts/run_jev_api.py`](https://github.com/feiliuem/tetrajev/blob/HEAD/scripts/run_jev_api.py), read by a model 2026-12-24 · ⚠ `vendor numbers`</sub>
 
 - **[Text classification with Jev](https://github.com/abhydesai/jev-text-classification)** — Runs Jev as a zero-shot text classifier with one choice question per document on IMDB, AG News and Banking77, and compares it with two chat models and a fine-tuned DistilBERT on accuracy and cost. <sub>(written by a model)</sub>
   <sub>`Benchmark` · abhydesai · `Py` · `choice` · call site [`classify_with_jev.py`](https://github.com/abhydesai/jev-text-classification/blob/HEAD/classify_with_jev.py), read by a model 2026-12-19</sub>

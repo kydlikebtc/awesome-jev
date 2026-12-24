@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 155 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 160 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 144 · 接口形态 3 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 147 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -210,7 +210,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[pi-jewter](https://github.com/bobuk/pi-jewter)** — 一个 Pi 扩展，为智能体的每一步挑选模型：选中 jewter/auto 后，每一步之前它都会问 Jev 这是什么任务、需要多强的能力，再从你配置的模型中选一个并设定思考强度。它还提供可选的上下文压缩。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · bobuk · `TS` · `choice` · `score` · 调用点 [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts)，2026-12-11 模型阅读</sub>
 
-- **[pi-model-router](https://github.com/alexei-led/pi-model-router)** — Pi 编程智能体的模型路由器，可以向 Pi 中注册的分类器（其参考配置用的是 Jev 1.14）在一次请求中最多问四个 choice：当前请求是否开启新任务、哪条已配置的路由适合正在进行的工作、任务的目标，以及所处阶段。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+- **[pi-model-router](https://github.com/alexei-led/pi-model-router)** — Pi 编程智能体的模型路由器，可以向 Pi 中注册的分类器（其参考配置用的是 Jev 1.16）在一次请求中最多问四个 choice：当前请求是否开启新任务、哪条已配置的路由适合正在进行的工作、任务的目标，以及所处阶段。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · alexei-led · `TS` · `choice` · 引用文件 [`docs/examples/classifier-catalog.ts`](https://github.com/alexei-led/pi-model-router/blob/HEAD/docs/examples/classifier-catalog.ts)，2026-11-19 模型阅读</sub>
 
 - **[pi-shift-router](https://github.com/green-dalii/pi-shift-router)** — pi 编程智能体的扩展，把每一轮对话分配给快速档或高能力档模型，并在限流或额度耗尽时自动切换。其判定器可以是 Jev 这样的决策模型：一个选择题决定档位，一个是非题决定是否把任务交给子智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
@@ -227,6 +227,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[understudy](https://github.com/Endgame-Labs/understudy)** — 面向 System One 模型、只用 CPU 的即插即用代理：把每个 /v1/systemone 请求转发给 Jev 等主模型，按问题用主模型的答案训练小型 CPU 模型；某个问题的学生模型接近主模型水平后就由它作答，并持续用主模型抽查它。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · Endgame-Labs · `Rs` · `choice` · `noul` · `score` · 调用点 [`src/serve.rs`](https://github.com/Endgame-Labs/understudy/blob/HEAD/src/serve.rs)，2026-11-13 模型阅读</sub>
+
+- **[auto-mode-for-paseo](https://github.com/obetomuniz/auto-mode-for-paseo)** — 一个 Paseo provider，用 Jev 路由 Codex 的每一轮。 <sub>(机翻)</sub>
+  <sub>`插件` · obetomuniz · `TS` · 调用点 [`server/jev.ts`](https://github.com/obetomuniz/auto-mode-for-paseo/blob/HEAD/server/jev.ts)，2026-09-22 阅读</sub>
 
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain 的讲解兼集成实操：三种问题类型，加上模型路由、以及在高风险工具调用执行前拦截它。
   <sub>`文章` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `厂商自报数据`</sub>
@@ -324,6 +327,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Switch](https://github.com/ARCJ137442/SysTorch)** — 一个轻量的 Jev 协议网关：对外提供 POST /v1/systemone，并按可编辑的路由图把每次调用转发到上游（TypeSafe、Vercel、OpenRouter、Laya 或本地服务），支持优先级和故障切换。Rust 守护进程，附带 React 控制台、Tauri 桌面应用和 Docker 镜像。文档以中文为主。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arcj137442 · `Rs` · `TS` · 调用点 [`rs/crates/systorch-daemon/src/admin.rs`](https://github.com/ARCJ137442/SysTorch/blob/HEAD/rs/crates/systorch-daemon/src/admin.rs)，2026-10-24 模型阅读</sub>
 
+- **[jev-cascade](https://github.com/rlisml/jev-cascade)** — 不是 Jev：一篇关于“仅预填充”决策模型置信度级联的论文代码：小型开放模型先在完整标签菜单上回答每一项，只有最没把握的那部分再交给更大的模型重答，全部通过 Jev 结构的 /v1/systemone 请求发给本地服务器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · rlisml · `Py` · `choice` · 引用文件 [`scripts/battery_jev.py`](https://github.com/rlisml/jev-cascade/blob/HEAD/scripts/battery_jev.py)，2026-12-24 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
+
 - **[jev-claude-router](https://github.com/Flam1ngFir3ball/jev-claude-router)** — 一个 Claude Code 插件，为每个回合选择模型档位和推理力度：Jev 选出应处理该提示的档位，并评估需要多少思考，插件再结合上下文大小、置信度和价格核对答案，然后改写该回合的每个模型请求。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Flam1ngFir3ball · `TS` · `choice` · `score` · 调用点 [`hooks/jev.ts`](https://github.com/Flam1ngFir3ball/jev-claude-router/blob/HEAD/hooks/jev.ts)，2026-11-29 模型阅读</sub>
 
@@ -418,7 +424,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`插件` · Tatendaz · `Py` · `choice` · 调用点 [`plugins/codex-model-advisor/scripts/advisor.py`](https://github.com/Tatendaz/model-picker/blob/HEAD/plugins/codex-model-advisor/scripts/advisor.py)，2026-12-09 模型阅读</sub>
 
 - **[model-router](https://github.com/Akurganow/model-router)** — 一个用于 Claude Code、Oh My Pi、OpenClaw 和 Hermes Agent 的插件，为每个子代理任务挑选模型和思考力度：它向决策模型（默认是 Jev）提出两道评分题，即任务需要多少判断、工作量有多大，再把答案映射到某一档。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · Akurganow · `TS` · `score` · 调用点 [`src/core/scoring/makers/typesafe.ts`](https://github.com/Akurganow/model-router/blob/HEAD/src/core/scoring/makers/typesafe.ts)，2026-12-02 模型阅读</sub>
+  <sub>`插件` · Akurganow · `TS` · `score` · 调用点 [`src/core/scoring/provider-modules/typesafe.ts`](https://github.com/Akurganow/model-router/blob/HEAD/src/core/scoring/provider-modules/typesafe.ts)，2026-12-02 模型阅读</sub>
 
 - **[model-router-python](https://github.com/TheCoder30ec4/model_router_python)** — Python 库：针对每个提示，先排除上下文、输出长度或预算不合适的模型，再结合实时价格和限额让 Jev 从剩下的模型里选一个，返回模型 id 由你的代码去调用；经 jevai.org 或 OpenRouter 调用 Jev。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · TheCoder30ec4 · `Py` · `choice` · 调用点 [`src/model_router/jev.py`](https://github.com/TheCoder30ec4/model_router_python/blob/HEAD/src/model_router/jev.py)，2026-11-11 模型阅读</sub>
@@ -428,6 +434,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[omp-maestro](https://github.com/hsmoviich/omp-maestro)** — 一个面向 oh-my-pi 编码代理的插件和技能合集，作者自己写的部分是一个 Jev 路由器：Jev 为任务选择执行者类别、判断是否委派，并针对每个提示选择模型档位、评估复杂度以及换用更便宜的模型是否稳妥。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hsmoviich · `TS` · `choice` · `noul` · `score` · 调用点 [`extensions/jev-router.ts`](https://github.com/hsmoviich/omp-maestro/blob/HEAD/extensions/jev-router.ts)，2026-12-09 模型阅读</sub>
+
+- **[Open Model Gateway](https://github.com/Arwin-K/open-model-gateway)** — 不是 Jev：一个终端应用，在 Apple Silicon 上把每条提示路由到本地 Qwen 模型：它以 Jev 的 choice 结构询问决策模型哪一档能回答——默认是进程内的 Laya，也可以通过 Ollama 的 System One 端点使用 NVIDIA 的 Nemotron 3.5 Decision，并以 DistilBERT 作为后备。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · Arwin-K · `Py` · `choice` · 引用文件 [`src/laya_gateway/routing/nemotron.py`](https://github.com/Arwin-K/open-model-gateway/blob/HEAD/src/laya_gateway/routing/nemotron.py)，2026-12-24 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
 - **[opencode-jev-pre-llm](https://github.com/murilogteixeira/opencode-jev-pre-llm)** — 一个 OpenCode 插件，在大模型推理之前就每条提示询问 Jev：是否只有唯一客观正确的答案、确定性有多高、该直接作答还是需要推理，然后把这一提示注入会话。Jev 不可用时放行，不影响会话。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · murilogteixeira · `TS` · `noul` · `score` · `choice` · 调用点 [`src/jev/client.ts`](https://github.com/murilogteixeira/opencode-jev-pre-llm/blob/HEAD/src/jev/client.ts)，2026-12-15 模型阅读</sub>
@@ -453,6 +462,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[reflex](https://github.com/ursuciprian/reflex)** — 面向 Claude Code、Codex CLI、opencode 和 pi 的执行前钩子。工具运行前，它可以问 Jev：这次调用是否会改动、外泄或偏离任务（noul），影响范围多大（score），属于哪个环境（choice）；它还防范提示注入，并挑选 LiteLLM 模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ursuciprian · `JS` · `noul` · `score` · `choice` · 调用点 [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs)，2026-11-14 模型阅读</sub>
 
+- **[s1kit](https://github.com/Eliot5566/s1kit)** — Python 命令行工具、库和 GitHub Action，用你自己的标注样例测试、校准和路由 System One 决策模型：它让每个已配置的模型（包括 Jev）跑同一套测试，按目标精度为每个问题选出置信度阈值，并在没把握时从最便宜的模型逐级升级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Eliot5566 · `Py` · 调用点 [`src/s1kit/providers.py`](https://github.com/Eliot5566/s1kit/blob/HEAD/src/s1kit/providers.py)，2026-12-24 模型阅读</sub>
+
 - **[smart-switch](https://github.com/reycn/smart-switch)** — 用前沿 AI 重新想象的 macOS 窗口切换器，由 Jev 做预测。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · reycn · `Swift` · 调用点 [`core/src/lib.rs`](https://github.com/reycn/smart-switch/blob/HEAD/core/src/lib.rs)，2026-09-22 阅读</sub>
 
@@ -473,6 +485,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[system-one-router](https://github.com/mmornati/system-one-router)** — 一个兼容 OpenAI 和 Anthropic 接口的网关：由 System One 模型为每条提示挑选 System Two 大模型；它向 Jev 询问提示的难度和风险，并路由到足够胜任的最便宜模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mmornati · `Go` · `score` · `choice` · `noul` · 调用点 [`internal/decision/decision.go`](https://github.com/mmornati/system-one-router/blob/HEAD/internal/decision/decision.go)，2026-12-18 模型阅读</sub>
+
+- **[thinkdial](https://github.com/DmitryBMsk/thinkdial)** — Claude Code mod，按任务设定推理力度：在每一轮之前，以及每个子智能体和 Codex 委派之前，由 Jev 回答任务层级的 choice、0–3 的力度 score，以及任务是否有风险的 noul；只有越过置信度门槛时，钩子才提高或降低力度；任何失败都按放行处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · DmitryBMsk · `TS` · `choice` · `score` · `noul` · 调用点 [`hooks/policy.ts`](https://github.com/DmitryBMsk/thinkdial/blob/HEAD/hooks/policy.ts)，2026-12-24 模型阅读</sub>
 
 - **[tiershift](https://github.com/iamvatsalpatel/tiershift)** — 模型路由器：每个请求都从最便宜的档位开始，只有当 Jev 给出的信号（多步推理、难度、风险高低、安全）越过 YAML 策略时才往上升。在作者的 120 条提示上，它以低 40% 的成本达到旗舰模型的质量；而单用快速模型也得到同样的分数，成本只有 3%。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · iamvatsalpatel · `TS` · 调用点 [`bench/experiments/gate-experiment.ts`](https://github.com/iamvatsalpatel/tiershift/blob/HEAD/bench/experiments/gate-experiment.ts)，2026-09-22 阅读</sub>

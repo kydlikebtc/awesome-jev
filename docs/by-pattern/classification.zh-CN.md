@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 348 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 356 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 336 · 接口形态 3 · 仅示例 0 · 独立报告 36 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 343 · 接口形态 4 · 仅示例 0 · 独立报告 36 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -455,6 +455,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Basura Vision](https://github.com/sipelepis/basura-vision)** — 一个 Windows 应用和处理流程，在视频里找出垃圾，并把每件分到菲律宾法律规定的四类垃圾桶：由本地检测器或 Jev 自带的框选搜索给出候选区域，再由 Jev 判断每个裁剪图是否为独立的实体物件，并选出其材质，选项按两种顺序各问一次。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · sipelepis · `JS` · `choice` · `noul` · 调用点 [`src/questions.js`](https://github.com/sipelepis/basura-vision/blob/HEAD/src/questions.js)，2026-11-30 模型阅读 · ⚠ `无许可证` `厂商自报数据`</sub>
 
+- **[btc-jev-signal](https://github.com/WebGrga/btc-jev-signal)** — 实验性的多周期 BTC 信号生成器，使用 Jev 概率与交易所数据。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · webgrga · `TS` · 调用点 [`src/experiment-jev.ts`](https://github.com/WebGrga/btc-jev-signal/blob/HEAD/src/experiment-jev.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
 - **[btx-skill-jev-judge](https://github.com/bitranox/btx-skill-jev-judge)** — 一个只含一个技能 jev-judge 的 Claude Code 插件：当同一个判断要对大量条目重复进行（例如给 600 张客服工单打标签）时，Claude 通过一个经过测试的命令行工具把它交给 Jev，为每个条目问一个 noul、choice 或 score，而不必把每个条目都读进自己的上下文。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · bitranox · `Py` · `noul` · `choice` · `score` · 调用点 [`src/btx_skill_jev_judge/adapters/jev/client.py`](https://github.com/bitranox/btx-skill-jev-judge/blob/HEAD/src/btx_skill_jev_judge/adapters/jev/client.py)，2026-11-25 模型阅读</sub>
 
@@ -554,6 +557,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Email classifier bake-off: spaCy vs Jev vs Claude](https://github.com/oluies/jev-vs-spacy)** — 一个 Braintrust 评测，在同样的两类邮件任务（垃圾邮件识别，以及英语和瑞典语的客服路由）上，用相同的测试行和评分器比较 spaCy 文本分类器、Jev、开源 Laya 模型和 Claude。Jev 通过 Pydantic AI 调用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · oluies · `Py` · `choice` · 调用点 [`settings.py`](https://github.com/oluies/jev-vs-spacy/blob/HEAD/settings.py)，2026-12-12 模型阅读</sub>
 
+- **[emoji-jev](https://github.com/colinmcdermott/emoji-jev)** — 跟得上打字速度的 emoji 自动补全。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · colinmcdermott · `TS` · 调用点 [`src/jev.ts`](https://github.com/colinmcdermott/emoji-jev/blob/HEAD/src/jev.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
 - **[ex-regex](https://github.com/nothans/ex-regex)** — 形似 re 模块的 Python 库，其查找、替换、切分、过滤和提取都按语义判断每个匹配：由 Jev 判断输入里的候选片段，所以每个匹配都是带偏移量的原文切片，绝不会编造文本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · nothans · `Py` · `noul` · `choice` · `score` · 调用点 [`src/exregex/backends.py`](https://github.com/nothans/ex-regex/blob/HEAD/src/exregex/backends.py)，2026-11-11 模型阅读</sub>
 
@@ -583,6 +589,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Heliotrope](https://github.com/StellarieX/Heliotrope)** — 一个家庭用电与电动车充电调度器，在共用馈线上比较多种充电方案：配置后，Jev 会给每个保存的家庭负载分类（能否以及如何错峰、属于哪类），并为每个电器的重要程度打分，调度器据此安排。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · StellarieX · `Py` · `choice` · `score` · 调用点 [`backend/app/services/jev_client.py`](https://github.com/StellarieX/Heliotrope/blob/HEAD/backend/app/services/jev_client.py)，2026-12-12 模型阅读</sub>
+
+- **[hermes-jev-curator](https://github.com/anpicasso/hermes-jev-curator)** — 为 Hermes Curator 提供带类型的 Jev 关系治理与安全的归档计划。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · anpicasso · `Py` · 调用点 [`plugin/transport.py`](https://github.com/anpicasso/hermes-jev-curator/blob/HEAD/plugin/transport.py)，2026-09-24 阅读</sub>
 
 - **[himalaya-jev-mail-classify](https://github.com/initrd/himalaya-jev-mail-classify)** — 用语言模型给 Gmail 打标签、排优先级：通过 himalaya 读取邮件，用 Jev（TypeSafe）为每个会话分类。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · initrd · `Py` · 调用点 [`mail_classify.py`](https://github.com/initrd/himalaya-jev-mail-classify/blob/HEAD/mail_classify.py)，2026-09-24 阅读</sub>
@@ -800,6 +809,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-vs-pii](https://github.com/alanviollier/jev-vs-pii)** — 测量 Jev 找出需要遮蔽的个人信息的能力，与 Presidio、GLiNER、正则以及当下的 LLM 对比，数据是法院判决和合成文本。Jev 用 noul 和 choice 问题判断段落里哪些词能识别出某人、属于哪类信息。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · alanviollier · `Py` · `noul` · `choice` · 调用点 [`jev_vs_pii/clients/decisions.py`](https://github.com/alanviollier/jev-vs-pii/blob/HEAD/jev_vs_pii/clients/decisions.py)，2026-11-17 模型阅读</sub>
 
+- **[jev-wingman](https://github.com/1104480426-hash/jev-wingman)** — 基于 Jev 的聊天决策辅助，不挑 App（QQ／微信／飞书皆可），端上返回类型化判断。 <sub>(机翻)</sub>
+  <sub>`开源项目` · 1104480426-hash · `Java` · 调用点 [`app/src/ai/jev/assist/Prefs.java`](https://github.com/1104480426-hash/jev-wingman/blob/HEAD/app/src/ai/jev/assist/Prefs.java)，2026-09-22 阅读</sub>
+
 - **[jev-yt-time-saver](https://github.com/jaibhasin/jev-yt-time-saver)** — Chrome 扩展：用 Jev 遮住让人分心的 YouTube 视频，想看随时可展开。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · jaibhasin · `JS` · 调用点 [`background/background.js`](https://github.com/jaibhasin/jev-yt-time-saver/blob/HEAD/background/background.js)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
@@ -841,6 +853,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevmod](https://github.com/ohernandezdev/jevmod)** — 面向社区和应用的内容审核，由 Jev（TypeSafe）驱动：按类别给出概率，阈值由你掌控。支持 Discord。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ohernandezdev · `Py` · 调用点 [`jevmod/judge.py`](https://github.com/ohernandezdev/jevmod/blob/HEAD/jevmod/judge.py)，2026-09-24 阅读</sub>
+
+- **[jevopt](https://github.com/Ramneet-Singh/jevopt)** — 用 Jev 做智能的编译器优化决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ramneet-singh · `Py` · 调用点 [`src/jevopt/cli.py`](https://github.com/Ramneet-Singh/jevopt/blob/HEAD/src/jevopt/cli.py)，2026-09-22 阅读</sub>
 
 - **[jevskill](https://github.com/lazniak/jevskill)** — 供 Claude Code、Codex 等 20 多种智能体使用的技能，把大段工具输出交给 Jev 而不是主模型：先把日志切成块，问 Jev 哪些块要紧，只把少数相关的行传下去。它的脚本也能在命令行里提任意 noul、choice 或 score 问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · lazniak · `Py` · `noul` · `choice` · `score` · 调用点 [`skills/jev/scripts/jev_query.py`](https://github.com/lazniak/jevskill/blob/HEAD/skills/jev/scripts/jev_query.py)，2026-11-15 模型阅读 · ⚠ `厂商自报数据`</sub>
@@ -899,6 +914,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Mechanical Jev](https://github.com/Lasimeri/Mechanical-Jev)** — 面向 System One 问题的 Rust 客户端、命令行和终端界面。除单次查询外，gate 按每个回答决定执行、送审或上报，label 和 rank 对大量输入批量提问，还有一个 Claude Code 钩子会在它判断为危险的 shell 命令执行前先问你。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · Lasimeri · `Rs` · `noul` · `choice` · `score` · 调用点 [`src/client.rs`](https://github.com/Lasimeri/Mechanical-Jev/blob/HEAD/src/client.rs)，2026-11-17 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[MedDecide](https://github.com/abhinand5/MedDecide)** — 不是 Jev：Osler-9B 和 Osler-4B 是开放的医学决策模型，对关于临床状态的 noul、choice 和 score 问题返回校准后的概率，通过 system_one 方法以 Jev 的请求结构提问；另附 MedDecide-Bench，一个 14 个模型参与的基准，作者的 Osler-9B 位列第一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · abhinand5 · `Py` · `noul` · `choice` · `score` · 引用文件 [`scripts/bench/eval_public_bench.py`](https://github.com/abhinand5/MedDecide/blob/HEAD/scripts/bench/eval_public_bench.py)，2026-12-24 模型阅读 · ⚠ `并非 Jev 本身` `无许可证` `厂商自报数据`</sub>
+
 - **[Medplum Provider + Jev](https://github.com/vintasoftware/medplum-provider-jev)** — Medplum Provider App 里的引导式演示：一次随访结束时，Medplum Bot 问 Jev 病历里每种药物的剂量是否与外院出院小结一致（choice）、哪一句写了剂量（choice），以及病历是否提到住院（noul）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · vintasoftware · `TS` · `choice` · `noul` · 调用点 [`provider/bots/consistency.ts`](https://github.com/vintasoftware/medplum-provider-jev/blob/HEAD/provider/bots/consistency.ts)，2026-11-15 模型阅读 · ⚠ `无许可证` `厂商自报数据`</sub>
 
@@ -931,6 +949,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — 给 OMP 的模型裁决式权限闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · strml · `TS` · 调用点 [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts)，2026-09-22 阅读 · ⚠ `已归档`</sub>
+
+- **[omp-jevify](https://github.com/ericjuta/omp-jevify)** — Oh My Pi 插件，提供 jevify 技能和一个提取工具：先准备有出处的证据，再通过宿主的 judge_batch 让 Jev 判断反复出现的评分标准问题，例如改动的代码块是否符合声明的约定、审查发现是否与所引代码相符。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ericjuta · `Py` · 调用点 [`skills/jevify/jevify.py`](https://github.com/ericjuta/omp-jevify/blob/HEAD/skills/jevify/jevify.py)，2026-12-24 模型阅读</sub>
 
 - **[one-system](https://github.com/rawwerks/one-system)** — 通过统一接口使用本地与托管的分类器（即决策模型）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · rawwerks · `TS` · 引用文件 [`examples/public_release_review.py`](https://github.com/rawwerks/one-system/blob/HEAD/examples/public_release_review.py)，2026-09-22 阅读 · ⚠ `并非 Jev 本身`</sub>
@@ -1018,6 +1039,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[tab-bouncer](https://github.com/MANISH007700/tab-bouncer)** — 一个关闭多余标签页的 Chrome 扩展，由 TypeSafe Jev 一次调用完成判断。告诉它你在做什么即可。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · manish007700 · `JS` · 调用点 [`judge.js`](https://github.com/MANISH007700/tab-bouncer/blob/HEAD/judge.js)，2026-09-24 阅读</sub>
+
+- **[TetraJev](https://github.com/feiliuem/tetrajev)** — TetraJev 的基准测试：这个决策层以四种方式读取两个冻结的开放权重 Qwen3.5 模型，不做微调或蒸馏；它在决策、分类和重排序测试集上与 Jev 1.13 对比，其脚本通过 /v1/systemone 把相同的题目发给 Jev 进行比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · feiliuem · `Py` · `choice` · 调用点 [`scripts/run_jev_api.py`](https://github.com/feiliuem/tetrajev/blob/HEAD/scripts/run_jev_api.py)，2026-12-24 模型阅读 · ⚠ `厂商自报数据`</sub>
 
 - **[Text classification with Jev](https://github.com/abhydesai/jev-text-classification)** — 把 Jev 作为零样本文本分类器，对 IMDB、AG News 和 Banking77 的每篇文本提一个选择题，并在准确率和成本上与两个对话模型及一个微调的 DistilBERT 比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · abhydesai · `Py` · `choice` · 调用点 [`classify_with_jev.py`](https://github.com/abhydesai/jev-text-classification/blob/HEAD/classify_with_jev.py)，2026-12-19 模型阅读</sub>

@@ -11,9 +11,9 @@ Apart from `overview`, tool selection has the most rows whose cited file a perso
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 370 |
-| Citing one file in their repository (`evidence`) | 365 |
-| Of those, the file read by a person (`evidence.read_on`) | 225 |
+| Filed under this pattern | 373 |
+| Citing one file in their repository (`evidence`) | 368 |
+| Of those, the file read by a person (`evidence.read_on`) | 228 |
 | Of those, read only by a model (`evidence.model_read_on`) | 140 |
 | Of those, no reading recorded (a script's match only) | 0 |
 <!-- readings:end -->
@@ -37,9 +37,9 @@ Apart from `overview`, tool selection has the most rows whose cited file a perso
 <!-- primitives:start -->
 | Primitive | A person read the code calling it | A model read the code calling it | Only the text signal shows it |
 | --- | ---: | ---: | ---: |
-| `choice` | 25 | 122 | 115 |
+| `choice` | 25 | 122 | 116 |
 | `score` | 6 | 35 | 36 |
-| `noul` | 15 | 75 | 92 |
+| `noul` | 15 | 75 | 94 |
 
 Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` 61 · `choice` + `noul` 47 · `choice` + `score` + `noul` 36 · `noul` 6 · `choice` + `score` 3 · `score` 1 · `score` + `noul` 1.
 <!-- primitives:end -->

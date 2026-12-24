@@ -11,10 +11,10 @@ Content scoring puts a number or a band on something: a passage's relevance, a r
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 264 |
-| Citing one file in their repository (`evidence`) | 260 |
+| Filed under this pattern | 265 |
+| Citing one file in their repository (`evidence`) | 261 |
 | Of those, the file read by a person (`evidence.read_on`) | 166 |
-| Of those, read only by a model (`evidence.model_read_on`) | 94 |
+| Of those, read only by a model (`evidence.model_read_on`) | 95 |
 | Of those, no reading recorded (a script's match only) | 0 |
 <!-- readings:end -->
 

@@ -1259,6 +1259,59 @@
     }
   },
   {
+    "slug": "jev-flash-router",
+    "title": "jev-flash-router",
+    "summary": "open-sourced jev-flash-router: an MCP server for TypeSafe's new Jev model. AI coding agents waste hundreds of reasoning tokens just deciding which file to edit, which route to pick, or whether a diff breaks tests. Jev evaluates state and outputs calibrated probabilities. Works with Cursor, Wind",
+    "summary_zh": "开源的 jev-flash-router：给 Jev 的 MCP server。",
+    "zh_machine": true,
+    "url": "https://github.com/Ravinder82/jev-flash-router",
+    "kind": "plugin",
+    "patterns": [
+      "content-scoring",
+      "human-escalation"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "ravinder82",
+      "url": "https://github.com/ravinder82"
+    },
+    "has_code": true,
+    "stars": 4,
+    "repo_license": "MIT",
+    "repo_created_at": "2026-09-18T10:01:41Z",
+    "repo_pushed_at": "2026-09-20T03:12:49Z",
+    "repo_commits": 16,
+    "evidence": {
+      "path": "dist/index.js",
+      "matched": [
+        "typesafe/jev",
+        "jev-latest"
+      ],
+      "read_on": "2026-09-22"
+    },
+    "first_seen": "2026-09-22",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "heyjunpenn/awesome-jev",
+        "url": "https://github.com/heyjunpenn/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "languages": [
+      "typescript"
+    ],
+    "checked": "2026-12-23",
+    "link_status": 404,
+    "notes": "Retired 2026-12-24: the repository has not resolved in any weekly check since 2026-12-14 (last on 2026-12-23) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-24 退役：自 2026-12-14 起每周检查都无法访问该仓库（最近一次为 2026-12-23）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
     "slug": "jev-git",
     "title": "jev-git",
     "summary": "Sub-second Git pre-commit & pre-push semantic reflex gate powered by TypeSafe AI Jev",
@@ -2957,6 +3010,54 @@
     "link_status": 404,
     "notes": "Retired 2026-11-12: the repository has not resolved in any weekly check since 2026-11-02 (last on 2026-11-11) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-11-12 退役：自 2026-11-02 起每周检查都无法访问该仓库（最近一次为 2026-11-11）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "quackd",
+    "title": "Roboglot",
+    "summary": "One CLI for all your robots. Connect them, command them, and let them work together, each with an LLM for a brain, Jev for cheaper steps. Microduck, Open Duck Mini, LeRobot, XLeRobot, AlohaMini, ToddlerBot or any ROS base. Claude, OpenAI, Gemini, Grok, or local via Ollama or vLLM. Simulator, .d",
+    "summary_zh": "统管所有机器人的 CLI：每台机器人配一个 LLM 作大脑，由 Jev 做决策。",
+    "zh_machine": true,
+    "url": "https://github.com/rokbenko/roboglot",
+    "kind": "plugin",
+    "patterns": [
+      "tool-selection",
+      "safety-gating"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "rokbenko",
+      "url": "https://github.com/rokbenko"
+    },
+    "has_code": true,
+    "stars": 304,
+    "repo_license": "Apache-2.0",
+    "repo_created_at": "2026-08-28T09:09:16Z",
+    "repo_pushed_at": "2026-12-23T10:41:13Z",
+    "repo_commits": 2720,
+    "evidence": {
+      "path": "roboglot/agent/decision/systemone.py",
+      "matched": [
+        "typesafe_sdk",
+        "/v1/systemone"
+      ],
+      "read_on": "2026-09-24"
+    },
+    "first_seen": "2026-09-22",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "languages": [
+      "python"
+    ],
+    "checked": "2026-12-23",
+    "notes": "Retired 2026-12-24: Roboglot 0.37.0 (2026-12-17) removed its decision models, Jev among them, with the stepper and the decision extras; the file the row cited (roboglot/agent/decision/systemone.py) is gone and no code file calls Jev any more (searched 2026-12-24). Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-24 退役：Roboglot 0.37.0（2026-12-17）删除了包括 Jev 在内的决策模型，以及步进器和相关的 decision 扩展；所引文件（roboglot/agent/decision/systemone.py）已不存在，已没有任何代码文件调用 Jev（2026-12-24 检索）。保留于此，以便这条引用仍可检索。"
   },
   {
     "slug": "rh-guard",
