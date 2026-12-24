@@ -29,13 +29,13 @@ What the catalogue records about the rows filed under each pattern: reports coun
 | [Support triage](by-pattern/support-triage.md) | 33 | 1 | 28 | 0 | 0 | 3 | 0 | 5 |
 | [Content scoring](by-pattern/content-scoring.md) | 264 | 2 | 255 | 5 | 0 | 15 | 1 | 4 |
 | [Recommendation](by-pattern/recommendation.md) | 11 | 0 | 11 | 0 | 0 | 1 | 0 | 0 |
-| [Overview](by-pattern/overview.md) | 616 | 6 | 450 | 126 | 0 | 37 | 0 | 40 |
+| [Overview](by-pattern/overview.md) | 617 | 6 | 450 | 126 | 0 | 37 | 0 | 41 |
 
 37 independent reports are filed under `overview` and no other pattern, so this table cannot count them for the decision they measured until a person files them under it.
 
 ## Languages
 
-Rows recording each language (`languages`; a row may record several). 34 rows record none.
+Rows recording each language (`languages`; a row may record several). 35 rows record none.
 
 | Language | Rows |
 | --- | --- |
@@ -69,7 +69,7 @@ Rows recording each language (`languages`; a row may record several). 34 rows re
 | At least one value another surface in [the compatibility table](compatibility.md) stands for (a gateway, SDK or framework), and not `self-hosted` | 271 |
 | Besides `typesafe-api`, only values no compatibility surface stands for (a host, tool or framework the example runs in, or a route that table does not describe), and not `self-hosted` | 170 |
 | `self-hosted`, whatever else is recorded | 137 |
-| No value recorded | 30 |
+| No value recorded | 31 |
 
 Every value rows record, with the compatibility surfaces that stand for it:
 
@@ -128,7 +128,7 @@ Rows of each kind per star band, from GitHub's count at the last weekly refresh;
 | Case study (`case-study`) | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | under 10 |
 | Benchmark (`benchmark`) | 135 | 132 | 92 | 29 | 7 | 2 | 1 | 1 | under 10 |
 | Discussion (`discussion`) | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Jev-like alternative (`alternative`) | 151 | 149 | 34 | 67 | 34 | 12 | 2 | 0 | ★10+ |
+| Jev-like alternative (`alternative`) | 152 | 149 | 34 | 67 | 34 | 12 | 2 | 0 | ★10+ |
 
 ## Languages by decision pattern
 
@@ -174,7 +174,7 @@ Rows per pattern recording each of the 6 most recorded languages; the rest share
 
 ## Authors
 
-1935 rows name an author; they name 1763 different ones, compared by display name without regard to case. 1631 of them have one row here, 103 two, and 29 three or more; the most any one author has is 6. No author is named on this page: it shows how concentrated the catalogue is, not who contributes to it.
+1936 rows name an author; they name 1764 different ones, compared by display name without regard to case. 1632 of them have one row here, 103 two, and 29 three or more; the most any one author has is 6. No author is named on this page: it shows how concentrated the catalogue is, not who contributes to it.
 
 ## Over time
 

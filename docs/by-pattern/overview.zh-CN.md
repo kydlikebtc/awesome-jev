@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 616 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 617 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 450 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 40。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 450 · 接口形态 126 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -1385,7 +1385,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[AI model "Jev" to make machines decide faster](https://www.heise.de/en/news/AI-model-Jev-to-make-machines-decide-faster-11457071.html)** — 重点落在可解释性的缺失 —— 模型不给出语言层面的理由 —— 以及所有已公布基准都出自厂商自己。
   <sub>`文章` · Tomislav Bezmalinović</sub>
 
-- **[Decision Models](https://decisionmodels.io)** — 托管 API，接受 Jev 的 POST /v1/systemone 请求格式，用开源模型（s1-fast、s1-pro、quyet-1-large）回答 noul、choice 和 score 问题并返回概率；提供欧盟层级，输入每百万 token 起价 0.019 美元，输出免费。 <sub>(机翻)</sub>
+- **[Decision Models](https://decisionmodels.io)** — 托管 API，接受 Jev 的 POST /v1/systemone 请求格式，用开源模型（s1-fast、s1-pro、reax-1.5；s1-vision 和 reax-1.5 还可接收一张图片）回答 noul、choice 和 score 问题并返回概率；提供欧盟层级，输入每百万 token 起价 0.032 美元，输出免费。 <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · Florian Standhartinger · ⚠ `并非 Jev 本身` `作者自荐`</sub>
 
 - **[Hacker News: Introducing System One Models and Jev](https://news.ycombinator.com/item?id=49717558)** — 发布讨论帖，也是质疑最集中的地方：RLCD 缺乏支撑材料、延迟对比不对等、以及官方刻意不公开基准。
@@ -1417,6 +1417,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevai.org community site](https://www.jevai.org/)** — 一个与官方无关的社区站：有 playground、预设决策 API、MCP 服务、可下载技能，以及一个社区应用展示廊。
   <sub>`开源项目` · ⚠ `需第三方密钥` `宣称未核实`</sub>
+
+- **[OneHot](https://docs.sqwish.ai/guides/jev-migration)** — Sqwish Labs 的托管 API，接受 Jev 的 POST /v1/systemone 请求格式，用自家的 kettei-fat、kettei-chub 和 kettei-core 模型回答 noul、choice 和 score 问题并返回概率；输入每百万 token 起价 0.02 美元，输出免费。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · Sqwish Labs · ⚠ `并非 Jev 本身` `作者自荐`</sub>
 
 - **[RLCD explained: Reinforcement Learning for Calibrated Decisions](https://systemonemodels.org/guides/rlcd-explained/)** — 一份独立整理，其最有价值的结论是否定性的：RLCD 没有论文、没有奖励函数、没有数据集说明、也没有可复现的评测。
   <sub>`文章`</sub>

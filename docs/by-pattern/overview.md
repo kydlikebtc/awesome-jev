@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 616 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 617 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 450 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 40. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 450 · wire shape 126 · example only 0 · independent reports 37 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -1385,7 +1385,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[AI model "Jev" to make machines decide faster](https://www.heise.de/en/news/AI-model-Jev-to-make-machines-decide-faster-11457071.html)** — Focuses on the missing explainability — the model returns no reasoning in language — and on every published benchmark coming from the vendor.
   <sub>`Article` · Tomislav Bezmalinović</sub>
 
-- **[Decision Models](https://decisionmodels.io)** — Hosted API that takes Jev's POST /v1/systemone request shape and answers noul, choice and score questions with probabilities from open models (s1-fast, s1-pro, quyet-1-large); EU tier available, from $0.019 per 1M input tokens, output free.
+- **[Decision Models](https://decisionmodels.io)** — Hosted API that takes Jev's POST /v1/systemone request shape and answers noul, choice and score questions with probabilities from open models (s1-fast, s1-pro, reax-1.5; s1-vision and reax-1.5 also take one image); EU tier available, from $0.032 per 1M input tokens, output free.
   <sub>`Jev-like alternative` · Florian Standhartinger · ⚠ `not Jev itself` `self-submitted`</sub>
 
 - **[Hacker News: Introducing System One Models and Jev](https://news.ycombinator.com/item?id=49717558)** — The launch thread, and the densest single collection of scepticism: unsupported RLCD claims, apples-to-oranges latency comparisons, and the deliberate absence of public benchmarks.
@@ -1417,6 +1417,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevai.org community site](https://www.jevai.org/)** — An unaffiliated community site with a playground, a preset decision API, an MCP server, downloadable skills and a gallery of community apps.
   <sub>`Project` · ⚠ `3rd-party key` `unverified claims`</sub>
+
+- **[OneHot](https://docs.sqwish.ai/guides/jev-migration)** — Sqwish Labs' hosted API that takes Jev's POST /v1/systemone request shape and answers noul, choice and score questions with probabilities from its own kettei-fat, kettei-chub and kettei-core models; from $0.02 per 1M input tokens, output free. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · Sqwish Labs · ⚠ `not Jev itself` `self-submitted`</sub>
 
 - **[RLCD explained: Reinforcement Learning for Calibrated Decisions](https://systemonemodels.org/guides/rlcd-explained/)** — An independent write-up whose most useful finding is a negative one: there is no paper, no reward function, no dataset description and no reproducible evaluation for RLCD.
   <sub>`Article`</sub>
