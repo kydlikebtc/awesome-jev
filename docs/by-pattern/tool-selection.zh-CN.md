@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 370 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 373 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 358 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 361 · 接口形态 7 · 仅示例 0 · 独立报告 16 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -200,9 +200,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[pi-jev](https://github.com/y0usaf/pi-jev)** — 给编程智能体做的决策层：一个可度量的工具调用闸门，外加一个返回校准答案的类型化提问。
   <sub>`插件` · ★100+ · y0usaf · `TS` · 调用点 [`src/client.ts`](https://github.com/y0usaf/pi-jev/blob/HEAD/src/client.ts)，2026-09-22 阅读</sub>
-
-- **[Roboglot](https://github.com/rokbenko/roboglot)** — 统管所有机器人的 CLI：每台机器人配一个 LLM 作大脑，由 Jev 做决策。 <sub>(机翻)</sub>
-  <sub>`插件` · ★100+ · rokbenko · `Py` · 调用点 [`roboglot/agent/decision/systemone.py`](https://github.com/rokbenko/roboglot/blob/HEAD/roboglot/agent/decision/systemone.py)，2026-09-24 阅读</sub>
 
 - **[skillbox](https://github.com/kitze/skillbox)** — 一个自托管、带版本管理的 AI 代理技能库，支持 MCP 和按范围授权的客户端：可选的推荐功能为每个候选技能向 Jev 提一道评分题，按 0 到 4 评估它对当前任务有多大用处；没有密钥或调用失败时退回确定性搜索。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · kitze · `TS` · `score` · 调用点 [`src/server/recommendations.ts`](https://github.com/kitze/skillbox/blob/HEAD/src/server/recommendations.ts)，2026-12-04 模型阅读</sub>
@@ -747,6 +744,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev 棋馆 (gomoku)](https://github.com/tripodxu/board-games)** — 一个五子棋对弈网站，由 Jev 走子，支持自由规则和连珠禁手规则，另有本地 Rapfi WASM 引擎作为对手；一个带 D1 的 Cloudflare Worker 保存棋谱、实验归档、跨对局统计和排行榜。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · tripodxu · `TS` · `choice` · `score` · `noul` · 调用点 [`src/core/jev/client.ts`](https://github.com/tripodxu/board-games/blob/HEAD/src/core/jev/client.ts)，2026-12-22 模型阅读</sub>
 
+- **[jev-2048](https://github.com/ARCJ137442/jev-2048)** — 带插桩的 2048 网页实验：每一步都是一次 Jev Choice。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · arcj137442 · `TS` · 调用点 [`src/client/api.ts`](https://github.com/ARCJ137442/jev-2048/blob/HEAD/src/client/api.ts)，2026-09-22 阅读</sub>
+
 - **[jev-A-share-trader](https://github.com/Eric-Zhou-0302/jev-A-share-trader)** — 由 Jev 驱动的中国 A 股技术分析工作台，支持 AKShare/Tushare、市场扫描以及买入/持有/卖出建议。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · eric-zhou-0302 · `Py` · 调用点 [`src/jev_trader/jev.py`](https://github.com/Eric-Zhou-0302/jev-A-share-trader/blob/HEAD/src/jev_trader/jev.py)，2026-09-24 阅读</sub>
 
@@ -758,6 +758,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-agent-skill](https://github.com/yuyang2230/jev-agent-skill)** — 给 AI 智能体的免费类型化判断：把分类／筛查／打分／校验卸载给 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · yuyang2230 · `Py` · 调用点 [`jev.py`](https://github.com/yuyang2230/jev-agent-skill/blob/HEAD/jev.py)，2026-09-22 阅读</sub>
+
+- **[jev-arena-nanojev](https://github.com/liao96312/jev-arena-nanojev)** — 完全本地的 NanoJev 网格决策游戏实验场，支持中文界面与多关卡。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · liao96312 · `Py` · 调用点 [`nanojev_adapter/typesafe_client.py`](https://github.com/liao96312/jev-arena-nanojev/blob/HEAD/nanojev_adapter/typesafe_client.py)，2026-09-22 阅读</sub>
 
 - **[jev-behavior-study](https://github.com/RINNECODER/jev-behavior-study)** — 独立的 Jev 1.13.0 行为研究：报告、受控提示实验、原始结果与离线验证。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · rinnecoder · `Py` · 调用点 [`behavior_study.py`](https://github.com/RINNECODER/jev-behavior-study/blob/HEAD/behavior_study.py)，2026-09-22 阅读</sub>
@@ -899,6 +902,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-plays](https://github.com/mansicer/jev-plays)** — 由 System One 模型玩 Craftax，LLM 负责设定目标：同一张地图上的五种智能体，从 Jev 直接操作原始动作到 LLM 控制每一步，用记录下来的对局进行比较。 <sub>(机翻)</sub>
   <sub>`基准测试` · mansicer · `Py` · 调用点 [`craftax_agent/jev_policy.py`](https://github.com/mansicer/jev-plays/blob/HEAD/craftax_agent/jev_policy.py)，2026-09-24 阅读</sub>
+
+- **[jev-plays-pokemon](https://github.com/milanboers/jev-plays-pokemon)** — 用 Jev 玩《宝可梦红》。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · milanboers · `Py` · 调用点 [`jev_plays_pokemon/agent.py`](https://github.com/milanboers/jev-plays-pokemon/blob/HEAD/jev_plays_pokemon/agent.py)，2026-09-22 阅读</sub>
 
 - **[jev-plays-pokemon-red](https://github.com/valentynkit/jev-plays-pokemon-red)** — 在 PyBoy 上玩《宝可梦 红》：路线和算术交给代码，Jev 在分叉点约 100 毫秒做出选择，校准是实测的而不是假设的。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · valentynkit · `Py` · 调用点 [`src/jpp/policy.py`](https://github.com/valentynkit/jev-plays-pokemon-red/blob/HEAD/src/jpp/policy.py)，2026-09-24 阅读</sub>
@@ -1085,6 +1091,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Skarva](https://github.com/david-lockley/Skarva)** — 一个类似 Figma 的画布，用来搭建 AI 智能体工作流：你把积木连起来，在每个分支处，应用根据相连的积木生成一道选择题，问 Jev 该走哪条路，例如上网调研，或生成 Word、Excel 文件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · david-lockley · `Rs` · `choice` · 调用点 [`src/jev.rs`](https://github.com/david-lockley/Skarva/blob/HEAD/src/jev.rs)，2026-12-12 模型阅读</sub>
+
+- **[skill-router](https://github.com/lomeshdutta/skill-router)** — 用 Jev 告诉 Claude Code 当前会话需要哪个已安装技能。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · lomeshdutta · `Py` · 调用点 [`src/skill_router/router.py`](https://github.com/lomeshdutta/skill-router/blob/HEAD/src/skill_router/router.py)，2026-09-22 阅读</sub>
 
 - **[slidepilot](https://github.com/harshil1712/slidepilot)** — 给 Slidev 做的语音自动翻页：演讲者每次停顿时，Cloudflare worker 以 Jev 的请求格式向 Cloudflare 自家在 Workers AI 上的 Clef 模型提一个 Choice 和三个 Noul，再由它自己的代码决定是否显示下一步或翻到下一页。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · harshil1712 · `TS` · 引用文件 [`apps/worker/src/decision.ts`](https://github.com/harshil1712/slidepilot/blob/HEAD/apps/worker/src/decision.ts)，2026-11-05 模型阅读 · ⚠ `并非 Jev 本身`</sub>

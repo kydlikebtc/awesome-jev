@@ -12,16 +12,3 @@
 # or changed, a line in declined.txt, or nothing to do, and deletes its line in
 # the same pull request. Nobody else is waited for. A line whose candidate is
 # catalogued or declined is shown as settled until the upkeep deletes it.
-apurvamisra/system_one_model_course  # course notebooks build the requests; no library or tool code calls Jev outside them
-ericjuta/omp-jevify  # no Jev call site in the plugin; judge_batch is the host agent's own tool and extraction goes through other providers
-abhinand5/meddecide  # trains and benchmarks its own open medical decision models; no TypeSafe call found, so whether it is an alternative in Jev's shape needs a closer read
-oteissonniere/rone  # provider-neutral /v1/systemone CLI and console; the code has no Jev preset, the user sets the endpoint
-j2launay/jev-decision-models-xai  # audits open-weight decision models served locally through Ollama; no call to Jev itself
-eliot5566/s1kit  # provider-neutral /v1/systemone toolkit; its starter config lists Jev only as a commented-out example
-abhishek944/pi-classifier  # archived; development moved to the abhishek944/astack monorepo (packages/pi-classifier), which is not catalogued
-rlisml/jev-cascade  # research on local Jev-like models through a vLLM endpoint; no call to Jev itself
-DmitryBMsk/thinkdial  # fork of the jev-model-router mod in catalogued davila7/claude-code-templates; adds effort routing
-feiliuem/tetrajev  # builds a Jev-class decision layer from open-weight models and calls Jev only as a baseline; settle whether it is an alternative or a benchmark
-fal3/grokbot-jev-skills  # skills call a jev CLI that is not in the repository; no Jev call site in its own code
-arwin-k/open-model-gateway  # the current router runs local models through Ollama (Nemotron decision model, DistilBERT fallback); its Jev runs are kept only as historical evidence, with no Jev call in the runtime
-ezcodelab/libreharness  # archived; its changelog records removing the Jev clients and then the remaining Jev scripts, and no file in the repository calls Jev now

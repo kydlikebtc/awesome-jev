@@ -11,9 +11,9 @@ A gate asks whether something an agent is about to do (a shell command, a tool c
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 262 |
-| Citing one file in their repository (`evidence`) | 258 |
-| Of those, the file read by a person (`evidence.read_on`) | 122 |
+| Filed under this pattern | 261 |
+| Citing one file in their repository (`evidence`) | 257 |
+| Of those, the file read by a person (`evidence.read_on`) | 121 |
 | Of those, read only by a model (`evidence.model_read_on`) | 134 |
 | Of those, no reading recorded (a script's match only) | 2 |
 <!-- readings:end -->

@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 155 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 160 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 144 · wire shape 3 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 147 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -210,7 +210,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[pi-jewter](https://github.com/bobuk/pi-jewter)** — Pi extension that picks a model for each agent step: with jewter/auto selected, before each step it asks Jev what kind of task it is and how much capability it needs, then chooses one of your configured models and a thinking level. It also offers optional context compaction. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · bobuk · `TS` · `choice` · `score` · call site [`src/jev/types.ts`](https://github.com/bobuk/pi-jewter/blob/HEAD/src/jev/types.ts), read by a model 2026-12-11</sub>
 
-- **[pi-model-router](https://github.com/alexei-led/pi-model-router)** — Model router for the Pi coding agent that can ask a classifier registered in Pi, Jev 1.14 in its reference config, up to four choices in one request: whether the request starts a new task, which configured route fits the work underway, the task's goal and its phase. <sub>(written by a model)</sub>
+- **[pi-model-router](https://github.com/alexei-led/pi-model-router)** — Model router for the Pi coding agent that can ask a classifier registered in Pi, Jev 1.16 in its reference config, at most four choices in one request: whether the request starts a new task, which configured route fits the work underway, the task's goal and its phase. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · alexei-led · `TS` · `choice` · cited file [`docs/examples/classifier-catalog.ts`](https://github.com/alexei-led/pi-model-router/blob/HEAD/docs/examples/classifier-catalog.ts), read by a model 2026-11-19</sub>
 
 - **[pi-shift-router](https://github.com/green-dalii/pi-shift-router)** — Extension for the pi coding agent that routes each turn between a fast and a smart model tier, with failover on rate limits and exhausted quotas. Its judge can be a decision model such as Jev: one choice picks the tier and one noul decides whether to hand the task to subagents. <sub>(written by a model)</sub>
@@ -227,6 +227,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[understudy](https://github.com/Endgame-Labs/understudy)** — CPU-only drop-in proxy for System One models: it forwards each /v1/systemone request to a lead model such as Jev, trains small CPU models on the lead's answers per question, serves a question from its student once it nears parity, and keeps auditing the student against the lead. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · Endgame-Labs · `Rs` · `choice` · `noul` · `score` · call site [`src/serve.rs`](https://github.com/Endgame-Labs/understudy/blob/HEAD/src/serve.rs), read by a model 2026-11-13</sub>
+
+- **[auto-mode-for-paseo](https://github.com/obetomuniz/auto-mode-for-paseo)** — A Paseo provider that uses TypeSafe Jev to route each Codex turn.
+  <sub>`Plugin` · obetomuniz · `TS` · call site [`server/jev.ts`](https://github.com/obetomuniz/auto-mode-for-paseo/blob/HEAD/server/jev.ts), read 2026-09-22</sub>
 
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain's explainer and integration walkthrough: the three question types, plus model routing and gating risky tool calls before they run.
   <sub>`Article` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `vendor numbers`</sub>
@@ -324,6 +327,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Switch](https://github.com/ARCJ137442/SysTorch)** — Lightweight gateway that serves POST /v1/systemone and routes each call through an editable graph of upstreams (TypeSafe, Vercel, OpenRouter, Laya or a local server) with priorities and failover. Rust daemon with a React console, Tauri desktop app and Docker image. Chinese-first docs. <sub>(written by a model)</sub>
   <sub>`Project` · arcj137442 · `Rs` · `TS` · call site [`rs/crates/systorch-daemon/src/admin.rs`](https://github.com/ARCJ137442/SysTorch/blob/HEAD/rs/crates/systorch-daemon/src/admin.rs), read by a model 2026-10-24</sub>
 
+- **[jev-cascade](https://github.com/rlisml/jev-cascade)** — Not Jev: code for a paper on confidence cascades over prefill-only decision models: a small open model answers every item over its full label menu, and only the least-confident fraction is re-asked of a larger one, all through Jev-shaped /v1/systemone requests to a local server. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · rlisml · `Py` · `choice` · cited file [`scripts/battery_jev.py`](https://github.com/rlisml/jev-cascade/blob/HEAD/scripts/battery_jev.py), read by a model 2026-12-24 · ⚠ `not Jev itself` `vendor numbers`</sub>
+
 - **[jev-claude-router](https://github.com/Flam1ngFir3ball/jev-claude-router)** — Claude Code plugin that picks the model tier and effort for every turn: Jev chooses which tier should handle the prompt and scores how much thinking it takes, and the plugin checks the answer against context size, confidence and price before rewriting each model request. <sub>(written by a model)</sub>
   <sub>`Plugin` · Flam1ngFir3ball · `TS` · `choice` · `score` · call site [`hooks/jev.ts`](https://github.com/Flam1ngFir3ball/jev-claude-router/blob/HEAD/hooks/jev.ts), read by a model 2026-11-29</sub>
 
@@ -418,7 +424,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Plugin` · Tatendaz · `Py` · `choice` · call site [`plugins/codex-model-advisor/scripts/advisor.py`](https://github.com/Tatendaz/model-picker/blob/HEAD/plugins/codex-model-advisor/scripts/advisor.py), read by a model 2026-12-09</sub>
 
 - **[model-router](https://github.com/Akurganow/model-router)** — Plugin for Claude Code, Oh My Pi, OpenClaw and Hermes Agent that picks the model and effort for each subagent task: it asks a decision model, Jev by default, two score questions (how much judgment the task needs and how much work it takes) and maps the answers to a tier. <sub>(written by a model)</sub>
-  <sub>`Plugin` · Akurganow · `TS` · `score` · call site [`src/core/scoring/makers/typesafe.ts`](https://github.com/Akurganow/model-router/blob/HEAD/src/core/scoring/makers/typesafe.ts), read by a model 2026-12-02</sub>
+  <sub>`Plugin` · Akurganow · `TS` · `score` · call site [`src/core/scoring/provider-modules/typesafe.ts`](https://github.com/Akurganow/model-router/blob/HEAD/src/core/scoring/provider-modules/typesafe.ts), read by a model 2026-12-02</sub>
 
 - **[model-router-python](https://github.com/TheCoder30ec4/model_router_python)** — Python library that, for each prompt, drops models whose context, output or budget cannot fit, then asks Jev to choose among the rest with their live prices and limits, and returns the model id for your code to call; Jev is reached through jevai.org or OpenRouter. <sub>(written by a model)</sub>
   <sub>`Project` · TheCoder30ec4 · `Py` · `choice` · call site [`src/model_router/jev.py`](https://github.com/TheCoder30ec4/model_router_python/blob/HEAD/src/model_router/jev.py), read by a model 2026-11-11</sub>
@@ -428,6 +434,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[omp-maestro](https://github.com/hsmoviich/omp-maestro)** — Plugin and skill bundle for the oh-my-pi coding agent whose own part is a Jev router: Jev picks the worker class for a task and whether to delegate it, and for each prompt the model tier, how complex it is and whether a cheaper model is safe. <sub>(written by a model)</sub>
   <sub>`Plugin` · hsmoviich · `TS` · `choice` · `noul` · `score` · call site [`extensions/jev-router.ts`](https://github.com/hsmoviich/omp-maestro/blob/HEAD/extensions/jev-router.ts), read by a model 2026-12-09</sub>
+
+- **[Open Model Gateway](https://github.com/Arwin-K/open-model-gateway)** — Not Jev: terminal app that routes each prompt to a local Qwen model on Apple Silicon by asking a decision model, in Jev's choice shape, which tier can answer it: an in-process Laya by default, or NVIDIA's Nemotron 3.5 Decision through Ollama's System One endpoint, with a DistilBERT fallback. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · Arwin-K · `Py` · `choice` · cited file [`src/laya_gateway/routing/nemotron.py`](https://github.com/Arwin-K/open-model-gateway/blob/HEAD/src/laya_gateway/routing/nemotron.py), read by a model 2026-12-24 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
 - **[opencode-jev-pre-llm](https://github.com/murilogteixeira/opencode-jev-pre-llm)** — OpenCode plugin that asks Jev about each prompt before the LLM reasons: whether it has a single objectively correct answer, how deterministic it is, and whether a direct answer or reasoning is needed, then injects that hint into the session. It fails open when Jev is offline. <sub>(written by a model)</sub>
   <sub>`Plugin` · murilogteixeira · `TS` · `noul` · `score` · `choice` · call site [`src/jev/client.ts`](https://github.com/murilogteixeira/opencode-jev-pre-llm/blob/HEAD/src/jev/client.ts), read by a model 2026-12-15</sub>
@@ -453,6 +462,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[reflex](https://github.com/ursuciprian/reflex)** — Pre-execution hook for Claude Code, Codex CLI, opencode and pi. Before a tool runs it can ask Jev whether the call mutates, exfiltrates or strays off task (nouls), its blast radius (score) and environment (choice); it also guards against prompt injection and picks a LiteLLM model. <sub>(written by a model)</sub>
   <sub>`Plugin` · ursuciprian · `JS` · `noul` · `score` · `choice` · call site [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs), read by a model 2026-11-14</sub>
 
+- **[s1kit](https://github.com/Eliot5566/s1kit)** — Python CLI, library and GitHub Action that tests, calibrates and routes System One decision models on your own cases: it runs one suite against every configured model, Jev among them, picks a confidence cutoff per question for a target precision, and escalates from the cheapest model when unsure. <sub>(written by a model)</sub>
+  <sub>`Project` · Eliot5566 · `Py` · call site [`src/s1kit/providers.py`](https://github.com/Eliot5566/s1kit/blob/HEAD/src/s1kit/providers.py), read by a model 2026-12-24</sub>
+
 - **[smart-switch](https://github.com/reycn/smart-switch)** — Reimagined window switcher for macOS using frontier artificial intelligence. Predicted by TypeSafe's Jev model <sub>(upstream description)</sub>
   <sub>`Project` · reycn · `Swift` · call site [`core/src/lib.rs`](https://github.com/reycn/smart-switch/blob/HEAD/core/src/lib.rs), read 2026-09-22</sub>
 
@@ -473,6 +485,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[system-one-router](https://github.com/mmornati/system-one-router)** — OpenAI- and Anthropic-compatible gateway where a System One model picks the System Two LLM for every prompt: it asks Jev about the prompt's difficulty and risk and routes to the cheapest model that is good enough. <sub>(written by a model)</sub>
   <sub>`Project` · mmornati · `Go` · `score` · `choice` · `noul` · call site [`internal/decision/decision.go`](https://github.com/mmornati/system-one-router/blob/HEAD/internal/decision/decision.go), read by a model 2026-12-18</sub>
+
+- **[thinkdial](https://github.com/DmitryBMsk/thinkdial)** — Claude Code mod that sets reasoning effort per task: before each turn, and for each subagent and Codex delegation, Jev answers a choice of task tier, a 0–3 effort score and a noul on whether the task is risky, and the hook raises or lowers effort past confidence bars; every failure is fail-open. <sub>(written by a model)</sub>
+  <sub>`Plugin` · DmitryBMsk · `TS` · `choice` · `score` · `noul` · call site [`hooks/policy.ts`](https://github.com/DmitryBMsk/thinkdial/blob/HEAD/hooks/policy.ts), read by a model 2026-12-24</sub>
 
 - **[tiershift](https://github.com/iamvatsalpatel/tiershift)** — Model router that starts each request on the cheapest tier and lifts it only when Jev's signals (multi-step reasoning, difficulty, stakes, safety) cross a YAML policy. On its author's 120 prompts it matched the flagship's quality at 40% less cost; the fast model alone did as well at 3% of the cost. <sub>(written by a model)</sub>
   <sub>`Project` · iamvatsalpatel · `TS` · call site [`bench/experiments/gate-experiment.ts`](https://github.com/iamvatsalpatel/tiershift/blob/HEAD/bench/experiments/gate-experiment.ts), read 2026-09-22</sub>
