@@ -143228,6 +143228,39 @@
     ]
   },
   {
+    "slug": "sqwish-onehot",
+    "title": "OneHot",
+    "summary": "Sqwish Labs' hosted API that takes Jev's POST /v1/systemone request shape and answers noul, choice and score questions with probabilities from its own kettei-fat, kettei-chub and kettei-core models; from $0.02 per 1M input tokens, output free.",
+    "summary_source": "model-written",
+    "summary_zh": "Sqwish Labs 的托管 API，接受 Jev 的 POST /v1/systemone 请求格式，用自家的 kettei-fat、kettei-chub 和 kettei-core 模型回答 noul、choice 和 score 问题并返回概率；输入每百万 token 起价 0.02 美元，输出免费。",
+    "zh_machine": true,
+    "url": "https://docs.sqwish.ai/guides/jev-migration",
+    "kind": "alternative",
+    "patterns": [
+      "overview"
+    ],
+    "has_code": false,
+    "official": false,
+    "author": {
+      "name": "Sqwish Labs",
+      "url": "https://sqwish.ai"
+    },
+    "sources": [
+      {
+        "catalog": "author submission",
+        "url": "https://github.com/kydlikebtc/awesome-jev/pull/180"
+      }
+    ],
+    "license": "CC0-1.0",
+    "flags": [
+      "not-jev",
+      "self-submitted"
+    ],
+    "notes": "Not Jev: its own models behind a Jev-compatible API, so thresholds tuned on Jev do not transfer. Jev model names such as jev-latest are accepted and answered by kettei-fat. No box questions. Submitted by Sqwish Labs, who run it. Prices are list prices (https://docs.sqwish.ai/guides/pricing, 2026-12-23).",
+    "notes_zh": "并非 Jev：这是用自家模型实现的 Jev 兼容接口，在 Jev 上调好的阈值不能直接照搬。接受 jev-latest 等 Jev 模型名，由 kettei-fat 回答。不支持 box 问题。由运营方 Sqwish Labs 提交。价格为标价（https://docs.sqwish.ai/guides/pricing，2026-12-23）。",
+    "evidence_none": "docs-page"
+  },
+  {
     "slug": "st-jeved",
     "title": "st-jeved",
     "summary": "SillyTavern extension that measures each reply and instructs the narrator only when a rule matches.",
