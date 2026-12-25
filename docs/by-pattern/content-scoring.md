@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 265 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 268 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 256 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 259 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -356,6 +356,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[anofox-decide](https://github.com/DataZooDE/anofox-decide)** — DuckDB extension that asks decision models from SQL: noul, choice and score functions run over table rows concurrently, and decide_answers sends several questions about one text in a single request. Jev on TypeSafe is one of its remote providers. <sub>(written by a model)</sub>
   <sub>`Plugin` · DataZooDE · `C++` · `noul` · `choice` · `score` · call site [`src/decide_remote.cpp`](https://github.com/DataZooDE/anofox-decide/blob/HEAD/src/decide_remote.cpp), read by a model 2026-11-17</sub>
 
+- **[Antibait](https://github.com/mormonnegro/antibait)** — Chrome and Brave extension that hides ragebait and clickbait on X, Reddit, YouTube and other sites: Jev answers four to six yes/no questions about each post's tone plus a topic choice, and a small personal filter on local embeddings learns from what you mark. <sub>(written by a model)</sub>
+  <sub>`Project` · mormonnegro · `JS` · `noul` · `choice` · call site [`src/lib/jev.js`](https://github.com/mormonnegro/antibait/blob/HEAD/src/lib/jev.js), read by a model 2026-12-25 · ⚠ `no licence`</sub>
+
 - **[arxiv-jev-digest](https://github.com/monkeypox966/arxiv-jev-digest)** — Daily arXiv digest that asks Jev one noul per configured interest and one per exclusion about each new paper, keeps the papers that clear the thresholds and then has another model summarise them. It runs on a schedule in GitHub Actions. <sub>(written by a model)</sub>
   <sub>`Project` · monkeypox966 · `Py` · `noul` · call site [`src/arxiv_digest/clients.py`](https://github.com/monkeypox966/arxiv-jev-digest/blob/HEAD/src/arxiv_digest/clients.py), read by a model 2026-11-22</sub>
 
@@ -403,6 +406,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[decision-first](https://github.com/harrymunro/decision-first)** — Agent skill for Claude Code, Codex, Cursor and more: when a step is a bounded judgment (classify, triage, rank, route, filter, verify, gate), the agent tries Jev first, via a bundled script sending noul, choice or score questions, before a regex or LLM prompt, and logs each attempt, adopted or not. <sub>(written by a model)</sub>
   <sub>`Plugin` · harrymunro · `Py` · call site [`skills/decision-first/scripts/ask.py`](https://github.com/harrymunro/decision-first/blob/HEAD/skills/decision-first/scripts/ask.py), read 2026-09-22</sub>
+
+- **[DeepEval](https://github.com/confident-ai/deepeval)** — LLM evaluation framework that can use Jev as the judge in its existing metrics and in JevEval, a custom metric scored by Jev: you write the questions, and Jev answers them about each test case with calibrated probabilities instead of generated text. <sub>(written by a model)</sub>
+  <sub>`Integration` · confident-ai · `Py` · call site [`deepeval/models/system_one/typesafe_model.py`](https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/models/system_one/typesafe_model.py), read by a model 2026-12-25</sub>
 
 - **[deslop](https://github.com/yoichiojima-2/deslop)** — Score web pages for ads, slop, SEO and second-hand content. An agent skill built on TypeSafe Jev: four probabilities per page, no verdict, the caller sets the thresholds. <sub>(upstream description)</sub>
   <sub>`Plugin` · yoichiojima-2 · `Py` · call site [`skills/deslop/jev.py`](https://github.com/yoichiojima-2/deslop/blob/HEAD/skills/deslop/jev.py), read 2026-09-24</sub>
@@ -814,6 +820,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[X Reply Judge (Clef / Jev)](https://github.com/liaocaoxuezhe/x-reply-judge-jev)** — Chrome extension that puts one badge on each post or reply on X with an experimental estimate that the text was AI-written: it sends only the text to Jev with one noul and colours the badge by the probability. Mute and Block buttons act only when clicked. <sub>(written by a model)</sub>
   <sub>`Project` · liaocaoxuezhe · `JS` · `noul` · call site [`api.js`](https://github.com/liaocaoxuezhe/x-reply-judge-jev/blob/HEAD/api.js), read by a model 2026-11-23</sub>
+
+- **[x-filter](https://github.com/dfolloni82/x-filter)** — Chrome extension that cleans up your X timeline: you write what you want to see and what you don't, Jev answers yes/no questions about each post against those rules, and posts that fail collapse into one discreet line you can click to open. <sub>(written by a model)</sub>
+  <sub>`Project` · dfolloni82 · `JS` · `noul` · call site [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js), read by a model 2026-12-25</sub>
 
 - **[your-signal](https://github.com/MithrilMan/your-signal)** — Open-source BYOK Chrome extension for personal, reversible X timeline filters. <sub>(upstream description)</sub>
   <sub>`Plugin` · mithrilman · `JS` · call site [`eval/run.py`](https://github.com/MithrilMan/your-signal/blob/HEAD/eval/run.py), read 2026-09-22</sub>

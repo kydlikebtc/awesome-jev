@@ -4,11 +4,11 @@
 
 _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
-这个决策的全部已收录例子 —— 共 79 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#上下文压缩)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 81 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#上下文压缩)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#context-compaction)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#context-compaction)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 79 · 接口形态 0 · 仅示例 0 · 独立报告 2 · 负面结果 2 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 81 · 接口形态 0 · 仅示例 0 · 独立报告 2 · 负面结果 2 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -215,6 +215,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 - **[jselect](https://github.com/keltokhy/jselect)** — 在 token 预算内给 AI 挑出有用证据：快速、带来源链接的上下文选择器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · keltokhy · `Py` · 调用点 [`src/jselect/judge.py`](https://github.com/keltokhy/jselect/blob/HEAD/src/jselect/judge.py)，2026-09-22 阅读</sub>
 
+- **[ldraw-nova](https://github.com/anteloc/ldraw-nova)** — 一个把模型构想变成 LDraw 乐高模型的智能体工作流，附物理校验和可视化证据；其中的 lucix 技能把长文档切成若干节，询问 Jev 每一节是否为当前任务所需，智能体只阅读保留的部分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · anteloc · `Py` · `noul` · 调用点 [`.agents/skills/lucix/scripts/lucix/jev.py`](https://github.com/anteloc/ldraw-nova/blob/HEAD/.agents/skills/lucix/scripts/lucix/jev.py)，2026-12-25 模型阅读</sub>
+
 - **[Memworthy](https://github.com/AfnanHussain10/Memworthy)** — 一个决定智能体该记住什么的 Python 库：对每条候选记忆，它向决策模型提类型化问题，例如这是长期事实还是一时状态、是谁的事实、是否更正了旧记忆、是否含有密钥，再由策略把答案变成保存、更新或忽略。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · AfnanHussain10 · `Py` · `noul` · `choice` · `score` · 调用点 [`src/memworthy/judges/jev.py`](https://github.com/AfnanHussain10/Memworthy/blob/HEAD/src/memworthy/judges/jev.py)，2026-12-13 模型阅读</sub>
 
@@ -226,6 +229,9 @@ _判断哪些工具调用和结果仍然相关，从而丢弃过期上下文。_
 
 - **[OpenCode Jev Compaction](https://github.com/christian-taillon/opencode-jev-compactor)** — 一个接入 OpenCode 原生会话压缩的插件：它读取对话记录，就其中的工具证据向 Jev 提几个范围很窄的问题，并可能在 OpenCode 自己的压缩提示后追加简短指引。摘要本身从不由 Jev 撰写。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · christian-taillon · `TS` · `choice` · `score` · `noul` · 调用点 [`src/plugin/options.ts`](https://github.com/christian-taillon/opencode-jev-compactor/blob/HEAD/src/plugin/options.ts)，2026-12-11 模型阅读 · ⚠ `已归档`</sub>
+
+- **[opencode-context-pruner](https://github.com/hoshinodis/opencode-context-pruner)** — 一个 OpenCode 插件，用于精简发往模型的请求：由 Jev 判断每个过时的工具调用及其结果，决定在请求视图中保留、截断还是删除，默认只处理压缩请求，保存的会话历史保持不变。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · hoshinodis · `TS` · `noul` · 调用点 [`src/vendor/request.ts`](https://github.com/hoshinodis/opencode-context-pruner/blob/HEAD/src/vendor/request.ts)，2026-12-25 模型阅读</sub>
 
 - **[opencode-jev-safe-compact](https://github.com/lewistouchtech/opencode-jev-safe-compact)** — 一个 OpenCode 插件，其 /jev-compact 命令修剪会话中的工具历史：它就每次工具调用向 Jev 提是非题，仍有用的输出原样保留，其余缩成首尾片段，调用本身从不删除。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · lewistouchtech · `TS` · `noul` · 调用点 [`src/jev.ts`](https://github.com/lewistouchtech/opencode-jev-safe-compact/blob/HEAD/src/jev.ts)，2026-12-15 模型阅读</sub>

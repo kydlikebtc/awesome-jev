@@ -4,11 +4,11 @@
 
 _Decide which tool calls and results still matter so stale context can be dropped._
 
-Every catalogued example of this decision — 79 of them. The same rows, with caveats, are in [the index](../../README.md#context-compaction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 81 of them. The same rows, with caveats, are in [the index](../../README.md#context-compaction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#context-compaction): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 79 · wire shape 0 · example only 0 · independent reports 2 · negative results 2 · no file cited 0. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 81 · wire shape 0 · example only 0 · independent reports 2 · negative results 2 · no file cited 0. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -215,6 +215,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jselect](https://github.com/keltokhy/jselect)** — Useful evidence for your AI, within a token budget. A fast, source-linked context selector for files, records, and agents. <sub>(upstream description)</sub>
   <sub>`Project` · keltokhy · `Py` · call site [`src/jselect/judge.py`](https://github.com/keltokhy/jselect/blob/HEAD/src/jselect/judge.py), read 2026-09-22</sub>
 
+- **[ldraw-nova](https://github.com/anteloc/ldraw-nova)** — Agent workflow that turns a model idea into an LDraw LEGO model with physics checks and visual evidence; its lucix skill splits long documents into sections and asks Jev whether each one is needed for the task, so the agent reads only the kept sections. <sub>(written by a model)</sub>
+  <sub>`Project` · anteloc · `Py` · `noul` · call site [`.agents/skills/lucix/scripts/lucix/jev.py`](https://github.com/anteloc/ldraw-nova/blob/HEAD/.agents/skills/lucix/scripts/lucix/jev.py), read by a model 2026-12-25</sub>
+
 - **[Memworthy](https://github.com/AfnanHussain10/Memworthy)** — Python library deciding what an agent should remember: for each candidate it asks a decision model typed questions, such as whether it is a lasting fact or a passing state, whose fact it is, whether it corrects an old one or holds a secret; a policy turns the answers into store, update or ignore. <sub>(written by a model)</sub>
   <sub>`SDK` · AfnanHussain10 · `Py` · `noul` · `choice` · `score` · call site [`src/memworthy/judges/jev.py`](https://github.com/AfnanHussain10/Memworthy/blob/HEAD/src/memworthy/judges/jev.py), read by a model 2026-12-13</sub>
 
@@ -226,6 +229,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[OpenCode Jev Compaction](https://github.com/christian-taillon/opencode-jev-compactor)** — OpenCode plugin that hooks native session compaction: it reads the transcript, asks Jev narrow questions about the tool evidence in it, and may append short guidance to OpenCode's own compaction prompt. Jev never writes the summary. <sub>(written by a model)</sub>
   <sub>`Plugin` · christian-taillon · `TS` · `choice` · `score` · `noul` · call site [`src/plugin/options.ts`](https://github.com/christian-taillon/opencode-jev-compactor/blob/HEAD/src/plugin/options.ts), read by a model 2026-12-11 · ⚠ `archived`</sub>
+
+- **[opencode-context-pruner](https://github.com/hoshinodis/opencode-context-pruner)** — OpenCode plugin that prunes the outgoing model request: Jev judges each stale tool call and result, which is kept, truncated or dropped from the request view, by default only for compaction requests, while the saved session history stays untouched. <sub>(written by a model)</sub>
+  <sub>`Plugin` · hoshinodis · `TS` · `noul` · call site [`src/vendor/request.ts`](https://github.com/hoshinodis/opencode-context-pruner/blob/HEAD/src/vendor/request.ts), read by a model 2026-12-25</sub>
 
 - **[opencode-jev-safe-compact](https://github.com/lewistouchtech/opencode-jev-safe-compact)** — OpenCode plugin whose /jev-compact command prunes a session's tool history: it asks Jev yes/no questions about each tool call and keeps the outputs that still matter verbatim, shortens the rest to head and tail, and never removes the call itself. <sub>(written by a model)</sub>
   <sub>`Plugin` · lewistouchtech · `TS` · `noul` · call site [`src/jev.ts`](https://github.com/lewistouchtech/opencode-jev-safe-compact/blob/HEAD/src/jev.ts), read by a model 2026-12-15</sub>

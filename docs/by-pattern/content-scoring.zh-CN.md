@@ -4,11 +4,11 @@
 
 _在有序量表上给质量、风险或相关性打分。_
 
-这个决策的全部已收录例子 —— 共 265 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 268 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#content-scoring)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#content-scoring)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 256 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 259 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -356,6 +356,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[anofox-decide](https://github.com/DataZooDE/anofox-decide)** — DuckDB 扩展，可在 SQL 里调用决策模型：noul、choice、score 函数并发作用于表中各行，decide_answers 则把关于同一段文本的多个问题放进一个请求。TypeSafe 上的 Jev 是它的远程提供方之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · DataZooDE · `C++` · `noul` · `choice` · `score` · 调用点 [`src/decide_remote.cpp`](https://github.com/DataZooDE/anofox-decide/blob/HEAD/src/decide_remote.cpp)，2026-11-17 模型阅读</sub>
 
+- **[Antibait](https://github.com/mormonnegro/antibait)** — 一个 Chrome 和 Brave 扩展，在 X、Reddit、YouTube 等网站上隐藏愤怒诱饵和标题党：Jev 针对每条帖子的语气回答四到六个是非题外加一个主题选择题，基于本地嵌入的小型个人过滤器则从你的标记中学习。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · mormonnegro · `JS` · `noul` · `choice` · 调用点 [`src/lib/jev.js`](https://github.com/mormonnegro/antibait/blob/HEAD/src/lib/jev.js)，2026-12-25 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[arxiv-jev-digest](https://github.com/monkeypox966/arxiv-jev-digest)** — 每日 arXiv 摘要：对每篇新论文，按配置的每个兴趣和每个排除条件各向 Jev 提一个 noul，保留超过阈值的论文，再交给另一个模型写摘要。它在 GitHub Actions 上定时运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · monkeypox966 · `Py` · `noul` · 调用点 [`src/arxiv_digest/clients.py`](https://github.com/monkeypox966/arxiv-jev-digest/blob/HEAD/src/arxiv_digest/clients.py)，2026-11-22 模型阅读</sub>
 
@@ -403,6 +406,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[decision-first](https://github.com/harrymunro/decision-first)** — 适用于 Claude Code、Codex、Cursor 等的智能体技能：当某一步工作是有界判断（分类、分诊、排序、路由、筛选、核验、把关）时，智能体先通过附带的脚本向 Jev 发送 noul、choice 或 score 问题，再考虑写正则或 LLM 提示，并记录每次尝试，无论是否采用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · harrymunro · `Py` · 调用点 [`skills/decision-first/scripts/ask.py`](https://github.com/harrymunro/decision-first/blob/HEAD/skills/decision-first/scripts/ask.py)，2026-09-22 阅读</sub>
+
+- **[DeepEval](https://github.com/confident-ai/deepeval)** — 一个 LLM 评测框架，可在现有指标以及 JevEval 中用 Jev 充当评判者；JevEval 是由 Jev 打分的自定义指标：问题由你编写，Jev 针对每个测试用例给出校准概率而非生成文本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · confident-ai · `Py` · 调用点 [`deepeval/models/system_one/typesafe_model.py`](https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/models/system_one/typesafe_model.py)，2026-12-25 模型阅读</sub>
 
 - **[deslop](https://github.com/yoichiojima-2/deslop)** — 给网页的广告、垃圾内容、SEO 和二手内容打分。一个基于 TypeSafe Jev 的智能体技能：每页四个概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · yoichiojima-2 · `Py` · 调用点 [`skills/deslop/jev.py`](https://github.com/yoichiojima-2/deslop/blob/HEAD/skills/deslop/jev.py)，2026-09-24 阅读</sub>
@@ -814,6 +820,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[X Reply Judge (Clef / Jev)](https://github.com/liaocaoxuezhe/x-reply-judge-jev)** — Chrome 扩展：在 X 上的每条帖子或回复旁加一个徽标，显示对这段文字是否由 AI 写成的实验性估计：它只把文字发给 Jev，提一个 noul，并按概率给徽标上色。静音和屏蔽按钮只在点击时才生效。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · liaocaoxuezhe · `JS` · `noul` · 调用点 [`api.js`](https://github.com/liaocaoxuezhe/x-reply-judge-jev/blob/HEAD/api.js)，2026-11-23 模型阅读</sub>
+
+- **[x-filter](https://github.com/dfolloni82/x-filter)** — 一个清理 X 时间线的 Chrome 扩展：你写下想看和不想看的内容，Jev 针对每条帖子就这些规则回答是非题，不通过的帖子折叠成一行低调的提示，点击即可展开。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · dfolloni82 · `JS` · `noul` · 调用点 [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js)，2026-12-25 模型阅读</sub>
 
 - **[your-signal](https://github.com/MithrilMan/your-signal)** — 开源的自带密钥 Chrome 扩展：个人化、可撤销的 X 时间线过滤。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · mithrilman · `JS` · 调用点 [`eval/run.py`](https://github.com/MithrilMan/your-signal/blob/HEAD/eval/run.py)，2026-09-22 阅读</sub>

@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 356 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 360 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 343 · wire shape 4 · example only 0 · independent reports 36 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 346 · wire shape 5 · example only 0 · independent reports 37 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -443,6 +443,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[anofox-decide](https://github.com/DataZooDE/anofox-decide)** — DuckDB extension that asks decision models from SQL: noul, choice and score functions run over table rows concurrently, and decide_answers sends several questions about one text in a single request. Jev on TypeSafe is one of its remote providers. <sub>(written by a model)</sub>
   <sub>`Plugin` · DataZooDE · `C++` · `noul` · `choice` · `score` · call site [`src/decide_remote.cpp`](https://github.com/DataZooDE/anofox-decide/blob/HEAD/src/decide_remote.cpp), read by a model 2026-11-17</sub>
 
+- **[Antibait](https://github.com/mormonnegro/antibait)** — Chrome and Brave extension that hides ragebait and clickbait on X, Reddit, YouTube and other sites: Jev answers four to six yes/no questions about each post's tone plus a topic choice, and a small personal filter on local embeddings learns from what you mark. <sub>(written by a model)</sub>
+  <sub>`Project` · mormonnegro · `JS` · `noul` · `choice` · call site [`src/lib/jev.js`](https://github.com/mormonnegro/antibait/blob/HEAD/src/lib/jev.js), read by a model 2026-12-25 · ⚠ `no licence`</sub>
+
 - **[astrbot_plugin_jev](https://github.com/czyczy23/astrbot_plugin_jev)** — Fork of an AstrBot group-chat plugin that asks a System One decision model, before the bot joins a conversation, whether it is worth speaking (noul), how relevant the topic is (score) and how to join in (choice). Jev answers when the provider is OpenRouter. <sub>(written by a model)</sub>
   <sub>`Plugin` · czyczy23 · `Py` · `noul` · `score` · `choice` · call site [`utils/systemone_judge.py`](https://github.com/czyczy23/astrbot_plugin_jev/blob/HEAD/utils/systemone_judge.py), read by a model 2026-11-20</sub>
 
@@ -493,6 +496,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[DataJevBench](https://github.com/datajuicer/DataJevBench)** — Benchmark of 500 data-workflow decisions in English and Chinese: which records to keep, which processing plan fits, how good an output is, whether evidence is enough and what to do next. It sends each task to a System One endpoint as one choice or score question and ranks the models. <sub>(written by a model)</sub>
   <sub>`Benchmark` · datajuicer · `Py` · `choice` · `score` · call site [`datajevbench/engines.py`](https://github.com/datajuicer/DataJevBench/blob/HEAD/datajevbench/engines.py), read by a model 2026-12-19</sub>
+
+- **[DecideBench](https://github.com/choyiny/decidebench)** — Benchmark asking whether cheap decision models can make the decisions a frontier LLM gets right: 450 items that Claude Opus solves at 99.3%, scoring 30 decision models on accuracy, cost per decision and latency, and reporting Pareto frontiers instead of a ranking. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · choyiny · `Py` · `choice` · call site [`decidebench/systems/jev.py`](https://github.com/choyiny/decidebench/blob/HEAD/decidebench/systems/jev.py), read by a model 2026-12-25</sub>
 
 - **[decidekit](https://github.com/debuffjp/decidekit)** — A decision model that runs in the browser or Node: it picks one of your labels for a text with a confidence, learns from an LLM when unsure, and offers the shape of TypeSafe's SDK (client.systemOne({ state, questions })) for choice questions, so code written for Jev can run locally. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · debuffjp · `TS` · cited file [`src/typesafe.ts`](https://github.com/debuffjp/decidekit/blob/HEAD/src/typesafe.ts), read by a model 2026-11-13 · ⚠ `not Jev itself` `vendor numbers`</sub>
@@ -959,6 +965,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[onesie](https://github.com/frodi-karlsson/onesie)** — Command line tool that gates scripts and CI on Jev: --pick asks a choice, --rate a score and a plain question a noul, and thresholds turn each answer into an exit code (0 pass, 1 block, 7 unsure: hand off to a person). It ships a shell-safety gate, a GitHub Action and a Claude Code plugin. <sub>(written by a model)</sub>
   <sub>`Project` · frodi-karlsson · `Go` · `choice` · `score` · `noul` · call site [`internal/plan/wire.go`](https://github.com/frodi-karlsson/onesie/blob/HEAD/internal/plan/wire.go), read by a model 2026-11-17</sub>
 
+- **[Optio-Audio-Jev](https://github.com/idiap/optio-audio-jev)** — Two open audio decision models from Idiap: ask a choice, yes/no or 1-to-5 question about a clip and get a calibrated probability for every answer from one forward pass, served by optio-serve in Jev's /v1/systemone request shape with the audio inline. <sub>(written by a model)</sub>
+  <sub>`Jev-like alternative` · idiap · `Py` · `choice` · `noul` · `score` · cited file [`examples/api_client.py`](https://github.com/idiap/optio-audio-jev/blob/HEAD/examples/api_client.py), read by a model 2026-12-25 · ⚠ `not Jev itself`</sub>
+
 - **[pgdocket](https://github.com/ElyasEbrahim/pgdocket)** — Durable decisions for Postgres: you declare a question about your rows once, such as whether a complaint is about debt collection, and pgdocket asks Jev, stores each answer as versioned data, keeps it current as rows change and calibrates it against your own labels. <sub>(written by a model)</sub>
   <sub>`Project` · ElyasEbrahim · `Py` · `noul` · `choice` · call site [`pgdocket/backend.py`](https://github.com/ElyasEbrahim/pgdocket/blob/HEAD/pgdocket/backend.py), read by a model 2026-12-19</sub>
 
@@ -1084,6 +1093,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[watfile](https://github.com/jexp/watfile)** — Text/PDF - File categorization and sorting with Typesafe AI Jev or local calibrated decision model <sub>(upstream description)</sub>
   <sub>`Project` · jexp · `Py` · call site [`src/watfile/classifier/jev.py`](https://github.com/jexp/watfile/blob/HEAD/src/watfile/classifier/jev.py), read 2026-09-22 · ⚠ `no licence`</sub>
+
+- **[x-filter](https://github.com/dfolloni82/x-filter)** — Chrome extension that cleans up your X timeline: you write what you want to see and what you don't, Jev answers yes/no questions about each post against those rules, and posts that fail collapse into one discreet line you can click to open. <sub>(written by a model)</sub>
+  <sub>`Project` · dfolloni82 · `JS` · `noul` · call site [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js), read by a model 2026-12-25</sub>
 
 - **[Probing Jev's behaviour with repeated API calls](https://github.com/ahastudio/til)** — Independent Korean-language notes reporting that reversing the order of options shifted a probability enough to flip a 0.9 threshold.
   <sub>`Benchmark` · ★100+ · ⚠ `no licence` `unverified claims`</sub>

@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 129 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 131 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -276,6 +276,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > Built by the Data-Juicer team. Its leaderboard ranks 16 decision models; Jev 1.14 is 11th at 73.8% with 476 of 500 valid answers. The benchmark data is MIT; the LICENSE says the code has no licence chosen yet. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-19; a maintainer has not yet read the call site.
 
+- **[DecideBench](https://github.com/choyiny/decidebench)**<br>
+  Benchmark asking whether cheap decision models can make the decisions a frontier LLM gets right: 450 items that Claude Opus solves at 99.3%, scoring 30 decision models on accuracy, cost per decision and latency, and reporting Pareto frontiers instead of a ranking. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · choyiny · `Py` · `choice` · [call site](https://github.com/choyiny/decidebench/blob/HEAD/decidebench/systems/jev.py), read by a model 2026-12-25</sub>
+
+  > Jev 1.14 scored 98.0% at about $32 per million decisions and 380 ms, reached through a third-party passthrough. Has a public leaderboard. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.
+
 - **[Decision Model Benchmark](https://github.com/MuShan-bit/decision-moderation-bench)**<br>
   Zero-dependency benchmark that runs System One decision models on the same content-moderation and vision datasets and compares accuracy, F1, confusion matrices, calibration and latency. Jev is one provider beside Alibaba's decision-model, StartLux, Cloudflare Clef and Kairos. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · MuShan-bit · `JS` · `choice` · [call site](https://github.com/MuShan-bit/decision-moderation-bench/blob/HEAD/server/lib/env.mjs), read by a model 2026-12-13</sub>
@@ -341,6 +347,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · Rushab1 · `Py` · `choice` · `noul` · [call site](https://github.com/Rushab1/gr-jev/blob/HEAD/src/grjev/jev.py), read by a model 2026-11-29</sub>
 
   > It also tests Liquid's d1 and OpenAI's decisions model through Vercel AI Gateway, on MetaTool, HotpotQA, ECtHR and ChaosNLI. The paper is on arXiv. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-29; a maintainer has not yet read the call site.
+
+- **[HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench)**<br>
+  Benchmark of 325 tasks in 29 scenarios that tests how Jev-style decision models handle decision points in agent harnesses, such as choosing tools or using runtime state, tool responses and execution constraints; any /v1/systemone endpoint can be evaluated. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · agentscope-ai · `Py` · `choice` · [call site](https://github.com/agentscope-ai/HarnessJevBench/blob/HEAD/evaluation/inference.py), read by a model 2026-12-25</sub>
+
+  > Jev 1.14 ranks eighth of the models listed, at 63.39%, behind several open models. From the AgentScope team. Only the benchmark data has a licence (MIT). Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.
 
 - **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)**<br>
   Live side-by-side arena: Jev and Claude Opus each make the same decisions in four events, with real requests, real pages and paper-trading orders, and the real cost of every decision is shown. <sub>(written by a model)</sub><br>

@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 129 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 131 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -274,6 +274,12 @@
 
   > 由 Data-Juicer 团队构建。排行榜列出 16 个决策模型，Jev 1.14 以 73.8% 排第 11，500 题中 476 题有效作答。基准数据为 MIT 许可；LICENSE 说明代码尚未选定许可。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-19 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[DecideBench](https://github.com/choyiny/decidebench)**<br>
+  一个基准，检验廉价决策模型能否做出前沿 LLM 能做对的决定：共 450 道题，Claude Opus 正确率 99.3%，从准确率、每次决策成本和延迟三方面评测 30 个决策模型，给出帕累托前沿而非排名。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · choyiny · `Py` · `choice` · [调用点](https://github.com/choyiny/decidebench/blob/HEAD/decidebench/systems/jev.py)，2026-12-25 模型阅读</sub>
+
+  > Jev 1.14 得分 98.0%，每百万次决策约 32 美元，延迟 380 毫秒，经第三方转发调用。附公开排行榜。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[Decision Model Benchmark](https://github.com/MuShan-bit/decision-moderation-bench)**<br>
   一个零依赖的跑分台，让多个 System One 决策模型在同样的内容审核和视觉数据集上作答，比较准确率、F1、混淆矩阵、校准和延迟。经 TypeSafe 网关调用的 Jev 是其中一个提供方，其余还有阿里云 decision-model、StartLux、Cloudflare Clef 和 Kairos。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · MuShan-bit · `JS` · `choice` · [调用点](https://github.com/MuShan-bit/decision-moderation-bench/blob/HEAD/server/lib/env.mjs)，2026-12-13 模型阅读</sub>
@@ -337,6 +343,12 @@
   <sub>`基准测试` · Rushab1 · `Py` · `choice` · `noul` · [调用点](https://github.com/Rushab1/gr-jev/blob/HEAD/src/grjev/jev.py)，2026-11-29 模型阅读</sub>
 
   > 它还通过 Vercel AI Gateway 测试了 Liquid 的 d1 和 OpenAI 的决策模型，数据集为 MetaTool、HotpotQA、ECtHR 和 ChaosNLI。论文已发布在 arXiv 上。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench)**<br>
+  一个包含 29 个场景、325 项任务的基准，测试 Jev 类决策模型如何处理智能体框架中的决策点，例如选择工具，或利用运行时状态、工具返回和执行约束；任何 /v1/systemone 端点都可参评。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · agentscope-ai · `Py` · `choice` · [调用点](https://github.com/agentscope-ai/HarnessJevBench/blob/HEAD/evaluation/inference.py)，2026-12-25 模型阅读</sub>
+
+  > 在所列模型中，Jev 1.14 以 63.39% 排第八，落后于几个开源模型。由 AgentScope 团队开发。只有基准数据有许可（MIT）。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)**<br>
   一个实时并排对比的竞技场：Jev 和 Claude Opus 在四个项目中做相同的决策，使用真实请求、真实网页和模拟账户的交易订单，并显示每次决策的真实成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 373 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 377 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 361 · wire shape 7 · example only 0 · independent reports 16 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 365 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -675,11 +675,17 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[gg-friggin-ez](https://github.com/ItisShikhar/gg-friggin-ez)** — Fast, drop-in multilingual profanity and toxicity screener for Node.js, powered by System 1 models like TypeSafe AI Jev and Laya. Catches leetspeak, character spacing, and romanized profanity across languages including Kannada, Telugu, Tamil, Hindi, and Bengali. ~50-500ms latency. <sub>(upstream description)</sub>
   <sub>`Project` · itisshikhar · `TS` · call site [`demo/js/models.js`](https://github.com/ItisShikhar/gg-friggin-ez/blob/HEAD/demo/js/models.js), read 2026-09-22</sub>
 
+- **[HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench)** — Benchmark of 325 tasks in 29 scenarios that tests how Jev-style decision models handle decision points in agent harnesses, such as choosing tools or using runtime state, tool responses and execution constraints; any /v1/systemone endpoint can be evaluated. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · agentscope-ai · `Py` · `choice` · call site [`evaluation/inference.py`](https://github.com/agentscope-ai/HarnessJevBench/blob/HEAD/evaluation/inference.py), read by a model 2026-12-25</sub>
+
 - **[heist-one](https://github.com/AbdelStark/heist-one)** — Observable browser stealth game: Jev makes typed guard judgments while deterministic code owns the world. <sub>(upstream description)</sub>
   <sub>`Project` · abdelstark · `TS` · call site [`apps/server/src/jev.ts`](https://github.com/AbdelStark/heist-one/blob/HEAD/apps/server/src/jev.ts), read 2026-09-22</sub>
 
 - **[hermes-jev](https://github.com/DoGMaTiiC/hermes-jev)** — Two Hermes Agent plugins: jev-judge gates terminal, write_file and patch calls by asking Jev whether a call is destructive or exfiltrates data (nouls) and how big its impact is (score), and jev-skill-router asks Jev which one skill is worth loading before the model call (choice). <sub>(written by a model)</sub>
   <sub>`Plugin` · DoGMaTiiC · `Py` · `noul` · `score` · `choice` · call site [`plugins/jev-judge/jev.py`](https://github.com/DoGMaTiiC/hermes-jev/blob/HEAD/plugins/jev-judge/jev.py), read by a model 2026-11-15 · ⚠ `no licence`</sub>
+
+- **[Home Assistant TypeSafe Integration](https://github.com/allenporter/home-assistant-typesafe)** — Home Assistant conversation integration that uses Jev for voice and text commands: it classifies each utterance's intent, resolves the target entities and controls devices from typed answers instead of generated text. <sub>(written by a model)</sub>
+  <sub>`Integration` · allenporter · `Py` · `choice` · `noul` · `score` · call site [`custom_components/typesafe/client.py`](https://github.com/allenporter/home-assistant-typesafe/blob/HEAD/custom_components/typesafe/client.py), read by a model 2026-12-25</sub>
 
 - **[hsom](https://github.com/gi-dellav/hsom)** — Strict-allowlist harness that runs shell commands chosen by Jev: walking a decision tree from environment.toml, Jev picks the command, subcommand, flags and path slots (choice and yes/no questions); read actions run at once, and write or destructive ones ask for confirmation. <sub>(written by a model)</sub>
   <sub>`Project` · gi-dellav · `Py` · `choice` · `noul` · call site [`src/hsom/questions.py`](https://github.com/gi-dellav/hsom/blob/HEAD/src/hsom/questions.py), read by a model 2026-11-28 · ⚠ `vendor numbers`</sub>
@@ -740,6 +746,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev skills for Claude Code, Codex, Cursor and Grok](https://github.com/aitofy-dev/jev-awesome-skills)** — npm package of Jev skills for coding agents, built on one client: Jev decides whether to proceed, ask the user or stop, and the same judgment routes a skill, guards a command, verifies a claim, triages a record or reviews a diff. <sub>(written by a model)</sub>
   <sub>`Plugin` · aitofy-dev · `TS` · `choice` · `noul` · `score` · call site [`src/defaults.ts`](https://github.com/aitofy-dev/jev-awesome-skills/blob/HEAD/src/defaults.ts), read by a model 2026-12-12</sub>
+
+- **[Jev Voice Control](https://github.com/Ayushmaniar/jev-voice-computer-use)** — Windows push-to-talk app: hold Right Ctrl and speak, and it acts in the foreground window, asking Jev with choice questions which action and target match what you said. <sub>(written by a model)</sub>
+  <sub>`Project` · Ayushmaniar · `Py` · `choice` · call site [`voice_control/core.py`](https://github.com/Ayushmaniar/jev-voice-computer-use/blob/HEAD/voice_control/core.py), read by a model 2026-12-25</sub>
 
 - **[Jev 棋馆 (gomoku)](https://github.com/tripodxu/board-games)** — Gomoku site where Jev plays the moves, under free-style or renju rules, with a local Rapfi WASM engine as another opponent; a Cloudflare Worker with D1 keeps game records, experiment archives, cross-game stats and a leaderboard. <sub>(written by a model)</sub>
   <sub>`Project` · tripodxu · `TS` · `choice` · `score` · `noul` · call site [`src/core/jev/client.ts`](https://github.com/tripodxu/board-games/blob/HEAD/src/core/jev/client.ts), read by a model 2026-12-22</sub>
@@ -1040,6 +1049,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[mcts-agent](https://github.com/lhemerly/mcts-agent)** — Discriminative Monte Carlo Tree Search using TypeSafe Jev System One Primitives and Gemini
   <sub>`Project` · lhemerly · `Py` · call site [`agent/system_one.py`](https://github.com/lhemerly/mcts-agent/blob/HEAD/agent/system_one.py), read 2026-09-22</sub>
+
+- **[mobile-jev-ultrafast](https://github.com/cnhuye/mobile-jev-ultrafast)** — Android phone agent: give it a sentence and it drives the phone through AutoX.js's MCP server, with Jev picking one operation and one element from an indexed table of what is on screen, and code turning that choice into a tap. <sub>(written by a model)</sub>
+  <sub>`Project` · cnhuye · `Py` · `choice` · call site [`src/mobile_jev_ultrafast/model.py`](https://github.com/cnhuye/mobile-jev-ultrafast/blob/HEAD/src/mobile_jev_ultrafast/model.py), read by a model 2026-12-25</sub>
 
 - **[nethack-jev](https://github.com/statico/jev-nethack)** — Jev plays NetHack with no LLM in the loop: code reads the screen and lists the legal options, and each turn Jev answers a choice of best action, a noul on whether the Valkyrie is in serious danger, and a choice of safest action, which wins when danger is high. <sub>(written by a model)</sub>
   <sub>`Project` · statico · `Py` · `choice` · `noul` · call site [`jev/bot.py`](https://github.com/statico/jev-nethack/blob/HEAD/jev/bot.py), read by a model 2026-11-16 · ⚠ `vendor numbers` `archived`</sub>
