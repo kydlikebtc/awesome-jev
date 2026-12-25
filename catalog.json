@@ -3563,6 +3563,53 @@
     "stars": 367
   },
   {
+    "slug": "aiwg",
+    "title": "AIWG",
+    "summary": "Project context and specialist workflows for the AI tools you already use; its opt-in decision engine offloads bounded decisions, defined as normalized rulesets, to Jev as choice, score or yes/no questions, with a confidence score and a fallback to the assistant's own reasoning.",
+    "summary_source": "model-written",
+    "summary_zh": "为你已在使用的 AI 工具提供项目上下文和专业工作流；其可选的决策引擎把以规范化规则集定义的有界决策，以选择、打分或是非题的形式交给 Jev，附带置信度，并可退回助手自身的推理。",
+    "url": "https://github.com/jmagly/aiwg",
+    "kind": "plugin",
+    "patterns": [
+      "overview"
+    ],
+    "question_types": [
+      "choice",
+      "score",
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "jmagly",
+      "url": "https://github.com/jmagly"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "typescript"
+    ],
+    "evidence": {
+      "path": "src/decision/adapters/jev.ts",
+      "matched": [
+        "export const JEV_ENDPOINT = 'https://api.typesafe.ai/v1/systemone';"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "The decision engine is an addon and not part of the default install. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "决策引擎是一个附加组件，不在默认安装中。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "aiwrangler",
     "title": "AiWrangler",
     "summary": "Guardrails that judge a coding agent's plans and diffs against the project's own governing documents: deterministic checks run first, then Jev answers noul, choice and score questions on whether a change follows the protocol spec, review rules and recorded rulings.",
@@ -3955,6 +4002,57 @@
     "checked": "2026-12-23",
     "link_status": 200,
     "stars": 4
+  },
+  {
+    "slug": "antibait",
+    "title": "Antibait",
+    "summary": "Chrome and Brave extension that hides ragebait and clickbait on X, Reddit, YouTube and other sites: Jev answers four to six yes/no questions about each post's tone plus a topic choice, and a small personal filter on local embeddings learns from what you mark.",
+    "summary_source": "model-written",
+    "summary_zh": "一个 Chrome 和 Brave 扩展，在 X、Reddit、YouTube 等网站上隐藏愤怒诱饵和标题党：Jev 针对每条帖子的语气回答四到六个是非题外加一个主题选择题，基于本地嵌入的小型个人过滤器则从你的标记中学习。",
+    "url": "https://github.com/mormonnegro/antibait",
+    "kind": "project",
+    "patterns": [
+      "content-scoring",
+      "classification"
+    ],
+    "question_types": [
+      "noul",
+      "choice"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "mormonnegro",
+      "url": "https://github.com/mormonnegro"
+    },
+    "repo_license": "unknown",
+    "languages": [
+      "javascript"
+    ],
+    "flags": [
+      "no-license"
+    ],
+    "evidence": {
+      "path": "src/lib/jev.js",
+      "matched": [
+        "export const DEFAULT_API_BASE = 'https://api.typesafe.ai';",
+        "questions.topic = { type: 'choice',"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "The more you mark, the more your own filter outweighs Jev, at most 85%. README in Spanish. Has no LICENSE file. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "你标记得越多，个人过滤器相对 Jev 的权重就越大，最高 85%。README 为西班牙文。仓库没有 LICENSE 文件。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "antigravity-jev-skills",
@@ -16559,6 +16657,48 @@
     ]
   },
   {
+    "slug": "decidebench",
+    "title": "DecideBench",
+    "summary": "Benchmark asking whether cheap decision models can make the decisions a frontier LLM gets right: 450 items that Claude Opus solves at 99.3%, scoring 30 decision models on accuracy, cost per decision and latency, and reporting Pareto frontiers instead of a ranking.",
+    "summary_source": "model-written",
+    "summary_zh": "一个基准，检验廉价决策模型能否做出前沿 LLM 能做对的决定：共 450 道题，Claude Opus 正确率 99.3%，从准确率、每次决策成本和延迟三方面评测 30 个决策模型，给出帕累托前沿而非排名。",
+    "url": "https://github.com/choyiny/decidebench",
+    "kind": "benchmark",
+    "patterns": [
+      "classification"
+    ],
+    "question_types": [
+      "choice"
+    ],
+    "author": {
+      "name": "choyiny",
+      "url": "https://github.com/choyiny"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "decidebench/systems/jev.py",
+      "matched": [
+        "\"questions\": {QUESTION_ID: {\"type\": \"choice\", \"instructions\": instructions, \"criteria\": criteria}},"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Jev 1.14 scored 98.0% at about $32 per million decisions and 380 ms, reached through a third-party passthrough. Has a public leaderboard. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "Jev 1.14 得分 98.0%，每百万次决策约 32 美元，延迟 380 毫秒，经第三方转发调用。附公开排行榜。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "decidekit",
     "title": "decidekit",
     "summary": "A decision model that runs in the browser or Node: it picks one of your labels for a text with a confidence, learns from an LLM when unsure, and offers the shape of TypeSafe's SDK (client.systemOne({ state, questions })) for choice questions, so code written for Jev can run locally.",
@@ -18423,6 +18563,57 @@
     "stars": 2
   },
   {
+    "slug": "decision-toolkit",
+    "title": "decision-toolkit",
+    "summary": "Local-first toolkit that runs open-weight decision models in-process on CPU with ONNX and answers typed choice, yes/no and score questions with a probability for every option, as a library, a CLI or a REST server that speaks Jev's /v1/systemone request shape.",
+    "summary_source": "model-written",
+    "summary_zh": "一个本地优先的工具包：用 ONNX 在 CPU 上进程内运行开源权重决策模型，以每个选项的概率回答类型化的选择、是非和打分问题，可作为库、CLI 或以 Jev 的 /v1/systemone 请求格式提供服务的 REST 服务器使用。",
+    "url": "https://github.com/gia-uh/decision-toolkit",
+    "kind": "alternative",
+    "patterns": [
+      "overview"
+    ],
+    "question_types": [
+      "choice",
+      "noul",
+      "score"
+    ],
+    "platforms": [
+      "self-hosted"
+    ],
+    "author": {
+      "name": "gia-uh",
+      "url": "https://github.com/gia-uh"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "python"
+    ],
+    "flags": [
+      "not-jev"
+    ],
+    "evidence": {
+      "path": "src/decision_toolkit/server.py",
+      "matched": [
+        "* ``POST /v1/systemone`` — TypeSafe System One (OpenAPI 0.2.0 subset)."
+      ],
+      "kind": "wire-shape",
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "The REST server also serves the OpenAI Decisions shape. One adapter per model contract. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "REST 服务器还支持 OpenAI Decisions 格式。每种模型约定对应一个适配器。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "decisionengine",
     "title": "Decision Engine for PHP",
     "summary": "PHP library with a Laravel bridge for typed decisions in application code: a fluent API asks choice, score and noul questions about an array of application state and sends them to Jev on TypeSafe's API by default, with parallel requests, retries and fakes for tests.",
@@ -19064,6 +19255,49 @@
     "checked": "2026-12-23",
     "link_status": 200,
     "stars": 323
+  },
+  {
+    "slug": "deepeval",
+    "title": "DeepEval",
+    "summary": "LLM evaluation framework that can use Jev as the judge in its existing metrics and in JevEval, a custom metric scored by Jev: you write the questions, and Jev answers them about each test case with calibrated probabilities instead of generated text.",
+    "summary_source": "model-written",
+    "summary_zh": "一个 LLM 评测框架，可在现有指标以及 JevEval 中用 Jev 充当评判者；JevEval 是由 Jev 打分的自定义指标：问题由你编写，Jev 针对每个测试用例给出校准概率而非生成文本。",
+    "url": "https://github.com/confident-ai/deepeval",
+    "kind": "integration",
+    "patterns": [
+      "content-scoring"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "confident-ai",
+      "url": "https://github.com/confident-ai"
+    },
+    "repo_license": "Apache-2.0",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "deepeval/models/system_one/typesafe_model.py",
+      "matched": [
+        "class TypeSafeModel(DeepEvalBaseSystemOneModel):",
+        "response = client.system_one(state, sdk_questions, model=self.name)"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "The user writes the questions. Jev support is one of many model backends. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "问题由用户编写。Jev 是众多模型后端之一。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "deepopen",
@@ -31150,6 +31384,50 @@
     "stars": 25
   },
   {
+    "slug": "harnessjevbench",
+    "title": "HarnessJevBench",
+    "summary": "Benchmark of 325 tasks in 29 scenarios that tests how Jev-style decision models handle decision points in agent harnesses, such as choosing tools or using runtime state, tool responses and execution constraints; any /v1/systemone endpoint can be evaluated.",
+    "summary_source": "model-written",
+    "summary_zh": "一个包含 29 个场景、325 项任务的基准，测试 Jev 类决策模型如何处理智能体框架中的决策点，例如选择工具，或利用运行时状态、工具返回和执行约束；任何 /v1/systemone 端点都可参评。",
+    "url": "https://github.com/agentscope-ai/HarnessJevBench",
+    "kind": "benchmark",
+    "patterns": [
+      "tool-selection"
+    ],
+    "question_types": [
+      "choice"
+    ],
+    "platforms": [
+      "openrouter"
+    ],
+    "author": {
+      "name": "agentscope-ai",
+      "url": "https://github.com/agentscope-ai"
+    },
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "evaluation/inference.py",
+      "matched": [
+        "raise ValueError('Configure an HTTP(S) endpoint ending in /v1/systemone without credentials or query parameters')"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Jev 1.14 ranks eighth of the models listed, at 63.39%, behind several open models. From the AgentScope team. Only the benchmark data has a licence (MIT). Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "在所列模型中，Jev 1.14 以 63.39% 排第八，落后于几个开源模型。由 AgentScope 团队开发。只有基准数据有许可（MIT）。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "hearth-jev-rental-search",
     "title": "hearth-jev-rental-search",
     "summary": "Autonomous multi-source rental search powered by TypeSafe Jev",
@@ -33257,6 +33535,60 @@
     "link_status": 200
   },
   {
+    "slug": "hiroute",
+    "title": "HiRoute",
+    "summary": "Desktop router for Codex, Claude Code and other agents that sends routine turns to economical models and complex work to your primary model: a decision model such as Jev scores how simple each turn is and its category, and a trust level sets the bar a new model must clear.",
+    "summary_source": "model-written",
+    "summary_zh": "一款面向 Codex、Claude Code 等智能体的桌面路由器，把日常轮次交给经济型模型，复杂工作交给主力模型：由 Jev 等决策模型为每一轮的难易程度和类别打分，信任级别决定新模型需要达到的门槛。",
+    "url": "https://github.com/higress-group/HiRoute",
+    "kind": "project",
+    "patterns": [
+      "model-routing"
+    ],
+    "question_types": [
+      "score",
+      "choice"
+    ],
+    "platforms": [
+      "openrouter",
+      "typesafe-api",
+      "claude-code"
+    ],
+    "author": {
+      "name": "higress-group",
+      "url": "https://github.com/higress-group"
+    },
+    "repo_license": "Apache-2.0",
+    "languages": [
+      "rust",
+      "typescript",
+      "python"
+    ],
+    "flags": [
+      "vendor-reported"
+    ],
+    "evidence": {
+      "path": "decision-extensions/extensions/jev-decider/jev_decider/settings.py",
+      "matched": [
+        "DEFAULT_UPSTREAM = \"https://openrouter.ai/api/alpha/decisions\"",
+        "DEFAULT_MODEL = \"typesafe/jev-1.13\""
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "The README reports the authors' own cost savings and routing accuracy, comparing Jev 1.14 with OpenAI Decisions. Jev is reached through OpenRouter by default; other decision models can be connected. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "README 报告了作者自己测得的成本节省和路由准确率，并比较了 Jev 1.14 与 OpenAI Decisions。默认经 OpenRouter 调用 Jev；也可连接其他决策模型。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "hn-launch-thread",
     "title": "Hacker News: Introducing System One Models and Jev",
     "summary": "The launch thread, and the densest single collection of scepticism: unsupported RLCD claims, apples-to-oranges latency comparisons, and the deliberate absence of public benchmarks.",
@@ -33280,6 +33612,55 @@
     "license": "CC0-1.0",
     "checked": "2026-12-23",
     "link_status": 200
+  },
+  {
+    "slug": "home-assistant-typesafe",
+    "title": "Home Assistant TypeSafe Integration",
+    "summary": "Home Assistant conversation integration that uses Jev for voice and text commands: it classifies each utterance's intent, resolves the target entities and controls devices from typed answers instead of generated text.",
+    "summary_source": "model-written",
+    "summary_zh": "一个 Home Assistant 对话集成，用 Jev 处理语音和文字指令：根据类型化回答而非生成文本，对每句话的意图分类、解析目标实体并控制设备。",
+    "url": "https://github.com/allenporter/home-assistant-typesafe",
+    "kind": "integration",
+    "patterns": [
+      "intent-routing",
+      "tool-selection"
+    ],
+    "question_types": [
+      "choice",
+      "noul",
+      "score"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "allenporter",
+      "url": "https://github.com/allenporter"
+    },
+    "repo_license": "Apache-2.0",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "custom_components/typesafe/client.py",
+      "matched": [
+        "self._sdk_client = AsyncTypeSafeClient(",
+        "return await self._sdk_client.system_one("
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "A sibling project, home-assistant-laya, runs an open-weight model locally instead. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "其姊妹项目 home-assistant-laya 改为在本地运行开源权重模型。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "home-assistant-typesafe-conversation-agent",
@@ -69796,6 +70177,53 @@
     "link_status": 200
   },
   {
+    "slug": "jev-no-bullshit",
+    "title": "jev-no-bullshit",
+    "summary": "Hook for Claude Code, Codex and other coding assistants that checks each final summary against what the assistant actually did, asking Jev yes/no questions about unverified claims, weasel words and paltering, and sends the assistant back to say plainly what it did when one holds.",
+    "summary_source": "model-written",
+    "summary_zh": "一个适用于 Claude Code、Codex 等编程助手的钩子：对照助手实际做过的事检查每份最终总结，就未经验证的说法、含糊措辞和避重就轻向 Jev 提是非题；若有一项成立，就让助手回去如实说明它做了什么。",
+    "url": "https://github.com/greghavens/jev-no-bullshit",
+    "kind": "plugin",
+    "patterns": [
+      "output-validation"
+    ],
+    "question_types": [
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api",
+      "claude-code"
+    ],
+    "author": {
+      "name": "greghavens",
+      "url": "https://github.com/greghavens"
+    },
+    "repo_license": "Apache-2.0",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "jev-no-bullshit",
+      "matched": [
+        "DEFAULT_BASE_URL = \"https://api.typesafe.ai\"",
+        "SYSTEM_ONE_PATH = \"/v1/systemone\""
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Built on the categories of the Machine Bullshit paper; empty rhetoric was dropped in v0.5. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "基于 Machine Bullshit 论文的分类；空洞修辞一项已在 v0.5 中去掉。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "jev-no-enem",
     "title": "jev-no-enem",
     "summary": "Reproducible benchmark evaluating TypeSafe AI's Jev (System One paradigm) on Brazil's ENEM 2025 standardized exam. Evaluates typed decision-making, domain-specific accuracy, and RLCD uncertainty calibration against open LLM baselines with an interactive GitHub Pages dashboard.",
@@ -89326,6 +89754,53 @@
       "score",
       "noul"
     ]
+  },
+  {
+    "slug": "jev-voice-computer-use",
+    "title": "Jev Voice Control",
+    "summary": "Windows push-to-talk app: hold Right Ctrl and speak, and it acts in the foreground window, asking Jev with choice questions which action and target match what you said.",
+    "summary_source": "model-written",
+    "summary_zh": "一款 Windows 按键通话应用：按住右 Ctrl 说话，它就在前台窗口中执行操作，并用选择题询问 Jev 哪个动作和目标与你的话相符。",
+    "url": "https://github.com/Ayushmaniar/jev-voice-computer-use",
+    "kind": "project",
+    "patterns": [
+      "tool-selection"
+    ],
+    "question_types": [
+      "choice"
+    ],
+    "platforms": [
+      "openrouter",
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "Ayushmaniar",
+      "url": "https://github.com/Ayushmaniar"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "voice_control/core.py",
+      "matched": [
+        "ENDPOINT = \"https://openrouter.ai/api/alpha/decisions\"",
+        "TYPESAFE_ENDPOINT = \"https://api.typesafe.ai/v1/systemone\""
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Takes an OpenRouter or a TypeSafe key. Speech recognition runs locally. The repository has no README; its install guide is AGENTS.md. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "可使用 OpenRouter 或 TypeSafe 密钥。语音识别在本地运行。仓库没有 README，安装说明在 AGENTS.md 中。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "jev-voice-control",
@@ -112033,6 +112508,52 @@
     "link_status": 200
   },
   {
+    "slug": "ldraw-nova",
+    "title": "ldraw-nova",
+    "summary": "Agent workflow that turns a model idea into an LDraw LEGO model with physics checks and visual evidence; its lucix skill splits long documents into sections and asks Jev whether each one is needed for the task, so the agent reads only the kept sections.",
+    "summary_source": "model-written",
+    "summary_zh": "一个把模型构想变成 LDraw 乐高模型的智能体工作流，附物理校验和可视化证据；其中的 lucix 技能把长文档切成若干节，询问 Jev 每一节是否为当前任务所需，智能体只阅读保留的部分。",
+    "url": "https://github.com/anteloc/ldraw-nova",
+    "kind": "project",
+    "patterns": [
+      "context-compaction"
+    ],
+    "question_types": [
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "anteloc",
+      "url": "https://github.com/anteloc"
+    },
+    "repo_license": "AGPL-3.0",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": ".agents/skills/lucix/scripts/lucix/jev.py",
+      "matched": [
+        "from typesafe_sdk import TypeSafeClient",
+        "return TypeSafeClient(model=MODEL)  # reads TYPESAFE_API_KEY"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Its part search also uses the author's separate jev-rerank tool, with full-text search as the fallback without a key. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "其零件搜索还使用作者另外的 jev-rerank 工具，没有密钥时退回全文搜索。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "leanest",
     "title": "leanest",
     "summary": "Local-first test selector using Jev judgments to determine which tests are affected by a code change",
@@ -117237,6 +117758,51 @@
     ],
     "checked": "2026-12-23",
     "link_status": 200
+  },
+  {
+    "slug": "mobile-jev-ultrafast",
+    "title": "mobile-jev-ultrafast",
+    "summary": "Android phone agent: give it a sentence and it drives the phone through AutoX.js's MCP server, with Jev picking one operation and one element from an indexed table of what is on screen, and code turning that choice into a tap.",
+    "summary_source": "model-written",
+    "summary_zh": "一个安卓手机智能体：给它一句话，它就通过 AutoX.js 的 MCP 服务器操作手机；由 Jev 从屏幕内容的索引表中选出一个操作和一个元素，再由代码把这一选择转为点击。",
+    "url": "https://github.com/cnhuye/mobile-jev-ultrafast",
+    "kind": "project",
+    "patterns": [
+      "tool-selection"
+    ],
+    "question_types": [
+      "choice"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "cnhuye",
+      "url": "https://github.com/cnhuye"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "src/mobile_jev_ultrafast/model.py",
+      "matched": [
+        "* ``TYPESAFE_BASE_URL``  — endpoint URL (default ``https://api.typesafe.ai/v1/systemone``)"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Follows the architecture of the catalogued jev-ultrafast, with the browser layer replaced by a phone layer. The model never emits coordinates or scripts. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "沿用目录中 jev-ultrafast 的架构，把浏览器层换成了手机层。模型从不输出坐标或脚本。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "model-effort-router",
@@ -122698,6 +123264,51 @@
     "link_status": 200
   },
   {
+    "slug": "opencode-context-pruner",
+    "title": "opencode-context-pruner",
+    "summary": "OpenCode plugin that prunes the outgoing model request: Jev judges each stale tool call and result, which is kept, truncated or dropped from the request view, by default only for compaction requests, while the saved session history stays untouched.",
+    "summary_source": "model-written",
+    "summary_zh": "一个 OpenCode 插件，用于精简发往模型的请求：由 Jev 判断每个过时的工具调用及其结果，决定在请求视图中保留、截断还是删除，默认只处理压缩请求，保存的会话历史保持不变。",
+    "url": "https://github.com/hoshinodis/opencode-context-pruner",
+    "kind": "plugin",
+    "patterns": [
+      "context-compaction"
+    ],
+    "question_types": [
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "hoshinodis",
+      "url": "https://github.com/hoshinodis"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "typescript"
+    ],
+    "evidence": {
+      "path": "src/vendor/request.ts",
+      "matched": [
+        "export const SYSTEM_ONE_URL = 'https://api.typesafe.ai/v1/systemone';"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Adapted from the catalogued fast-jev-compaction, which targets Claude Code. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "改编自目录中面向 Claude Code 的 fast-jev-compaction。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
+  },
+  {
     "slug": "opencode-decisions",
     "title": "OpenCode plugin for decision models",
     "summary": "OpenCode plugin where Jev screens tool results for junk and prompt injection, vets permission requests, picks the model and reasoning effort for each turn, keeps or drops tool calls during compaction, checks whether the agent stopped early and searches code by meaning.",
@@ -125562,6 +126173,58 @@
     "checked": "2026-12-23",
     "link_status": 200,
     "stars": 88
+  },
+  {
+    "slug": "optio-audio-jev",
+    "title": "Optio-Audio-Jev",
+    "summary": "Two open audio decision models from Idiap: ask a choice, yes/no or 1-to-5 question about a clip and get a calibrated probability for every answer from one forward pass, served by optio-serve in Jev's /v1/systemone request shape with the audio inline.",
+    "summary_source": "model-written",
+    "summary_zh": "Idiap 发布的两个开源音频决策模型：针对一段音频提出选择、是非或 1 到 5 分的问题，一次前向推理即可得到每个答案的校准概率；由 optio-serve 以 Jev 的 /v1/systemone 请求格式提供服务，音频内嵌在请求中。",
+    "url": "https://github.com/idiap/optio-audio-jev",
+    "kind": "alternative",
+    "patterns": [
+      "classification"
+    ],
+    "question_types": [
+      "choice",
+      "noul",
+      "score"
+    ],
+    "platforms": [
+      "self-hosted"
+    ],
+    "author": {
+      "name": "idiap",
+      "url": "https://github.com/idiap"
+    },
+    "repo_license": "Apache-2.0",
+    "languages": [
+      "python"
+    ],
+    "flags": [
+      "not-jev"
+    ],
+    "evidence": {
+      "path": "examples/api_client.py",
+      "matched": [
+        "req = urllib.request.Request(f\"{a.url}/v1/systemone\", data=json.dumps(request).encode(),",
+        "\"speech\": {\"type\": \"noul\", \"instructions\": \"Does the recording contain speech?\"},"
+      ],
+      "kind": "wire-shape",
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "Research release with a paper on arXiv and a live demo. The options are written by the caller, as many as needed. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "研究发布，附 arXiv 论文和在线演示。选项由调用方编写，数量不限。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "orca-jev-advisor",
@@ -164988,6 +165651,53 @@
     ],
     "checked": "2026-12-23",
     "link_status": 200
+  },
+  {
+    "slug": "x-filter",
+    "title": "x-filter",
+    "summary": "Chrome extension that cleans up your X timeline: you write what you want to see and what you don't, Jev answers yes/no questions about each post against those rules, and posts that fail collapse into one discreet line you can click to open.",
+    "summary_source": "model-written",
+    "summary_zh": "一个清理 X 时间线的 Chrome 扩展：你写下想看和不想看的内容，Jev 针对每条帖子就这些规则回答是非题，不通过的帖子折叠成一行低调的提示，点击即可展开。",
+    "url": "https://github.com/dfolloni82/x-filter",
+    "kind": "project",
+    "patterns": [
+      "content-scoring",
+      "classification"
+    ],
+    "question_types": [
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api"
+    ],
+    "author": {
+      "name": "dfolloni82",
+      "url": "https://github.com/dfolloni82"
+    },
+    "repo_license": "MIT",
+    "languages": [
+      "javascript"
+    ],
+    "evidence": {
+      "path": "src/background.js",
+      "matched": [
+        "const API_URL = 'https://api.typesafe.ai/v1/systemone';",
+        "type: 'noul',"
+      ],
+      "model_read_on": "2026-12-25"
+    },
+    "notes": "No server or build step; Jev usage is billed to your own TypeSafe account. Interface in Portuguese. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.",
+    "notes_zh": "无需服务器或构建步骤；Jev 用量计入你自己的 TypeSafe 账户。界面为葡萄牙文。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-25",
+    "zh_machine": true,
+    "has_code": true
   },
   {
     "slug": "x-reply-judge-jev",
