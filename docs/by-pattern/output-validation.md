@@ -4,11 +4,11 @@
 
 _Check a model's output against a rubric before it reaches a user._
 
-Every catalogued example of this decision — 249 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 250 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#output-validation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 244 · wire shape 1 · example only 0 · independent reports 16 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 245 · wire shape 1 · example only 0 · independent reports 16 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -628,6 +628,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevguard](https://github.com/Jhonnyr97/JevGuard)** — Claude Code + Codex CLI plugin that verifies the agent follows project rules through a System One (Jev) model <sub>(upstream description)</sub>
   <sub>`Plugin` · jhonnyr97 · `TS` · call site [`dist/bin/jevguard-hook.js`](https://github.com/Jhonnyr97/JevGuard/blob/HEAD/dist/bin/jevguard-hook.js), read 2026-09-22 · ⚠ `one commit`</sub>
+
+- **[JevGuard MCP](https://github.com/seb4ez/jevguard-mcp)** — Zero-dependency MCP server that gives agents decision tools backed by Jev by default: it asks whether a shell command is safe to run on its own, needs a person's approval or must be denied, checks code patches, and evaluates your own questions with a decision cache and calibration. <sub>(written by a model)</sub>
+  <sub>`Integration` · seb4ez · `Py` · call site [`jevguard_mcp/tools.py`](https://github.com/seb4ez/jevguard-mcp/blob/HEAD/jevguard_mcp/tools.py), read by a model 2026-12-26</sub>
 
 - **[jevibe-check](https://github.com/sriganesh/jevibe-check)** — A live tone labeler for Bluesky posts and drafts, using TypeSafe's Jev API. <sub>(upstream description)</sub>
   <sub>`Project` · sriganesh · `JS` · call site [`extension/background.js`](https://github.com/sriganesh/jevibe-check/blob/HEAD/extension/background.js), read 2026-09-22 · ⚠ `one commit`</sub>

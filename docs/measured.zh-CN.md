@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 131 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 132 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -355,6 +355,14 @@
   <sub>`基准测试` · alanece · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py)，2026-12-20 模型阅读</sub>
 
   > 两个模型都通过 OpenRouter 调用。README 和界面为法文。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-20 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[Jev as a RAG reranker](https://github.com/devanshupathak9/jev-reranker)**<br>
+  一个小型库和基准测试：询问 Jev 每段检索到的文本是否回答了查询，再按该概率对 RAG 文本块重排或过滤；在 BEIR SciFact 上从质量、校准、延迟和成本方面比较 Jev 与 Cohere Rerank 3.5、Laya 决策模型、Claude Haiku 5.5 和 Amazon Nova Lite。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · devanshupathak9 · `Py` · `noul` · [调用点](https://github.com/devanshupathak9/jev-reranker/blob/HEAD/jev_rerank/reranker.py)，2026-12-26 模型阅读</sub>
+
+  **注意:** `无许可证`
+
+  > README 的结论是：Jev 在 nDCG@10 上与 Cohere Rerank 3.5 统计上持平，成本约为其 27%，但分数偏于过度自信；Jev 1.14 与 1.13 得分大致相同。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-26 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[Jev Benchmark](https://github.com/yididev/jev-benchmark)**<br>
   基于评分细则的零样本分类、链式决策树执行和考试评分基准。每份文档以一个 choice 发给 Jev，criteria 是细则中各文件夹的完整描述，并与两个 Claude 模型、OpenJev 和其他开源权重决策模型比较准确率、校准和价格。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

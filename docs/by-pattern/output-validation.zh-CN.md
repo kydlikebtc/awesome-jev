@@ -4,11 +4,11 @@
 
 _在输出到达用户前，按评分标准检查模型产出。_
 
-这个决策的全部已收录例子 —— 共 249 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 250 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#output-validation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#output-validation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 244 · 接口形态 1 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 245 · 接口形态 1 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -628,6 +628,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevguard](https://github.com/Jhonnyr97/JevGuard)** — Claude Code 与 Codex CLI 插件：用 System One 判断校验智能体是否遵守项目规则。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · jhonnyr97 · `TS` · 调用点 [`dist/bin/jevguard-hook.js`](https://github.com/Jhonnyr97/JevGuard/blob/HEAD/dist/bin/jevguard-hook.js)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
+
+- **[JevGuard MCP](https://github.com/seb4ez/jevguard-mcp)** — 一个零依赖的 MCP 服务器，为智能体提供默认由 Jev 支持的决策工具：判断一条 shell 命令可以自主运行、需要人工批准还是必须拒绝，检查代码补丁，并用决策缓存和概率校准来评估调用方自己的问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · seb4ez · `Py` · 调用点 [`jevguard_mcp/tools.py`](https://github.com/seb4ez/jevguard-mcp/blob/HEAD/jevguard_mcp/tools.py)，2026-12-26 模型阅读</sub>
 
 - **[jevibe-check](https://github.com/sriganesh/jevibe-check)** — 给 Bluesky 帖子与草稿做实时语气标注。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · sriganesh · `JS` · 调用点 [`extension/background.js`](https://github.com/sriganesh/jevibe-check/blob/HEAD/extension/background.js)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>

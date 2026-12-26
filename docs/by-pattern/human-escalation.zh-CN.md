@@ -4,11 +4,11 @@
 
 _用校准置信度决定哪些情况必须由人来看。_
 
-这个决策的全部已收录例子 —— 共 148 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 149 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#human-escalation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#human-escalation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 133 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 134 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -219,6 +219,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[assay-001](https://github.com/jourdanlabs/assay-001)** — ASSAY-001：对 Jev 校准度与类型安全宣称的独立、预注册验证。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · jourdanlabs · `Py` · 调用点 [`harness/run.py`](https://github.com/jourdanlabs/assay-001/blob/HEAD/harness/run.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
+- **[BizzJev](https://github.com/havietkok-sys/BizzJev)** — 一个针对客户消息的语义闸门实验项目：把文本和所有启用的闸门一次性发给 Jev，每个闸门是一个是非题，再用业务阈值把概率映射为 NO、REVIEW 或 YES；另有一个流水线客户端询问路由、紧急程度以及客户是否想取消。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · havietkok-sys · `C#` · `choice` · `score` · `noul` · 调用点 [`src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs`](https://github.com/havietkok-sys/BizzJev/blob/HEAD/src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Callpoint](https://github.com/rcmeadow/callpoint)** — 一个事故决策支持演示，模型负责判断、代码负责决定：Jev 针对每个加权目标给每个应对方案打分并检查硬性规则，普通代码对方案排序；每有新事实就重新提问，直到结论明确或差距过小无法决断。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · rcmeadow · `TS` · `score` · `noul` · 调用点 [`src/server/jev.ts`](https://github.com/rcmeadow/callpoint/blob/HEAD/src/server/jev.ts)，2026-12-08 模型阅读</sub>

@@ -4,11 +4,11 @@
 
 _在执行前判断一个动作是否安全。属纵深防御，绝不是安全边界。_
 
-这个决策的全部已收录例子 —— 共 261 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 262 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#safety-gating)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#safety-gating)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 251 · 接口形态 6 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 252 · 接口形态 6 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -610,6 +610,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevgate](https://github.com/gordonbrander/jevgate)** — 用于 shell 管道的命令行关卡：它从标准输入读取文本，就文本问 Jev 一个 noul，比如它是否在报告故障；P(yes) 超过阈值时，文本像 grep 匹配一样原样输出，或者运行 -- 之后的命令，否则什么也不输出。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · gordonbrander · `Rs` · `noul` · 调用点 [`src/provider.rs`](https://github.com/gordonbrander/jevgate/blob/HEAD/src/provider.rs)，2026-11-08 模型阅读</sub>
+
+- **[JevGuard MCP](https://github.com/seb4ez/jevguard-mcp)** — 一个零依赖的 MCP 服务器，为智能体提供默认由 Jev 支持的决策工具：判断一条 shell 命令可以自主运行、需要人工批准还是必须拒绝，检查代码补丁，并用决策缓存和概率校准来评估调用方自己的问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · seb4ez · `Py` · 调用点 [`jevguard_mcp/tools.py`](https://github.com/seb4ez/jevguard-mcp/blob/HEAD/jevguard_mcp/tools.py)，2026-12-26 模型阅读</sub>
 
 - **[jevkit](https://github.com/walidboulanouar/jev-agent-kit)** — 一组命令行和 MCP 工具，为代理提供来自 Jev 的快速类型化决策：guard 对某个操作给出第二意见（允许、询问或拒绝），rank 按标准为条目排序，triage、grep 和 compact 挑选行或条目，均以是非题、选择题或评分题实现。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · walidboulanouar · `JS` · `noul` · `choice` · `score` · 调用点 [`src/client.js`](https://github.com/walidboulanouar/jev-agent-kit/blob/HEAD/src/client.js)，2026-12-06 模型阅读</sub>

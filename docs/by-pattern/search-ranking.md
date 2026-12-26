@@ -4,11 +4,11 @@
 
 _Score or re-rank candidates from a cheaper retrieval step._
 
-Every catalogued example of this decision — 153 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 155 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#search-ranking): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 149 · wire shape 0 · example only 0 · independent reports 8 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 151 · wire shape 0 · example only 0 · independent reports 9 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -342,6 +342,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev + Graphify](https://github.com/gupolicarpo/jev-graphify)** — MCP server for coding agents: Graphify clusters your code locally, and Jev picks the module, file, memory or skill the agent needs for the request, so the agent reads only that instead of the whole project. <sub>(written by a model)</sub>
   <sub>`Integration` · gupolicarpo · `JS` · `choice` · `noul` · call site [`src/jev.mjs`](https://github.com/gupolicarpo/jev-graphify/blob/HEAD/src/jev.mjs), read by a model 2026-12-20 · ⚠ `vendor numbers`</sub>
 
+- **[Jev as a RAG reranker](https://github.com/devanshupathak9/jev-reranker)** — Small library and benchmark that ask Jev whether each retrieved passage answers the query, then rerank or filter RAG chunks by that probability; on BEIR SciFact it compares Jev with Cohere Rerank 3.5, the Laya decision model, Claude Haiku 5.5 and Amazon Nova Lite on quality, calibration and cost. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · devanshupathak9 · `Py` · `noul` · call site [`jev_rerank/reranker.py`](https://github.com/devanshupathak9/jev-reranker/blob/HEAD/jev_rerank/reranker.py), read by a model 2026-12-26 · ⚠ `no licence`</sub>
+
 - **[Jev Bookmarks](https://github.com/kitepon/jev-bookmarks)** — CLI that keeps a small project-scoped address book: Jev picks a starting page from your Chrome history with a choice question, a browser agent opens it, and Jev judges with a yes/no question whether the page it reached is useful enough to keep. <sub>(written by a model)</sub>
   <sub>`Project` · kitepon · `Py` · `choice` · `noul` · call site [`src/jev_bookmarks/typesafe.py`](https://github.com/kitepon/jev-bookmarks/blob/HEAD/src/jev_bookmarks/typesafe.py), read by a model 2026-12-20</sub>
 
@@ -350,6 +353,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Filter](https://github.com/apixly-ai/jev-filter)** — Semantic filter for agent tool results: it asks Jev which search results, code symbols and log lines matter to the task so only compact, typed evidence enters the agent's context, and for short browser or desktop goals which observed control to use next. <sub>(written by a model)</sub>
   <sub>`Plugin` · apixly-ai · `Py` · `choice` · `noul` · call site [`src/jev_context/provider.py`](https://github.com/apixly-ai/jev-filter/blob/HEAD/src/jev_context/provider.py), read by a model 2026-12-07 · ⚠ `vendor numbers`</sub>
+
+- **[Jev Inference Router](https://github.com/sunilmehta-si/jev-inference-router)** — Decision layer for local GPU inference: Jev chooses the handler for each chat request (local Qwen, project-document retrieval or a clarifying question), whether it needs context and how relevant each document is, in one call; plain Python applies the policy, with fallbacks, a budget and a cache. <sub>(written by a model)</sub>
+  <sub>`Project` · sunilmehta-si · `Py` · `choice` · `score` · `noul` · call site [`jev_router/decision.py`](https://github.com/sunilmehta-si/jev-inference-router/blob/HEAD/jev_router/decision.py), read by a model 2026-12-26</sub>
 
 - **[JEV Research MCP](https://github.com/merth1470/jev-research-mcp)** — Self-hosted MCP server for coding-agent web research: it searches, asks Jev one noul per search result whether to fetch it, parses the pages into blocks, asks again per block whether it is useful evidence, and returns compact evidence with its sources within a token budget. <sub>(written by a model)</sub>
   <sub>`Plugin` · merth1470 · `Py` · `noul` · call site [`src/jev_research_mcp/jev/http_provider.py`](https://github.com/merth1470/jev-research-mcp/blob/HEAD/src/jev_research_mcp/jev/http_provider.py), read by a model 2026-11-18 · ⚠ `3rd-party key`</sub>

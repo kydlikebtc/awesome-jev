@@ -4,11 +4,11 @@
 
 _对来自廉价检索步骤的候选做打分或重排。_
 
-这个决策的全部已收录例子 —— 共 153 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 155 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#检索与排序)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#search-ranking)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#search-ranking)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 149 · 接口形态 0 · 仅示例 0 · 独立报告 8 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 151 · 接口形态 0 · 仅示例 0 · 独立报告 9 · 负面结果 3 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -342,6 +342,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev + Graphify](https://github.com/gupolicarpo/jev-graphify)** — 一个面向编程智能体的 MCP 服务器：Graphify 在本地把代码聚类，Jev 为当前请求挑出智能体需要的模块、文件、记忆或技能，让智能体只读这些内容，而不必通读整个项目。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · gupolicarpo · `JS` · `choice` · `noul` · 调用点 [`src/jev.mjs`](https://github.com/gupolicarpo/jev-graphify/blob/HEAD/src/jev.mjs)，2026-12-20 模型阅读 · ⚠ `厂商自报数据`</sub>
 
+- **[Jev as a RAG reranker](https://github.com/devanshupathak9/jev-reranker)** — 一个小型库和基准测试：询问 Jev 每段检索到的文本是否回答了查询，再按该概率对 RAG 文本块重排或过滤；在 BEIR SciFact 上从质量、校准、延迟和成本方面比较 Jev 与 Cohere Rerank 3.5、Laya 决策模型、Claude Haiku 5.5 和 Amazon Nova Lite。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · devanshupathak9 · `Py` · `noul` · 调用点 [`jev_rerank/reranker.py`](https://github.com/devanshupathak9/jev-reranker/blob/HEAD/jev_rerank/reranker.py)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[Jev Bookmarks](https://github.com/kitepon/jev-bookmarks)** — 一个维护小型项目级地址簿的命令行工具：Jev 用选择题从你的 Chrome 历史中挑出起始页，由浏览器智能体打开，再由 Jev 用是非题判断到达的页面是否值得保留。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kitepon · `Py` · `choice` · `noul` · 调用点 [`src/jev_bookmarks/typesafe.py`](https://github.com/kitepon/jev-bookmarks/blob/HEAD/src/jev_bookmarks/typesafe.py)，2026-12-20 模型阅读</sub>
 
@@ -350,6 +353,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Filter](https://github.com/apixly-ai/jev-filter)** — 一个面向代理工具结果的语义过滤器：它问 Jev 哪些搜索结果、代码符号和日志行与任务相关，只让精简的类型化证据进入代理上下文；对简短的浏览器或桌面目标，还问下一步该用哪个已观察到的控件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · apixly-ai · `Py` · `choice` · `noul` · 调用点 [`src/jev_context/provider.py`](https://github.com/apixly-ai/jev-filter/blob/HEAD/src/jev_context/provider.py)，2026-12-07 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[Jev Inference Router](https://github.com/sunilmehta-si/jev-inference-router)** — 一个面向本地 GPU 推理的决策层：Jev 在一次调用中为每个聊天请求选择处理方式（本地 Qwen、项目文档检索或追问澄清），判断是否需要上下文以及每份文档的相关程度；由普通 Python 执行策略，并配有熔断、关键词回退、预算和缓存。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · sunilmehta-si · `Py` · `choice` · `score` · `noul` · 调用点 [`jev_router/decision.py`](https://github.com/sunilmehta-si/jev-inference-router/blob/HEAD/jev_router/decision.py)，2026-12-26 模型阅读</sub>
 
 - **[JEV Research MCP](https://github.com/merth1470/jev-research-mcp)** — 自托管的 MCP 服务器，用于编码智能体的网络调研：先搜索，再对每条搜索结果向 Jev 提一个 noul 决定是否抓取，把页面解析成块后再逐块询问是否是有用的证据，最后在 token 预算内返回带来源的精简证据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · merth1470 · `Py` · `noul` · 调用点 [`src/jev_research_mcp/jev/http_provider.py`](https://github.com/merth1470/jev-research-mcp/blob/HEAD/src/jev_research_mcp/jev/http_provider.py)，2026-11-18 模型阅读 · ⚠ `需第三方密钥`</sub>

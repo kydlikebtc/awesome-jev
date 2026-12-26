@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 161 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 163 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 148 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 150 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -234,6 +234,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain 的讲解兼集成实操：三种问题类型，加上模型路由、以及在高风险工具调用执行前拦截它。
   <sub>`文章` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `厂商自报数据`</sub>
 
+- **[claude-jev-router](https://github.com/sutan13/claude-jev-router)** — 一个 Claude Code 插件，把你输入的每条提示连同三个问题发给 Jev：能处理它的最便宜的 Claude 档位、所需的思考力度，以及它是否延续上一条请求；由风险容忍度决定档位，缓存保护在重写提示缓存代价更高时避免切换模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · sutan13 · `TS` · `choice` · `score` · `noul` · 调用点 [`hooks/router.ts`](https://github.com/sutan13/claude-jev-router/blob/HEAD/hooks/router.ts)，2026-12-26 模型阅读</sub>
+
 - **[ClauJev](https://github.com/civalski/claujev)** — 让 Jev 在回复到达你之前检查 Claude 工作的 Claude Code 插件：用 score 和 noul 把本轮真实的 git diff 与 Claude 自称做了的事对比，看起来没做完就让它回去补完；Jev 还会给每个请求打分以建议推理强度，并为子智能体选路由。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · civalski · `JS` · `choice` · `score` · `noul` · 调用点 [`plugins/claujev/hooks/claujev.mjs`](https://github.com/civalski/claujev/blob/HEAD/plugins/claujev/hooks/claujev.mjs)，2026-11-10 模型阅读</sub>
 
@@ -350,6 +353,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-effort-router](https://github.com/AlphaPerseii3000/jev-effort-router)** — Hermes Agent 插件：每一轮都向 Jev 问两个 choice，哪个模型档位、哪种推理强度适合当前任务，然后改写请求；置信度护栏会削弱不可靠的答案，每次路由或跳过都有记录。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · AlphaPerseii3000 · `Py` · `choice` · 调用点 [`client.py`](https://github.com/AlphaPerseii3000/jev-effort-router/blob/HEAD/client.py)，2026-11-13 模型阅读</sub>
+
+- **[jev-effort-router](https://github.com/hasanzaman22/jev-effort-router)** — 一个 Claude Code 插件，为每条提示选择思考力度：询问 Jev 该提示需要多少思考、风险有多大，然后以仍能做对的最低力度运行这一轮，Jev 不确定时偏向更高力度；模型仍是你选定的那个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · hasanzaman22 · `Py` · `score` · `noul` · 调用点 [`jev_router/judgments.py`](https://github.com/hasanzaman22/jev-effort-router/blob/HEAD/jev_router/judgments.py)，2026-12-26 模型阅读</sub>
 
 - **[jev-gate](https://github.com/MongLong0214/jev-gate)** — 不是每个编程任务都需要你最好的模型：实验性的 Jev 模型路由。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · monglong0214 · `TS` · 调用点 [`src/jev.ts`](https://github.com/MongLong0214/jev-gate/blob/HEAD/src/jev.ts)，2026-09-22 阅读</sub>

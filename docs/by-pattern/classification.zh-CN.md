@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 360 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 362 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 346 · 接口形态 5 · 仅示例 0 · 独立报告 37 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 348 · 接口形态 5 · 仅示例 0 · 独立报告 37 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -439,6 +439,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[agi-jev-containment](https://github.com/carlosedm10/agi-jev-containment)** — 本地 AI 智能体监控：链路级恶意智能体检测。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · carlosedm10 · `Py` · 调用点 [`backend/app/classification/jev.py`](https://github.com/carlosedm10/agi-jev-containment/blob/HEAD/backend/app/classification/jev.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
+- **[ai-playlist-bucketer](https://github.com/gdsmith1/jev-playlist-bucketer)** — 把导出的播放列表按流派分桶：先依据 Last.fm 标签把专辑归成建议的桶，再询问 Jev 每张专辑与你保留或自写的每个桶的契合程度，每个桶一个打分问题，最后为每个桶输出一个 CSV 并生成看板页面。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · gdsmith1 · `Py` · `score` · 调用点 [`bucketer/jev.py`](https://github.com/gdsmith1/jev-playlist-bucketer/blob/HEAD/bucketer/jev.py)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[anofox-decide](https://github.com/DataZooDE/anofox-decide)** — DuckDB 扩展，可在 SQL 里调用决策模型：noul、choice、score 函数并发作用于表中各行，decide_answers 则把关于同一段文本的多个问题放进一个请求。TypeSafe 上的 Jev 是它的远程提供方之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · DataZooDE · `C++` · `noul` · `choice` · `score` · 调用点 [`src/decide_remote.cpp`](https://github.com/DataZooDE/anofox-decide/blob/HEAD/src/decide_remote.cpp)，2026-11-17 模型阅读</sub>
@@ -1096,6 +1099,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[x-filter](https://github.com/dfolloni82/x-filter)** — 一个清理 X 时间线的 Chrome 扩展：你写下想看和不想看的内容，Jev 针对每条帖子就这些规则回答是非题，不通过的帖子折叠成一行低调的提示，点击即可展开。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dfolloni82 · `JS` · `noul` · 调用点 [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js)，2026-12-25 模型阅读</sub>
+
+- **[YouTube Video Classifier with Jev](https://github.com/hosamn/JEV-Youtube-URL-Classification)** — 一个处理流程：读取一组 YouTube 链接，用 yt-dlp 获取每个视频的标题、频道、简介和标签，并询问 Jev 视频的主题、形式以及是否以教学为主，同时保留每个答案的概率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · hosamn · `Py` · `choice` · `noul` · 调用点 [`jev_classify.py`](https://github.com/hosamn/JEV-Youtube-URL-Classification/blob/HEAD/jev_classify.py)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Probing Jev's behaviour with repeated API calls](https://github.com/ahastudio/til)** — 独立的韩语实测笔记，报告仅仅把选项顺序倒过来，就能让概率移动到足以翻转 0.9 阈值的程度。
   <sub>`基准测试` · ★100+ · ⚠ `无许可证` `宣称未核实`</sub>

@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 161 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 163 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 148 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 150 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -234,6 +234,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Building a Harness with Jev](https://www.langchain.com/blog/building-a-harness-with-jev)** — LangChain's explainer and integration walkthrough: the three question types, plus model routing and gating risky tool calls before they run.
   <sub>`Article` · Sydney Runkle, Hunter Lovell · `Py` · ⚠ `vendor numbers`</sub>
 
+- **[claude-jev-router](https://github.com/sutan13/claude-jev-router)** — Claude Code plugin that sends each prompt you type to Jev with three questions: the cheapest Claude tier that can handle it, the thinking effort it needs, and whether it continues the previous request; a risk tolerance picks the tier, and a cache guard avoids costly mid-chat model switches. <sub>(written by a model)</sub>
+  <sub>`Plugin` · sutan13 · `TS` · `choice` · `score` · `noul` · call site [`hooks/router.ts`](https://github.com/sutan13/claude-jev-router/blob/HEAD/hooks/router.ts), read by a model 2026-12-26</sub>
+
 - **[ClauJev](https://github.com/civalski/claujev)** — Claude Code plugin in which Jev checks Claude's work before the reply reaches you: scores and nouls compare the turn's real git diff with what Claude says it did and send it back when the work looks unfinished; Jev also scores each request to suggest an effort level and routes subagents. <sub>(written by a model)</sub>
   <sub>`Plugin` · civalski · `JS` · `choice` · `score` · `noul` · call site [`plugins/claujev/hooks/claujev.mjs`](https://github.com/civalski/claujev/blob/HEAD/plugins/claujev/hooks/claujev.mjs), read by a model 2026-11-10</sub>
 
@@ -350,6 +353,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-effort-router](https://github.com/AlphaPerseii3000/jev-effort-router)** — Hermes Agent plugin that asks Jev on every turn for two choices, which model slot and which reasoning effort fit the task, then rewrites the request; a confidence guard degrades weak answers and every route or skip is recorded. <sub>(written by a model)</sub>
   <sub>`Plugin` · AlphaPerseii3000 · `Py` · `choice` · call site [`client.py`](https://github.com/AlphaPerseii3000/jev-effort-router/blob/HEAD/client.py), read by a model 2026-11-13</sub>
+
+- **[jev-effort-router](https://github.com/hasanzaman22/jev-effort-router)** — Claude Code plugin that picks the effort level for every prompt: it asks Jev how much thinking the prompt needs and how risky it is, then runs the turn at the lowest effort that should still get it right, leaning toward more effort when Jev is unsure; the model stays the one you chose. <sub>(written by a model)</sub>
+  <sub>`Plugin` · hasanzaman22 · `Py` · `score` · `noul` · call site [`jev_router/judgments.py`](https://github.com/hasanzaman22/jev-effort-router/blob/HEAD/jev_router/judgments.py), read by a model 2026-12-26</sub>
 
 - **[jev-gate](https://github.com/MongLong0214/jev-gate)** — Not every coding task needs your best model. Experimental Jev-powered model routing for Claude Code — V3 prototype runs today, V4 routes at the task boundary. <sub>(upstream description)</sub>
   <sub>`Plugin` · monglong0214 · `TS` · call site [`src/jev.ts`](https://github.com/MongLong0214/jev-gate/blob/HEAD/src/jev.ts), read 2026-09-22</sub>
