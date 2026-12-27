@@ -56,7 +56,7 @@
 
 No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is filed on Friday and opens the next Monday: [launch a product](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml), yours or one you found, such as those rising below.
 
-### ★ Rising: 2026-12-19 to 2026-12-26
+### ★ Rising: 2026-12-20 to 2026-12-27
 
 <table>
 <tr>
@@ -64,27 +64,17 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 <td>
 
 **[jcode: memory recall without embeddings](https://kydlikebtc.github.io/awesome-jev/products/jcode-memory-recall.html)** — Replaces the whole retrieval stack for memory recall — no embeddings, no BM25, no reranker — with one batched Noul per candidate memory.<br>
-<sub>22,687 → 24,111 stars (+6%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jcode-memory-recall&title=Launch%3A%20jcode%3A%20memory%20recall%20without%20embeddings)</sub>
+<sub>22,818 → 24,157 stars (+6%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jcode-memory-recall&title=Launch%3A%20jcode%3A%20memory%20recall%20without%20embeddings)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+1,424</b><br><sub>stars</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html"><img src="https://github.com/native-bond-lab.png?size=96" width="48" height="48" alt="Jev-Interaction"></a></td>
-<td>
-
-**[Jev-Interaction](https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html)** — Full-duplex voice framework that writes turn-taking as questions for Jev: from the live transcript it asks whether the user has finished, what their words over the agent's line mean, which pace the call is in and whether to wait, yield, cut in or say "mm-hm"; any language model writes the words. <sub>(written by a model)</sub><br>
-<sub>253 → 264 stars (+4%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-interaction&title=Launch%3A%20Jev-Interaction)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+11</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+1,339</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/kody.html"><img src="https://github.com/kody-hq.png?size=96" width="48" height="48" alt="kody"></a></td>
 <td>
 
 **[kody](https://kydlikebtc.github.io/awesome-jev/products/kody.html)** — Cloud home for an AI agent's memory, keys, code and automations, served over MCP from Cloudflare Workers. On paid plans, when hybrid search returns an unclear pool, Jev scores each candidate on a four-level relevance rubric and weak ones are dropped; failure or low confidence keeps the hybrid order. <sub>(written by a model)</sub><br>
-<sub>1,084 → 1,131 stars (+4%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=kody&title=Launch%3A%20kody)</sub>
+<sub>1,085 → 1,132 stars (+4%) · 👤 a person read the call site · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=kody&title=Launch%3A%20kody)</sub>
 
 </td>
 <td align="center" width="80"><b>★&nbsp;+47</b><br><sub>stars</sub></td>
@@ -94,7 +84,7 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 <td>
 
 **[RikkaHub Plus · Lantern](https://kydlikebtc.github.io/awesome-jev/products/rikkahub-sillytavern-android.html)** — Android chat client for SillyTavern-style character roleplay, a Kotlin fork of RikkaHub. Optional Jev decisioning asks a `noul` per stored memory (is it relevant to this conversation?) in place of embedding search, and gives the main model a `judge` tool for yes/no, choice and score questions. <sub>(written by a model)</sub><br>
-<sub>302 → 314 stars (+4%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=rikkahub-sillytavern-android&title=Launch%3A%20RikkaHub%20Plus%20%C2%B7%20Lantern)</sub>
+<sub>303 → 315 stars (+4%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=rikkahub-sillytavern-android&title=Launch%3A%20RikkaHub%20Plus%20%C2%B7%20Lantern)</sub>
 
 </td>
 <td align="center" width="80"><b>★&nbsp;+12</b><br><sub>stars</sub></td>
@@ -104,10 +94,20 @@ No launch is on the board this week. A launch submitted by Thursday 23:59 UTC is
 <td>
 
 **[狗头军师 Jev Chat](https://kydlikebtc.github.io/awesome-jev/products/goutoujunshi-jev-chat.html)** — Chat-reply assistant (desktop overlay, Android floating assistant, iOS keyboard) built on Jev Android. From the visible chat or a screenshot it asks Jev the literal question, the other person's intent, a danger level, whether to reply now and the best action, then has Jev pick among drafted replies. <sub>(written by a model)</sub><br>
-<sub>792 → 817 stars (+3%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=goutoujunshi-jev-chat&title=Launch%3A%20%E7%8B%97%E5%A4%B4%E5%86%9B%E5%B8%88%20Jev%20Chat)</sub>
+<sub>798 → 821 stars (+3%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=goutoujunshi-jev-chat&title=Launch%3A%20%E7%8B%97%E5%A4%B4%E5%86%9B%E5%B8%88%20Jev%20Chat)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+25</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+23</b><br><sub>stars</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
+<td>
+
+**[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — Agent memory server that can hand two jobs to a decision model: re-ranking a recall pool with one Noul per candidate, optionally dropping unhelpful and duplicate memories, and settling easy consolidation cases with Choice questions before the LLM sees them. <sub>(written by a model)</sub><br>
+<sub>75,150 → 76,661 stars (+2%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+1,511</b><br><sub>stars</sub></td>
 </tr>
 </table>
 

@@ -56,7 +56,7 @@
 
 本周榜上没有 Launch。周四 23:59 UTC 前提交的 Launch 周五登记、下周一开榜：[发布一个产品](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml)，自己做的或你发现的都行，比如下面上升最快的这些。 <sub>(机翻)</sub>
 
-### ★ 上升最快：2026-12-19 至 2026-12-26
+### ★ 上升最快：2026-12-20 至 2026-12-27
 
 <table>
 <tr>
@@ -64,27 +64,17 @@
 <td>
 
 **[jcode: memory recall without embeddings](https://kydlikebtc.github.io/awesome-jev/products/jcode-memory-recall.html)** — 把记忆召回的整套检索栈替换掉 —— 不用 embedding、不用 BM25、不用重排器 —— 改为对每条候选记忆批量问一个 Noul。<br>
-<sub>22,687 → 24,111 星（+6%） · 👤 有人读过调用点 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jcode-memory-recall&title=Launch%3A%20jcode%3A%20memory%20recall%20without%20embeddings)</sub>
+<sub>22,818 → 24,157 星（+6%） · 👤 有人读过调用点 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jcode-memory-recall&title=Launch%3A%20jcode%3A%20memory%20recall%20without%20embeddings)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+1,424</b><br><sub>星标</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html"><img src="https://github.com/native-bond-lab.png?size=96" width="48" height="48" alt="Jev-Interaction"></a></td>
-<td>
-
-**[Jev-Interaction](https://kydlikebtc.github.io/awesome-jev/products/jev-interaction.html)** — 一个全双工语音框架，把话轮交替写成交给 Jev 的问题：根据实时转写，它询问用户是否说完、用户在智能体说话时插进来的话意味着什么、通话处于哪种节奏，以及该等待、让出、插话还是回一声“嗯”，而措辞由任意语言模型来写。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>253 → 264 星（+4%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=jev-interaction&title=Launch%3A%20Jev-Interaction)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+11</b><br><sub>星标</sub></td>
+<td align="center" width="80"><b>★&nbsp;+1,339</b><br><sub>星标</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/kody.html"><img src="https://github.com/kody-hq.png?size=96" width="48" height="48" alt="kody"></a></td>
 <td>
 
 **[kody](https://kydlikebtc.github.io/awesome-jev/products/kody.html)** — AI 智能体的云端之家：记忆、密钥、代码和自动化都通过 Cloudflare Workers 上的 MCP 提供。付费方案下，当混合检索返回的候选难分高下时，Jev 按四级相关性评分给每个候选打分，弱匹配被去掉；调用失败或置信度过低时保留原来的混合排序。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>1,084 → 1,131 星（+4%） · 👤 有人读过调用点 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=kody&title=Launch%3A%20kody)</sub>
+<sub>1,085 → 1,132 星（+4%） · 👤 有人读过调用点 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=kody&title=Launch%3A%20kody)</sub>
 
 </td>
 <td align="center" width="80"><b>★&nbsp;+47</b><br><sub>星标</sub></td>
@@ -94,7 +84,7 @@
 <td>
 
 **[RikkaHub Plus · Lantern](https://kydlikebtc.github.io/awesome-jev/products/rikkahub-sillytavern-android.html)** — 面向 SillyTavern 式角色扮演的 Android 聊天客户端，是 RikkaHub 的 Kotlin 分支。可选的 Jev 决策功能对每条记忆问一个 `noul`（它与当前对话是否相关？），以此代替嵌入检索；还给主模型一个 `judge` 工具，用于是非、选择和评分问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>302 → 314 星（+4%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=rikkahub-sillytavern-android&title=Launch%3A%20RikkaHub%20Plus%20%C2%B7%20Lantern)</sub>
+<sub>303 → 315 星（+4%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=rikkahub-sillytavern-android&title=Launch%3A%20RikkaHub%20Plus%20%C2%B7%20Lantern)</sub>
 
 </td>
 <td align="center" width="80"><b>★&nbsp;+12</b><br><sub>星标</sub></td>
@@ -104,10 +94,20 @@
 <td>
 
 **[狗头军师 Jev Chat](https://kydlikebtc.github.io/awesome-jev/products/goutoujunshi-jev-chat.html)** — 聊天回复助手（桌面悬浮窗、Android 悬浮助手、iOS 键盘），基于 Jev Android。它根据可见对话或截图向 Jev 询问字面问题、对方意图、危险程度、是否现在回复以及最佳行动，再让 Jev 在起草的回复中挑选。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
-<sub>792 → 817 星（+3%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=goutoujunshi-jev-chat&title=Launch%3A%20%E7%8B%97%E5%A4%B4%E5%86%9B%E5%B8%88%20Jev%20Chat)</sub>
+<sub>798 → 821 星（+3%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=goutoujunshi-jev-chat&title=Launch%3A%20%E7%8B%97%E5%A4%B4%E5%86%9B%E5%B8%88%20Jev%20Chat)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+25</b><br><sub>星标</sub></td>
+<td align="center" width="80"><b>★&nbsp;+23</b><br><sub>星标</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
+<td>
+
+**[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — 智能体记忆服务器，可以把两件事交给决策模型：对召回候选逐条提一个 Noul 问题来重排，并可选地剔除无用和重复的记忆；在 LLM 处理之前，先用 Choice 问题判定简单的整合情形。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+<sub>75,150 → 76,661 星（+2%） · 🤖 模型读过调用点，尚无人复核 · [发布它 ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+1,511</b><br><sub>星标</sub></td>
 </tr>
 </table>
 
