@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 163 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 164 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 150 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 151 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -452,6 +452,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[pi-auto](https://github.com/ekil1100/pi-auto)** — Pi extension that picks the current model's thinking effort before each task: a selector, Jev by default when its credentials are set, answers one choice over the efforts the answering model supports, and the extension sends the task at that effort without switching the model. <sub>(written by a model)</sub>
   <sub>`Plugin` · ekil1100 · `TS` · `choice` · call site [`src/classifier.ts`](https://github.com/ekil1100/pi-auto/blob/HEAD/src/classifier.ts), read by a model 2026-12-01</sub>
+
+- **[pi-jev-pilot](https://github.com/ttdua/pi-jev-pilot)** — Extension for the Pi coding agent that lets Jev decide how Pi works on each prompt and each subagent: the main session's effort, each worker's model and effort, the one skill a prompt needs, and advice on how to split the work, using model tiers you configure. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ttdua · `TS` · call site [`src/jev/client.ts`](https://github.com/ttdua/pi-jev-pilot/blob/HEAD/src/jev/client.ts), read by a model 2026-12-27</sub>
 
 - **[pi-jev-router](https://github.com/philippdubach/pi-jev-router)** — A minimal Pareto-optimal OpenRouter model router for pi, based on Jev <sub>(upstream description)</sub>
   <sub>`Plugin` · philippdubach · `TS` · call site [`src/classifier.ts`](https://github.com/philippdubach/pi-jev-router/blob/HEAD/src/classifier.ts), read 2026-09-24</sub>

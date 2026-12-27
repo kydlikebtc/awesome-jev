@@ -4,11 +4,11 @@
 
 _选择下一步呈现什么，快到能用在实时会话里。_
 
-这个决策的全部已收录例子 —— 共 12 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#实时推荐)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=recommendation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 14 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#实时推荐)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=recommendation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#recommendation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#recommendation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 12 · 接口形态 0 · 仅示例 0 · 独立报告 1 · 负面结果 0 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 14 · 接口形态 0 · 仅示例 0 · 独立报告 1 · 负面结果 0 · 未引用文件 0。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -42,6 +42,9 @@ _选择下一步呈现什么，快到能用在实时会话里。_
 - **[1 Million Emojis](https://github.com/cwdx/1-million-emojis)** — 一块 1,000 × 1,000 的共享表情画布，Jev 和人一起作画：每一笔之后发一次请求，用 choice 从“表情加位置”的选项里挑一个，再用 noul 判断这一笔是否还没画完；先走 Vercel AI Gateway，TypeSafe 直连作为后备。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · cwdx · `TS` · `choice` · `noul` · 调用点 [`packages/jev/src/index.ts`](https://github.com/cwdx/1-million-emojis/blob/HEAD/packages/jev/src/index.ts)，2026-10-24 模型阅读 · ⚠ `作者自荐`</sub>
 
+- **[arJev](https://github.com/harmoniqs/arJev)** — 每天读取你关注的 arXiv 分类中的新论文，对照你的 Obsidian 笔记库排名，只把值得一读的几篇连同理由发给你；Jev 作为建议性的中间层评判候选论文，没有密钥、服务中断或置信度低时退回词法排名。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · harmoniqs · `Py` · `choice` · `noul` · 调用点 [`src/arjev/jev.py`](https://github.com/harmoniqs/arJev/blob/HEAD/src/arjev/jev.py)，2026-12-27 模型阅读</sub>
+
 - **[emoji-jev](https://github.com/colinmcdermott/emoji-jev)** — 跟得上打字速度的 emoji 自动补全。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · colinmcdermott · `TS` · 调用点 [`src/jev.ts`](https://github.com/colinmcdermott/emoji-jev/blob/HEAD/src/jev.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
@@ -59,6 +62,9 @@ _选择下一步呈现什么，快到能用在实时会话里。_
 
 - **[Skillfeed](https://github.com/iikareem/skillfeed)** — 按你的技能排序的技术阅读信息流：它从 Hacker News、Dev.to、Hashnode 和 Lobsters 拉取当天的文章，对每篇文章向 Jev 提一个 score 问题（从差到优），看它与你对自己所知领域的简短描述有多匹配，再按分数排序。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · iikareem · `TS` · `score` · 调用点 [`src/evaluation/providers/vercel-gateway.ts`](https://github.com/iikareem/skillfeed/blob/HEAD/src/evaluation/providers/vercel-gateway.ts)，2026-11-23 模型阅读</sub>
+
+- **[Wingman](https://github.com/chyiiiiiiiiiiii/jev-wingman)** — 一个 macOS 菜单栏助手，读取你面前的聊天并给出三条回复建议：由 Jev 判断消息想要什么、是否需要回复、多快回复以及哪种回复方式合适，再由 LLM 撰写回复；你选一条并自己按回车发送。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · chyiiiiiiiiiiii · `Swift` · `choice` · `noul` · 调用点 [`Sources/Wingman/Brain.swift`](https://github.com/chyiiiiiiiiiiii/jev-wingman/blob/HEAD/Sources/Wingman/Brain.swift)，2026-12-27 模型阅读</sub>
 
 ---
 

@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 268 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 272 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 259 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 263 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -365,6 +365,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[ask-jev-ai](https://github.com/waynesutton/ask-jev-ai)** — A public wall where anyone asks a question in three to fifteen words and Jev, TypeSafe's judgment model, answers yes, no, or it depends in about 100 milliseconds. Every judged ask lands on the wall in realtime, with a running count toward one million, showing cost. <sub>(upstream description)</sub>
   <sub>`Project` · waynesutton · `JS` · call site [`convex/lib/typesafe.ts`](https://github.com/waynesutton/ask-jev-ai/blob/HEAD/convex/lib/typesafe.ts), read 2026-09-22 · ⚠ `no licence`</sub>
 
+- **[AskAway Model](https://github.com/KeepGlide/askaway-model)** — Local MCP service that hands the explicit choices of Claude Code, Claude Desktop and Codex to Jev: one choice between approaches the agent has raised, or batches to classify, verify, score or rank, with a confidence bar set by each query's risk, and logs every query and answer. <sub>(written by a model)</sub>
+  <sub>`Plugin` · KeepGlide · `TS` · `choice` · `score` · `noul` · call site [`gateway/src/providers.json`](https://github.com/KeepGlide/askaway-model/blob/HEAD/gateway/src/providers.json), read by a model 2026-12-27</sub>
+
 - **[astrbot_plugin_jev](https://github.com/czyczy23/astrbot_plugin_jev)** — Fork of an AstrBot group-chat plugin that asks a System One decision model, before the bot joins a conversation, whether it is worth speaking (noul), how relevant the topic is (score) and how to join in (choice). Jev answers when the provider is OpenRouter. <sub>(written by a model)</sub>
   <sub>`Plugin` · czyczy23 · `Py` · `noul` · `score` · `choice` · call site [`utils/systemone_judge.py`](https://github.com/czyczy23/astrbot_plugin_jev/blob/HEAD/utils/systemone_judge.py), read by a model 2026-11-20</sub>
 
@@ -436,6 +439,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Elo Jev 4 Investment Ideas](https://github.com/didierrlopes/elo-jev-4-investment-ideas)** — Local round-robin tournament for deciding which investment ideas deserve more research: every idea meets every other on each of your weighted criteria, Jev chooses the stronger of the two on that criterion, and the results become Elo standings with a match matrix you can open. <sub>(written by a model)</sub>
   <sub>`Project` · didierrlopes · `JS` · `choice` · call site [`judge.mjs`](https://github.com/didierrlopes/elo-jev-4-investment-ideas/blob/HEAD/judge.mjs), read by a model 2026-11-29</sub>
+
+- **[fast-resume-scoring](https://github.com/dphbfs/fast-resume-scoring)** — Scores a resume against a job posting in one Jev request: it asks how well the resume's evidence meets each requirement of the posting and turns the answers into a match score with an explanation, as a CLI, an MCP server for coding agents, or in Docker. <sub>(written by a model)</sub>
+  <sub>`Project` · dphbfs · `Go` · `choice` · `score` · call site [`internal/adapter/jev/client.go`](https://github.com/dphbfs/fast-resume-scoring/blob/HEAD/internal/adapter/jev/client.go), read by a model 2026-12-27 · ⚠ `vendor numbers`</sub>
 
 - **[FeedGate](https://github.com/zsoxi/feedgate)** — Chrome extension that filters social feed noise: for each post it asks Jev yes/no estimates for unwanted advertising, feed spam, engagement bait, low-signal filler and scam-like content, and hides a post reversibly only past explicit thresholds; a post being promotional is not itself a reason. <sub>(written by a model)</sub>
   <sub>`Project` · zsoxi · `JS` · `noul` · call site [`src/typesafe.js`](https://github.com/zsoxi/feedgate/blob/HEAD/src/typesafe.js), read by a model 2026-12-16</sub>
@@ -749,6 +755,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[shady-town](https://github.com/tpaulshippy/shady-town)** — Shady Town: social-deduction party game for the living room TV, moderated by TypeSafe Jev <sub>(upstream description)</sub>
   <sub>`Project` · tpaulshippy · `Rb` · call site [`lib/shady_town/evaluator.rb`](https://github.com/tpaulshippy/shady-town/blob/HEAD/lib/shady_town/evaluator.rb), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
 
+- **[SignalLens](https://github.com/xinian5216/chat-signal-analyzer)** — Local-first analyzer of emotional and relationship signals in chat exports: after redaction, it asks Jev each message window's emotion and intent and scores warmth, engagement, special attention and evidence strength, then builds a relationship profile with fixed formulas. <sub>(written by a model)</sub>
+  <sub>`Project` · xinian5216 · `Py` · `choice` · `score` · call site [`analyzer.py`](https://github.com/xinian5216/chat-signal-analyzer/blob/HEAD/analyzer.py), read by a model 2026-12-27</sub>
+
 - **[Skillfeed](https://github.com/iikareem/skillfeed)** — Tech reading feed ranked to your skills: it pulls the day's writing from Hacker News, Dev.to, Hashnode and Lobsters and asks Jev one score question per article, from poor to excellent, on how well it matches a short summary of what you know, then sorts the feed by those scores. <sub>(written by a model)</sub>
   <sub>`Project` · iikareem · `TS` · `score` · call site [`src/evaluation/providers/vercel-gateway.ts`](https://github.com/iikareem/skillfeed/blob/HEAD/src/evaluation/providers/vercel-gateway.ts), read by a model 2026-11-23</sub>
 
@@ -826,6 +835,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[your-signal](https://github.com/MithrilMan/your-signal)** — Open-source BYOK Chrome extension for personal, reversible X timeline filters. <sub>(upstream description)</sub>
   <sub>`Plugin` · mithrilman · `JS` · call site [`eval/run.py`](https://github.com/MithrilMan/your-signal/blob/HEAD/eval/run.py), read 2026-09-22</sub>
+
+- **[YouTube Shorts automation](https://github.com/bigmo6286/youtube-shorts-automation)** — Pipeline that finds trending YouTube Shorts and has Jev judge each video's format, topic, hook and how strong, replicable and evergreen it is, ranks them, works out which formats a faceless creator can copy, then writes, voices, renders and optionally uploads a new Short with Claude and other tools. <sub>(written by a model)</sub>
+  <sub>`Project` · bigmo6286 · `Py` · `choice` · `score` · `noul` · call site [`shorts_pipeline/judge.py`](https://github.com/bigmo6286/youtube-shorts-automation/blob/HEAD/shorts_pipeline/judge.py), read by a model 2026-12-27 · ⚠ `no licence`</sub>
 
 - **[zcode-jev](https://github.com/Zahrannnn/zcode-jev)** — Typed judgment layer for coding agents — gates from PRD to ship. Jev-ready, provider-agnostic. <sub>(upstream description)</sub>
   <sub>`Integration` · zahrannnn · `TS` · call site [`src/backends/jev.ts`](https://github.com/Zahrannnn/zcode-jev/blob/HEAD/src/backends/jev.ts), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>

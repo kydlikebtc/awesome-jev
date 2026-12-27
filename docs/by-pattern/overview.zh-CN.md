@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 615 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 619 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 445 · 接口形态 129 · 仅示例 0 · 独立报告 37 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 449 · 接口形态 129 · 仅示例 0 · 独立报告 38 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -809,6 +809,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[decision-circuits](https://github.com/Barneyjm/decision-circuits)** — 决策电路：向 System One 模型提出带类型的问题，拿回校准概率，关卡写在代码里。零依赖。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · barneyjm · `Py` · 调用点 [`examples/02_jev_backend.py`](https://github.com/Barneyjm/decision-circuits/blob/HEAD/examples/02_jev_backend.py)，2026-09-24 阅读</sub>
 
+- **[decision-drift](https://github.com/bomliu/decision-drift)** — 一个开放、可复现的决策模型追踪器，覆盖 Jev、Cloudflare Clef、Perplexity Decider 等：OpenRouter 上的每个托管决策模型每天都跑同一套固定探针，报告超出各模型噪声底线的漂移、静默的快照替换，以及对选项顺序和改写措辞的敏感度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · bomliu · `TS` · 调用点 [`src/lib.ts`](https://github.com/bomliu/decision-drift/blob/HEAD/src/lib.ts)，2026-12-27 模型阅读</sub>
+
 - **[decision-model-sdk-rust](https://github.com/zchee/decision-model-sdk-rust)** — System One API 的异步 Rust 客户端，移植自 typesafe-sdk-python 0.7.2：有类型的 choice、noul、score 问题，生成问题集的 derive 宏，HTTP/2；没有默认 base URL，调用方要自己写上 TypeSafe 的端点。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · zchee · `Rs` · `choice` · `noul` · `score` · 调用点 [`crates/sdk/src/client.rs`](https://github.com/zchee/decision-model-sdk-rust/blob/HEAD/crates/sdk/src/client.rs)，2026-11-14 模型阅读</sub>
 
@@ -1103,8 +1106,14 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jevtok](https://github.com/LabGuy94/jevtok)** — Jev 的精确 token 计数与请求成本预测（tiktoken 风格）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · labguy94 · `Py` · 调用点 [`src/jevtok/cli.py`](https://github.com/LabGuy94/jevtok/blob/HEAD/src/jevtok/cli.py)，2026-09-22 阅读</sub>
 
+- **[JRK.JevRunner](https://github.com/jeppevammenkristensen/jev-runner)** — 一个面向 Jev 和 TypeSafe System One API 的 .NET 客户端：用类型化构建器提交应用状态和命名问题，并读取类型化的响应；源代码生成器和图像包分别提供生成的查询和图像输入。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · jeppevammenkristensen · `C#` · 调用点 [`JRK.JevRunner/JevEndpoints.cs`](https://github.com/jeppevammenkristensen/jev-runner/blob/HEAD/JRK.JevRunner/JevEndpoints.cs)，2026-12-27 模型阅读</sub>
+
 - **[judgment](https://github.com/chussenot/judgment)** — 一个 Rust 包和 jud 命令行工具，用于类型化判断：一个决定写成一份含问题和阈值的文件，由 Jev 作答（noul、choice 或 score，可附图片）；每个回答只能按所问的类型读取，录下的回答让这个决定无需密钥就能测试和调参。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · chussenot · `Rs` · `noul` · `choice` · `score` · 调用点 [`src/client.rs`](https://github.com/chussenot/judgment/blob/HEAD/src/client.rs)，2026-11-25 模型阅读</sub>
+
+- **[Kkdev92.Jev](https://github.com/kkdev92/jev-dotnet)** — 一个非官方的 Jev .NET 10 SDK：你把问题一次性声明为类型化的决策计划，SDK 只校验和编码一次并在每次调用时复用这些字节，响应经契约校验后才通过类型化句柄返回答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · kkdev92 · `C#` · 调用点 [`src/Kkdev92.Jev/Generated/JevContract.g.cs`](https://github.com/kkdev92/jev-dotnet/blob/HEAD/src/Kkdev92.Jev/Generated/JevContract.g.cs)，2026-12-27 模型阅读</sub>
 
 - **[KLibJev](https://github.com/BoD/klibjev)** — Jev 的 Kotlin Multiplatform 客户端：用 noul、choice 和 score 问题评估文本或结构化数据，得到带概率的类型化答案；从 1.1.0 起还能发送图片和 Box 问题。发布在 Maven Central。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · BoD · `Kt` · `noul` · `choice` · `score` · 调用点 [`library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt`](https://github.com/BoD/klibjev/blob/HEAD/library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt)，2026-11-23 模型阅读</sub>
@@ -1476,7 +1485,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 137 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 138 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1540,6 +1549,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[dsh-decide](https://github.com/calmzealA/dsh-decide)** — 面向 DeepSeek Harness 的决策模型工具：一对智能体工具，把状态和类型化问题发送到 TypeSafe Jev、TokenRhythm NeoHorse-Jev、OpenAI Decisions 或本地 System One 服务器，并返回概率、标签或分数。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · calmzealA · `JS` · 调用点 [`lib/providers.js`](https://github.com/calmzealA/dsh-decide/blob/HEAD/lib/providers.js)，2026-12-20 模型阅读</sub>
+
+- **[dsh-system1](https://github.com/exoticknight/dsh-system1)** — 一个 DeepSeek Harness 的 System One 插件：ctx.system1.decide() 用于分类、过滤或打分，Locate 查找文本段落、图像区域或视频时间段，Extract 读取命名值，每项操作也都是智能体工具，通过提供方组件交给 Jev 或其他决策模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · exoticknight · `TS` · 调用点 [`src/providers/typesafe/adapter.ts`](https://github.com/exoticknight/dsh-system1/blob/HEAD/src/providers/typesafe/adapter.ts)，2026-12-27 模型阅读</sub>
 
 - **[everything-about-jev](https://github.com/qingshungLI/everything-about-jev)** — 关于 Jev 这个类型化决策模型的全面介绍。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · qingshungli · `Py` · 调用点 [`demos/python/jev_demo.py`](https://github.com/qingshungLI/everything-about-jev/blob/HEAD/demos/python/jev_demo.py)，2026-09-22 阅读</sub>

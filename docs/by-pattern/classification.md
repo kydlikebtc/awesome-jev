@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 362 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 366 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 348 · wire shape 5 · example only 0 · independent reports 37 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 352 · wire shape 5 · example only 0 · independent reports 37 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -1034,6 +1034,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[semantic-lint](https://github.com/schalkneethling/semantic-lint)** — Spike of a semantic linter for HTML and code: each rule asks Jev atomic yes/no and choice questions about a candidate, such as whether a field's label asks for free text while the input is a number, or whether link text says where it goes, and reports problems with a probability. <sub>(written by a model)</sub>
   <sub>`Project` · schalkneethling · `TS` · `noul` · `choice` · call site [`src/engine/client.ts`](https://github.com/schalkneethling/semantic-lint/blob/HEAD/src/engine/client.ts), read by a model 2026-12-13</sub>
 
+- **[SignalLens](https://github.com/xinian5216/chat-signal-analyzer)** — Local-first analyzer of emotional and relationship signals in chat exports: after redaction, it asks Jev each message window's emotion and intent and scores warmth, engagement, special attention and evidence strength, then builds a relationship profile with fixed formulas. <sub>(written by a model)</sub>
+  <sub>`Project` · xinian5216 · `Py` · `choice` · `score` · call site [`analyzer.py`](https://github.com/xinian5216/chat-signal-analyzer/blob/HEAD/analyzer.py), read by a model 2026-12-27</sub>
+
 - **[slop-block](https://github.com/alexzomai/slop-block)** — Chrome extension that filters the YouTube feed by tags you write in plain language: for each video card Jev answers whether it matches each enabled tag, and the extension keeps only matching videos or hides them, caching each decision for at most 30 days. <sub>(written by a model)</sub>
   <sub>`Plugin` · alexzomai · `TS` · `noul` · call site [`src/background/jev.ts`](https://github.com/alexzomai/slop-block/blob/HEAD/src/background/jev.ts), read by a model 2026-11-30</sub>
 
@@ -1042,6 +1045,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Social Risk · Qwen3-VL + Jev](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev)** — Research project on misogyny in Chinese image-and-text memes: a LoRA-tuned Qwen3-VL turns each post into structured evidence, and Jev answers one noul under a fixed policy on whether the post attacks or demeans women; code turns the probability into risk bands. <sub>(written by a model)</sub>
   <sub>`Project` · TianJinWeiBoss520 · `Py` · `noul` · call site [`experiments/v1/src/run_ltedi_jev_cloud20.py`](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev/blob/HEAD/experiments/v1/src/run_ltedi_jev_cloud20.py), read by a model 2026-11-10</sub>
+
+- **[StopSpam](https://github.com/htearih/stopspam-jev-bot)** — Telegram bot that removes spam and scam messages from group chats: it asks Jev several narrow questions about each message, such as whether it is unsolicited promotion, a fake-earnings or crypto scam, phishing or a request for credentials, and skips members who have posted cleanly for a while. <sub>(written by a model)</sub>
+  <sub>`Project` · htearih · `JS` · `choice` · `score` · `noul` · call site [`tgcloud/lib/core/jev.js`](https://github.com/htearih/stopspam-jev-bot/blob/HEAD/tgcloud/lib/core/jev.js), read by a model 2026-12-27 · ⚠ `no licence`</sub>
 
 - **[System One Bench](https://github.com/alilibx/system-one-bench)** — Benchmark that sends byte-identical state and question bodies to Jev and other decision models, through OpenRouter, the TypeSafe API or local servers, and scores accuracy, calibration, latency and cost on 16 frozen labelled datasets in English, French and Arabic, with a vision track. <sub>(written by a model)</sub>
   <sub>`Benchmark` · alilibx · `Py` · `noul` · `choice` · `score` · call site [`run_jev.py`](https://github.com/alilibx/system-one-bench/blob/HEAD/run_jev.py), read by a model 2026-12-01</sub>
@@ -1091,6 +1097,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[vigilant-heron](https://github.com/coo-quack/vigilant-heron)** — Reverse-proxy router that screens web requests before they reach a site: fixed rules block obvious attacks, and for the rest it asks a decision model, Jev by default, whether the sanitized request is an attack, whether it addresses an AI and which kind of attack it is. <sub>(written by a model)</sub>
   <sub>`Project` · coo-quack · `Rs` · `noul` · `choice` · call site [`src/backend/system_one.rs`](https://github.com/coo-quack/vigilant-heron/blob/HEAD/src/backend/system_one.rs), read by a model 2026-12-02</sub>
 
+- **[Vulnder](https://github.com/fullymiddleaged/vulnder)** — Cloudflare Worker that ranks the CVEs matching your stack by what to fix first; Jev reads the stack description you give it and answers whether the text is aimed at an AI rather than describing a stack, what scale and hosting it describes, and which close catalog product each loose name means. <sub>(written by a model)</sub>
+  <sub>`Project` · fullymiddleaged · `TS` · `choice` · `noul` · call site [`src/resolve/jev.ts`](https://github.com/fullymiddleaged/vulnder/blob/HEAD/src/resolve/jev.ts), read by a model 2026-12-27</sub>
+
 - **[wagtail-jev](https://github.com/rinti/wagtail-jev)** — Wagtail CMS add-on with two editor buttons: one asks Jev, tag by tag, whether each of the site's tags applies to the page and adds those that do, and one rates the page or a field on a quality the editor defines, such as readability or mood. <sub>(written by a model)</sub>
   <sub>`Integration` · rinti · `Py` · `noul` · `score` · call site [`src/wagtail_jev/client.py`](https://github.com/rinti/wagtail-jev/blob/HEAD/src/wagtail_jev/client.py), read by a model 2026-12-09</sub>
 
@@ -1099,6 +1108,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[x-filter](https://github.com/dfolloni82/x-filter)** — Chrome extension that cleans up your X timeline: you write what you want to see and what you don't, Jev answers yes/no questions about each post against those rules, and posts that fail collapse into one discreet line you can click to open. <sub>(written by a model)</sub>
   <sub>`Project` · dfolloni82 · `JS` · `noul` · call site [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js), read by a model 2026-12-25</sub>
+
+- **[YouTube Shorts automation](https://github.com/bigmo6286/youtube-shorts-automation)** — Pipeline that finds trending YouTube Shorts and has Jev judge each video's format, topic, hook and how strong, replicable and evergreen it is, ranks them, works out which formats a faceless creator can copy, then writes, voices, renders and optionally uploads a new Short with Claude and other tools. <sub>(written by a model)</sub>
+  <sub>`Project` · bigmo6286 · `Py` · `choice` · `score` · `noul` · call site [`shorts_pipeline/judge.py`](https://github.com/bigmo6286/youtube-shorts-automation/blob/HEAD/shorts_pipeline/judge.py), read by a model 2026-12-27 · ⚠ `no licence`</sub>
 
 - **[YouTube Video Classifier with Jev](https://github.com/hosamn/JEV-Youtube-URL-Classification)** — Pipeline that reads a list of YouTube links, fetches each video's title, channel, description and tags with yt-dlp, and asks Jev the video's topic, its format, and whether it mainly teaches something, keeping the probability of each answer. <sub>(written by a model)</sub>
   <sub>`Project` · hosamn · `Py` · `choice` · `noul` · call site [`jev_classify.py`](https://github.com/hosamn/JEV-Youtube-URL-Classification/blob/HEAD/jev_classify.py), read by a model 2026-12-26 · ⚠ `no licence`</sub>

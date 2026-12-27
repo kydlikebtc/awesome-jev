@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 378 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 381 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 366 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 369 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -591,6 +591,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[android-jev](https://github.com/FZ2000/android-jev)** — 一个通过 adb 控制安卓手机的 MCP 工具：每一步先读取屏幕，再问 Jev 下一步的操作、目标和应用（choice），目标是否已完成，以及这一步是否后果重大、是否已获授权（noul），最后核对结果，再如实报告是否成功。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · FZ2000 · `Py` · `choice` · `noul` · 调用点 [`src/phone_control/jev.py`](https://github.com/FZ2000/android-jev/blob/HEAD/src/phone_control/jev.py)，2026-11-24 模型阅读</sub>
 
+- **[AskAway Model](https://github.com/KeepGlide/askaway-model)** — 一个本地 MCP 服务，把 Claude Code、Claude Desktop 和 Codex 的明确选择交给 Jev：在智能体提出的方案中做一次选择，或对一批项目分类、核验、打分或排序，置信度门槛由每次查询的风险决定，并记录每次查询和回答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · KeepGlide · `TS` · `choice` · `score` · `noul` · 调用点 [`gateway/src/providers.json`](https://github.com/KeepGlide/askaway-model/blob/HEAD/gateway/src/providers.json)，2026-12-27 模型阅读</sub>
+
 - **[AskJev](https://github.com/ranjan2829/AskJev)** — AskJev：适用于任意网站的 Jev 自动驾驶，并对不可逆的点击加一道防护（使用 TypeSafe System One，而不是 Claude）。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ranjan2829 · `TS` · 调用点 [`mcp/src/jev-client.ts`](https://github.com/ranjan2829/AskJev/blob/HEAD/mcp/src/jev-client.ts)，2026-09-24 阅读</sub>
 
@@ -818,6 +821,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-browser-wingman](https://github.com/coderexpert123/jev-browser-wingman)** — 在真实、已登录的 Chromium 里接手智能体浏览器操作的 MCP 服务器：每一步由 Jev 用 choice 选出动作类型、元素、填写的值或按键，并用 noul 判断目标是否已完成、是否受阻、是否要求登录、下一步是否会做出无法撤销的提交；拿不准时把这一步交回给智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · coderexpert123 · `TS` · `choice` · `noul` · 调用点 [`src/core/questions.ts`](https://github.com/coderexpert123/jev-browser-wingman/blob/HEAD/src/core/questions.ts)，2026-11-09 模型阅读</sub>
+
+- **[Jev-BUA](https://github.com/AkshayReddyGujjula/Jev-BUA)** — 一个拥有索引化动作空间的浏览器智能体：给定一个目标后，请 Jev 选出下一步操作以及要操作的页面元素，只有在操作为输入文字时才调用小型 LLM 编写文本；它也能用简单英语描述来测试网页应用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · AkshayReddyGujjula · `Py` · `choice` · `noul` · 调用点 [`AgentJevUltraFast/model.py`](https://github.com/AkshayReddyGujjula/Jev-BUA/blob/HEAD/AgentJevUltraFast/model.py)，2026-12-27 模型阅读</sub>
 
 - **[jev-builder](https://github.com/collapseindex/jev-builder)** — 构建 Jev 请求的网页表单：选模板、填空、复制代码。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · collapseindex · `JS` · 调用点 [`jev-builder-core.js`](https://github.com/collapseindex/jev-builder/blob/HEAD/jev-builder-core.js)，2026-09-22 阅读</sub>
@@ -1067,6 +1073,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[pi-Jev-browser](https://github.com/laihenyi/pi-Jev-browser)** — 面向 pi 的浏览器与 macOS 桌面智能体：Jev（TypeSafe System One）根据结构化观察选择每一个动作。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · laihenyi · `TS` · 调用点 [`src/policy.ts`](https://github.com/laihenyi/pi-Jev-browser/blob/HEAD/src/policy.ts)，2026-09-24 阅读</sub>
+
+- **[pi-jev-pilot](https://github.com/ttdua/pi-jev-pilot)** — 一个 Pi 编程智能体的扩展，让 Jev 决定 Pi 如何处理每条提示和每个子智能体：主会话的思考力度、每个工作者的模型和力度、一条提示所需的那一项技能，以及如何拆分工作的建议，所用模型档位由你配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ttdua · `TS` · 调用点 [`src/jev/client.ts`](https://github.com/ttdua/pi-jev-pilot/blob/HEAD/src/jev/client.ts)，2026-12-27 模型阅读</sub>
 
 - **[pi-typesafe-jev](https://github.com/legacybridge-tech/pi-typesafe-jev)** — 一个 pi 扩展，把 Jev 判断暴露成五个 pi 工具，让模型能做狭义的语义判断。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · legacybridge-tech · `TS` · 调用点 [`src/client.ts`](https://github.com/legacybridge-tech/pi-typesafe-jev/blob/HEAD/src/client.ts)，2026-09-22 阅读</sub>

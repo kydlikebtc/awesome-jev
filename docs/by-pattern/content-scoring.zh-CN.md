@@ -4,11 +4,11 @@
 
 _在有序量表上给质量、风险或相关性打分。_
 
-这个决策的全部已收录例子 —— 共 268 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 272 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#content-scoring)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#content-scoring)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 259 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 263 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -365,6 +365,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[ask-jev-ai](https://github.com/waynesutton/ask-jev-ai)** — 一面公开的墙：任何人用三到十五个词提问，由 Jev 作答。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · waynesutton · `JS` · 调用点 [`convex/lib/typesafe.ts`](https://github.com/waynesutton/ask-jev-ai/blob/HEAD/convex/lib/typesafe.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
+- **[AskAway Model](https://github.com/KeepGlide/askaway-model)** — 一个本地 MCP 服务，把 Claude Code、Claude Desktop 和 Codex 的明确选择交给 Jev：在智能体提出的方案中做一次选择，或对一批项目分类、核验、打分或排序，置信度门槛由每次查询的风险决定，并记录每次查询和回答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · KeepGlide · `TS` · `choice` · `score` · `noul` · 调用点 [`gateway/src/providers.json`](https://github.com/KeepGlide/askaway-model/blob/HEAD/gateway/src/providers.json)，2026-12-27 模型阅读</sub>
+
 - **[astrbot_plugin_jev](https://github.com/czyczy23/astrbot_plugin_jev)** — AstrBot 群聊插件的分支，在机器人插话之前询问 System One 决策模型：是否值得开口（noul）、话题相关度（score）以及以何种方式加入（choice）。提供方设为 OpenRouter 时由 Jev 作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · czyczy23 · `Py` · `noul` · `score` · `choice` · 调用点 [`utils/systemone_judge.py`](https://github.com/czyczy23/astrbot_plugin_jev/blob/HEAD/utils/systemone_judge.py)，2026-11-20 模型阅读</sub>
 
@@ -436,6 +439,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Elo Jev 4 Investment Ideas](https://github.com/didierrlopes/elo-jev-4-investment-ideas)** — 一个本地循环赛工具，用来决定哪些投资想法值得进一步研究：每个想法在你设定权重的每项标准上与其他所有想法两两比较，由 Jev 在该标准上选出更强的一方，结果汇总为 Elo 排名和可展开查看的对阵矩阵。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · didierrlopes · `JS` · `choice` · 调用点 [`judge.mjs`](https://github.com/didierrlopes/elo-jev-4-investment-ideas/blob/HEAD/judge.mjs)，2026-11-29 模型阅读</sub>
+
+- **[fast-resume-scoring](https://github.com/dphbfs/fast-resume-scoring)** — 用一次 Jev 请求为简历与职位描述的匹配程度打分：询问简历中的证据对职位每项要求的满足程度，再把答案换算成带解释的匹配分数；可作为命令行工具、供编程智能体使用的 MCP 服务器或在 Docker 中运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · dphbfs · `Go` · `choice` · `score` · 调用点 [`internal/adapter/jev/client.go`](https://github.com/dphbfs/fast-resume-scoring/blob/HEAD/internal/adapter/jev/client.go)，2026-12-27 模型阅读 · ⚠ `厂商自报数据`</sub>
 
 - **[FeedGate](https://github.com/zsoxi/feedgate)** — 一个过滤社交信息流噪音的 Chrome 扩展：对每条帖子向 Jev 询问是否属于不受欢迎的广告、信息流垃圾、诱导互动、低信息量内容或疑似诈骗，只有超过明确阈值才可撤销地隐藏；仅仅带有推广性质不构成隐藏理由。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zsoxi · `JS` · `noul` · 调用点 [`src/typesafe.js`](https://github.com/zsoxi/feedgate/blob/HEAD/src/typesafe.js)，2026-12-16 模型阅读</sub>
@@ -749,6 +755,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[shady-town](https://github.com/tpaulshippy/shady-town)** — Shady Town：客厅电视上的社交推理派对游戏，由 Jev 主持。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · tpaulshippy · `Rb` · 调用点 [`lib/shady_town/evaluator.rb`](https://github.com/tpaulshippy/shady-town/blob/HEAD/lib/shady_town/evaluator.rb)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
+- **[SignalLens](https://github.com/xinian5216/chat-signal-analyzer)** — 一个本地优先的工具，分析聊天记录中可观察的情绪、对话和关系信号：脱敏后询问 Jev 每个消息窗口的情绪和意图，并为热情、投入、特殊关注和证据强度打分，再用固定公式汇总成关系画像。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · xinian5216 · `Py` · `choice` · `score` · 调用点 [`analyzer.py`](https://github.com/xinian5216/chat-signal-analyzer/blob/HEAD/analyzer.py)，2026-12-27 模型阅读</sub>
+
 - **[Skillfeed](https://github.com/iikareem/skillfeed)** — 按你的技能排序的技术阅读信息流：它从 Hacker News、Dev.to、Hashnode 和 Lobsters 拉取当天的文章，对每篇文章向 Jev 提一个 score 问题（从差到优），看它与你对自己所知领域的简短描述有多匹配，再按分数排序。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · iikareem · `TS` · `score` · 调用点 [`src/evaluation/providers/vercel-gateway.ts`](https://github.com/iikareem/skillfeed/blob/HEAD/src/evaluation/providers/vercel-gateway.ts)，2026-11-23 模型阅读</sub>
 
@@ -826,6 +835,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[your-signal](https://github.com/MithrilMan/your-signal)** — 开源的自带密钥 Chrome 扩展：个人化、可撤销的 X 时间线过滤。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · mithrilman · `JS` · 调用点 [`eval/run.py`](https://github.com/MithrilMan/your-signal/blob/HEAD/eval/run.py)，2026-09-22 阅读</sub>
+
+- **[YouTube Shorts automation](https://github.com/bigmo6286/youtube-shorts-automation)** — 一个处理流程：查找热门 YouTube Shorts，让 Jev 判断每个视频的形式、主题、开头钩子，以及其吸引力、可复制性和长青程度，据此排名并找出无露脸创作者可以模仿的形式，再借助 Claude 等工具撰写、配音、渲染并可选上传一条新的 Short。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · bigmo6286 · `Py` · `choice` · `score` · `noul` · 调用点 [`shorts_pipeline/judge.py`](https://github.com/bigmo6286/youtube-shorts-automation/blob/HEAD/shorts_pipeline/judge.py)，2026-12-27 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[zcode-jev](https://github.com/Zahrannnn/zcode-jev)** — 给编程智能体的类型化判断层：从需求文档到发布的各道闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · zahrannnn · `TS` · 调用点 [`src/backends/jev.ts`](https://github.com/Zahrannnn/zcode-jev/blob/HEAD/src/backends/jev.ts)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>

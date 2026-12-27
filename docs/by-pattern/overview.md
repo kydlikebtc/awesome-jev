@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 615 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 619 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 445 · wire shape 129 · example only 0 · independent reports 37 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 449 · wire shape 129 · example only 0 · independent reports 38 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -809,6 +809,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[decision-circuits](https://github.com/Barneyjm/decision-circuits)** — Decision circuits: typed questions to a System One model, calibrated probabilities back, gates in code. Zero-dependency Python SDK with LangChain, OpenAI Agents, and Claude Agent SDK integrations. <sub>(upstream description)</sub>
   <sub>`SDK` · barneyjm · `Py` · call site [`examples/02_jev_backend.py`](https://github.com/Barneyjm/decision-circuits/blob/HEAD/examples/02_jev_backend.py), read 2026-09-24</sub>
 
+- **[decision-drift](https://github.com/bomliu/decision-drift)** — Open tracker for decision models such as Jev, Cloudflare Clef and Perplexity Decider: every hosted decision model on OpenRouter gets the same frozen probe suite each day, and it reports drift beyond each model's noise floor, silent snapshot swaps, and sensitivity to option order and paraphrase. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · bomliu · `TS` · call site [`src/lib.ts`](https://github.com/bomliu/decision-drift/blob/HEAD/src/lib.ts), read by a model 2026-12-27</sub>
+
 - **[decision-model-sdk-rust](https://github.com/zchee/decision-model-sdk-rust)** — Async Rust client for the System One API, ported from typesafe-sdk-python 0.7.2: typed choice, noul and score questions, a derive macro for question sets, HTTP/2, and no default base URL, so callers name TypeSafe's endpoint themselves. <sub>(written by a model)</sub>
   <sub>`SDK` · zchee · `Rs` · `choice` · `noul` · `score` · call site [`crates/sdk/src/client.rs`](https://github.com/zchee/decision-model-sdk-rust/blob/HEAD/crates/sdk/src/client.rs), read by a model 2026-11-14</sub>
 
@@ -1103,8 +1106,14 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevtok](https://github.com/LabGuy94/jevtok)** — Exact token counting and request-cost prediction for TypeSafe's Jev (tiktoken-style) <sub>(upstream description)</sub>
   <sub>`Project` · labguy94 · `Py` · call site [`src/jevtok/cli.py`](https://github.com/LabGuy94/jevtok/blob/HEAD/src/jevtok/cli.py), read 2026-09-22</sub>
 
+- **[JRK.JevRunner](https://github.com/jeppevammenkristensen/jev-runner)** — .NET client for Jev and the TypeSafe System One API: you submit application state and named questions built with typed builders and read typed responses; source generators and an imaging package add generated queries and image input. <sub>(written by a model)</sub>
+  <sub>`SDK` · jeppevammenkristensen · `C#` · call site [`JRK.JevRunner/JevEndpoints.cs`](https://github.com/jeppevammenkristensen/jev-runner/blob/HEAD/JRK.JevRunner/JevEndpoints.cs), read by a model 2026-12-27</sub>
+
 - **[judgment](https://github.com/chussenot/judgment)** — Rust crate and jud command line for typed judgments: a decision is written as a file of questions and thresholds, Jev answers it (noul, choice or score, images included), each answer can only be read as the type asked, and recorded answers let the decision be tested and tuned with no key. <sub>(written by a model)</sub>
   <sub>`SDK` · chussenot · `Rs` · `noul` · `choice` · `score` · call site [`src/client.rs`](https://github.com/chussenot/judgment/blob/HEAD/src/client.rs), read by a model 2026-11-25</sub>
+
+- **[Kkdev92.Jev](https://github.com/kkdev92/jev-dotnet)** — Unofficial .NET 10 SDK for Jev: you declare your questions once as a typed decision plan, the SDK validates and encodes them once and reuses the bytes on every call, and answers come back through typed handles only after the response has been checked against the contract. <sub>(written by a model)</sub>
+  <sub>`SDK` · kkdev92 · `C#` · call site [`src/Kkdev92.Jev/Generated/JevContract.g.cs`](https://github.com/kkdev92/jev-dotnet/blob/HEAD/src/Kkdev92.Jev/Generated/JevContract.g.cs), read by a model 2026-12-27</sub>
 
 - **[KLibJev](https://github.com/BoD/klibjev)** — Kotlin Multiplatform client for Jev: evaluate text or structured data with noul, choice and score questions and get typed answers with probabilities; since 1.1.0 it also sends images and Box questions. Published on Maven Central. <sub>(written by a model)</sub>
   <sub>`SDK` · BoD · `Kt` · `noul` · `choice` · `score` · call site [`library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt`](https://github.com/BoD/klibjev/blob/HEAD/library/src/commonMain/kotlin/org/jraf/klibjev/client/JevClient.kt), read by a model 2026-11-23</sub>
@@ -1476,7 +1485,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 137 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 138 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1540,6 +1549,9 @@ Projects and plugins with code, 137 of them, whose only pattern is `overview` an
 
 - **[dsh-decide](https://github.com/calmzealA/dsh-decide)** — Decision-model tools for DeepSeek Harness: one pair of agent tools that send a state and typed questions to TypeSafe Jev, TokenRhythm NeoHorse-Jev, OpenAI Decisions or a local System One server and return probabilities, labels or scores. <sub>(written by a model)</sub>
   <sub>`Plugin` · calmzealA · `JS` · call site [`lib/providers.js`](https://github.com/calmzealA/dsh-decide/blob/HEAD/lib/providers.js), read by a model 2026-12-20</sub>
+
+- **[dsh-system1](https://github.com/exoticknight/dsh-system1)** — System One plugin for DeepSeek Harness: ctx.system1.decide() classifies, filters or scores, Locate finds text passages, image regions or video time ranges, and Extract reads named values, each also as an agent tool, routed to Jev or other decision models through provider components. <sub>(written by a model)</sub>
+  <sub>`Plugin` · exoticknight · `TS` · call site [`src/providers/typesafe/adapter.ts`](https://github.com/exoticknight/dsh-system1/blob/HEAD/src/providers/typesafe/adapter.ts), read by a model 2026-12-27</sub>
 
 - **[everything-about-jev](https://github.com/qingshungLI/everything-about-jev)** — tell you everything about jev,TypeSafe AI's System One model for typed decisions. <sub>(upstream description)</sub>
   <sub>`Project` · qingshungli · `Py` · call site [`demos/python/jev_demo.py`](https://github.com/qingshungLI/everything-about-jev/blob/HEAD/demos/python/jev_demo.py), read 2026-09-22</sub>

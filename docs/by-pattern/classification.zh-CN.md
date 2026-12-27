@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 362 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 366 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 348 · 接口形态 5 · 仅示例 0 · 独立报告 37 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 352 · 接口形态 5 · 仅示例 0 · 独立报告 37 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -1034,6 +1034,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[semantic-lint](https://github.com/schalkneethling/semantic-lint)** — 一个针对 HTML 和代码的语义检查器原型：每条规则就候选位置向 Jev 提原子化的是非题和选择题，例如字段标签要求填自由文本、输入框却是数字类型，或链接文字是否说明了去向，并附概率报告问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · schalkneethling · `TS` · `noul` · `choice` · 调用点 [`src/engine/client.ts`](https://github.com/schalkneethling/semantic-lint/blob/HEAD/src/engine/client.ts)，2026-12-13 模型阅读</sub>
 
+- **[SignalLens](https://github.com/xinian5216/chat-signal-analyzer)** — 一个本地优先的工具，分析聊天记录中可观察的情绪、对话和关系信号：脱敏后询问 Jev 每个消息窗口的情绪和意图，并为热情、投入、特殊关注和证据强度打分，再用固定公式汇总成关系画像。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · xinian5216 · `Py` · `choice` · `score` · 调用点 [`analyzer.py`](https://github.com/xinian5216/chat-signal-analyzer/blob/HEAD/analyzer.py)，2026-12-27 模型阅读</sub>
+
 - **[slop-block](https://github.com/alexzomai/slop-block)** — 一个 Chrome 扩展，按你用自然语言写的标签过滤 YouTube 推荐流：对每张视频卡片，由 Jev 判断它是否符合每个已启用的标签，扩展据此只保留匹配的视频或把它们隐藏；每个判断最多缓存 30 天。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · alexzomai · `TS` · `noul` · 调用点 [`src/background/jev.ts`](https://github.com/alexzomai/slop-block/blob/HEAD/src/background/jev.ts)，2026-11-30 模型阅读</sub>
 
@@ -1042,6 +1045,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Social Risk · Qwen3-VL + Jev](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev)** — 关于中文图文表情包中厌女内容的研究项目：经过 LoRA 微调的 Qwen3-VL 把每条内容转成结构化证据，Jev 按固定政策回答一个 noul，判断内容是否攻击或贬低女性；代码再把概率分成风险等级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · TianJinWeiBoss520 · `Py` · `noul` · 调用点 [`experiments/v1/src/run_ltedi_jev_cloud20.py`](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev/blob/HEAD/experiments/v1/src/run_ltedi_jev_cloud20.py)，2026-11-10 模型阅读</sub>
+
+- **[StopSpam](https://github.com/htearih/stopspam-jev-bot)** — 一个从群聊中删除垃圾和诈骗消息的 Telegram 机器人：针对每条消息向 Jev 提出若干具体问题，例如是否为不请自来的推广、虚假收益或加密货币骗局、钓鱼或索要凭证，并跳过一段时间内发言正常的成员。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · htearih · `JS` · `choice` · `score` · `noul` · 调用点 [`tgcloud/lib/core/jev.js`](https://github.com/htearih/stopspam-jev-bot/blob/HEAD/tgcloud/lib/core/jev.js)，2026-12-27 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[System One Bench](https://github.com/alilibx/system-one-bench)** — 一个基准测试：把逐字节相同的 state 和问题请求体，经 OpenRouter、TypeSafe API 或本地服务器发给 Jev 和其他决策模型，在 16 个冻结的英语、法语、阿拉伯语标注数据集上评估准确率、校准、延迟和成本，另有视觉赛道。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · alilibx · `Py` · `noul` · `choice` · `score` · 调用点 [`run_jev.py`](https://github.com/alilibx/system-one-bench/blob/HEAD/run_jev.py)，2026-12-01 模型阅读</sub>
@@ -1091,6 +1097,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[vigilant-heron](https://github.com/coo-quack/vigilant-heron)** — 一个反向代理路由器，在 Web 请求到达站点前进行筛查：明显的攻击由固定规则拦截，其余请求交给决策模型（默认是 Jev），问它经过清理的请求是不是攻击、是否在对 AI 下指令，以及属于哪类攻击。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · coo-quack · `Rs` · `noul` · `choice` · 调用点 [`src/backend/system_one.rs`](https://github.com/coo-quack/vigilant-heron/blob/HEAD/src/backend/system_one.rs)，2026-12-02 模型阅读</sub>
 
+- **[Vulnder](https://github.com/fullymiddleaged/vulnder)** — 一个 Cloudflare Worker，按优先修复顺序对与你技术栈匹配的 CVE 排序；Jev 读取你提供的技术栈描述，判断这段文字是否针对 AI 而非描述技术栈、描述的规模和托管方式，以及每个模糊名称对应目录中哪个相近产品。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · fullymiddleaged · `TS` · `choice` · `noul` · 调用点 [`src/resolve/jev.ts`](https://github.com/fullymiddleaged/vulnder/blob/HEAD/src/resolve/jev.ts)，2026-12-27 模型阅读</sub>
+
 - **[wagtail-jev](https://github.com/rinti/wagtail-jev)** — 一个为 Wagtail CMS 编辑页添加两个按钮的扩展：一个逐个问 Jev 站点的每个标签是否适用于该页面并添加适用的标签，另一个按编辑自定义的品质（如可读性或情绪）为页面或某个字段打分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · rinti · `Py` · `noul` · `score` · 调用点 [`src/wagtail_jev/client.py`](https://github.com/rinti/wagtail-jev/blob/HEAD/src/wagtail_jev/client.py)，2026-12-09 模型阅读</sub>
 
@@ -1099,6 +1108,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[x-filter](https://github.com/dfolloni82/x-filter)** — 一个清理 X 时间线的 Chrome 扩展：你写下想看和不想看的内容，Jev 针对每条帖子就这些规则回答是非题，不通过的帖子折叠成一行低调的提示，点击即可展开。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dfolloni82 · `JS` · `noul` · 调用点 [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js)，2026-12-25 模型阅读</sub>
+
+- **[YouTube Shorts automation](https://github.com/bigmo6286/youtube-shorts-automation)** — 一个处理流程：查找热门 YouTube Shorts，让 Jev 判断每个视频的形式、主题、开头钩子，以及其吸引力、可复制性和长青程度，据此排名并找出无露脸创作者可以模仿的形式，再借助 Claude 等工具撰写、配音、渲染并可选上传一条新的 Short。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · bigmo6286 · `Py` · `choice` · `score` · `noul` · 调用点 [`shorts_pipeline/judge.py`](https://github.com/bigmo6286/youtube-shorts-automation/blob/HEAD/shorts_pipeline/judge.py)，2026-12-27 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[YouTube Video Classifier with Jev](https://github.com/hosamn/JEV-Youtube-URL-Classification)** — 一个处理流程：读取一组 YouTube 链接，用 yt-dlp 获取每个视频的标题、频道、简介和标签，并询问 Jev 视频的主题、形式以及是否以教学为主，同时保留每个答案的概率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · hosamn · `Py` · `choice` · `noul` · 调用点 [`jev_classify.py`](https://github.com/hosamn/JEV-Youtube-URL-Classification/blob/HEAD/jev_classify.py)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
