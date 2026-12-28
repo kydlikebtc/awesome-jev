@@ -4,11 +4,11 @@
 
 _按意图和紧急度路由支持工单与会话。_
 
-这个决策的全部已收录例子 —— 共 36 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 37 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#support-triage)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#support-triage)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 31 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 32 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -76,6 +76,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Fast decisions with Jev, slow thinking with an LLM](https://github.com/emiroberti77/jev-py-integration)** — 一个小型客服工单分诊流程，用来讲解系统一与系统二：每张工单调用一次 Jev，问三个 noul（是否紧急、是否愤怒、是否需要人工）和一个意图 choice；再由普通的 if 语句丢弃垃圾信息，只把紧急、愤怒或需要人工的工单交给 LLM 写回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · emiroberti77 · `Py` · `noul` · `choice` · 调用点 [`code_2/app.py`](https://github.com/emiroberti77/jev-py-integration/blob/HEAD/code_2/app.py)，2026-11-24 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[GoodHunch](https://github.com/onlydole/goodhunch)** — 一组面向维护者、以确定性检查为先的 GitHub Actions 工具：分诊安全报告、检查依赖更新的供应链风险，并发现与代码改动脱节的文档；普通代码无法判断时，每个工具并行向 Jev 提出几个具体的是非题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · onlydole · `TS` · `noul` · 调用点 [`packages/core/src/client.ts`](https://github.com/onlydole/goodhunch/blob/HEAD/packages/core/src/client.ts)，2026-12-28 模型阅读</sub>
 
 - **[grokbot-jev-skills](https://github.com/fal3/grokbot-jev-skills)** — 为 Grok Bot 及其他智能体准备的十个技能，通过 hermes-jev-skills 的 jev 命令行工具询问 Jev（安装脚本会固定其版本，并加上一层响应校验）：该读哪些搜索结果、如何整理邮箱或分诊客服消息、例行任务是否应唤醒用户，以及保留哪些对话轮次。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · fal3 · `Py` · `sh` · 调用点 [`tools/jev_runtime.py`](https://github.com/fal3/grokbot-jev-skills/blob/HEAD/tools/jev_runtime.py)，2026-12-24 模型阅读</sub>

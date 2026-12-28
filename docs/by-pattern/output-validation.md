@@ -4,11 +4,11 @@
 
 _Check a model's output against a rubric before it reaches a user._
 
-Every catalogued example of this decision — 251 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 254 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#output-validation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 246 · wire shape 1 · example only 0 · independent reports 16 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 249 · wire shape 1 · example only 0 · independent reports 16 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -461,6 +461,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Foundry Judge](https://github.com/nguyennhianhtri/jev-foundry-judge)** — Jev as the judge for Azure AI Foundry agent evaluation: four drop-in evaluators (intent resolution, task adherence, tool call accuracy, groundedness) split each metric into small typed questions answered in one call per conversation. The same pattern runs a model router with one choice per prompt. <sub>(written by a model)</sub>
   <sub>`Project` · nguyennhianhtri · `Py` · `noul` · `score` · `choice` · call site [`src/jev_foundry_judge/jev_client.py`](https://github.com/nguyennhianhtri/jev-foundry-judge/blob/HEAD/src/jev_foundry_judge/jev_client.py), read by a model 2026-11-23</sub>
 
+- **[Jev Gate (lymagics)](https://github.com/lymagics/jev-gate)** — CI check for code rules a linter cannot see, such as whether a class is named for what it is or an except block swallows an error: you write each rule as a yes/no question, and Jev answers it for the changed code. <sub>(written by a model)</sub>
+  <sub>`Project` · lymagics · `Py` · `noul` · call site [`jev_gate/typesafe_connection.py`](https://github.com/lymagics/jev-gate/blob/HEAD/jev_gate/typesafe_connection.py), read by a model 2026-12-28</sub>
+
 - **[Jev Humanize Writing](https://github.com/win4r/jev-humanize-writing)** — Agent writing skill plus a Python review tool for light editing of Chinese and English prose: the host agent writes revisions, and Jev diagnoses editorial problems, checks whether a revision lost a caveat or fact, and compares versions for clarity, while code protects key terms. <sub>(written by a model)</sub>
   <sub>`Plugin` · win4r · `Py` · `choice` · `noul` · `score` · call site [`scripts/jev_client.py`](https://github.com/win4r/jev-humanize-writing/blob/HEAD/scripts/jev_client.py), read by a model 2026-12-12</sub>
 
@@ -683,6 +686,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[lossless-rewrite](https://github.com/dttfrancesco/lossless-rewrite)** — AI text rewriting and document summarization with Jev checks for missing ideas and automatic repair. Local editor and CLI. <sub>(earlier upstream description)</sub>
   <sub>`Project` · dttfrancesco · `TS` · call site [`lib/decision/client.ts`](https://github.com/dttfrancesco/lossless-rewrite/blob/HEAD/lib/decision/client.ts), read 2026-09-24</sub>
 
+- **[Moongate](https://github.com/brickfrog/moongate)** — Tests code-review policies on real Git changes: you decide what a reviewer should see and how each change is handled, and Moongate replays recorded Jev answers to show what a proposed policy would have caught or interrupted, so the tests run in CI without a key; live review stays advisory. <sub>(written by a model)</sub>
+  <sub>`Project` · brickfrog · call site [`src/runner/jev.mbt`](https://github.com/brickfrog/moongate/blob/HEAD/src/runner/jev.mbt), read by a model 2026-12-28</sub>
+
 - **[n8n-nodes-jev-classification](https://github.com/khmuhtadin/n8n-nodes-jev-classification)** — n8n community node for Jev by TypeSafe AI: classify, score and check text with calibrated probabilities. Parallel requests and multi-item batching. <sub>(upstream description)</sub>
   <sub>`Project` · khmuhtadin · `TS` · call site [`nodes/JevClassification/JevClassification.node.ts`](https://github.com/khmuhtadin/n8n-nodes-jev-classification/blob/HEAD/nodes/JevClassification/JevClassification.node.ts), read 2026-09-22</sub>
 
@@ -772,6 +778,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Umby's Jev Stack](https://github.com/Umbylicus/umby-jev-stack)** — Tree of fourteen agent skills that call Jev over HTTP: repo and diff reviews ask independent noul questions per defect class, others screen secrets, breaking changes, risky commands and prompt injection, triage issues, test a site in the browser and pick internal-link targets. <sub>(written by a model)</sub>
   <sub>`Plugin` · Umbylicus · `JS` · `noul` · `choice` · `score` · call site [`skills/umby-jev-link/lib.mjs`](https://github.com/Umbylicus/umby-jev-stack/blob/HEAD/skills/umby-jev-link/lib.mjs), read by a model 2026-12-08</sub>
+
+- **[utsuwa](https://github.com/3208noname-arch/utsuwa)** — Harness that keeps agents with personalities, defined in Markdown in an Obsidian vault, in Discord chat: Jev decides whether to reply, whether a draft reply is consistent and worth sending, and which promises were kept, while the LLM only writes the text. <sub>(written by a model)</sub>
+  <sub>`Project` · 3208noname-arch · `Py` · `choice` · `noul` · call site [`harness/api.py`](https://github.com/3208noname-arch/utsuwa/blob/HEAD/harness/api.py), read by a model 2026-12-28</sub>
 
 - **[zod-jev](https://github.com/jomatsu/zod-jev)** — Zod validates the shape; Jev validates the meaning. Semantic checks on a schema — personal data present? price plausible? category matches? — go to Jev in one request and come back as probabilities that become Zod issues.
   <sub>`SDK` · jomatsu · `TS` · call site [`src/types.ts`](https://github.com/jomatsu/zod-jev/blob/HEAD/src/types.ts), read 2026-09-24</sub>

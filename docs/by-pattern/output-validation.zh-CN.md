@@ -4,11 +4,11 @@
 
 _在输出到达用户前，按评分标准检查模型产出。_
 
-这个决策的全部已收录例子 —— 共 251 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 254 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#output-validation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#output-validation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 246 · 接口形态 1 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 249 · 接口形态 1 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -461,6 +461,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Foundry Judge](https://github.com/nguyennhianhtri/jev-foundry-judge)** — 把 Jev 用作 Azure AI Foundry 智能体评估的评判者：四个可直接替换的评估器（意图解析、任务遵循、工具调用准确性、有据性）把每个指标拆成小的类型化问题，每段对话一次调用答完。同样的模式还驱动一个模型路由器，每条提示一个 choice。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · nguyennhianhtri · `Py` · `noul` · `score` · `choice` · 调用点 [`src/jev_foundry_judge/jev_client.py`](https://github.com/nguyennhianhtri/jev-foundry-judge/blob/HEAD/src/jev_foundry_judge/jev_client.py)，2026-11-23 模型阅读</sub>
 
+- **[Jev Gate (lymagics)](https://github.com/lymagics/jev-gate)** — 一个针对 linter 看不出的代码规则的 CI 检查，例如类是否按其本质命名、except 块是否吞掉了错误：你把每条规则写成是非题，由 Jev 针对改动的代码作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · lymagics · `Py` · `noul` · 调用点 [`jev_gate/typesafe_connection.py`](https://github.com/lymagics/jev-gate/blob/HEAD/jev_gate/typesafe_connection.py)，2026-12-28 模型阅读</sub>
+
 - **[Jev Humanize Writing](https://github.com/win4r/jev-humanize-writing)** — 一个智能体写作技能加 Python 审校工具，用于轻度润色中英文文章：宿主智能体负责改写，Jev 负责诊断编辑问题、检查改写是否丢了限定条件或事实，并比较不同版本是否更清楚，关键词则由代码保护。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · win4r · `Py` · `choice` · `noul` · `score` · 调用点 [`scripts/jev_client.py`](https://github.com/win4r/jev-humanize-writing/blob/HEAD/scripts/jev_client.py)，2026-12-12 模型阅读</sub>
 
@@ -683,6 +686,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[lossless-rewrite](https://github.com/dttfrancesco/lossless-rewrite)** — AI 文本改写与文档摘要，由 Jev 检查是否遗漏了观点并自动修复。提供本地编辑器。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dttfrancesco · `TS` · 调用点 [`lib/decision/client.ts`](https://github.com/dttfrancesco/lossless-rewrite/blob/HEAD/lib/decision/client.ts)，2026-09-24 阅读</sub>
 
+- **[Moongate](https://github.com/brickfrog/moongate)** — 在真实的 Git 改动上测试代码审查策略：由你决定审查者应看到什么、每项改动如何处理，Moongate 回放录制好的 Jev 答案，展示拟议策略会拦下或打断什么，因此测试可在 CI 中无密钥运行；实时审查仅作参考。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · brickfrog · 调用点 [`src/runner/jev.mbt`](https://github.com/brickfrog/moongate/blob/HEAD/src/runner/jev.mbt)，2026-12-28 模型阅读</sub>
+
 - **[n8n-nodes-jev-classification](https://github.com/khmuhtadin/n8n-nodes-jev-classification)** — Jev 的 n8n 社区节点：带校准概率的文本分类、打分与检查。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · khmuhtadin · `TS` · 调用点 [`nodes/JevClassification/JevClassification.node.ts`](https://github.com/khmuhtadin/n8n-nodes-jev-classification/blob/HEAD/nodes/JevClassification/JevClassification.node.ts)，2026-09-22 阅读</sub>
 
@@ -772,6 +778,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Umby's Jev Stack](https://github.com/Umbylicus/umby-jev-stack)** — 一组共十四项、通过 HTTP 调用 Jev 的代理技能：仓库和 diff 审查针对每类缺陷提独立的是非题，其他技能筛查密钥泄露、破坏性变更、危险命令和提示注入，分诊 issue，在浏览器中测试网站，以及挑选站内链接目标。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Umbylicus · `JS` · `noul` · `choice` · `score` · 调用点 [`skills/umby-jev-link/lib.mjs`](https://github.com/Umbylicus/umby-jev-stack/blob/HEAD/skills/umby-jev-link/lib.mjs)，2026-12-08 模型阅读</sub>
+
+- **[utsuwa](https://github.com/3208noname-arch/utsuwa)** — 一个让在 Obsidian 笔记库中用 Markdown 定义性格的智能体常驻 Discord 闲聊的框架：由 Jev 决定是否回复、回复草稿是否自洽且值得发送，以及哪些约定已经兑现，LLM 只负责撰写文字。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · 3208noname-arch · `Py` · `choice` · `noul` · 调用点 [`harness/api.py`](https://github.com/3208noname-arch/utsuwa/blob/HEAD/harness/api.py)，2026-12-28 模型阅读</sub>
 
 - **[zod-jev](https://github.com/jomatsu/zod-jev)** — Zod 校验结构，Jev 校验含义：把 schema 上的语义检查（是否含个人数据、价格是否合理、类别是否匹配）一次性发给 Jev，得到的校准概率再转成 Zod 的校验问题。 <sub>(机翻)</sub>
   <sub>`SDK` · jomatsu · `TS` · 调用点 [`src/types.ts`](https://github.com/jomatsu/zod-jev/blob/HEAD/src/types.ts)，2026-09-24 阅读</sub>

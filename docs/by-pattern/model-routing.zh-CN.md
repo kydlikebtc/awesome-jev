@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 164 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 166 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 151 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 153 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -381,6 +381,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-model-router](https://github.com/satviksinha/jev-model-router)** — 为 Claude Code 打造的模型路由器，基于 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · satviksinha · `TS` · 调用点 [`scripts/check-jev.mjs`](https://github.com/satviksinha/jev-model-router/blob/HEAD/scripts/check-jev.mjs)，2026-09-24 阅读</sub>
 
+- **[jev-route](https://github.com/junkaleb-hash/jev-omp)** — 一个小型命令行工具，就任务简介向 Jev 提出封闭式问题，为 Orca 工作席位的选择提供建议，即该由哪个席位、哪个档位承接任务，并读取账户配额和健康状况；还带有 Pi 集成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · junkaleb-hash · `TS` · 调用点 [`lib/jev-router/config.ts`](https://github.com/junkaleb-hash/jev-omp/blob/HEAD/lib/jev-router/config.ts)，2026-12-28 模型阅读</sub>
+
 - **[Jev-Routed Temporal Granularity for Causal Video Generation](https://github.com/j1s4nn/jev-adaptive-granularity-WM)** — 一篇论文的代码和审计材料，研究如何让因果视频生成器在逐帧、分块和保持三种模式间切换：Jev 读取每个片段的上下文，判断粗粒度分块是否会漂移、接下来几帧有多难预测，以及属于哪种运动。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`落地案例` · j1s4nn · `Py` · `noul` · `score` · `choice` · 调用点 [`colab/a100_online_jev.py`](https://github.com/j1s4nn/jev-adaptive-granularity-WM/blob/HEAD/colab/a100_online_jev.py)，2026-11-29 模型阅读 · ⚠ `厂商自报数据`</sub>
 
@@ -473,6 +476,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[reflex](https://github.com/ursuciprian/reflex)** — 面向 Claude Code、Codex CLI、opencode 和 pi 的执行前钩子。工具运行前，它可以问 Jev：这次调用是否会改动、外泄或偏离任务（noul），影响范围多大（score），属于哪个环境（choice）；它还防范提示注入，并挑选 LiteLLM 模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ursuciprian · `JS` · `noul` · `score` · `choice` · 调用点 [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs)，2026-11-14 模型阅读</sub>
+
+- **[router-jev](https://github.com/alejandroparis17/router-jev)** — 一个 Claude Code 钩子和技能，按任务轻重把每项任务交给 Claude Code、Codex 和 Antigravity 中合适的智能体：就每条提示向 Jev 提出六个问题，包括任务轻重、类型、是否依赖对话、是否敏感或不可逆，以及是否需要先做决定。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · alejandroparis17 · `JS` · `choice` · `score` · `noul` · 调用点 [`jev.js`](https://github.com/alejandroparis17/router-jev/blob/HEAD/jev.js)，2026-12-28 模型阅读</sub>
 
 - **[s1kit](https://github.com/Eliot5566/s1kit)** — Python 命令行工具、库和 GitHub Action，用你自己的标注样例测试、校准和路由 System One 决策模型：它让每个已配置的模型（包括 Jev）跑同一套测试，按目标精度为每个问题选出置信度阈值，并在没把握时从最便宜的模型逐级升级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Eliot5566 · `Py` · 调用点 [`src/s1kit/providers.py`](https://github.com/Eliot5566/s1kit/blob/HEAD/src/s1kit/providers.py)，2026-12-24 模型阅读</sub>

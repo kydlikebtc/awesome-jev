@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 619 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 623 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 449 · wire shape 129 · example only 0 · independent reports 38 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 453 · wire shape 129 · example only 0 · independent reports 38 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -761,6 +761,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[antigravity-mcp-semantic-search-with-typesafeai](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi)** — Fast semantic code search & diff sanity auditor for AI coding assistants (Antigravity, Cursor, Claude Code) powered by TypeSafe System One. <sub>(upstream description)</sub>
   <sub>`Benchmark` · greenyamao · `Py` · call site [`mcp_server.py`](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi/blob/HEAD/mcp_server.py), read 2026-09-22</sub>
 
+- **[askif](https://github.com/asakaxgit/askif)** — TypeScript toolkit for typed decisions in your code, ask.if, ask.switch and ask.score: a provider-neutral core with the chain logic, a backend contract and a mock for tests, plus @askif/jev, a ready-to-use bundle that answers them with TypeSafe's Jev. <sub>(written by a model)</sub>
+  <sub>`SDK` · asakaxgit · `TS` · call site [`packages/jev/src/index.ts`](https://github.com/asakaxgit/askif/blob/HEAD/packages/jev/src/index.ts), read by a model 2026-12-28</sub>
+
 - **[audio-jevlike](https://github.com/alperiox/audio-jevlike)** — Prosodia: an audio-native Jev-shaped decision model — typed calibrated decisions from speech, no ASR <sub>(upstream description)</sub>
   <sub>`Jev-like alternative` · alperiox · `Py` · cited file [`space/prosodia/evaluation/baselines.py`](https://github.com/alperiox/audio-jevlike/blob/HEAD/space/prosodia/evaluation/baselines.py), read 2026-09-24 · ⚠ `not Jev itself` `no licence`</sub>
 
@@ -886,6 +889,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Decision MCP](https://github.com/amidabuddha/jev-decision-mcp)** — Local stdio MCP server with one tool, jev_decide, that sends an agent's typed choice, score and noul questions about a JSON state to a decision API through TypeSafe's official SDK, batching independent questions in one call and returning the answers with their probabilities. <sub>(written by a model)</sub>
   <sub>`Plugin` · amidabuddha · `TS` · call site [`src/decision.ts`](https://github.com/amidabuddha/jev-decision-mcp/blob/HEAD/src/decision.ts), read by a model 2026-12-17</sub>
+
+- **[Jev decisions for TYPO3](https://github.com/dirnbauer/typo3-webcon-jev)** — TYPO3 extension that lets editors define decisions as ordinary records: a named set of questions about one kind of state, a confidence threshold and what to do below it, answered by Jev, with a backend playground, a log of every call with latency and cost, and optional powermail form integrations. <sub>(written by a model)</sub>
+  <sub>`Integration` · dirnbauer · `PHP` · call site [`Classes/Client/HttpJevClient.php`](https://github.com/dirnbauer/typo3-webcon-jev/blob/HEAD/Classes/Client/HttpJevClient.php), read by a model 2026-12-28</sub>
 
 - **[Jev DevTools](https://github.com/diegoag64/jev-devtools)** — React inspector for Jev requests: a Node server adapter wraps the TypeSafe SDK client's fetch and records each request's state, questions, answers, probabilities, retries and errors for an in-app panel; an optional flow API draws requests and app steps as diagrams. <sub>(written by a model)</sub>
   <sub>`Project` · diegoag64 · `TS` · call site [`packages/jev-devtools/server/index.ts`](https://github.com/diegoag64/jev-devtools/blob/HEAD/packages/jev-devtools/server/index.ts), read by a model 2026-11-09</sub>
@@ -1271,6 +1277,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[TypeSafe models in Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/)** — First-party Pydantic AI support: an Agent with output_type=bool over the typesafe:jev-latest model string.
   <sub>`Integration` · `Py`</sub>
 
+- **[TypeSafe Unofficial CLI](https://github.com/gajaguar/typesafe-cli)** — Unofficial command-line interface for TypeSafe's System One models on TypeSafe or OpenRouter, built on typesafe-sdk: it sends a state and your questions to Jev, runs batches, and prints the typed answers. <sub>(written by a model)</sub>
+  <sub>`SDK` · gajaguar · `Py` · call site [`src/typesafe_unofficial_cli/runtime/client_factory.py`](https://github.com/gajaguar/typesafe-cli/blob/HEAD/src/typesafe_unofficial_cli/runtime/client_factory.py), read by a model 2026-12-28</sub>
+
 - **[TypeSafe Use Case Lab](https://github.com/chaitanya-y/typesafe-jev-workflows)** — Local app with 32 small working adaptations of TypeSafe's use case map: each example has editable fields, its workflow code and a scope statement, previews against authored sample answers without a call, and runs against Jev once you add a key. <sub>(written by a model)</sub>
   <sub>`Tutorial` · chaitanya-y · `JS` · `choice` · `score` · `noul` · call site [`engine.mjs`](https://github.com/chaitanya-y/typesafe-jev-workflows/blob/HEAD/engine.mjs), read by a model 2026-12-22 · ⚠ `one commit` `no licence`</sub>
 
@@ -1282,6 +1291,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[typesafe-ai-php](https://github.com/sanmai/typesafe-ai-php)** — PHP SDK for Jev: a TypeSafeClient, a fluent SystemOneRequest builder for state and typed questions, and a SystemOneResult keyed by question ID. PHP 8.2+, installed with Composer. <sub>(written by a model)</sub>
   <sub>`SDK` · sanmai · `PHP` · call site [`src/TypeSafeClient.php`](https://github.com/sanmai/typesafe-ai-php/blob/HEAD/src/TypeSafeClient.php), read by a model 2026-10-24</sub>
+
+- **[typesafe-ai-php-client](https://github.com/basi/typesafe-ai-php-client)** — PHP client for the TypeSafe System One API: you send a state and named yes/no, choice or score questions and read each answer with its calibrated probabilities, with typed requests and responses, no retries on POST by default, and a testing helper. <sub>(written by a model)</sub>
+  <sub>`SDK` · basi · `PHP` · call site [`src/Client.php`](https://github.com/basi/typesafe-ai-php-client/blob/HEAD/src/Client.php), read by a model 2026-12-28</sub>
 
 - **[typesafe-ai-rails](https://github.com/GenieRobot/typesafe-ai-rails)** — Community Rails integration for TypeSafe AI's System One API on the community typesafe-sdk gem: Rails configuration, persisted usage and cost telemetry, and an opt-in confidence policy for Choice and Score answers.
   <sub>`SDK` · genierobot · `Rb` · call site [`lib/typesafe/rails/client.rb`](https://github.com/GenieRobot/typesafe-ai-rails/blob/HEAD/lib/typesafe/rails/client.rb), read 2026-09-24</sub>

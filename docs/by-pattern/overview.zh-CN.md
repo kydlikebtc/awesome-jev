@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 619 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 623 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 449 · 接口形态 129 · 仅示例 0 · 独立报告 38 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 453 · 接口形态 129 · 仅示例 0 · 独立报告 38 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -761,6 +761,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[antigravity-mcp-semantic-search-with-typesafeai](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi)** — 给 AI 编程助手的快速语义代码搜索与 diff 合理性审查。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · greenyamao · `Py` · 调用点 [`mcp_server.py`](https://github.com/greenyamao/Antigravity-mcp-semantic-search-with-TypeSafeAi/blob/HEAD/mcp_server.py)，2026-09-22 阅读</sub>
 
+- **[askif](https://github.com/asakaxgit/askif)** — 一个在代码中做类型化决策的 TypeScript 工具包，提供 ask.if、ask.switch 和 ask.score：与提供方无关的核心包含链式逻辑、后端契约和测试用的模拟后端，另有开箱即用的 @askif/jev 包，用 TypeSafe 的 Jev 作答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · asakaxgit · `TS` · 调用点 [`packages/jev/src/index.ts`](https://github.com/asakaxgit/askif/blob/HEAD/packages/jev/src/index.ts)，2026-12-28 模型阅读</sub>
+
 - **[audio-jevlike](https://github.com/alperiox/audio-jevlike)** — Prosodia：原生面向音频、形似 Jev 的决策模型——直接从语音给出校准的类型化决策，无需语音识别。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · alperiox · `Py` · 引用文件 [`space/prosodia/evaluation/baselines.py`](https://github.com/alperiox/audio-jevlike/blob/HEAD/space/prosodia/evaluation/baselines.py)，2026-09-24 阅读 · ⚠ `并非 Jev 本身` `无许可证`</sub>
 
@@ -886,6 +889,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Decision MCP](https://github.com/amidabuddha/jev-decision-mcp)** — 本地 stdio MCP 服务器，只提供一个工具 jev_decide：通过 TypeSafe 官方 SDK，把智能体就某个 JSON 状态提出的类型化 choice、score 和 noul 问题发给决策 API，在一次调用中批量处理相互独立的问题，并返回带概率的答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · amidabuddha · `TS` · 调用点 [`src/decision.ts`](https://github.com/amidabuddha/jev-decision-mcp/blob/HEAD/src/decision.ts)，2026-12-17 模型阅读</sub>
+
+- **[Jev decisions for TYPO3](https://github.com/dirnbauer/typo3-webcon-jev)** — 一个 TYPO3 扩展，让编辑以普通记录的形式定义决策：针对某类状态的一组命名问题、一个置信度阈值以及低于阈值时的处理方式，由 Jev 作答；附带后台试用区、记录每次调用延迟和费用的日志，以及可选的 powermail 表单集成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · dirnbauer · `PHP` · 调用点 [`Classes/Client/HttpJevClient.php`](https://github.com/dirnbauer/typo3-webcon-jev/blob/HEAD/Classes/Client/HttpJevClient.php)，2026-12-28 模型阅读</sub>
 
 - **[Jev DevTools](https://github.com/diegoag64/jev-devtools)** — Jev 请求的 React 检查器：Node 服务端适配器包装 TypeSafe SDK 客户端的 fetch，记录每个请求的状态、问题、答案、概率、重试和错误，显示在应用内的面板里；可选的 flow API 把请求和应用步骤画成流程图。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · diegoag64 · `TS` · 调用点 [`packages/jev-devtools/server/index.ts`](https://github.com/diegoag64/jev-devtools/blob/HEAD/packages/jev-devtools/server/index.ts)，2026-11-09 模型阅读</sub>
@@ -1271,6 +1277,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[TypeSafe models in Pydantic AI](https://pydantic.dev/docs/ai/models/typesafe/)** — Pydantic AI 的一方支持：用 typesafe:jev-latest 这个模型串、配 output_type=bool 建 Agent。
   <sub>`平台集成` · `Py`</sub>
 
+- **[TypeSafe Unofficial CLI](https://github.com/gajaguar/typesafe-cli)** — 一个非官方的 TypeSafe System One 模型命令行工具，可经 TypeSafe 或 OpenRouter 使用，基于 typesafe-sdk 构建：把状态和你的问题发给 Jev，支持批处理，并输出类型化的答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · gajaguar · `Py` · 调用点 [`src/typesafe_unofficial_cli/runtime/client_factory.py`](https://github.com/gajaguar/typesafe-cli/blob/HEAD/src/typesafe_unofficial_cli/runtime/client_factory.py)，2026-12-28 模型阅读</sub>
+
 - **[TypeSafe Use Case Lab](https://github.com/chaitanya-y/typesafe-jev-workflows)** — 一个本地应用，包含 32 个根据 TypeSafe 用例地图改编的小型可运行示例：每个示例都有可编辑字段、工作流代码和范围说明，可在不调用 API 的情况下用预写的样例回答预览，添加密钥后则调用 Jev 运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · chaitanya-y · `JS` · `choice` · `score` · `noul` · 调用点 [`engine.mjs`](https://github.com/chaitanya-y/typesafe-jev-workflows/blob/HEAD/engine.mjs)，2026-12-22 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
@@ -1282,6 +1291,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[typesafe-ai-php](https://github.com/sanmai/typesafe-ai-php)** — Jev 的 PHP SDK：提供 TypeSafeClient、用于构建状态和类型化问题的链式 SystemOneRequest，以及按问题 ID 索引的 SystemOneResult。支持 PHP 8.2 及以上，通过 Composer 安装。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · sanmai · `PHP` · 调用点 [`src/TypeSafeClient.php`](https://github.com/sanmai/typesafe-ai-php/blob/HEAD/src/TypeSafeClient.php)，2026-10-24 模型阅读</sub>
+
+- **[typesafe-ai-php-client](https://github.com/basi/typesafe-ai-php-client)** — 一个 TypeSafe System One API 的 PHP 客户端：发送状态和命名的是非、选择或打分问题，读取每个答案及其校准概率；请求和响应均为类型化，POST 默认不重试，并附带测试辅助工具。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · basi · `PHP` · 调用点 [`src/Client.php`](https://github.com/basi/typesafe-ai-php-client/blob/HEAD/src/Client.php)，2026-12-28 模型阅读</sub>
 
 - **[typesafe-ai-rails](https://github.com/GenieRobot/typesafe-ai-rails)** — TypeSafe AI System One API 的社区版 Rails 集成，基于社区 typesafe-sdk gem：提供 Rails 配置、持久化的用量与成本记录，以及针对 Choice 和 Score 答案的可选置信度策略。 <sub>(机翻)</sub>
   <sub>`SDK` · genierobot · `Rb` · 调用点 [`lib/typesafe/rails/client.rb`](https://github.com/GenieRobot/typesafe-ai-rails/blob/HEAD/lib/typesafe/rails/client.rb)，2026-09-24 阅读</sub>

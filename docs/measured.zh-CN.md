@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 133 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 134 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -631,6 +631,12 @@
 - **[jev-trace-classifier](https://github.com/sypherin/jev-trace-classifier)**<br>
   把 Jev 的 noul 原语应用到一个共谋语料库上。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · sypherin · `Py` · [调用点](https://github.com/sypherin/jev-trace-classifier/blob/HEAD/jev_client.py)，2026-09-22 阅读</sub>
+
+- **[jev-vs-cosine](https://github.com/Madheshvivekanandan/jev-vs-cosine)**<br>
+  一个可复现的基准测试：询问 Jev 每条消息属于 Banking77 中的哪个意图，并与普通嵌入余弦相似度、交叉编码器重排器以及小型逻辑回归分类器比较，分有无标注样例两种情况，另含刁钻问题和印式英语探针。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · Madheshvivekanandan · `Py` · `choice` · [调用点](https://github.com/Madheshvivekanandan/jev-vs-cosine/blob/HEAD/app/clients/typesafe_jev_decider.py)，2026-12-28 模型阅读</sub>
+
+  > README 的结论是：无样例时 Jev 比余弦方法高 10 个百分点（83.3% 对 73.2%），而每类给 5 个样例的分类器即可追平。Jev 经 OpenCode 的免费线路运行。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-28 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[jev-vs-pii](https://github.com/alanviollier/jev-vs-pii)**<br>
   测量 Jev 找出需要遮蔽的个人信息的能力，与 Presidio、GLiNER、正则以及当下的 LLM 对比，数据是法院判决和合成文本。Jev 用 noul 和 choice 问题判断段落里哪些词能识别出某人、属于哪类信息。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>

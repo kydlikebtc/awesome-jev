@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 381 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 384 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 369 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 372 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -753,6 +753,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev skills for Claude Code, Codex, Cursor and Grok](https://github.com/aitofy-dev/jev-awesome-skills)** — npm package of Jev skills for coding agents, built on one client: Jev decides whether to proceed, ask the user or stop, and the same judgment routes a skill, guards a command, verifies a claim, triages a record or reviews a diff. <sub>(written by a model)</sub>
   <sub>`Plugin` · aitofy-dev · `TS` · `choice` · `noul` · `score` · call site [`src/defaults.ts`](https://github.com/aitofy-dev/jev-awesome-skills/blob/HEAD/src/defaults.ts), read by a model 2026-12-12</sub>
 
+- **[Jev Skills Market](https://github.com/kangshifu1/jev-skills-market)** — Skill marketplace for automation, software testing, financial research and voice assistants, packaged as installable skills; its assistant entry asks Jev which listed skill directly serves a task, or none for ordinary chat. <sub>(written by a model)</sub>
+  <sub>`Plugin` · kangshifu1 · `JS` · `choice` · call site [`plugins/jev-assistant/skills/jev-assistant/scripts/router.mjs`](https://github.com/kangshifu1/jev-skills-market/blob/HEAD/plugins/jev-assistant/skills/jev-assistant/scripts/router.mjs), read by a model 2026-12-28</sub>
+
 - **[Jev Voice Control](https://github.com/Ayushmaniar/jev-voice-computer-use)** — Windows push-to-talk app: hold Right Ctrl and speak, and it acts in the foreground window, asking Jev with choice questions which action and target match what you said. <sub>(written by a model)</sub>
   <sub>`Project` · Ayushmaniar · `Py` · `choice` · call site [`voice_control/core.py`](https://github.com/Ayushmaniar/jev-voice-computer-use/blob/HEAD/voice_control/core.py), read by a model 2026-12-25</sub>
 
@@ -1137,6 +1140,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[terrarium](https://github.com/TheGali/terrarium)** — A sandbox where a TypeSafe System One model presses the controls of a small creature. Code runs the world. <sub>(upstream description)</sub>
   <sub>`Project` · thegali · `JS` · call site [`bench/run-jev.mjs`](https://github.com/TheGali/terrarium/blob/HEAD/bench/run-jev.mjs), read 2026-09-22</sub>
 
+- **[Tic-Tac-Typed](https://github.com/jevplay-games/jev-tic-tac-toe)** — Tic-tac-toe in one page against Jev, where each Jev move is the answer to a typed question about the board and is kept on the record, with an authoritative backend, Discord sign-in, verified leaderboards, replays and rules-space analytics. <sub>(written by a model)</sub>
+  <sub>`Project` · jevplay-games · `JS` · `choice` · call site [`server/jev.js`](https://github.com/jevplay-games/jev-tic-tac-toe/blob/HEAD/server/jev.js), read by a model 2026-12-28</sub>
+
 - **[tictacjev](https://github.com/darthblanc/tictacjev)** — A tic-tac-toe app where one player is Jev, TypeSafe AI's System One Model with live confidence scores and probabilities. <sub>(upstream description)</sub>
   <sub>`Project` · darthblanc · `TS` · call site [`backend/app/jev_client.py`](https://github.com/darthblanc/tictacjev/blob/HEAD/backend/app/jev_client.py), read 2026-09-24 · ⚠ `one commit` `no licence`</sub>
 
@@ -1151,6 +1157,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[tsai-civ2](https://github.com/phyous/tsai-civ2)** — TypeSafe Jev plays original Civilization II in a browser, with live action probabilities. Experimental full-game harness. <sub>(upstream description)</sub>
   <sub>`Project` · phyous · `Py` · call site [`civ2/typesafe.py`](https://github.com/phyous/tsai-civ2/blob/HEAD/civ2/typesafe.py), read 2026-09-22</sub>
+
+- **[Typedoku](https://github.com/jevplay-games/jev-sudoku-analytics)** — Sudoku race in which you and Jev solve the same puzzle on separate boards and the first correct completion wins; Jev answers each move as a typed choice question, so every digit it places comes with evidence you can inspect, on a Cloudflare Worker with D1. <sub>(written by a model)</sub>
+  <sub>`Project` · jevplay-games · `JS` · `choice` · call site [`server/jev.js`](https://github.com/jevplay-games/jev-sudoku-analytics/blob/HEAD/server/jev.js), read by a model 2026-12-28</sub>
 
 - **[typesafe-ai-firewall](https://github.com/AnshChoudhary/typesafe-ai-firewall)** — Shadow-mode validation harness for a pre-execution firewall on AI agent tool calls (TypeSafe/Jev). Real run, findings in report.md. <sub>(upstream description)</sub>
   <sub>`Project` · anshchoudhary · `Py` · call site [`firewall/judge.py`](https://github.com/AnshChoudhary/typesafe-ai-firewall/blob/HEAD/firewall/judge.py), read 2026-09-22 · ⚠ `no licence`</sub>

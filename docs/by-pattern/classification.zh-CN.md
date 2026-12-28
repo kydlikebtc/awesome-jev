@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 366 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 368 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 352 · 接口形态 5 · 仅示例 0 · 独立报告 37 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 354 · 接口形态 5 · 仅示例 0 · 独立报告 38 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -815,6 +815,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-triage (danfry1)](https://github.com/danfry1/jev-triage)** — 一个 GitHub Action，用一次 Jev 请求为每个新 issue 分诊：对仓库已有的每个标签各提一个是非题，从近期未关闭的 issue 中选出它可能重复的那个，并判断是否为垃圾内容；只在超过你设定的置信度时才执行，垃圾 issue 可自动关闭。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · danfry1 · `TS` · `noul` · `choice` · 调用点 [`src/main.ts`](https://github.com/danfry1/jev-triage/blob/HEAD/src/main.ts)，2026-12-16 模型阅读</sub>
 
+- **[jev-vs-cosine](https://github.com/Madheshvivekanandan/jev-vs-cosine)** — 一个可复现的基准测试：询问 Jev 每条消息属于 Banking77 中的哪个意图，并与普通嵌入余弦相似度、交叉编码器重排器以及小型逻辑回归分类器比较，分有无标注样例两种情况，另含刁钻问题和印式英语探针。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · Madheshvivekanandan · `Py` · `choice` · 调用点 [`app/clients/typesafe_jev_decider.py`](https://github.com/Madheshvivekanandan/jev-vs-cosine/blob/HEAD/app/clients/typesafe_jev_decider.py)，2026-12-28 模型阅读</sub>
+
 - **[jev-vs-pii](https://github.com/alanviollier/jev-vs-pii)** — 测量 Jev 找出需要遮蔽的个人信息的能力，与 Presidio、GLiNER、正则以及当下的 LLM 对比，数据是法院判决和合成文本。Jev 用 noul 和 choice 问题判断段落里哪些词能识别出某人、属于哪类信息。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · alanviollier · `Py` · `noul` · `choice` · 调用点 [`jev_vs_pii/clients/decisions.py`](https://github.com/alanviollier/jev-vs-pii/blob/HEAD/jev_vs_pii/clients/decisions.py)，2026-11-17 模型阅读</sub>
 
@@ -1048,6 +1051,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[StopSpam](https://github.com/htearih/stopspam-jev-bot)** — 一个从群聊中删除垃圾和诈骗消息的 Telegram 机器人：针对每条消息向 Jev 提出若干具体问题，例如是否为不请自来的推广、虚假收益或加密货币骗局、钓鱼或索要凭证，并跳过一段时间内发言正常的成员。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · htearih · `JS` · `choice` · `score` · `noul` · 调用点 [`tgcloud/lib/core/jev.js`](https://github.com/htearih/stopspam-jev-bot/blob/HEAD/tgcloud/lib/core/jev.js)，2026-12-27 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[Strayguard](https://github.com/Eve2512/Strayguard)** — 一个 Git 提交前钩子，询问 Jev 每个新文件是否属于你的仓库，在提交前拦下临时脚本、调试转储、构建产物和本地配置，耗时不到一秒且无需配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Eve2512 · `Py` · `choice` · 调用点 [`src/strayguard/jev.py`](https://github.com/Eve2512/Strayguard/blob/HEAD/src/strayguard/jev.py)，2026-12-28 模型阅读</sub>
 
 - **[System One Bench](https://github.com/alilibx/system-one-bench)** — 一个基准测试：把逐字节相同的 state 和问题请求体，经 OpenRouter、TypeSafe API 或本地服务器发给 Jev 和其他决策模型，在 16 个冻结的英语、法语、阿拉伯语标注数据集上评估准确率、校准、延迟和成本，另有视觉赛道。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · alilibx · `Py` · `noul` · `choice` · `score` · 调用点 [`run_jev.py`](https://github.com/alilibx/system-one-bench/blob/HEAD/run_jev.py)，2026-12-01 模型阅读</sub>

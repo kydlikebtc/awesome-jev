@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 164 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 166 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 151 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 153 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -381,6 +381,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-model-router](https://github.com/satviksinha/jev-model-router)** — Model router for Claude Code using Jev <sub>(upstream description)</sub>
   <sub>`Plugin` · satviksinha · `TS` · call site [`scripts/check-jev.mjs`](https://github.com/satviksinha/jev-model-router/blob/HEAD/scripts/check-jev.mjs), read 2026-09-24</sub>
 
+- **[jev-route](https://github.com/junkaleb-hash/jev-omp)** — Small CLI that asks Jev closed questions about a task brief to advise on Orca worker seat selection, which seat and which tier should take the task, and reads account quota and health; it also has a Pi integration. <sub>(written by a model)</sub>
+  <sub>`Project` · junkaleb-hash · `TS` · call site [`lib/jev-router/config.ts`](https://github.com/junkaleb-hash/jev-omp/blob/HEAD/lib/jev-router/config.ts), read by a model 2026-12-28</sub>
+
 - **[Jev-Routed Temporal Granularity for Causal Video Generation](https://github.com/j1s4nn/jev-adaptive-granularity-WM)** — Code and audit artifacts for a paper on routing a causal video generator between frame-wise, chunked and hold modes: Jev reads each segment's context and judges whether a coarse chunk would drift, how hard the next frames are and what kind of motion it is. <sub>(written by a model)</sub>
   <sub>`Case study` · j1s4nn · `Py` · `noul` · `score` · `choice` · call site [`colab/a100_online_jev.py`](https://github.com/j1s4nn/jev-adaptive-granularity-WM/blob/HEAD/colab/a100_online_jev.py), read by a model 2026-11-29 · ⚠ `vendor numbers`</sub>
 
@@ -473,6 +476,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[reflex](https://github.com/ursuciprian/reflex)** — Pre-execution hook for Claude Code, Codex CLI, opencode and pi. Before a tool runs it can ask Jev whether the call mutates, exfiltrates or strays off task (nouls), its blast radius (score) and environment (choice); it also guards against prompt injection and picks a LiteLLM model. <sub>(written by a model)</sub>
   <sub>`Plugin` · ursuciprian · `JS` · `noul` · `score` · `choice` · call site [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs), read by a model 2026-11-14</sub>
+
+- **[router-jev](https://github.com/alejandroparis17/router-jev)** — Claude Code hook and skill that routes each task by weight among Claude Code, Codex and Antigravity: it asks Jev six questions about each prompt, how heavy it is, what kind of task, whether it depends on the conversation, is sensitive or irreversible, or needs a decision first. <sub>(written by a model)</sub>
+  <sub>`Plugin` · alejandroparis17 · `JS` · `choice` · `score` · `noul` · call site [`jev.js`](https://github.com/alejandroparis17/router-jev/blob/HEAD/jev.js), read by a model 2026-12-28</sub>
 
 - **[s1kit](https://github.com/Eliot5566/s1kit)** — Python CLI, library and GitHub Action that tests, calibrates and routes System One decision models on your own cases: it runs one suite against every configured model, Jev among them, picks a confidence cutoff per question for a target precision, and escalates from the cheapest model when unsure. <sub>(written by a model)</sub>
   <sub>`Project` · Eliot5566 · `Py` · call site [`src/s1kit/providers.py`](https://github.com/Eliot5566/s1kit/blob/HEAD/src/s1kit/providers.py), read by a model 2026-12-24</sub>
