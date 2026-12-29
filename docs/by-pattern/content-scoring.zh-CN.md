@@ -4,11 +4,11 @@
 
 _在有序量表上给质量、风险或相关性打分。_
 
-这个决策的全部已收录例子 —— 共 272 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 273 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#content-scoring)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#content-scoring)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 263 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 264 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -373,6 +373,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[book-aurora](https://github.com/dani1005/book-aurora)** — Jev 几秒钟读完一整本小说，每个段落都变成一行颜色。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dani1005 · `TS` · 调用点 [`server/jev.ts`](https://github.com/dani1005/book-aurora/blob/HEAD/server/jev.ts)，2026-09-24 阅读</sub>
+
+- **[buildornot](https://github.com/blakestone-x/buildornot)** — 一条命令告诉你某个业余项目值不值得做：在 GitHub 和 Hacker News 上搜索已有方案，询问 Jev 每个结果是否在做同一件事，并为可行性、痛点和触达打分，最后合成为 BUILD、MAYBE 或 DON'T BUILD 并附上理由。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · blakestone-x · `Py` · `score` · `noul` · 调用点 [`buildornot.py`](https://github.com/blakestone-x/buildornot/blob/HEAD/buildornot.py)，2026-12-29 模型阅读</sub>
 
 - **[Call Coach](https://github.com/byrondarlison/call-coach)** — Mac 上用于面试和需求访谈的实时清单。每段转写完成后，Jev 选出问的是清单上的哪个问题，用 noul 判断每个问题是否已被回答、某个回答是否值得追问，并察觉通话是否要结束。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · byrondarlison · `Py` · `Swift` · `noul` · `choice` · 调用点 [`callcoach/jev.py`](https://github.com/byrondarlison/call-coach/blob/HEAD/callcoach/jev.py)，2026-11-22 模型阅读</sub>

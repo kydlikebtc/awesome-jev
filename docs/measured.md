@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 134 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 137 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -360,6 +360,14 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > Jev 1.14 ranks eighth of the models listed, at 63.39%, behind several open models. From the AgentScope team. Only the benchmark data has a licence (MIT). Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-25; a maintainer has not yet read the call site.
 
+- **[Jev API Experiments](https://github.com/bipinrajc/jev-api-experiments)**<br>
+  Empirical research repository that characterizes the Jev API through controlled experiments with choice, score and yes/no questions, saving the raw evidence and updating its hypotheses only after measurement, to inform a later football analytics product. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · bipinrajc · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/bipinrajc/jev-api-experiments/blob/HEAD/src/jev_client.py), read by a model 2026-12-29</sub>
+
+  **Caveats:** `no licence`
+
+  > Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-29; a maintainer has not yet read the call site.
+
 - **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)**<br>
   Live side-by-side arena: Jev and Claude Opus each make the same decisions in four events, with real requests, real pages and paper-trading orders, and the real cost of every decision is shown. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · alanece · `Py` · `choice` · `noul` · `score` · [call site](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py), read by a model 2026-12-20</sub>
@@ -404,6 +412,14 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > The other models (Jeff, Mizan and Laya) are not Jev; Mizan leads on scores. The results are the author's. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-11; a maintainer has not yet read the call site.
 
+- **[Jev vs. LLMs on Am I the Asshole](https://github.com/dchristopoulos/jev-aita)**<br>
+  Benchmark that asks Jev and several LLMs to judge Reddit "Am I the Asshole?" posts, scoring each setup by Brier score against the verdicts and against how commenters split, along with latency and cost. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · dchristopoulos · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/dchristopoulos/jev-aita/blob/HEAD/jevbench/client.py), read by a model 2026-12-29</sub>
+
+  **Caveats:** `no licence`
+
+  > The README finds Jev second behind Sonnet 5 (Brier 0.369 vs 0.344), with a median call 6.3x faster and 62x cheaper. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-29; a maintainer has not yet read the call site.
+
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)**<br>
   Two pre-registered studies: Jev classifies customer intents on CLINC150 and Banking77 as a choice, as the gate of an escalation cascade, against LLMs and a supervised encoder; the second asks whether, under prompt injection, Jev's confidence separates hijacked decisions from resisted ones. <sub>(written by a model)</sub><br>
   <sub>`Benchmark` · ickma2311 · `Py` · `choice` · `noul` · [call site](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py), read by a model 2026-11-10</sub>
@@ -425,6 +441,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   **Caveats:** `no licence`
 
   > No LICENSE file. Its official-test figures (Task 1 RMSE 1.0645, the lowest micro aggregate of the 14 teams with all ten corpora) are the author's own report. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-10; a maintainer has not yet read the call site.
+
+- **[Jev × LexGLUE](https://github.com/chepyle/jev-test)**<br>
+  Reproducible zero-shot benchmark of Jev on all seven LexGLUE legal tasks: it freezes the official evaluation examples, sends typed decisions through OpenRouter, checkpoints every request, and reports micro and macro F1, usage and cost against an OpenAI model and open decision models. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · chepyle · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/chepyle/jev-test/blob/HEAD/src/jev_test/client.py), read by a model 2026-12-29</sub>
+
+  > Not the same project as the jev-test row by another author. The README reports Jev at 69.9 micro-F1 zero-shot (74.2 with tuned thresholds), against 71.3 for GPT-5.6 Luna at about a quarter of its cost. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-29; a maintainer has not yet read the call site.
 
 - **[jev-acento](https://github.com/marcosmartinez/jev-acento)**<br>
   ¿Jev entiende tu acento? Pre-registered audit of TypeSafe AI's Jev on Spanish — accuracy, calibration and token cost — plus a CLI to run the same comparison on your own labelled data. <sub>(upstream description)</sub><br>

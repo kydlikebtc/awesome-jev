@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 266 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 267 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 256 · wire shape 6 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 257 · wire shape 6 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -445,6 +445,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[JEV Fuse](https://github.com/0xshikhar/jev-fuse)** — Proxy between coding agents and a decision model that turns probabilities into actions. Shell commands pass a denylist and an allowlist; the rest get four nouls (destroys data or history, leaks secrets, weakens security), and doubtful ones ask the user. Its MCP tools also route and prune context. <sub>(written by a model)</sub>
   <sub>`Project` · 0xshikhar · `Py` · `noul` · `choice` · call site [`src/jevfuse/provider/jev.py`](https://github.com/0xshikhar/jev-fuse/blob/HEAD/src/jevfuse/provider/jev.py), read by a model 2026-11-22</sub>
+
+- **[Jev Mail Triage for Proton Mail](https://github.com/soderlind/jev-mail-triage)** — Mac tool that reads new Proton Mail messages through Proton Mail Bridge and asks Jev two questions about each one, whether it is unsolicited spam and whether it is a scam or phishing attempt, recording the answers by default and moving messages to a review folder only when you turn that on. <sub>(written by a model)</sub>
+  <sub>`Project` · soderlind · `Py` · `noul` · call site [`src/jev_mail_triage/classifier.py`](https://github.com/soderlind/jev-mail-triage/blob/HEAD/src/jev_mail_triage/classifier.py), read by a model 2026-12-29</sub>
 
 - **[Jev Moderation for Laravel](https://github.com/phoenix1331/laravel-jev-moderation)** — Laravel package that moderates Eloquent models on save: it asks Jev a choice question over risky content categories, and each category's probability decides whether the content passes, waits for a human or is blocked, with an append-only history of every check and review. <sub>(written by a model)</sub>
   <sub>`Integration` · phoenix1331 · `PHP` · `choice` · call site [`src/Drivers/JevDriver.php`](https://github.com/phoenix1331/laravel-jev-moderation/blob/HEAD/src/Drivers/JevDriver.php), read by a model 2026-12-07</sub>

@@ -4,11 +4,11 @@
 
 _按意图和紧急度路由支持工单与会话。_
 
-这个决策的全部已收录例子 —— 共 37 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 39 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#support-triage)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#support-triage)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 32 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 34 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -89,6 +89,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[hermes-loopguard](https://github.com/DECRUX9812/hermes-loopguard)** — 一个 Hermes Agent 插件，避免定时任务和看板自动化白白唤醒前沿大模型：每个条目调用一次 Jev，判断它是否有变化、如何分诊、失败任务是否该重试，只有通过筛选的条目才会唤醒智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · DECRUX9812 · `Py` · `noul` · `choice` · `score` · 调用点 [`src/hermes_loopguard/backends/typesafe.py`](https://github.com/DECRUX9812/hermes-loopguard/blob/HEAD/src/hermes_loopguard/backends/typesafe.py)，2026-12-18 模型阅读</sub>
 
+- **[HF Decision Model Triage and Second Opinion App](https://github.com/hidefujimori/hf-second-opinion-triage)** — 一个 Splunk Enterprise Security 应用，在 ES AI SOC Analyst 旁为告警结果提供第二意见：把每条结果发给 Jev，显示建议处置（如真阳性、误报或良性）及其置信度，以及与分诊智能体的一致率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · hidefujimori · `Py` · `choice` · `score` · `noul` · 调用点 [`app/second_opinion_triage/bin/jev_triage/jev_client.py`](https://github.com/hidefujimori/hf-second-opinion-triage/blob/HEAD/app/second_opinion_triage/bin/jev_triage/jev_client.py)，2026-12-29 模型阅读</sub>
+
 - **[Intent Routing with TypeSafe's JEV Model](https://github.com/viniciusfinger/jev-intent-classification)** — 一个客服对话意图分类器：它通过指向 OpenRouter 的 TypeSafe Python SDK 询问 Jev，客户消息的主要意图是什么，并返回意图及其概率分布，路由规则仍可自行配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · viniciusfinger · `Py` · `choice` · 调用点 [`main.py`](https://github.com/viniciusfinger/jev-intent-classification/blob/HEAD/main.py)，2026-12-12 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -121,6 +124,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-triage (danfry1)](https://github.com/danfry1/jev-triage)** — 一个 GitHub Action，用一次 Jev 请求为每个新 issue 分诊：对仓库已有的每个标签各提一个是非题，从近期未关闭的 issue 中选出它可能重复的那个，并判断是否为垃圾内容；只在超过你设定的置信度时才执行，垃圾 issue 可自动关闭。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · danfry1 · `TS` · `noul` · `choice` · 调用点 [`src/main.ts`](https://github.com/danfry1/jev-triage/blob/HEAD/src/main.ts)，2026-12-16 模型阅读</sub>
+
+- **[jevmcp](https://github.com/eaisdevelopment/jevmcp)** — 一个面向 Claude Code 和 Codex 的插件，把 Jev 用作贯穿软件生命周期的日常工具：对照规格和规则检查代码、核查文档中的陈述并分诊 CI 失败，在几秒内筛查每一项，让智能体只把精力花在 Jev 标记出的项目上。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · eaisdevelopment · `Py` · `choice` · `score` · `noul` · 调用点 [`plugins/jevmcp/scripts/spec_drift.py`](https://github.com/eaisdevelopment/jevmcp/blob/HEAD/plugins/jevmcp/scripts/spec_drift.py)，2026-12-29 模型阅读</sub>
 
 - **[Mastering TypeSafe Jev (companion code)](https://github.com/udooz/mastering-jev-and-kev-book)** — 一本书的配套代码，讲如何把软件中的小判断交给 Jev：每章都附可运行的 Python 代码和小项目，在同一个向 Jev 提类型化问题的共享决策客户端上，搭建两个综合项目，其中包括一个分诊系统。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · udooz · `Py` · `noul` · `choice` · `score` · 调用点 [`capstone-project/src/triage/jev_client.py`](https://github.com/udooz/mastering-jev-and-kev-book/blob/HEAD/capstone-project/src/triage/jev_client.py)，2026-12-16 模型阅读</sub>

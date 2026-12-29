@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 166 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 167 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 153 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 154 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -332,6 +332,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Switch](https://github.com/ARCJ137442/SysTorch)** — 一个轻量的 Jev 协议网关：对外提供 POST /v1/systemone，并按可编辑的路由图把每次调用转发到上游（TypeSafe、Vercel、OpenRouter、Laya 或本地服务），支持优先级和故障切换。Rust 守护进程，附带 React 控制台、Tauri 桌面应用和 Docker 镜像。文档以中文为主。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arcj137442 · `Rs` · `TS` · 调用点 [`rs/crates/systorch-daemon/src/admin.rs`](https://github.com/ARCJ137442/SysTorch/blob/HEAD/rs/crates/systorch-daemon/src/admin.rs)，2026-10-24 模型阅读</sub>
+
+- **[jev-agent-router](https://github.com/CiroVilmer/jev-agent-router)** — 一个 Claude Code 模组，根据 Claude 构建过程中启动的每个子智能体的任务类型（如审查、构建、修复或探索，由 Jev 分类）选择其模型和思考力度；审查交给最强的模型，探索交给快速模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · CiroVilmer · `TS` · `choice` · 调用点 [`router/src/clasificadores/jev.ts`](https://github.com/CiroVilmer/jev-agent-router/blob/HEAD/router/src/clasificadores/jev.ts)，2026-12-29 模型阅读</sub>
 
 - **[jev-cascade](https://github.com/rlisml/jev-cascade)** — 不是 Jev：一篇关于“仅预填充”决策模型置信度级联的论文代码：小型开放模型先在完整标签菜单上回答每一项，只有最没把握的那部分再交给更大的模型重答，全部通过 Jev 结构的 /v1/systemone 请求发给本地服务器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · rlisml · `Py` · `choice` · 引用文件 [`scripts/battery_jev.py`](https://github.com/rlisml/jev-cascade/blob/HEAD/scripts/battery_jev.py)，2026-12-24 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>

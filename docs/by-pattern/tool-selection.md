@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 384 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 385 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 372 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 373 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -710,6 +710,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev AI Skill](https://github.com/King4s/Jev-AI-Skill)** — One skill plus an MCP server for Claude Code, Codex and Hermes. Its Gate tools ask Jev whether an event needs an agent at all, which review findings the evidence closes, which route to take (choice), whether work is done and whether to ask the owner (nouls). <sub>(written by a model)</sub>
   <sub>`Plugin` · King4s · `Py` · `choice` · `noul` · call site [`jev_mcp.py`](https://github.com/King4s/Jev-AI-Skill/blob/HEAD/jev_mcp.py), read by a model 2026-11-14</sub>
+
+- **[Jev Ants (Streamlit)](https://github.com/gkvoelkl/python-streamlit-jev-ant)** — Ant colony simulation in Streamlit where every ant asks Jev what to do next, choosing among its moves, and you, the queen, can only intervene by typing orders in natural language; it comes with an eight-step tutorial. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · gkvoelkl · `Py` · `choice` · call site [`anhang/app_mit_planke.py`](https://github.com/gkvoelkl/python-streamlit-jev-ant/blob/HEAD/anhang/app_mit_planke.py), read by a model 2026-12-29</sub>
 
 - **[Jev Arena](https://github.com/Eliot5566/jev-arena)** — Real-time bot battle game where you write a fighter's strategy in plain English and a System One model pilots it several times a second: each tick it asks Jev which move and target to pick and whether to react, with a ladder you join by pull request. <sub>(written by a model)</sub>
   <sub>`Project` · Eliot5566 · `JS` · `choice` · `noul` · call site [`src/brains/systemone.js`](https://github.com/Eliot5566/jev-arena/blob/HEAD/src/brains/systemone.js), read by a model 2026-12-16</sub>

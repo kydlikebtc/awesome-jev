@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 623 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 627 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 453 · 接口形态 129 · 仅示例 0 · 独立报告 38 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 457 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -878,6 +878,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Agent Tools](https://github.com/jkudish/jev-agent-tools)** — Node 库：一个 ask() 根据环境变量选择 TypeSafe、OpenRouter、Cloudflare 或 Vercel AI Gateway，把你的类型化问题发给 Jev，并在返回前校验每个答案，格式不对的响应会变成类型化的拒绝，而不是一个结论。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · jkudish · `TS` · `choice` · `score` · `noul` · 调用点 [`src/transports/typesafe.ts`](https://github.com/jkudish/jev-agent-tools/blob/HEAD/src/transports/typesafe.ts)，2026-11-10 模型阅读</sub>
 
+- **[Jev API Experiments](https://github.com/bipinrajc/jev-api-experiments)** — 一个实证研究仓库，通过使用选择、打分和是非题的对照实验来刻画 Jev API 的特性，保存原始证据，只在测量后才更新假设，为日后的一款足球分析产品提供参考。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · bipinrajc · `Py` · `choice` · `score` · `noul` · 调用点 [`src/jev_client.py`](https://github.com/bipinrajc/jev-api-experiments/blob/HEAD/src/jev_client.py)，2026-12-29 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)** — 一个实时并排对比的竞技场：Jev 和 Claude Opus 在四个项目中做相同的决策，使用真实请求、真实网页和模拟账户的交易订单，并显示每次决策的真实成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · alanece · `Py` · `choice` · `noul` · `score` · 调用点 [`arena/app/core/deciders.py`](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py)，2026-12-20 模型阅读</sub>
 
@@ -904,6 +907,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Hub](https://github.com/shiiivvaam/jev-hub)** — jevhub.io 背后的指南与示例仓库：用浅白的语言讲解 Jev 请求如何运作、如何把置信度变成行动；提供 curl、Node 和 Python 三种快速上手脚本，把一封邮件发给 Jev，问一个 choice、一个 score 和一个 noul；另有 16 个用例的可直接运行的请求文件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · shiiivvaam · `Py` · `choice` · `score` · `noul` · 调用点 [`quickstart/quickstart.py`](https://github.com/shiiivvaam/jev-hub/blob/HEAD/quickstart/quickstart.py)，2026-12-17 模型阅读</sub>
+
+- **[Jev projects](https://github.com/az9713/jev-projects)** — 一组通过 Vercel AI Gateway 调用 Jev 的小型 Node 演示，每个项目是一个把问题写在开头的文件，加一个绘制决策结果的页面，其中包括 Jev 玩 ViZDoom：逐帧选择动作来瞄准、生存和导航。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · az9713 · `JS` · `choice` · `score` · 调用点 [`lib.mjs`](https://github.com/az9713/jev-projects/blob/HEAD/lib.mjs)，2026-12-29 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Jev Talks](https://github.com/zie1ony/jev-talks)** — 让不会写字的 Jev 用文字回答问题的实验：每一轮先用 choice 从 3,000 词的词表里找出可能的下一个词，再用 noul 判断 240 个候选短语接在后面是否通顺，最后用 score 给并行写出的三个答案打分，留下最好的一个。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zie1ony · `Py` · `choice` · `noul` · `score` · 调用点 [`talk.py`](https://github.com/zie1ony/jev-talks/blob/HEAD/talk.py)，2026-11-10 模型阅读 · ⚠ `无许可证`</sub>
@@ -982,6 +988,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-java](https://github.com/gudcks/jev-java)** — TypeSafe Jev 与 Vercel AI Gateway 的非官方 Java SDK，支持 Spring Boot 与 WebClient。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · gudcks0305 · `Java` · 调用点 [`jev-cloudflare/src/main/java/io/github/gudcks0305/jev/cloudflare/CloudflareJevClient.java`](https://github.com/gudcks/jev-java/blob/HEAD/jev-cloudflare/src/main/java/io/github/gudcks0305/jev/cloudflare/CloudflareJevClient.java)，2026-09-24 阅读</sub>
+
+- **[jev-java (CMaintz)](https://github.com/CMaintz/jev-java)** — 一个小巧、无依赖的 Jev Java 客户端：你发送一段状态和一组类型化问题，得到带校准置信度的类型化答案，代码可直接据此行动；带请求校验和重试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · CMaintz · `Java` · 调用点 [`src/main/java/io/github/cmaintz/jev/ApiRequests.java`](https://github.com/CMaintz/jev-java/blob/HEAD/src/main/java/io/github/cmaintz/jev/ApiRequests.java)，2026-12-29 模型阅读</sub>
 
 - **[jev-jp-address](https://github.com/smasato/jev-jp-address)** — Jev 性能评测项目：以日本邮政地址库为基准，检验它在地址模糊匹配上的可用性。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · smasato · `TS` · 调用点 [`src/jev.ts`](https://github.com/smasato/jev-jp-address/blob/HEAD/src/jev.ts)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
@@ -1497,7 +1506,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 138 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 139 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1561,6 +1570,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[dsh-decide](https://github.com/calmzealA/dsh-decide)** — 面向 DeepSeek Harness 的决策模型工具：一对智能体工具，把状态和类型化问题发送到 TypeSafe Jev、TokenRhythm NeoHorse-Jev、OpenAI Decisions 或本地 System One 服务器，并返回概率、标签或分数。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · calmzealA · `JS` · 调用点 [`lib/providers.js`](https://github.com/calmzealA/dsh-decide/blob/HEAD/lib/providers.js)，2026-12-20 模型阅读</sub>
+
+- **[dsh-jev-kit](https://github.com/jackchen13755/dsh-jev-kit)** — 一个面向 DeepSeek Harness 的 Jev 决策工具箱，把 Jev 变成 23 个智能体可随时调用的具名判断，每个都是结构化的 if 语句：给定一段状态，判断有没有、属于哪一类、严重到几分，并给出概率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · jackchen13755 · `TS` · `choice` · `score` · `noul` · 调用点 [`src/index.ts`](https://github.com/jackchen13755/dsh-jev-kit/blob/HEAD/src/index.ts)，2026-12-29 模型阅读</sub>
 
 - **[dsh-system1](https://github.com/exoticknight/dsh-system1)** — 一个 DeepSeek Harness 的 System One 插件：ctx.system1.decide() 用于分类、过滤或打分，Locate 查找文本段落、图像区域或视频时间段，Extract 读取命名值，每项操作也都是智能体工具，通过提供方组件交给 Jev 或其他决策模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · exoticknight · `TS` · 调用点 [`src/providers/typesafe/adapter.ts`](https://github.com/exoticknight/dsh-system1/blob/HEAD/src/providers/typesafe/adapter.ts)，2026-12-27 模型阅读</sub>

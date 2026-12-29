@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 134 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 137 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -356,6 +356,14 @@
 
   > 在所列模型中，Jev 1.14 以 63.39% 排第八，落后于几个开源模型。由 AgentScope 团队开发。只有基准数据有许可（MIT）。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-25 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[Jev API Experiments](https://github.com/bipinrajc/jev-api-experiments)**<br>
+  一个实证研究仓库，通过使用选择、打分和是非题的对照实验来刻画 Jev API 的特性，保存原始证据，只在测量后才更新假设，为日后的一款足球分析产品提供参考。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · bipinrajc · `Py` · `choice` · `score` · `noul` · [调用点](https://github.com/bipinrajc/jev-api-experiments/blob/HEAD/src/jev_client.py)，2026-12-29 模型阅读</sub>
+
+  **注意:** `无许可证`
+
+  > 本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)**<br>
   一个实时并排对比的竞技场：Jev 和 Claude Opus 在四个项目中做相同的决策，使用真实请求、真实网页和模拟账户的交易订单，并显示每次决策的真实成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · alanece · `Py` · `choice` · `noul` · `score` · [调用点](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py)，2026-12-20 模型阅读</sub>
@@ -400,6 +408,14 @@
 
   > 其他模型（Jeff、Mizan 和 Laya）不是 Jev；在 score 上 Mizan 领先。结果是作者自己的。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-11 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[Jev vs. LLMs on Am I the Asshole](https://github.com/dchristopoulos/jev-aita)**<br>
+  一个基准测试：让 Jev 和若干 LLM 评判 Reddit「Am I the Asshole?」帖子，按 Brier 分数将各配置与最终裁决以及评论者的分歧比例进行比较，并记录延迟和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · dchristopoulos · `Py` · `choice` · `score` · `noul` · [调用点](https://github.com/dchristopoulos/jev-aita/blob/HEAD/jevbench/client.py)，2026-12-29 模型阅读</sub>
+
+  **注意:** `无许可证`
+
+  > README 的结论是：Jev 位列第二，仅次于 Sonnet 5（Brier 0.369 对 0.344），中位调用快 6.3 倍、便宜 62 倍。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)**<br>
   两项预注册的独立研究：Jev 以 choice 在 CLINC150 和 Banking77 上分类客户意图，作为升级级联的关卡，与小型和前沿大模型以及有监督编码器对比；第二项研究检验在提示注入下，Jev 的置信度能否区分被劫持的决策和抵抗住的决策。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · ickma2311 · `Py` · `choice` · `noul` · [调用点](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py)，2026-11-10 模型阅读</sub>
@@ -421,6 +437,12 @@
   **注意:** `无许可证`
 
   > 仓库没有 LICENSE 文件。它在官方测试集上的数据（任务 1 的 RMSE 为 1.0645，在提交全部十个语料的 14 支队伍里微平均最低）是作者自己报告的。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-10 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[Jev × LexGLUE](https://github.com/chepyle/jev-test)**<br>
+  一个在全部七项 LexGLUE 法律任务上对 Jev 做零样本评测的可复现基准：冻结官方评测样例，经 OpenRouter 发送类型化决策，为每个请求设置检查点，并报告与 OpenAI 模型及开放决策模型相比的 micro 和 macro F1、用量和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · chepyle · `Py` · `choice` · `score` · `noul` · [调用点](https://github.com/chepyle/jev-test/blob/HEAD/src/jev_test/client.py)，2026-12-29 模型阅读</sub>
+
+  > 与另一位作者的 jev-test 条目不是同一个项目。README 报告 Jev 零样本 micro-F1 为 69.9（调整阈值后为 74.2），GPT-5.6 Luna 为 71.3，而 Jev 成本约为其四分之一。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-29 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[jev-acento](https://github.com/marcosmartinez/jev-acento)**<br>
   Jev 听得懂你的口音吗？一项预先注册的、针对 TypeSafe AI Jev 西班牙语表现的审计——准确率、校准与 token 成本。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

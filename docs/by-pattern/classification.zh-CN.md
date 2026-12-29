@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 368 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 371 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 354 · 接口形态 5 · 仅示例 0 · 独立报告 38 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 357 · 接口形态 5 · 仅示例 0 · 独立报告 40 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -668,6 +668,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Mail (KirtanUgreja)](https://github.com/KirtanUgreja/jev-mail)** — Chrome 和 Brave 扩展，用每封邮件一次 Jev 请求来整理 Gmail：用 choice 判断类别和优先级，用 noul 判断是否重要、是否需要回复、是否未经请求、是否垃圾邮件等。它会打上 Jev 标签、可以自动归档，并按发件人清理垃圾邮件，先预览、只移到回收站、可一键撤销。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · KirtanUgreja · `JS` · `choice` · `noul` · 调用点 [`src/common/jev.js`](https://github.com/KirtanUgreja/jev-mail/blob/HEAD/src/common/jev.js)，2026-11-23 模型阅读</sub>
 
+- **[Jev Mail Triage for Proton Mail](https://github.com/soderlind/jev-mail-triage)** — 一个 Mac 工具，通过 Proton Mail Bridge 读取 Proton Mail 新邮件，并就每封邮件询问 Jev 两个问题：是否为不请自来的垃圾邮件，是否为诈骗或钓鱼；默认只记录答案，只有开启后才把邮件移到复核文件夹。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · soderlind · `Py` · `noul` · 调用点 [`src/jev_mail_triage/classifier.py`](https://github.com/soderlind/jev-mail-triage/blob/HEAD/src/jev_mail_triage/classifier.py)，2026-12-29 模型阅读</sub>
+
 - **[Jev MCP Server](https://github.com/MattiooFR/mcp-server-jev)** — 一个 MCP 服务器，为 Codex、Claude 等客户端提供两个工具：jev_evaluate 针对所给内容提出混合的 noul、choice 和 score 问题；jev_classify 按共用的类别定义（必须含一个 none 类）为每个条目问一个 choice，并返回各类别及其概率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · MattiooFR · `JS` · `choice` · `noul` · `score` · 调用点 [`src/client.mjs`](https://github.com/MattiooFR/mcp-server-jev/blob/HEAD/src/client.mjs)，2026-11-24 模型阅读</sub>
 
@@ -689,6 +692,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Unpack](https://github.com/lucaminudel/jev-unpack-hook)** — 面向 Codex 和 Claude Code 的 Stop 钩子：把智能体每条较长的消息发给 Jev，用两个 choice 问其中有几个请求、几个要点；一条消息里捆了好几个时，钩子会拦下结束，让智能体带着上下文一次只提一个请求。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · lucaminudel · `Py` · `choice` · 调用点 [`src/jev_unpack/interaction_protocol_review_with_jev.py`](https://github.com/lucaminudel/jev-unpack-hook/blob/HEAD/src/jev_unpack/interaction_protocol_review_with_jev.py)，2026-11-23 模型阅读</sub>
 
+- **[Jev vs. LLMs on Am I the Asshole](https://github.com/dchristopoulos/jev-aita)** — 一个基准测试：让 Jev 和若干 LLM 评判 Reddit「Am I the Asshole?」帖子，按 Brier 分数将各配置与最终裁决以及评论者的分歧比例进行比较，并记录延迟和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · dchristopoulos · `Py` · `choice` · `score` · `noul` · 调用点 [`jevbench/client.py`](https://github.com/dchristopoulos/jev-aita/blob/HEAD/jevbench/client.py)，2026-12-29 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)** — 两项预注册的独立研究：Jev 以 choice 在 CLINC150 和 Banking77 上分类客户意图，作为升级级联的关卡，与小型和前沿大模型以及有监督编码器对比；第二项研究检验在提示注入下，Jev 的置信度能否区分被劫持的决策和抵抗住的决策。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · ickma2311 · `Py` · `choice` · `noul` · 调用点 [`code/common.py`](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py)，2026-11-10 模型阅读</sub>
 
@@ -700,6 +706,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — 一个加密市场终端：针对你选的币种，汇总价格、成交量、RSI、资金费率、持仓量以及 50 到 1000 条推文，由 Jev 用选择题给出买入、卖出、持有或止盈的决定和数据质量评级，并以卡片显示入场、止损和目标价位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aikeluargalee-archive · `Py` · `choice` · 调用点 [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py)，2026-12-23 模型阅读 · ⚠ `已归档`</sub>
+
+- **[Jev × LexGLUE](https://github.com/chepyle/jev-test)** — 一个在全部七项 LexGLUE 法律任务上对 Jev 做零样本评测的可复现基准：冻结官方评测样例，经 OpenRouter 发送类型化决策，为每个请求设置检查点，并报告与 OpenAI 模型及开放决策模型相比的 micro 和 macro F1、用量和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · chepyle · `Py` · `choice` · `score` · `noul` · 调用点 [`src/jev_test/client.py`](https://github.com/chepyle/jev-test/blob/HEAD/src/jev_test/client.py)，2026-12-29 模型阅读</sub>
 
 - **[jev-agent-skill](https://github.com/yuyang2230/jev-agent-skill)** — 给 AI 智能体的免费类型化判断：把分类／筛查／打分／校验卸载给 Jev。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · yuyang2230 · `Py` · 调用点 [`jev.py`](https://github.com/yuyang2230/jev-agent-skill/blob/HEAD/jev.py)，2026-09-22 阅读</sub>

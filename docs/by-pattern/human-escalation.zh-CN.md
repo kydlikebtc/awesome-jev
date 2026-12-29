@@ -4,11 +4,11 @@
 
 _用校准置信度决定哪些情况必须由人来看。_
 
-这个决策的全部已收录例子 —— 共 149 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 152 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#human-escalation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#human-escalation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 134 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 137 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -235,6 +235,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[decision-models-lab](https://github.com/shashikantdev3/decision-models-lab)** — 通过 OpenRouter 的 decisions API 学习决策模型的实验室，把 Jev 和 Microsoft Decision-1 并排对比。hello-world 用一次调用分拣工单：是否紧急（noul）、派给哪个团队（choice）、严重程度（score）；后面的步骤把没把握的情况上报给 Claude。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · shashikantdev3 · `JS` · `noul` · `choice` · `score` · 调用点 [`examples/hello-world/hello.mjs`](https://github.com/shashikantdev3/decision-models-lab/blob/HEAD/examples/hello-world/hello.mjs)，2026-11-14 模型阅读</sub>
 
+- **[DecisionOps](https://github.com/ellisgeeker/DecisionOps)** — 一个面向 Jev 等决策模型的可靠性工具包：上线前测量校准并认证一个置信度阈值，上线后依据该认证路由每个决策，把其余的升级给 LLM 或人工，抽取审计样本，监测漂移并重新认证。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ellisgeeker · `Py` · 调用点 [`src/decisionops/adapters/jev.py`](https://github.com/ellisgeeker/DecisionOps/blob/HEAD/src/decisionops/adapters/jev.py)，2026-12-29 模型阅读</sub>
+
 - **[Deterministic Voice IVR](https://github.com/nayeemrahman13/voice-ivr)** — 面向 Pipecat 流水线的语音电话菜单：来电者说话或按键，由 Jev 带概率地识别意图，并可用 noul 和 choice 问题提取细节，语音合成只朗读审定过的话术，开放式分支则转交人工或智能体。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · nayeemrahman13 · `TS` · `choice` · `noul` · 调用点 [`lib/jev.ts`](https://github.com/nayeemrahman13/voice-ivr/blob/HEAD/lib/jev.ts)，2026-12-14 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -273,6 +276,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Handoff Graph](https://github.com/aashish-g03/handoff-graph)** — 能记住“谁把什么交给了谁”的 issue 分派：学习者把每次转交记录到 FalkorDB 图中，路由器对每个候选负责人向 Jev 提一个具体问题，然后分派 issue、再追问一次或交给人工。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aashish-g03 · `Py` · `noul` · `score` · `choice` · 调用点 [`src/handoff_graph/decide.py`](https://github.com/aashish-g03/handoff-graph/blob/HEAD/src/handoff_graph/decide.py)，2026-12-19 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[HF Decision Model Triage and Second Opinion App](https://github.com/hidefujimori/hf-second-opinion-triage)** — 一个 Splunk Enterprise Security 应用，在 ES AI SOC Analyst 旁为告警结果提供第二意见：把每条结果发给 Jev，显示建议处置（如真阳性、误报或良性）及其置信度，以及与分诊智能体的一致率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · hidefujimori · `Py` · `choice` · `score` · `noul` · 调用点 [`app/second_opinion_triage/bin/jev_triage/jev_client.py`](https://github.com/hidefujimori/hf-second-opinion-triage/blob/HEAD/app/second_opinion_triage/bin/jev_triage/jev_client.py)，2026-12-29 模型阅读</sub>
 
 - **[Hiep Paseo plugins](https://github.com/hieppp/hiep-paseo-plugin)** — Paseo 智能体应用的一组插件，其中三个用到 Jev：一个权限门，用 noul 判断 shell 命令是否只读，用 choice 决定允许、拒绝还是交给你；一个编排器，把委派的任务路由到某个模型和推理强度；以及一个 MCP 评估工具。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hieppp · `TS` · `noul` · `choice` · 调用点 [`plugins/jev-permission-gate/server/jev-worker.ts`](https://github.com/hieppp/hiep-paseo-plugin/blob/HEAD/plugins/jev-permission-gate/server/jev-worker.ts)，2026-11-10 模型阅读 · ⚠ `无许可证`</sub>
@@ -453,6 +459,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Tab Sorter](https://github.com/AstonyCat/jev-tab-grouper)** — Chrome 扩展：把窗口里的每个标签页归入命名、带颜色的分组。它的规则引擎在一次请求里对每个标签页问 Jev 一个 choice，选项是你定义的分组；置信度低于 0.6 的标签页放进待复核分组。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · AstonyCat · `JS` · `choice` · 调用点 [`grouper.js`](https://github.com/AstonyCat/jev-tab-grouper/blob/HEAD/grouper.js)，2026-11-16 模型阅读</sub>
+
+- **[Taifoon Jev](https://github.com/taifoon-io/jev)** — 核查 AI 智能体是否完成了它收费承接的工作：代码核对交付的事实，Jev 回答关于交付的四个封闭式问题，代码再把答案转为完成、拒绝或需要复核，并附上任何人都能重算的凭据以及将其记录上链的调用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · taifoon-io · `TS` · `choice` · 调用点 [`src/ask.ts`](https://github.com/taifoon-io/jev/blob/HEAD/src/ask.ts)，2026-12-29 模型阅读</sub>
 
 - **[tenbin](https://github.com/simota/tenbin)** — MCP server 兼 agent 技能：把一个判断分解成多个类型化问题。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · simota · `TS` · 调用点 [`skills/tenbin/scripts/evaluate.py`](https://github.com/simota/tenbin/blob/HEAD/skills/tenbin/scripts/evaluate.py)，2026-09-22 阅读</sub>

@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 368 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 371 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 354 · wire shape 5 · example only 0 · independent reports 38 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 357 · wire shape 5 · example only 0 · independent reports 40 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -668,6 +668,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Mail (KirtanUgreja)](https://github.com/KirtanUgreja/jev-mail)** — Chrome and Brave extension that triages Gmail with one Jev request per email: choices for category and priority and nouls such as important, needs a reply, unsolicited and junk. It applies Jev labels, can archive, and cleans up junk by sender with a preview, Trash only and an undo. <sub>(written by a model)</sub>
   <sub>`Project` · KirtanUgreja · `JS` · `choice` · `noul` · call site [`src/common/jev.js`](https://github.com/KirtanUgreja/jev-mail/blob/HEAD/src/common/jev.js), read by a model 2026-11-23</sub>
 
+- **[Jev Mail Triage for Proton Mail](https://github.com/soderlind/jev-mail-triage)** — Mac tool that reads new Proton Mail messages through Proton Mail Bridge and asks Jev two questions about each one, whether it is unsolicited spam and whether it is a scam or phishing attempt, recording the answers by default and moving messages to a review folder only when you turn that on. <sub>(written by a model)</sub>
+  <sub>`Project` · soderlind · `Py` · `noul` · call site [`src/jev_mail_triage/classifier.py`](https://github.com/soderlind/jev-mail-triage/blob/HEAD/src/jev_mail_triage/classifier.py), read by a model 2026-12-29</sub>
+
 - **[Jev MCP Server](https://github.com/MattiooFR/mcp-server-jev)** — MCP server giving Codex, Claude and other clients two tools: jev_evaluate for mixed noul, choice and score questions about supplied content, and jev_classify, which asks one choice per item against shared class definitions with a required none class and returns each class with its probability. <sub>(written by a model)</sub>
   <sub>`Plugin` · MattiooFR · `JS` · `choice` · `noul` · `score` · call site [`src/client.mjs`](https://github.com/MattiooFR/mcp-server-jev/blob/HEAD/src/client.mjs), read by a model 2026-11-24</sub>
 
@@ -689,6 +692,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Unpack](https://github.com/lucaminudel/jev-unpack-hook)** — Stop hook for Codex and Claude Code that sends each long agent message to Jev with two choices, how many asks and how many points it holds; when a message bundles several, the hook blocks the stop and has the agent present them one ask at a time with context. <sub>(written by a model)</sub>
   <sub>`Plugin` · lucaminudel · `Py` · `choice` · call site [`src/jev_unpack/interaction_protocol_review_with_jev.py`](https://github.com/lucaminudel/jev-unpack-hook/blob/HEAD/src/jev_unpack/interaction_protocol_review_with_jev.py), read by a model 2026-11-23</sub>
 
+- **[Jev vs. LLMs on Am I the Asshole](https://github.com/dchristopoulos/jev-aita)** — Benchmark that asks Jev and several LLMs to judge Reddit "Am I the Asshole?" posts, scoring each setup by Brier score against the verdicts and against how commenters split, along with latency and cost. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · dchristopoulos · `Py` · `choice` · `score` · `noul` · call site [`jevbench/client.py`](https://github.com/dchristopoulos/jev-aita/blob/HEAD/jevbench/client.py), read by a model 2026-12-29 · ⚠ `no licence`</sub>
+
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)** — Two pre-registered studies: Jev classifies customer intents on CLINC150 and Banking77 as a choice, as the gate of an escalation cascade, against LLMs and a supervised encoder; the second asks whether, under prompt injection, Jev's confidence separates hijacked decisions from resisted ones. <sub>(written by a model)</sub>
   <sub>`Benchmark` · ickma2311 · `Py` · `choice` · `noul` · call site [`code/common.py`](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py), read by a model 2026-11-10</sub>
 
@@ -700,6 +706,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — Crypto market terminal: for a coin you pick it gathers price, volume, RSI, funding and open interest plus 50 to 1,000 tweets, and Jev returns a buy, sell, hold or take-profit decision and a data-quality grade as choice questions, shown as a card with entry, stop and target levels. <sub>(written by a model)</sub>
   <sub>`Project` · aikeluargalee-archive · `Py` · `choice` · call site [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py), read by a model 2026-12-23 · ⚠ `archived`</sub>
+
+- **[Jev × LexGLUE](https://github.com/chepyle/jev-test)** — Reproducible zero-shot benchmark of Jev on all seven LexGLUE legal tasks: it freezes the official evaluation examples, sends typed decisions through OpenRouter, checkpoints every request, and reports micro and macro F1, usage and cost against an OpenAI model and open decision models. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · chepyle · `Py` · `choice` · `score` · `noul` · call site [`src/jev_test/client.py`](https://github.com/chepyle/jev-test/blob/HEAD/src/jev_test/client.py), read by a model 2026-12-29</sub>
 
 - **[jev-agent-skill](https://github.com/yuyang2230/jev-agent-skill)** — Free typed judgments for AI agents: offload classify/screen/score/verify to Jev (TypeSafe System One) via OpenCode Zen. Claude Code / ZCode skill. 给AI代理省token的免费决策分流技能 <sub>(upstream description)</sub>
   <sub>`Plugin` · yuyang2230 · `Py` · call site [`jev.py`](https://github.com/yuyang2230/jev-agent-skill/blob/HEAD/jev.py), read 2026-09-22</sub>

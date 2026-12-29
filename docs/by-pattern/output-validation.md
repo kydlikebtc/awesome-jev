@@ -4,11 +4,11 @@
 
 _Check a model's output against a rubric before it reaches a user._
 
-Every catalogued example of this decision — 254 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 257 of them. The same rows, with caveats, are in [the index](../../README.md#output-validation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#output-validation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 249 · wire shape 1 · example only 0 · independent reports 16 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 252 · wire shape 1 · example only 0 · independent reports 16 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -401,6 +401,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[DataJevBench](https://github.com/datajuicer/DataJevBench)** — Benchmark of 500 data-workflow decisions in English and Chinese: which records to keep, which processing plan fits, how good an output is, whether evidence is enough and what to do next. It sends each task to a System One endpoint as one choice or score question and ranks the models. <sub>(written by a model)</sub>
   <sub>`Benchmark` · datajuicer · `Py` · `choice` · `score` · call site [`datajevbench/engines.py`](https://github.com/datajuicer/DataJevBench/blob/HEAD/datajevbench/engines.py), read by a model 2026-12-19</sub>
 
+- **[DecisionOps](https://github.com/ellisgeeker/DecisionOps)** — Reliability toolkit for decision models such as Jev: before go-live it measures calibration and certifies a confidence threshold, and after go-live it routes each decision with that certificate, escalating the rest to an LLM or a person, samples an audit set, watches for drift and recertifies. <sub>(written by a model)</sub>
+  <sub>`Project` · ellisgeeker · `Py` · call site [`src/decisionops/adapters/jev.py`](https://github.com/ellisgeeker/DecisionOps/blob/HEAD/src/decisionops/adapters/jev.py), read by a model 2026-12-29</sub>
+
 - **[dinostomp](https://github.com/collapseindex/dinostomp)** — A verification layer for AI evaluations. Checks the instrument, not just the score: data, scorer, runs, numbers, claims, and itself. <sub>(upstream description)</sub>
   <sub>`Project` · collapseindex · `Py` · call site [`audits/xstest-refusal-guards/compare.py`](https://github.com/collapseindex/dinostomp/blob/HEAD/audits/xstest-refusal-guards/compare.py), read 2026-09-24</sub>
 
@@ -647,6 +650,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevmate](https://github.com/GastonGelhorn/jevmate)** — CLI, MCP server and Claude Code and Codex plugin that lets Jev make a coding agent's repeated judgment calls first: it ranks files, tests and diff hunks, and its hooks ask whether a command is destructive or fetched content holds instructions for an AI, leaving the uncertain band to the agent. <sub>(written by a model)</sub>
   <sub>`Plugin` · GastonGelhorn · `Py` · `noul` · `score` · call site [`jev/hooks.py`](https://github.com/GastonGelhorn/jevmate/blob/HEAD/jev/hooks.py), read by a model 2026-12-02 · ⚠ `vendor numbers`</sub>
 
+- **[jevmcp](https://github.com/eaisdevelopment/jevmcp)** — Plugin for Claude Code and Codex that uses Jev as routine tooling across the software lifecycle: it checks code against its specs and rules, checks doc claims and triages CI failures, screening every item in seconds so the agent spends its own effort only on what Jev flags. <sub>(written by a model)</sub>
+  <sub>`Plugin` · eaisdevelopment · `Py` · `choice` · `score` · `noul` · call site [`plugins/jevmcp/scripts/spec_drift.py`](https://github.com/eaisdevelopment/jevmcp/blob/HEAD/plugins/jevmcp/scripts/spec_drift.py), read by a model 2026-12-29</sub>
+
 - **[JevRAG](https://github.com/ajanm007/jevrag)** — Python library that turns five RAG judgement calls into nouls Jev answers: whether the evidence so far is enough to stop retrieving, where to split a chunk, which passages earn a context slot, whether an answer stays grounded, and whether a cached answer is safe to reuse. <sub>(written by a model)</sub>
   <sub>`Project` · ajanm007 · `Py` · `noul` · call site [`jevrag/decision.py`](https://github.com/ajanm007/jevrag/blob/HEAD/jevrag/decision.py), read by a model 2026-11-10</sub>
 
@@ -754,6 +760,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[system-one-reviewer](https://github.com/equationalapplications/system-one-reviewer)** — Local pull-request reviewer: plain code splits a diff into hunks and clusters, Jev judges each with yes/no, choice and score questions (is there a real issue, of what kind, how severe), and code turns the answers into findings, a merge risk and whether a person should look. <sub>(written by a model)</sub>
   <sub>`Project` · equationalapplications · `Py` · `noul` · `choice` · `score` · call site [`system_one_reviewer.py`](https://github.com/equationalapplications/system-one-reviewer/blob/HEAD/system_one_reviewer.py), read by a model 2026-11-30 · ⚠ `vendor numbers`</sub>
+
+- **[Taifoon Jev](https://github.com/taifoon-io/jev)** — Checks whether an AI agent did the work it was paid for: code checks the facts of the delivery, Jev answers four closed questions about it, and code turns the answers into complete, reject or needs review, with a receipt anyone can recompute and the calls that record it on chain. <sub>(written by a model)</sub>
+  <sub>`Project` · taifoon-io · `TS` · `choice` · call site [`src/ask.ts`](https://github.com/taifoon-io/jev/blob/HEAD/src/ask.ts), read by a model 2026-12-29</sub>
 
 - **[tenbin](https://github.com/simota/tenbin)** — MCP server and agent skill for the TypeSafe AI System One API (Jev): decompose a judgment into Choice / Score / Noul questions, lint them, measure on labelled data, and put calibrated thresholds in code <sub>(upstream description)</sub>
   <sub>`Plugin` · simota · `TS` · call site [`skills/tenbin/scripts/evaluate.py`](https://github.com/simota/tenbin/blob/HEAD/skills/tenbin/scripts/evaluate.py), read 2026-09-22</sub>

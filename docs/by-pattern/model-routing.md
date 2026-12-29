@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 166 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 167 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 153 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 154 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -332,6 +332,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Switch](https://github.com/ARCJ137442/SysTorch)** — Lightweight gateway that serves POST /v1/systemone and routes each call through an editable graph of upstreams (TypeSafe, Vercel, OpenRouter, Laya or a local server) with priorities and failover. Rust daemon with a React console, Tauri desktop app and Docker image. Chinese-first docs. <sub>(written by a model)</sub>
   <sub>`Project` · arcj137442 · `Rs` · `TS` · call site [`rs/crates/systorch-daemon/src/admin.rs`](https://github.com/ARCJ137442/SysTorch/blob/HEAD/rs/crates/systorch-daemon/src/admin.rs), read by a model 2026-10-24</sub>
+
+- **[jev-agent-router](https://github.com/CiroVilmer/jev-agent-router)** — Claude Code mod that picks the model and effort of each subagent Claude launches while it builds, from the subagent's task type, such as review, build, fix or explore, which Jev classifies; reviews go to the strongest model and exploration to a fast one. <sub>(written by a model)</sub>
+  <sub>`Plugin` · CiroVilmer · `TS` · `choice` · call site [`router/src/clasificadores/jev.ts`](https://github.com/CiroVilmer/jev-agent-router/blob/HEAD/router/src/clasificadores/jev.ts), read by a model 2026-12-29</sub>
 
 - **[jev-cascade](https://github.com/rlisml/jev-cascade)** — Not Jev: code for a paper on confidence cascades over prefill-only decision models: a small open model answers every item over its full label menu, and only the least-confident fraction is re-asked of a larger one, all through Jev-shaped /v1/systemone requests to a local server. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · rlisml · `Py` · `choice` · cited file [`scripts/battery_jev.py`](https://github.com/rlisml/jev-cascade/blob/HEAD/scripts/battery_jev.py), read by a model 2026-12-24 · ⚠ `not Jev itself` `vendor numbers`</sub>

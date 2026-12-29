@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 623 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 627 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 453 · wire shape 129 · example only 0 · independent reports 38 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 457 · wire shape 129 · example only 0 · independent reports 39 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -878,6 +878,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Agent Tools](https://github.com/jkudish/jev-agent-tools)** — Node library with one ask() that sends your typed questions to Jev through TypeSafe, OpenRouter, Cloudflare or Vercel AI Gateway, picked from the environment, and validates every answer before returning it, so a malformed response comes back as a typed rejection instead of a verdict. <sub>(written by a model)</sub>
   <sub>`SDK` · jkudish · `TS` · `choice` · `score` · `noul` · call site [`src/transports/typesafe.ts`](https://github.com/jkudish/jev-agent-tools/blob/HEAD/src/transports/typesafe.ts), read by a model 2026-11-10</sub>
 
+- **[Jev API Experiments](https://github.com/bipinrajc/jev-api-experiments)** — Empirical research repository that characterizes the Jev API through controlled experiments with choice, score and yes/no questions, saving the raw evidence and updating its hypotheses only after measurement, to inform a later football analytics product. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · bipinrajc · `Py` · `choice` · `score` · `noul` · call site [`src/jev_client.py`](https://github.com/bipinrajc/jev-api-experiments/blob/HEAD/src/jev_client.py), read by a model 2026-12-29 · ⚠ `no licence`</sub>
+
 - **[Jev Arena (Jev contre Claude Opus)](https://github.com/alanece/jev-arena)** — Live side-by-side arena: Jev and Claude Opus each make the same decisions in four events, with real requests, real pages and paper-trading orders, and the real cost of every decision is shown. <sub>(written by a model)</sub>
   <sub>`Benchmark` · alanece · `Py` · `choice` · `noul` · `score` · call site [`arena/app/core/deciders.py`](https://github.com/alanece/jev-arena/blob/HEAD/arena/app/core/deciders.py), read by a model 2026-12-20</sub>
 
@@ -904,6 +907,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Hub](https://github.com/shiiivvaam/jev-hub)** — Guide and examples behind jevhub.io: a plain-English explainer of how a Jev request works and how to turn confidence into actions, a quickstart in curl, Node and Python that sends one email to Jev with a choice, a score and a noul, and ready-to-run request files for 16 use cases. <sub>(written by a model)</sub>
   <sub>`Tutorial` · shiiivvaam · `Py` · `choice` · `score` · `noul` · call site [`quickstart/quickstart.py`](https://github.com/shiiivvaam/jev-hub/blob/HEAD/quickstart/quickstart.py), read by a model 2026-12-17</sub>
+
+- **[Jev projects](https://github.com/az9713/jev-projects)** — Small Node demos of Jev reached through the Vercel AI Gateway, each one file with the questions at the top and a page that draws the decisions, including Jev playing ViZDoom: it aims, survives and navigates by choosing actions frame by frame. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · az9713 · `JS` · `choice` · `score` · call site [`lib.mjs`](https://github.com/az9713/jev-projects/blob/HEAD/lib.mjs), read by a model 2026-12-29 · ⚠ `no licence`</sub>
 
 - **[Jev Talks](https://github.com/zie1ony/jev-talks)** — Experiment that makes Jev answer questions in words although it cannot write: each round, choices scout likely next words from a 3,000-word vocabulary, nouls judge 240 candidate phrases as a continuation, and a score grades three parallel answers to keep the best. <sub>(written by a model)</sub>
   <sub>`Project` · zie1ony · `Py` · `choice` · `noul` · `score` · call site [`talk.py`](https://github.com/zie1ony/jev-talks/blob/HEAD/talk.py), read by a model 2026-11-10 · ⚠ `no licence`</sub>
@@ -982,6 +988,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-java](https://github.com/gudcks/jev-java)** — Unofficial Java SDK for TypeSafe Jev and Vercel AI Gateway, with Spring Boot and WebClient support <sub>(upstream description)</sub>
   <sub>`SDK` · gudcks0305 · `Java` · call site [`jev-cloudflare/src/main/java/io/github/gudcks0305/jev/cloudflare/CloudflareJevClient.java`](https://github.com/gudcks/jev-java/blob/HEAD/jev-cloudflare/src/main/java/io/github/gudcks0305/jev/cloudflare/CloudflareJevClient.java), read 2026-09-24</sub>
+
+- **[jev-java (CMaintz)](https://github.com/CMaintz/jev-java)** — Small, dependency-free Java client for Jev: you send a piece of state and a set of typed questions and get back typed answers with calibrated confidence that your code can act on, with request validation and retries. <sub>(written by a model)</sub>
+  <sub>`SDK` · CMaintz · `Java` · call site [`src/main/java/io/github/cmaintz/jev/ApiRequests.java`](https://github.com/CMaintz/jev-java/blob/HEAD/src/main/java/io/github/cmaintz/jev/ApiRequests.java), read by a model 2026-12-29</sub>
 
 - **[jev-jp-address](https://github.com/smasato/jev-jp-address)** — Jev (TypeSafe) 性能評価プロジェクト — 日本郵便 KEN_ALL をマスタに、AI SDK 経由の Jev が住所のあいまい一致にどこまで使えるかを検証 <sub>(upstream description)</sub>
   <sub>`SDK` · smasato · `TS` · call site [`src/jev.ts`](https://github.com/smasato/jev-jp-address/blob/HEAD/src/jev.ts), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
@@ -1497,7 +1506,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 138 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 139 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1561,6 +1570,9 @@ Projects and plugins with code, 138 of them, whose only pattern is `overview` an
 
 - **[dsh-decide](https://github.com/calmzealA/dsh-decide)** — Decision-model tools for DeepSeek Harness: one pair of agent tools that send a state and typed questions to TypeSafe Jev, TokenRhythm NeoHorse-Jev, OpenAI Decisions or a local System One server and return probabilities, labels or scores. <sub>(written by a model)</sub>
   <sub>`Plugin` · calmzealA · `JS` · call site [`lib/providers.js`](https://github.com/calmzealA/dsh-decide/blob/HEAD/lib/providers.js), read by a model 2026-12-20</sub>
+
+- **[dsh-jev-kit](https://github.com/jackchen13755/dsh-jev-kit)** — Jev decision toolbox for DeepSeek Harness that turns Jev into 23 named judgments the agent can call at any time, each a structured if statement: given a state, whether something is present, which category it belongs to or how severe it is, with probabilities. <sub>(written by a model)</sub>
+  <sub>`Plugin` · jackchen13755 · `TS` · `choice` · `score` · `noul` · call site [`src/index.ts`](https://github.com/jackchen13755/dsh-jev-kit/blob/HEAD/src/index.ts), read by a model 2026-12-29</sub>
 
 - **[dsh-system1](https://github.com/exoticknight/dsh-system1)** — System One plugin for DeepSeek Harness: ctx.system1.decide() classifies, filters or scores, Locate finds text passages, image regions or video time ranges, and Extract reads named values, each also as an agent tool, routed to Jev or other decision models through provider components. <sub>(written by a model)</sub>
   <sub>`Plugin` · exoticknight · `TS` · call site [`src/providers/typesafe/adapter.ts`](https://github.com/exoticknight/dsh-system1/blob/HEAD/src/providers/typesafe/adapter.ts), read by a model 2026-12-27</sub>

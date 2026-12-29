@@ -11,10 +11,10 @@ A gate asks whether something an agent is about to do (a shell command, a tool c
 <!-- readings:start -->
 |  | Rows |
 | --- | ---: |
-| Filed under this pattern | 266 |
-| Citing one file in their repository (`evidence`) | 262 |
+| Filed under this pattern | 267 |
+| Citing one file in their repository (`evidence`) | 263 |
 | Of those, the file read by a person (`evidence.read_on`) | 121 |
-| Of those, read only by a model (`evidence.model_read_on`) | 139 |
+| Of those, read only by a model (`evidence.model_read_on`) | 140 |
 | Of those, no reading recorded (a script's match only) | 2 |
 <!-- readings:end -->
 
@@ -41,9 +41,9 @@ A gate asks whether something an agent is about to do (a shell command, a tool c
 | --- | ---: | ---: | ---: |
 | `choice` | 11 | 100 | 48 |
 | `score` | 9 | 67 | 35 |
-| `noul` | 14 | 123 | 65 |
+| `noul` | 14 | 124 | 65 |
 
-Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 68 · `choice` + `noul` 33 · `noul` 28 · `choice` 10 · `score` + `noul` 8.
+Primitives recorded together on one row (`question_types`, a person's or a model's reading): `choice` + `score` + `noul` 68 · `choice` + `noul` 33 · `noul` 29 · `choice` 10 · `score` + `noul` 8.
 <!-- primitives:end -->
 
 Noul carries the hazards: each is a proposition that is true or false of the action, and its probability is what a threshold reads. Choice carries the verdict when there is one (allow, ask, deny; safe, unsafe, unsure). Score appears where a project wants a severity on a scale; agentgateway-guardrail asks three Score questions on a shared severity scale and blocks when two or more cross the line. Many rows record all three, usually because the same project also gates, routes and scores elsewhere.
