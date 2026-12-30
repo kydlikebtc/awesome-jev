@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 137 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 139 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -261,6 +261,12 @@
   <sub>`基准测试` · adambkovacs · `Py` · `choice` · [调用点](https://github.com/adambkovacs/candidate-experience-benchmark/blob/HEAD/scripts/jev_benchmark.py)，2026-11-14 模型阅读</sub>
 
   > 其他模型以及本地 razorback16/OpenJev 模式都不是 Jev。成绩是作者自己跑的。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-11-14 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
+- **[classifier-bench](https://github.com/CMaintz/classifier-bench)**<br>
+  一个快速类型化分类器与 LLM 的正面对比基准：把 31 个任务中的 2,321 个带标签用例同样发给 Jev、OpenAI Decisions、Cloudflare Clef、Microsoft-Decision-1 和 Claude 模型，并报告延迟尾部、可靠性、成本和校准情况及其置信区间。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · CMaintz · `Py` · `choice` · `score` · `noul` · [调用点](https://github.com/CMaintz/classifier-bench/blob/HEAD/src/classifier_bench/classifiers.py)，2026-12-30 模型阅读</sub>
+
+  > 自带冻结的带标签语料；Jev 是参与比较的多个分类器之一。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-30 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[CogJev](https://github.com/dengzhe-hou/CogJev)**<br>
   在 24 个经典认知实验上评测决策模型。Jev 1.14 逐试次作答，选择题用 choice，概率报告用 noul，与四个开源决策模型、三个语言模型对照和均匀随机选择一起计分，把在任务中行动和预测人类选择分开评估。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
@@ -765,6 +771,12 @@
   <sub>`基准测试` · selmar · `Py` · [调用点](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review/blob/HEAD/calibrate.py)，2026-09-24 阅读</sub>
 
   **注意:** `无许可证`
+
+- **[Walking the table of contents with Jev](https://github.com/bakubay/jev-dfs-document-search)**<br>
+  一项实验：Jev 对 PDF 目录的子节点排序，Python 按深度优先遍历并检查页面窗口，直到 Jev 判断问题所需内容已无缺失；并与穷举式 Jev 扫描和遍历同一棵树的 OpenAI 智能体进行比较。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · bakubay · `Py` · `choice` · [调用点](https://github.com/bakubay/jev-dfs-document-search/blob/HEAD/retrieval/jev.py)，2026-12-30 模型阅读</sub>
+
+  > 本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-30 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)**<br>
   关于 TypeSafe AI Jev（System One）的独立、有来源的研究，包含对 947 个公开仓库的评分。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

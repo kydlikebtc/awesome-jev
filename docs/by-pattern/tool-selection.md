@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 385 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 389 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 373 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 377 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -651,6 +651,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[DoomSat](https://github.com/doom-satellite/doomsat)** — Doom runs as a spacecraft payload behind a flight-software stack, and Jev is the pilot on the ground: every half second it scores each direction and the danger ahead and chooses a goal, and the ground uplinks that intent; Claude reviews each attempt. <sub>(written by a model)</sub>
   <sub>`Project` · doom-satellite · `Py` · `score` · `choice` · call site [`ground/providers.py`](https://github.com/doom-satellite/doomsat/blob/HEAD/ground/providers.py), read by a model 2026-11-25 · ⚠ `no licence`</sub>
 
+- **[dsh-agent-dispatch](https://github.com/fan56/dsh-agent-dispatch)** — Plugin for the DeepSeek dsh agent host: before a turn reaches the model it asks Jev once whether the work should be delegated and to which registered agent, and appends a short recommendation only when the verdict clears its thresholds. <sub>(written by a model)</sub>
+  <sub>`Plugin` · fan56 · `TS` · `choice` · `noul` · call site [`src/index.ts`](https://github.com/fan56/dsh-agent-dispatch/blob/HEAD/src/index.ts), read by a model 2026-12-30</sub>
+
 - **[dsh-jev-prune](https://github.com/yangyu666/dsh-jev-prune)** — Jev-judged context compaction for DeepSeek Harness: semantic tool-result pruning + deterministic receipt compaction <sub>(upstream description)</sub>
   <sub>`Project` · yangyu666 · `JS` · call site [`src/jev.js`](https://github.com/yangyu666/dsh-jev-prune/blob/HEAD/src/jev.js), read 2026-09-22</sub>
 
@@ -680,6 +683,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[gg-friggin-ez](https://github.com/ItisShikhar/gg-friggin-ez)** — Fast, drop-in multilingual profanity and toxicity screener for Node.js, powered by System 1 models like TypeSafe AI Jev and Laya. Catches leetspeak, character spacing, and romanized profanity across languages including Kannada, Telugu, Tamil, Hindi, and Bengali. ~50-500ms latency. <sub>(upstream description)</sub>
   <sub>`Project` · itisshikhar · `TS` · call site [`demo/js/models.js`](https://github.com/ItisShikhar/gg-friggin-ez/blob/HEAD/demo/js/models.js), read 2026-09-22</sub>
+
+- **[Gomoku × Jev AI](https://github.com/fanweiya/gomoku-jev)** — Five-in-a-row game on a 3D board in which Jev can choose White's moves: code handles forced blocks and wins, and Jev picks the next move from the candidate points it is given. <sub>(written by a model)</sub>
+  <sub>`Project` · fanweiya · `TS` · `choice` · call site [`functions/api/jev.ts`](https://github.com/fanweiya/gomoku-jev/blob/HEAD/functions/api/jev.ts), read by a model 2026-12-30</sub>
 
 - **[HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench)** — Benchmark of 325 tasks in 29 scenarios that tests how Jev-style decision models handle decision points in agent harnesses, such as choosing tools or using runtime state, tool responses and execution constraints; any /v1/systemone endpoint can be evaluated. <sub>(written by a model)</sub>
   <sub>`Benchmark` · agentscope-ai · `Py` · `choice` · call site [`evaluation/inference.py`](https://github.com/agentscope-ai/HarnessJevBench/blob/HEAD/evaluation/inference.py), read by a model 2026-12-25</sub>
@@ -1041,6 +1047,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jevris](https://github.com/CryptVenture/Jevris)** — Local decision control plane beside Claude Code, Codex, Kilo, OpenCode or Antigravity: rules, budgets, permissions and verification stay in its own code, and Jev is asked only bounded questions, such as picking one of a set, scoring something or saying none of the above. <sub>(written by a model)</sub>
   <sub>`Plugin` · CryptVenture · `TS` · `choice` · `score` · `noul` · call site [`packages/provider-typesafe/src/native-transport.ts`](https://github.com/CryptVenture/Jevris/blob/HEAD/packages/provider-typesafe/src/native-transport.ts), read by a model 2026-12-23</sub>
 
+- **[JevRouter (agent action router)](https://github.com/HangChi/JevRouter)** — Agent loop that splits roles: an LLM understands the goal and fills tool arguments, Jev picks the next action from registered candidates, scores its risk and says whether it needs confirmation or deeper reasoning, and a local policy engine decides what may run. <sub>(written by a model)</sub>
+  <sub>`Project` · HangChi · `Py` · `choice` · `score` · `noul` · call site [`jev_router/clients/jev.py`](https://github.com/HangChi/JevRouter/blob/HEAD/jev_router/clients/jev.py), read by a model 2026-12-30 · ⚠ `vendor numbers`</sub>
+
 - **[jevshield](https://github.com/lgy1027/jevshield)** — Sub-100ms security gate for AI agent tool calls, powered by TypeSafe's Jev (System-1) decision model. Single-request Choice/Noul/Score evaluation, dual-factor blocking matrix, calibrated-confidence routing, fail-closed parsing, zero-config local fallback. LangChain-ready. <sub>(upstream description)</sub>
   <sub>`Project` · lgy1027 · `Py` · call site [`jevshield/client.py`](https://github.com/lgy1027/jevshield/blob/HEAD/jevshield/client.py), read 2026-09-22</sub>
 
@@ -1067,6 +1076,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[mobile-jev-ultrafast](https://github.com/cnhuye/mobile-jev-ultrafast)** — Android phone agent: give it a sentence and it drives the phone through AutoX.js's MCP server, with Jev picking one operation and one element from an indexed table of what is on screen, and code turning that choice into a tap. <sub>(written by a model)</sub>
   <sub>`Project` · cnhuye · `Py` · `choice` · call site [`src/mobile_jev_ultrafast/model.py`](https://github.com/cnhuye/mobile-jev-ultrafast/blob/HEAD/src/mobile_jev_ultrafast/model.py), read by a model 2026-12-25</sub>
+
+- **[MonsterJevActionalizer](https://github.com/coredweller/monsterjevactionalizer)** — Dungeons and Dragons helper: upload a monster stat block and track an encounter, the app builds the monster's legal options, Jev picks among them for the monster's turn, and the user applies or overrides the result. <sub>(written by a model)</sub>
+  <sub>`Project` · coredweller · `TS` · `choice` · `score` · `noul` · call site [`lib/jev/client.ts`](https://github.com/coredweller/monsterjevactionalizer/blob/HEAD/lib/jev/client.ts), read by a model 2026-12-30</sub>
 
 - **[nethack-jev](https://github.com/statico/jev-nethack)** — Jev plays NetHack with no LLM in the loop: code reads the screen and lists the legal options, and each turn Jev answers a choice of best action, a noul on whether the Valkyrie is in serious danger, and a choice of safest action, which wins when danger is high. <sub>(written by a model)</sub>
   <sub>`Project` · statico · `Py` · `choice` · `noul` · call site [`jev/bot.py`](https://github.com/statico/jev-nethack/blob/HEAD/jev/bot.py), read by a model 2026-11-16 · ⚠ `vendor numbers` `archived`</sub>

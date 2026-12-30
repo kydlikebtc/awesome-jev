@@ -4,11 +4,11 @@
 
 _Use calibrated confidence to decide what a person must see._
 
-Every catalogued example of this decision — 152 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 154 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#human-escalation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 137 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 139 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -241,6 +241,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Deterministic Voice IVR](https://github.com/nayeemrahman13/voice-ivr)** — Voice phone menus for Pipecat pipelines: callers speak or press digits, Jev classifies their intent with probabilities and can extract details with noul and choice questions, and text-to-speech reads only approved scripts or hands open-ended branches to a person or agent. <sub>(written by a model)</sub>
   <sub>`Integration` · nayeemrahman13 · `TS` · `choice` · `noul` · call site [`lib/jev.ts`](https://github.com/nayeemrahman13/voice-ivr/blob/HEAD/lib/jev.ts), read by a model 2026-12-14 · ⚠ `no licence`</sub>
 
+- **[Doorman (jev-bouncer)](https://github.com/farahabuhmaidan/jev-bouncer)** — Attention filter for work pings: each Slack DM, email, calendar change or failed CI run becomes one event, Jev answers a few small judgments about it, and plain code decides whether to interrupt, batch, delegate or drop it; an LLM only writes replies and the digest. <sub>(written by a model)</sub>
+  <sub>`Project` · farahabuhmaidan · `Py` · `choice` · `score` · `noul` · call site [`pipeline/jev.py`](https://github.com/farahabuhmaidan/jev-bouncer/blob/HEAD/pipeline/jev.py), read by a model 2026-12-30</sub>
+
 - **[dsh-jev-advisor](https://github.com/gordan-code/dsh-jev-advisor)** — DeepSeek Harness plugin that shows you, not the agent, a Jev second opinion: a recommended option with probabilities for the agent's multiple-choice questions, allow once or reject with a risk score for tool approvals, and readiness for plans. Nothing reaches the harness until you adopt it. <sub>(written by a model)</sub>
   <sub>`Plugin` · gordan-code · `JS` · `choice` · `noul` · `score` · call site [`src/index.js`](https://github.com/gordan-code/dsh-jev-advisor/blob/HEAD/src/index.js), read by a model 2026-11-18</sub>
 
@@ -369,6 +372,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevpilot](https://github.com/bloudhood/jevpilot)** — MCP server that gives an agent a browser that finishes a goal on its own: it drives a real Chrome step by step with Jev choosing each action, stops with a question when unsure or a value is missing, and holds buy, pay and delete buttons for approval. <sub>(written by a model)</sub>
   <sub>`Plugin` · bloudhood · `TS` · `choice` · `noul` · `score` · call site [`src/decision/adapters.ts`](https://github.com/bloudhood/jevpilot/blob/HEAD/src/decision/adapters.ts), read by a model 2026-11-23</sub>
+
+- **[JevRouter (agent action router)](https://github.com/HangChi/JevRouter)** — Agent loop that splits roles: an LLM understands the goal and fills tool arguments, Jev picks the next action from registered candidates, scores its risk and says whether it needs confirmation or deeper reasoning, and a local policy engine decides what may run. <sub>(written by a model)</sub>
+  <sub>`Project` · HangChi · `Py` · `choice` · `score` · `noul` · call site [`jev_router/clients/jev.py`](https://github.com/HangChi/JevRouter/blob/HEAD/jev_router/clients/jev.py), read by a model 2026-12-30 · ⚠ `vendor numbers`</sub>
 
 - **[JevSQL](https://github.com/EugeneBoondock/jevsql)** — Adds Jev judgments to SQLite and to already-authorized row sets: SQL functions ask Jev whether two records are the same entity, which exact source span to pick, how well a passage answers a question and whether evidence still supports a claim, with review queues for uncertain results. <sub>(written by a model)</sub>
   <sub>`Project` · EugeneBoondock · `JS` · `noul` · `choice` · `score` · call site [`src/client.mjs`](https://github.com/EugeneBoondock/jevsql/blob/HEAD/src/client.mjs), read by a model 2026-12-06</sub>

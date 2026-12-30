@@ -4,11 +4,11 @@
 
 _Score or re-rank candidates from a cheaper retrieval step._
 
-Every catalogued example of this decision — 156 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 157 of them. The same rows, with caveats, are in [the index](../../README.md#search--ranking); [the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#search-ranking): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 152 · wire shape 0 · example only 0 · independent reports 9 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 153 · wire shape 0 · example only 0 · independent reports 10 · negative results 3 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -497,6 +497,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Using TypeSafe and Pinecone](https://github.com/pinecone-io/using-typesafe-and-pinecone)** — Pinecone's examples of Jev with Pinecone. The first retrieves 200 bird articles with Pinecone full-text search, asks Jev one yes/no question per article on whether it meets criteria written in plain English, and keeps the ten most probable, beside a Claude baseline. <sub>(written by a model)</sub>
   <sub>`Project` · pinecone-io · `TS` · `noul` · call site [`examples/nli-reranking/src/lib/rerank-typesafe.ts`](https://github.com/pinecone-io/using-typesafe-and-pinecone/blob/HEAD/examples/nli-reranking/src/lib/rerank-typesafe.ts), read by a model 2026-11-30 · ⚠ `no licence` `3rd-party key`</sub>
+
+- **[Walking the table of contents with Jev](https://github.com/bakubay/jev-dfs-document-search)** — Experiment in which Jev ranks the children of a PDF's table of contents and Python walks them depth first, checking page windows until Jev judges nothing the question needs is missing; it is compared with an exhaustive Jev scan and an OpenAI agent walking the same tree. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · bakubay · `Py` · `choice` · call site [`retrieval/jev.py`](https://github.com/bakubay/jev-dfs-document-search/blob/HEAD/retrieval/jev.py), read by a model 2026-12-30</sub>
 
 ---
 

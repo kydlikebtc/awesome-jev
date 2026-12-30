@@ -4,11 +4,11 @@
 
 _在执行前判断一个动作是否安全。属纵深防御，绝不是安全边界。_
 
-这个决策的全部已收录例子 —— 共 267 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 269 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#安全闸门)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#safety-gating)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#safety-gating)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 257 · 接口形态 6 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 259 · 接口形态 6 · 仅示例 0 · 独立报告 18 · 负面结果 0 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -419,6 +419,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[honest-jev](https://github.com/bitskc/honest-jev)** — 一套面向编码代理的防护钩子和技能：本地规则直接拦截危险命令，不调用模型；可选的自托管 MCP 工具箱则让 Jev 判断命令风险、为任务选择模型档位，并检查“已完成、已测试”之类的说法是否有证据支撑。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · bitskc · `JS` · `noul` · `choice` · `score` · 调用点 [`server/src/kit/jev.mjs`](https://github.com/bitskc/honest-jev/blob/HEAD/server/src/kit/jev.mjs)，2026-12-07 模型阅读</sub>
 
+- **[hookgate](https://github.com/Allan-Nava/hookgate)** — Claude Code 和 Codex CLI 钩子：PreToolUse 关卡询问 Jev 某条 shell 命令应允许、询问还是拒绝，Stop 关卡询问完成声明是否有实际工作支撑；有把握的答案直接执行，不确定的交给人类。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · Allan-Nava · `JS` · `choice` · `noul` · 调用点 [`bin/lib/jev.mjs`](https://github.com/Allan-Nava/hookgate/blob/HEAD/bin/lib/jev.mjs)，2026-12-30 模型阅读</sub>
+
 - **[hsom](https://github.com/gi-dellav/hsom)** — 一个严格白名单的执行框架，运行由 Jev 选出的 shell 命令：沿着 environment.toml 定义的决策树，Jev 依次选出命令、子命令、参数和路径槽（选择题和是非题）；只读操作直接运行，写入或破坏性操作需要确认。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · gi-dellav · `Py` · `choice` · `noul` · 调用点 [`src/hsom/questions.py`](https://github.com/gi-dellav/hsom/blob/HEAD/src/hsom/questions.py)，2026-11-28 模型阅读 · ⚠ `厂商自报数据`</sub>
 
@@ -535,6 +538,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-hooks (commit reviewer)](https://github.com/7hemas7er/jev-hooks)** — 一个审查每次 git commit 的 Claude Code 插件：把 diff 切成块，由 Jev 回答检查文件中的问题，再由策略文件把概率转为拦截、安全审查、小问题或合并。可选的路由器根据七个问题设定每一轮的推理强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · 7hemas7er · `TS` · `noul` · `choice` · `score` · 调用点 [`src/core/backend.ts`](https://github.com/7hemas7er/jev-hooks/blob/HEAD/src/core/backend.ts)，2026-12-23 模型阅读</sub>
+
+- **[jev-hooks (nine Claude Code hooks)](https://github.com/austpryb/jev-hooks)** — 九个 Claude Code 钩子，向 Jev 提出有界问题：某条 shell 命令是否危险到需要询问、哪些提示和结论必须在压缩后保留，以及其他原本由框架自行信任的关卡。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · austpryb · `Py` · `choice` · `score` · `noul` · 调用点 [`lib/jev.py`](https://github.com/austpryb/jev-hooks/blob/HEAD/lib/jev.py)，2026-12-30 模型阅读</sub>
 
 - **[jev-laya-dsh](https://github.com/alexdoandev/jev-laya-dsh)** — 并非 Jev：基于开源模型 Laya、为 DeepSeek Harness 智能体加上的本地 System One 层。每一步之前，它问一个任务类型的 choice、一个是否需要动代码的 noul 和一个紧急程度的 score；有风险的工具调用之前，再用三个 noul 问它是否具有破坏性、是否不可逆、是否影响全局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · alexdoandev · `JS` · 引用文件 [`packages/dsh-jev-router/lib/index.js`](https://github.com/alexdoandev/jev-laya-dsh/blob/HEAD/packages/dsh-jev-router/lib/index.js)，2026-11-19 模型阅读 · ⚠ `并非 Jev 本身`</sub>

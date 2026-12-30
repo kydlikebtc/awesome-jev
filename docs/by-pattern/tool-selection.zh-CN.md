@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 385 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 389 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 373 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 377 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -651,6 +651,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[DoomSat](https://github.com/doom-satellite/doomsat)** — Doom 作为航天器载荷运行在一套飞行软件栈之后，Jev 是地面上的驾驶员：每半秒它给每个方向和前方危险打分，并选择一个目标，地面再把这个意图上传；Claude 复盘每一次尝试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · doom-satellite · `Py` · `score` · `choice` · 调用点 [`ground/providers.py`](https://github.com/doom-satellite/doomsat/blob/HEAD/ground/providers.py)，2026-11-25 模型阅读 · ⚠ `无许可证`</sub>
 
+- **[dsh-agent-dispatch](https://github.com/fan56/dsh-agent-dispatch)** — 一个 DeepSeek dsh 智能体宿主插件：在某轮对话到达模型之前，先向 Jev 询问一次这项工作是否应委派、委派给哪个已注册智能体，只有判断超过阈值时才附加一段简短建议。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · fan56 · `TS` · `choice` · `noul` · 调用点 [`src/index.ts`](https://github.com/fan56/dsh-agent-dispatch/blob/HEAD/src/index.ts)，2026-12-30 模型阅读</sub>
+
 - **[dsh-jev-prune](https://github.com/yangyu666/dsh-jev-prune)** — 给 DeepSeek Harness 的 Jev 判定式上下文压缩：语义化的工具结果裁剪。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · yangyu666 · `JS` · 调用点 [`src/jev.js`](https://github.com/yangyu666/dsh-jev-prune/blob/HEAD/src/jev.js)，2026-09-22 阅读</sub>
 
@@ -680,6 +683,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[gg-friggin-ez](https://github.com/ItisShikhar/gg-friggin-ez)** — 给 Node.js 的快速多语言脏话与毒性筛查器。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · itisshikhar · `TS` · 调用点 [`demo/js/models.js`](https://github.com/ItisShikhar/gg-friggin-ez/blob/HEAD/demo/js/models.js)，2026-09-22 阅读</sub>
+
+- **[Gomoku × Jev AI](https://github.com/fanweiya/gomoku-jev)** — 一款 3D 棋盘上的五子棋游戏，可由 Jev 选择白方的落子：代码处理必须的封堵和必胜着，Jev 从给定的候选点中选出下一步。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · fanweiya · `TS` · `choice` · 调用点 [`functions/api/jev.ts`](https://github.com/fanweiya/gomoku-jev/blob/HEAD/functions/api/jev.ts)，2026-12-30 模型阅读</sub>
 
 - **[HarnessJevBench](https://github.com/agentscope-ai/HarnessJevBench)** — 一个包含 29 个场景、325 项任务的基准，测试 Jev 类决策模型如何处理智能体框架中的决策点，例如选择工具，或利用运行时状态、工具返回和执行约束；任何 /v1/systemone 端点都可参评。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · agentscope-ai · `Py` · `choice` · 调用点 [`evaluation/inference.py`](https://github.com/agentscope-ai/HarnessJevBench/blob/HEAD/evaluation/inference.py)，2026-12-25 模型阅读</sub>
@@ -1041,6 +1047,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jevris](https://github.com/CryptVenture/Jevris)** — 一个运行在 Claude Code、Codex、Kilo、OpenCode 或 Antigravity 旁边的本地决策控制面：规则、预算、权限和验证都留在它自己的代码中，只向 Jev 提有界问题，例如从一组中选一个、打分或回答都不是。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · CryptVenture · `TS` · `choice` · `score` · `noul` · 调用点 [`packages/provider-typesafe/src/native-transport.ts`](https://github.com/CryptVenture/Jevris/blob/HEAD/packages/provider-typesafe/src/native-transport.ts)，2026-12-23 模型阅读</sub>
 
+- **[JevRouter (agent action router)](https://github.com/HangChi/JevRouter)** — 一个拆分角色的智能体循环：LLM 理解目标并填写工具参数，Jev 从已注册候选中选出下一步动作、为风险打分，并判断是否需要确认或更深推理，由本地策略引擎决定什么可以执行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · HangChi · `Py` · `choice` · `score` · `noul` · 调用点 [`jev_router/clients/jev.py`](https://github.com/HangChi/JevRouter/blob/HEAD/jev_router/clients/jev.py)，2026-12-30 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[jevshield](https://github.com/lgy1027/jevshield)** — 亚 100 毫秒的智能体工具调用安全闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · lgy1027 · `Py` · 调用点 [`jevshield/client.py`](https://github.com/lgy1027/jevshield/blob/HEAD/jevshield/client.py)，2026-09-22 阅读</sub>
 
@@ -1067,6 +1076,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[mobile-jev-ultrafast](https://github.com/cnhuye/mobile-jev-ultrafast)** — 一个安卓手机智能体：给它一句话，它就通过 AutoX.js 的 MCP 服务器操作手机；由 Jev 从屏幕内容的索引表中选出一个操作和一个元素，再由代码把这一选择转为点击。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · cnhuye · `Py` · `choice` · 调用点 [`src/mobile_jev_ultrafast/model.py`](https://github.com/cnhuye/mobile-jev-ultrafast/blob/HEAD/src/mobile_jev_ultrafast/model.py)，2026-12-25 模型阅读</sub>
+
+- **[MonsterJevActionalizer](https://github.com/coredweller/monsterjevactionalizer)** — 一个《龙与地下城》辅助工具：上传怪物数据块并跟踪遭遇战，应用列出怪物的合法选项，Jev 为怪物的回合从中选择，用户再采纳或推翻结果。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · coredweller · `TS` · `choice` · `score` · `noul` · 调用点 [`lib/jev/client.ts`](https://github.com/coredweller/monsterjevactionalizer/blob/HEAD/lib/jev/client.ts)，2026-12-30 模型阅读</sub>
 
 - **[nethack-jev](https://github.com/statico/jev-nethack)** — 让 Jev 玩 NetHack，全程没有 LLM：代码读取屏幕并列出合法选项，每回合 Jev 回答一个选最佳行动的 choice、一个判断女武神是否身处致命危险的 noul，以及一个选最安全行动的 choice，危险高时采用后者。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · statico · `Py` · `choice` · `noul` · 调用点 [`jev/bot.py`](https://github.com/statico/jev-nethack/blob/HEAD/jev/bot.py)，2026-11-16 模型阅读 · ⚠ `厂商自报数据` `已归档`</sub>

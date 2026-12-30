@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 371 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 374 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 357 · wire shape 5 · example only 0 · independent reports 40 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 360 · wire shape 5 · example only 0 · independent reports 41 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -476,6 +476,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[candidate-experience-benchmark](https://github.com/adambkovacs/candidate-experience-benchmark)** — Benchmark of 60 synthetic candidate reviews, each with four choice judgments (sentiment, whether follow-up is needed, whether a serious concern is reported, testimonial potential), run on pinned hosted Jev against other decision models and general LLMs. <sub>(written by a model)</sub>
   <sub>`Benchmark` · adambkovacs · `Py` · `choice` · call site [`scripts/jev_benchmark.py`](https://github.com/adambkovacs/candidate-experience-benchmark/blob/HEAD/scripts/jev_benchmark.py), read by a model 2026-11-14</sub>
 
+- **[classifier-bench](https://github.com/CMaintz/classifier-bench)** — Head-to-head benchmark of fast typed classifiers against LLMs: it sends the same 2,321 labeled cases across 31 tasks to Jev, OpenAI Decisions, Cloudflare Clef, Microsoft-Decision-1 and Claude models and reports latency tails, reliability, cost and calibration with confidence intervals. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · CMaintz · `Py` · `choice` · `score` · `noul` · call site [`src/classifier_bench/classifiers.py`](https://github.com/CMaintz/classifier-bench/blob/HEAD/src/classifier_bench/classifiers.py), read by a model 2026-12-30</sub>
+
 - **[Clefmail for Google Cloud](https://github.com/dctanner/clefmail-gcloud)** — Self-hosted Gmail sorter on Google Cloud: for each new message it asks a decision model a choice question over your routes, such as a filing label, keep in inbox, suspected phishing or a sender check, and files, archives or holds the mail; Jev is one of three models you can pick. <sub>(written by a model)</sub>
   <sub>`Project` · dctanner · `TS` · `choice` · call site [`src/classifier.ts`](https://github.com/dctanner/clefmail-gcloud/blob/HEAD/src/classifier.ts), read by a model 2026-12-08 · ⚠ `no licence`</sub>
 
@@ -538,6 +541,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Donjon](https://github.com/game-design-projects/donjon)** — Hand-drawn Godot dungeon crawler with Undertale-style fights where you can talk to the monsters: Jev reads each encounter and answers how the monster feels with a choice question, whether it would accept mercy, and how hard it presses its next attack. <sub>(written by a model)</sub>
   <sub>`Project` · game-design-projects · `choice` · `score` · `noul` · call site [`src/mind/jev_mind.gd`](https://github.com/game-design-projects/donjon/blob/HEAD/src/mind/jev_mind.gd), read by a model 2026-12-22 · ⚠ `no licence`</sub>
+
+- **[Doorman (jev-bouncer)](https://github.com/farahabuhmaidan/jev-bouncer)** — Attention filter for work pings: each Slack DM, email, calendar change or failed CI run becomes one event, Jev answers a few small judgments about it, and plain code decides whether to interrupt, batch, delegate or drop it; an LLM only writes replies and the digest. <sub>(written by a model)</sub>
+  <sub>`Project` · farahabuhmaidan · `Py` · `choice` · `score` · `noul` · call site [`pipeline/jev.py`](https://github.com/farahabuhmaidan/jev-bouncer/blob/HEAD/pipeline/jev.py), read by a model 2026-12-30</sub>
 
 - **[dsh-fact-check](https://github.com/7starsseeker/dsh-fact-check)** — Fact-check skill for DeepSeek Harness whose optional Jev layer asks factual nouls, such as whether the evidence supports a claim, whether it is enough to stop searching, and whether a source is primary; Jev may only downgrade a claim's tier, never raise it. <sub>(written by a model)</sub>
   <sub>`Plugin` · 7starsseeker · `JS` · `noul` · call site [`tools/jev-verdict.mjs`](https://github.com/7starsseeker/dsh-fact-check/blob/HEAD/tools/jev-verdict.mjs), read by a model 2026-11-11</sub>
@@ -706,6 +712,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — Crypto market terminal: for a coin you pick it gathers price, volume, RSI, funding and open interest plus 50 to 1,000 tweets, and Jev returns a buy, sell, hold or take-profit decision and a data-quality grade as choice questions, shown as a card with entry, stop and target levels. <sub>(written by a model)</sub>
   <sub>`Project` · aikeluargalee-archive · `Py` · `choice` · call site [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py), read by a model 2026-12-23 · ⚠ `archived`</sub>
+
+- **[Jev × FHIR Decision Layer](https://github.com/budityw23/fhir_jev)** — Proof-of-concept decision layer for FHIR R4 clinical workflows: Jev scores the quality of Patient and Observation records, routes FHIR Bundles by type and detects Indonesian notifiable diseases, returning typed decisions with probabilities; all data is synthetic. <sub>(written by a model)</sub>
+  <sub>`Project` · budityw23 · `Py` · `choice` · `score` · `noul` · call site [`src/jev_fhir/jev_client/client.py`](https://github.com/budityw23/fhir_jev/blob/HEAD/src/jev_fhir/jev_client/client.py), read by a model 2026-12-30</sub>
 
 - **[Jev × LexGLUE](https://github.com/chepyle/jev-test)** — Reproducible zero-shot benchmark of Jev on all seven LexGLUE legal tasks: it freezes the official evaluation examples, sends typed decisions through OpenRouter, checkpoints every request, and reports micro and macro F1, usage and cost against an OpenAI model and open decision models. <sub>(written by a model)</sub>
   <sub>`Benchmark` · chepyle · `Py` · `choice` · `score` · `noul` · call site [`src/jev_test/client.py`](https://github.com/chepyle/jev-test/blob/HEAD/src/jev_test/client.py), read by a model 2026-12-29</sub>

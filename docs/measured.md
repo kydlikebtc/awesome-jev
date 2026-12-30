@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 137 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 139 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -261,6 +261,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · adambkovacs · `Py` · `choice` · [call site](https://github.com/adambkovacs/candidate-experience-benchmark/blob/HEAD/scripts/jev_benchmark.py), read by a model 2026-11-14</sub>
 
   > The other models, and the local razorback16/OpenJev mode, are not Jev. The figures are the author's runs. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-11-14; a maintainer has not yet read the call site.
+
+- **[classifier-bench](https://github.com/CMaintz/classifier-bench)**<br>
+  Head-to-head benchmark of fast typed classifiers against LLMs: it sends the same 2,321 labeled cases across 31 tasks to Jev, OpenAI Decisions, Cloudflare Clef, Microsoft-Decision-1 and Claude models and reports latency tails, reliability, cost and calibration with confidence intervals. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · CMaintz · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/CMaintz/classifier-bench/blob/HEAD/src/classifier_bench/classifiers.py), read by a model 2026-12-30</sub>
+
+  > Ships its own frozen labeled corpus; Jev is one of several classifiers compared. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-30; a maintainer has not yet read the call site.
 
 - **[CogJev](https://github.com/dengzhe-hou/CogJev)**<br>
   Benchmark of decision models on 24 established cognitive experiments. Jev 1.14 answers each trial as a choice, or a noul for probability reports, scored next to four open decision models, three language-model controls and uniform choice, separating acting in the task from predicting human choices. <sub>(written by a model)</sub><br>
@@ -771,6 +777,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · selmar · `Py` · [call site](https://github.com/Selmar/typesafe-jev-calibrate-for-code-review/blob/HEAD/calibrate.py), read 2026-09-24</sub>
 
   **Caveats:** `no licence`
+
+- **[Walking the table of contents with Jev](https://github.com/bakubay/jev-dfs-document-search)**<br>
+  Experiment in which Jev ranks the children of a PDF's table of contents and Python walks them depth first, checking page windows until Jev judges nothing the question needs is missing; it is compared with an exhaustive Jev scan and an OpenAI agent walking the same tree. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · bakubay · `Py` · `choice` · [call site](https://github.com/bakubay/jev-dfs-document-search/blob/HEAD/retrieval/jev.py), read by a model 2026-12-30</sub>
+
+  > Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-30; a maintainer has not yet read the call site.
 
 - **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)**<br>
   Independent, source-linked research on TypeSafe AI's Jev (System One), with 947 rubric-scored public repositories, recurring patterns, datasets, and bilingual documentation. <sub>(upstream description)</sub><br>

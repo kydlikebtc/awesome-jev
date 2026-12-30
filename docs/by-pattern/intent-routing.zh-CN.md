@@ -4,11 +4,11 @@
 
 _判断用户意图，把请求分流到正确的分支。_
 
-这个决策的全部已收录例子 —— 共 93 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#意图路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 94 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#意图路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#intent-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#intent-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 81 · 接口形态 0 · 仅示例 1 · 独立报告 6 · 负面结果 0 · 未引用文件 11。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 82 · 接口形态 0 · 仅示例 1 · 独立报告 6 · 负面结果 0 · 未引用文件 11。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -260,6 +260,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev on Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/)** — 在 Netlify function 里零配置调用：直接用官方 SDK，不需要 API key、baseURL 或 provider 配置，按 Netlify credits 计费。
   <sub>`平台集成` · `TS` · `choice`</sub>
+
+- **[Jev Routing](https://github.com/createrW/jev-routing)** — 一个用 Go 编写的多租户 BYOK LLM 网关：对每个请求，Jev 判断用户要求的任务类型并为其难度打分，网关据此把请求路由到相应模型，并用预留账本控制花费。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · createrW · `Go` · `choice` · `score` · 调用点 [`internal/jev/http.go`](https://github.com/createrW/jev-routing/blob/HEAD/internal/jev/http.go)，2026-12-30 模型阅读</sub>
 
 - **[jev-dynamic-ui](https://github.com/felixglush/jev-dynamic-ui)** — 一个银行业务聊天界面，根据客户输入打开对应的预制表单并预先填写：Jev 用选择题从十四种操作中选出一种并填写选项字段，微调模型填写自由文本字段，消息未提及的内容留空。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · felixglush · `TS` · `choice` · `score` · 调用点 [`src/lib/jev/classify.ts`](https://github.com/felixglush/jev-dynamic-ui/blob/HEAD/src/lib/jev/classify.ts)，2026-12-23 模型阅读 · ⚠ `无许可证`</sub>

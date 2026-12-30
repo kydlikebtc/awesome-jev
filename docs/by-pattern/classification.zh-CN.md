@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 371 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 374 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 357 · 接口形态 5 · 仅示例 0 · 独立报告 40 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 360 · 接口形态 5 · 仅示例 0 · 独立报告 41 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -476,6 +476,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[candidate-experience-benchmark](https://github.com/adambkovacs/candidate-experience-benchmark)** — 基准测试：60 条合成的求职者评价，每条四项 choice 判断（情绪、是否需要跟进、是否报告了严重问题、能否作为推荐语），在固定版本的托管 Jev 上运行，并与其他决策模型和通用 LLM 对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · adambkovacs · `Py` · `choice` · 调用点 [`scripts/jev_benchmark.py`](https://github.com/adambkovacs/candidate-experience-benchmark/blob/HEAD/scripts/jev_benchmark.py)，2026-11-14 模型阅读</sub>
 
+- **[classifier-bench](https://github.com/CMaintz/classifier-bench)** — 一个快速类型化分类器与 LLM 的正面对比基准：把 31 个任务中的 2,321 个带标签用例同样发给 Jev、OpenAI Decisions、Cloudflare Clef、Microsoft-Decision-1 和 Claude 模型，并报告延迟尾部、可靠性、成本和校准情况及其置信区间。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`基准测试` · CMaintz · `Py` · `choice` · `score` · `noul` · 调用点 [`src/classifier_bench/classifiers.py`](https://github.com/CMaintz/classifier-bench/blob/HEAD/src/classifier_bench/classifiers.py)，2026-12-30 模型阅读</sub>
+
 - **[Clefmail for Google Cloud](https://github.com/dctanner/clefmail-gcloud)** — 一个部署在 Google Cloud 上的 Gmail 自动分拣工具：每来一封新邮件，就就你设定的去向向决策模型提一个选择题，比如归档标签、留在收件箱、疑似钓鱼或核验发件人，然后归档、存档或暂扣邮件；Jev 是三种可选模型之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dctanner · `TS` · `choice` · 调用点 [`src/classifier.ts`](https://github.com/dctanner/clefmail-gcloud/blob/HEAD/src/classifier.ts)，2026-12-08 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -538,6 +541,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Donjon](https://github.com/game-design-projects/donjon)** — 一款手绘风格的 Godot 地牢探索游戏，采用 Undertale 式战斗，可以与怪物对话：Jev 读取每次遭遇，用选择题回答怪物的感受，判断它是否接受饶恕，以及下一次攻击的强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · game-design-projects · `choice` · `score` · `noul` · 调用点 [`src/mind/jev_mind.gd`](https://github.com/game-design-projects/donjon/blob/HEAD/src/mind/jev_mind.gd)，2026-12-22 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[Doorman (jev-bouncer)](https://github.com/farahabuhmaidan/jev-bouncer)** — 一个针对工作消息的注意力过滤器：每条 Slack 私信、邮件、日历变更或失败的 CI 运行都成为一个事件，Jev 对其作出几项小判断，再由普通代码决定是打断、合并、委派还是丢弃；LLM 只负责撰写回复和摘要。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · farahabuhmaidan · `Py` · `choice` · `score` · `noul` · 调用点 [`pipeline/jev.py`](https://github.com/farahabuhmaidan/jev-bouncer/blob/HEAD/pipeline/jev.py)，2026-12-30 模型阅读</sub>
 
 - **[dsh-fact-check](https://github.com/7starsseeker/dsh-fact-check)** — DeepSeek Harness 的事实核查技能，其中可选的 Jev 层提出事实性 noul，比如证据是否支持某条论断、是否已足够停止搜索、来源是否为一手来源；Jev 只能下调论断的可信等级，不能上调。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · 7starsseeker · `JS` · `noul` · 调用点 [`tools/jev-verdict.mjs`](https://github.com/7starsseeker/dsh-fact-check/blob/HEAD/tools/jev-verdict.mjs)，2026-11-11 模型阅读</sub>
@@ -706,6 +712,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev X Sentiment Analysis](https://github.com/aikeluargalee-archive/jev-v8)** — 一个加密市场终端：针对你选的币种，汇总价格、成交量、RSI、资金费率、持仓量以及 50 到 1000 条推文，由 Jev 用选择题给出买入、卖出、持有或止盈的决定和数据质量评级，并以卡片显示入场、止损和目标价位。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · aikeluargalee-archive · `Py` · `choice` · 调用点 [`app/services/typesafe_service.py`](https://github.com/aikeluargalee-archive/jev-v8/blob/HEAD/app/services/typesafe_service.py)，2026-12-23 模型阅读 · ⚠ `已归档`</sub>
+
+- **[Jev × FHIR Decision Layer](https://github.com/budityw23/fhir_jev)** — 一个面向 FHIR R4 临床工作流的概念验证决策层：Jev 为 Patient 和 Observation 记录的质量打分、按类型路由 FHIR Bundle，并检测印度尼西亚的法定报告传染病，返回带概率的类型化决策；所有数据均为合成数据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · budityw23 · `Py` · `choice` · `score` · `noul` · 调用点 [`src/jev_fhir/jev_client/client.py`](https://github.com/budityw23/fhir_jev/blob/HEAD/src/jev_fhir/jev_client/client.py)，2026-12-30 模型阅读</sub>
 
 - **[Jev × LexGLUE](https://github.com/chepyle/jev-test)** — 一个在全部七项 LexGLUE 法律任务上对 Jev 做零样本评测的可复现基准：冻结官方评测样例，经 OpenRouter 发送类型化决策，为每个请求设置检查点，并报告与 OpenAI 模型及开放决策模型相比的 micro 和 macro F1、用量和成本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · chepyle · `Py` · `choice` · `score` · `noul` · 调用点 [`src/jev_test/client.py`](https://github.com/chepyle/jev-test/blob/HEAD/src/jev_test/client.py)，2026-12-29 模型阅读</sub>

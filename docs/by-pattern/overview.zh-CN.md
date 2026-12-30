@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 627 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 631 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 457 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 461 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -749,6 +749,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[/v1/decisions and /v1/systemone on LiteLLM](https://docs.litellm.ai/docs/decisions)** — LiteLLM 代理为决策模型（包括 Jev）提供的路由：POST /v1/systemone 接受 Jev 自己的请求并按其结构作答；POST /v1/decisions 使用 OpenAI 的 Decisions 格式，是非题在那里叫 predicate。客户端使用 LiteLLM 的密钥，每次请求的成本都会被记录。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · `sh`</sub>
 
+- **[@adaptive-ds/jev](https://github.com/david1gp/jev)** — 一个基于 Result 的 TypeScript 客户端和命令行工具，支持 Jev、Cloudflare Clef 和 OpenAI Decisions：发送文本或结构化状态以及具名的选择、打分和是非问题，得到经校验的类型化答案、概率和 token 用量，而不会抛出错误。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · david1gp · `TS` · 调用点 [`src/system/systemOneClientCreate.ts`](https://github.com/david1gp/jev/blob/HEAD/src/system/systemOneClientCreate.ts)，2026-12-30 模型阅读</sub>
+
 - **[@ai-sdk/typesafe-ai provider](https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai)** — 直连 TypeSafe 的 AI SDK provider 包，示例覆盖三种问题类型以及嵌套的 criteria 写法。
   <sub>`SDK` · `TS` · `JS` · `choice` · `score` · `noul`</sub>
 
@@ -1067,6 +1070,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-x-kit](https://github.com/Kadihx/jev-x-kit)** — 面向编码智能体的离线决策层：Choice/Score/Noul 原语、置信度守门与超规划，另可接入 TypeSafe 原生提供方。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kadihx · `TS` · 调用点 [`src/core/providers/typesafe-native.ts`](https://github.com/Kadihx/jev-x-kit/blob/HEAD/src/core/providers/typesafe-native.ts)，2026-09-24 阅读</sub>
 
+- **[jev-xray](https://github.com/aishwary-dongre/jev-xray)** — 一个用于决策取证的 Python 库：它消融状态的部分内容，向 Jev 重新提出完全相同的问题，并测量答案移动了多少，让用户看出哪些片段驱动了某个选择、打分或是非答案，以及这些影响是否可以相加。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · aishwary-dongre · `Py` · 调用点 [`src/jev_xray/transport/http.py`](https://github.com/aishwary-dongre/jev-xray/blob/HEAD/src/jev_xray/transport/http.py)，2026-12-30 模型阅读</sub>
+
 - **[Jev.Net](https://github.com/brightshore/jev-net)** — 非官方的 .NET Jev 客户端，只有一个依赖，移植自 TypeSafe 的 Python SDK 0.7.4：把带类型的 noul、choice、score 问题发往 /v1/systemone，支持重试、超时和逐次调用的额外请求头。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · brightshore · `C#` · `noul` · `choice` · `score` · 调用点 [`src/Jev.Net/TypeSafeClient.cs`](https://github.com/brightshore/jev-net/blob/HEAD/src/Jev.Net/TypeSafeClient.cs)，2026-11-17 模型阅读</sub>
 
@@ -1249,6 +1255,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[SystemOneDotNet](https://github.com/daniel-nordstein/SystemOneDotNet)** — TypeSafe System One（Jev）的 .NET 客户端：输入带类型的问题，输出带概率与置信度的类型化答案。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · jabbakadabra · `C#` · 调用点 [`samples/SystemOneDotNet.Sample/Program.cs`](https://github.com/daniel-nordstein/SystemOneDotNet/blob/HEAD/samples/SystemOneDotNet.Sample/Program.cs)，2026-09-24 阅读</sub>
+
+- **[SystemOneDSL (Elixir)](https://github.com/boxxxie/jev_dsl)** — 一个编译期 Elixir 宏 DSL，用于声明选择、打分和是非问题及契约，带内容寻址缓存和基于 ReqLLM evaluation 的执行器；默认模型是 Jev，也可选择其他提供方的决策模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · boxxxie · `Ex` · 调用点 [`lib/system_one_dsl/runner.ex`](https://github.com/boxxxie/jev_dsl/blob/HEAD/lib/system_one_dsl/runner.ex)，2026-12-30 模型阅读</sub>
 
 - **[taurus-jev-sdk-go](https://github.com/KKloudTarus/taurus-jev-sdk-go)** — 非官方的 Go Jev 客户端，除标准库外没有依赖：把带类型的 noul、choice、score 问题发往 /v1/systemone；缺少必填字段的响应会被拒绝而不是强行转换，API 密钥在错误和日志中被遮蔽，重定向时绝不发送 bearer token。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · KKloudTarus · `Go` · `noul` · `choice` · `score` · 调用点 [`jev.go`](https://github.com/KKloudTarus/taurus-jev-sdk-go/blob/HEAD/jev.go)，2026-11-18 模型阅读</sub>
@@ -1506,7 +1515,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 139 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 140 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1549,6 +1558,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[claude-jev-mod](https://github.com/chrishan17/claude-jev-mod)** — 一个 Claude Code mod，在引擎接口上加入 $.jev，让其上层的任何插件都能针对同一个 state 向 Jev 提一组选择、打分和是非问题并读回校准概率，例如某条命令是否会毁掉已有工作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · chrishan17 · `TS` · 调用点 [`hooks/providers.ts`](https://github.com/chrishan17/claude-jev-mod/blob/HEAD/hooks/providers.ts)，2026-12-16 模型阅读</sub>
+
+- **[Clef Airy Decisions API Tester](https://github.com/ajdunn2/clef-airy)** — 一款用于编写并发送决策 API 请求的桌面应用，内置 Jev、本地 Ollama 和 Cloudflare Workers AI 预设：用户保存 API 地址和模型，编写状态和问题，并查看类型化答案。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ajdunn2 · `PHP` · 调用点 [`app/Services/SystemOneClient.php`](https://github.com/ajdunn2/clef-airy/blob/HEAD/app/Services/SystemOneClient.php)，2026-12-30 模型阅读</sub>
 
 - **[codex-jev-preflight](https://github.com/wellkilo/codex-jev-preflight)** — 失败时放行的 Codex 钩子，在提交提示时注入 Jev 的任务前路由元数据。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · wellkilo · `Py` · 调用点 [`configure_jev.py`](https://github.com/wellkilo/codex-jev-preflight/blob/HEAD/configure_jev.py)，2026-09-22 阅读</sub>

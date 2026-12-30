@@ -4,11 +4,11 @@
 
 _Classify what the user wants and send the request down the right branch._
 
-Every catalogued example of this decision — 93 of them. The same rows, with caveats, are in [the index](../../README.md#intent-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 94 of them. The same rows, with caveats, are in [the index](../../README.md#intent-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#intent-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 81 · wire shape 0 · example only 1 · independent reports 6 · negative results 0 · no file cited 11. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 82 · wire shape 0 · example only 1 · independent reports 6 · negative results 0 · no file cited 11. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -260,6 +260,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev on Netlify AI Gateway](https://www.netlify.com/changelog/typesafe-jev-ai-gateway/)** — Zero-config access from a Netlify function: use the official SDK with no API key, base URL or provider setup, billed through Netlify credits.
   <sub>`Integration` · `TS` · `choice`</sub>
+
+- **[Jev Routing](https://github.com/createrW/jev-routing)** — Multi-tenant BYOK LLM gateway in Go: for each request Jev picks the kind of task the user is asking for and scores how hard it is, and the gateway routes the request to a model on that basis, with a reservation ledger for spend. <sub>(written by a model)</sub>
+  <sub>`Project` · createrW · `Go` · `choice` · `score` · call site [`internal/jev/http.go`](https://github.com/createrW/jev-routing/blob/HEAD/internal/jev/http.go), read by a model 2026-12-30</sub>
 
 - **[jev-dynamic-ui](https://github.com/felixglush/jev-dynamic-ui)** — Banking chat UI that opens the right prebuilt form and fills it in from what the customer typed: Jev picks one of fourteen actions and fills the choice fields with choice questions, a fine-tuned model fills the free-text fields, and anything the message does not say stays blank. <sub>(written by a model)</sub>
   <sub>`Project` · felixglush · `TS` · `choice` · `score` · call site [`src/lib/jev/classify.ts`](https://github.com/felixglush/jev-dynamic-ui/blob/HEAD/src/lib/jev/classify.ts), read by a model 2026-12-23 · ⚠ `no licence`</sub>

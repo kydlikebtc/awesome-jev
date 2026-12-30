@@ -4,11 +4,11 @@
 
 _Decide which tool calls and results still matter so stale context can be dropped._
 
-Every catalogued example of this decision — 82 of them. The same rows, with caveats, are in [the index](../../README.md#context-compaction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 83 of them. The same rows, with caveats, are in [the index](../../README.md#context-compaction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#context-compaction): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 82 · wire shape 0 · example only 0 · independent reports 2 · negative results 2 · no file cited 0. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 0 · call site 83 · wire shape 0 · example only 0 · independent reports 2 · negative results 2 · no file cited 0. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -199,6 +199,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-docs](https://github.com/chenrui333/jev-docs)** — Community-maintained history of Jev / TypeSafe System One APIs, SDKs, agent guidance, and engineering best practices. <sub>(upstream description)</sub>
   <sub>`SDK` · chenrui333 · `Py` · call site [`src/jev_docs/sync.py`](https://github.com/chenrui333/jev-docs/blob/HEAD/src/jev_docs/sync.py), read 2026-09-22</sub>
+
+- **[jev-hooks (nine Claude Code hooks)](https://github.com/austpryb/jev-hooks)** — Nine Claude Code hooks that ask Jev bounded questions: whether a shell command is risky enough to need asking, which prompts and conclusions must survive compaction, and other gates the harness would otherwise trust itself on. <sub>(written by a model)</sub>
+  <sub>`Plugin` · austpryb · `Py` · `choice` · `score` · `noul` · call site [`lib/jev.py`](https://github.com/austpryb/jev-hooks/blob/HEAD/lib/jev.py), read by a model 2026-12-30</sub>
 
 - **[jevbrief](https://github.com/Parthkomalwad/jevbrief)** — Python library (jevbrief on PyPI) that turns a raw source such as a web page or a log into a small state for Jev: rules keep the facts that matter and record a reason for every drop, then it asks Jev one typed question and keeps a trace that can be replayed. <sub>(written by a model)</sub>
   <sub>`SDK` · Parthkomalwad · `Py` · `choice` · `noul` · `score` · call site [`jevbrief/jev.py`](https://github.com/Parthkomalwad/jevbrief/blob/HEAD/jevbrief/jev.py), read by a model 2026-11-10</sub>
