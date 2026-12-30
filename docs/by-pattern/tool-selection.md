@@ -315,6 +315,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev tutorial (FastCampus)](https://github.com/teddylee777/fastcampus-jev)** — Korean course that attaches Jev to a DeepAgents (LangGraph) agent through OpenRouter, with 13 notebooks and a sample app: Jev picks tools, acts as a guardrail and gates risky actions, while the LLM does the talking. <sub>(written by a model)</sub>
   <sub>`Tutorial` · ★10+ · teddylee777 · `Py` · `choice` · `noul` · `score` · call site [`jev_agent/jev.py`](https://github.com/teddylee777/fastcampus-jev/blob/HEAD/jev_agent/jev.py), read by a model 2026-12-11</sub>
 
+- **[Jev Voice Control](https://github.com/Ayushmaniar/jev-voice-computer-use)** — Windows push-to-talk app: hold Right Ctrl and speak, and it acts in the foreground window, asking Jev with choice questions which action and target match what you said. <sub>(written by a model)</sub>
+  <sub>`Project` · ★10+ · Ayushmaniar · `Py` · `choice` · call site [`voice_control/core.py`](https://github.com/Ayushmaniar/jev-voice-computer-use/blob/HEAD/voice_control/core.py), read by a model 2026-12-25</sub>
+
 - **[Jev Workflows](https://github.com/integrate-your-mind/jev-codex-plugin)** — Codex and Claude Code plugin whose MCP tools put an agent's small judgements to Jev: classify a decision among the candidates it has, diagnose a failed command from its evidence, check whether evidence supports a completion claim and each acceptance criterion, or ask typed questions about one state. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★10+ · integrate-your-mind · `TS` · `choice` · `noul` · `score` · call site [`source/jev-workflows/src/contracts.ts`](https://github.com/integrate-your-mind/jev-codex-plugin/blob/HEAD/source/jev-workflows/src/contracts.ts), read by a model 2026-11-04</sub>
 
@@ -441,8 +444,8 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevalyn](https://github.com/Ray-Hughes/jevalyn)** — The decision layer for your Rails app. A Rails-native wrapper around TypeSafe's Jev System One API: typed, calibrated decisions in your control flow. <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · ray-hughes · `Rb` · call site [`lib/jevalyn/configuration.rb`](https://github.com/Ray-Hughes/jevalyn/blob/HEAD/lib/jevalyn/configuration.rb), read 2026-09-22</sub>
 
-- **[Jevbridge](https://github.com/tacticodotai/Jevbridge)** — ACP and MCP adapter that bridges TypeSafe Jev with any LLM — computer use and typed decisions alongside Codex, Claude, Grok, and OpenCode. <sub>(upstream description)</sub>
-  <sub>`Plugin` · ★10+ · gamesonrblx · `TS` · call site [`src/types.ts`](https://github.com/tacticodotai/Jevbridge/blob/HEAD/src/types.ts), read 2026-09-24</sub>
+- **[Jevbridge](https://github.com/tacticodotsi/Jevbridge)** — ACP and MCP adapter that bridges TypeSafe Jev with any LLM — computer use and typed decisions alongside Codex, Claude, Grok, and OpenCode. <sub>(upstream description)</sub>
+  <sub>`Plugin` · ★10+ · gamesonrblx · `TS` · call site [`src/types.ts`](https://github.com/tacticodotsi/Jevbridge/blob/HEAD/src/types.ts), read 2026-09-24</sub>
 
 - **[jevcraft](https://github.com/mrubens/jevcraft)** — Minecraft bot that beat the game from a fresh Survival world: at each step code lists up to fifteen priced options the bot can really take (cost in health and time, gain toward the goal, what was tried) and Jev picks one, with nouls and scores for checks such as whether a build fits a request. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · mrubens · `JS` · `choice` · `noul` · `score` · call site [`src/typesafe.js`](https://github.com/mrubens/jevcraft/blob/HEAD/src/typesafe.js), read by a model 2026-11-07</sub>
@@ -764,9 +767,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Skills Market](https://github.com/kangshifu1/jev-skills-market)** — Skill marketplace for automation, software testing, financial research and voice assistants, packaged as installable skills; its assistant entry asks Jev which listed skill directly serves a task, or none for ordinary chat. <sub>(written by a model)</sub>
   <sub>`Plugin` · kangshifu1 · `JS` · `choice` · call site [`plugins/jev-assistant/skills/jev-assistant/scripts/router.mjs`](https://github.com/kangshifu1/jev-skills-market/blob/HEAD/plugins/jev-assistant/skills/jev-assistant/scripts/router.mjs), read by a model 2026-12-28</sub>
-
-- **[Jev Voice Control](https://github.com/Ayushmaniar/jev-voice-computer-use)** — Windows push-to-talk app: hold Right Ctrl and speak, and it acts in the foreground window, asking Jev with choice questions which action and target match what you said. <sub>(written by a model)</sub>
-  <sub>`Project` · Ayushmaniar · `Py` · `choice` · call site [`voice_control/core.py`](https://github.com/Ayushmaniar/jev-voice-computer-use/blob/HEAD/voice_control/core.py), read by a model 2026-12-25</sub>
 
 - **[Jev 棋馆 (gomoku)](https://github.com/tripodxu/board-games)** — Gomoku site where Jev plays the moves, under free-style or renju rules, with a local Rapfi WASM engine as another opponent; a Cloudflare Worker with D1 keeps game records, experiment archives, cross-game stats and a leaderboard. <sub>(written by a model)</sub>
   <sub>`Project` · tripodxu · `TS` · `choice` · `score` · `noul` · call site [`src/core/jev/client.ts`](https://github.com/tripodxu/board-games/blob/HEAD/src/core/jev/client.ts), read by a model 2026-12-22</sub>

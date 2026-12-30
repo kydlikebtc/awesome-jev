@@ -307,13 +307,13 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`开源项目` · fajarhide · `Rs` · 调用点 [`src/jev.rs`](https://github.com/fajarhide/askgrep/blob/HEAD/src/jev.rs)，2026-09-24 阅读</sub>
 
 - **[Building with Jev and System One Models](https://github.com/apurvamisra/system_one_model_course)** — Apurva Misra 的 O'Reilly Jev 课程配套 Jupyter 笔记本：八个笔记本通过 TypeSafe 的 Python SDK 发送 choice、score 和 noul 问题，构建客服分诊策略，就截图提问，对检索到的文档重排序，并把两个 Jev 版本与 OpenAI 的 Decisions 和 Responses API 对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`教程` · apurvamisra · `Py` · `choice` · `score` · `noul` · 调用点 [`notebooks/01_output_types.ipynb`](https://github.com/apurvamisra/system_one_model_course/blob/HEAD/notebooks/01_output_types.ipynb)，2026-12-24 模型阅读 · ⚠ `无许可证`</sub>
+  <sub>`教程` · apurvamisra · `Py` · `choice` · `score` · `noul` · 调用点 [`notebooks/01_output_types.ipynb`](https://github.com/apurvamisra/system_one_model_course/blob/HEAD/notebooks/01_output_types.ipynb)，2026-12-24 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
 - **[clay-jev-people-ranker](https://github.com/promptgtm-shared/clay-jev-people-ranker)** — 面向 Clay 的智能体技能与 Python 工作流：用 TypeSafe Jev 做线索评分、B2B 潜在客户筛选与人物搜索排序。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · promptgtm-shared · `Py` · 调用点 [`scripts/rank_clay_people.py`](https://github.com/promptgtm-shared/clay-jev-people-ranker/blob/HEAD/scripts/rank_clay_people.py)，2026-09-24 阅读</sub>
 
-- **[Codex Decision](https://github.com/philippelhaus/codex-decision)** — 面向 Codex 的 VS Code 扩展：对长工具输出的每一行用一个 noul 问决策模型，这一行是否包含任务需要的发现，然后缩短输出并链接到原文。它的 MCP 工具还会给上下文候选打分、给测试失败分类、核对完成声明。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · philippelhaus · `Rs` · `noul` · `score` · `choice` · 调用点 [`rust/decision/src/provider.rs`](https://github.com/philippelhaus/codex-decision/blob/HEAD/rust/decision/src/provider.rs)，2026-11-21 模型阅读</sub>
+- **[Codex Decision](https://github.com/elhaus-tools/Codex-Decision)** — 面向 Codex 的 VS Code 扩展：对长工具输出的每一行用一个 noul 问决策模型，这一行是否包含任务需要的发现，然后缩短输出并链接到原文。它的 MCP 工具还会给上下文候选打分、给测试失败分类、核对完成声明。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · philippelhaus · `Rs` · `noul` · `score` · `choice` · 调用点 [`rust/decision/src/provider.rs`](https://github.com/elhaus-tools/Codex-Decision/blob/HEAD/rust/decision/src/provider.rs)，2026-11-21 模型阅读</sub>
 
 - **[Codex Jev](https://github.com/Hyper-AI-Lab/codex-jev)** — 一个面向 Codex 的检索层（MCP 服务器）：先在本地找出候选的代码、测试、配置和日志片段，再可以就每个片段问 Jev 一个 noul（它是否是该查询的有用证据），并就每条给定要求各问一个，最后按相关性和覆盖面返回一组有上限、标明出处的证据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · Hyper-AI-Lab · `JS` · `noul` · 调用点 [`src/investigator.mjs`](https://github.com/Hyper-AI-Lab/codex-jev/blob/HEAD/src/investigator.mjs)，2026-11-24 模型阅读</sub>

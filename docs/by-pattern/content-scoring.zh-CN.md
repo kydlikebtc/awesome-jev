@@ -38,6 +38,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[AutoGPT TypeSafe blocks](https://github.com/Significant-Gravitas/AutoGPT/tree/master/autogpt_platform/backend/backend/blocks/typesafe)** — 七个生产级 block（choice/score/yes-no/ask-many/route/pick-best/filter），带 UTF-8 字节预算、逐字报文留存和十一个测试文件。
   <sub>`开源项目` · ★100k+ · `Py` · `choice` · `score` · `noul` · 调用点 [`autogpt_platform/backend/backend/blocks/typesafe/_client.py`](https://github.com/Significant-Gravitas/AutoGPT/blob/HEAD/autogpt_platform/backend/backend/blocks/typesafe/_client.py)，2026-09-22 阅读</sub>
 
+- **[DeepEval](https://github.com/confident-ai/deepeval)** — 一个 LLM 评测框架，可在现有指标以及 JevEval 中用 Jev 充当评判者；JevEval 是由 Jev 打分的自定义指标：问题由你编写，Jev 针对每个测试用例给出校准概率而非生成文本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`平台集成` · ★10k+ · confident-ai · `Py` · 调用点 [`deepeval/models/system_one/typesafe_model.py`](https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/models/system_one/typesafe_model.py)，2026-12-25 模型阅读</sub>
+
 - **[worldmonitor: news threat classification](https://github.com/koala73/worldmonitor)** — 用两个 Choice 判断威胁等级与类别；盲测发现 Jev 只是与原有模型打平，于是一直保持影子运行。
   <sub>`基准测试` · ★10k+ · `TS` · `choice` · 调用点 [`shared/jev-classify.js`](https://github.com/koala73/worldmonitor/blob/HEAD/shared/jev-classify.js)，2026-09-22 阅读 · 作者结论：不利（作者自述，未经本仓库复现） · ⚠ `仅影子运行`</sub>
 
@@ -293,8 +296,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[prompt2jev](https://github.com/sumleo/prompt2jev)** — 把自然语言、LLM 提示或跑提示的代码，转换成一个 Jev 决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · sumleo · `Py` · 调用点 [`skills/prompt2jev/scripts/prompt2jev.py`](https://github.com/sumleo/prompt2jev/blob/HEAD/skills/prompt2jev/scripts/prompt2jev.py)，2026-09-22 阅读</sub>
 
-- **[Sales Copilot](https://github.com/felipenunes07/playbook-sales-copilot)** — 一个销售通话副驾：每句发言都用一次请求向 Jev 提出约 37 个问题，实时更新成交概率、通话所处阶段，以及从 15 步话术手册中选出的下一步最佳动作和建议话术。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · ★10+ · felipenunes07 · `Py` · `noul` · `choice` · `score` · 调用点 [`copilot/jev_client.py`](https://github.com/felipenunes07/playbook-sales-copilot/blob/HEAD/copilot/jev_client.py)，2026-12-18 模型阅读 · ⚠ `无许可证`</sub>
+- **[Sales Copilot](https://github.com/felipearian/playbook-sales-copilot)** — 一个销售通话副驾：每句发言都用一次请求向 Jev 提出约 37 个问题，实时更新成交概率、通话所处阶段，以及从 15 步话术手册中选出的下一步最佳动作和建议话术。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · felipenunes07 · `Py` · `noul` · `choice` · `score` · 调用点 [`copilot/jev_client.py`](https://github.com/felipearian/playbook-sales-copilot/blob/HEAD/copilot/jev_client.py)，2026-12-18 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[SemDecide](https://github.com/sharziki/semdecide)** — 把 Jev 做成命令行。Shell 里直接分类、打分、过滤，适合接爬虫、CI 和数据流水线。
   <sub>`插件` · ★10+ · `Py` · `sh` · `choice` · `score` · `noul` · 调用点 [`src/reflex_guard/providers/typesafe.py`](https://github.com/sharziki/semdecide/blob/HEAD/src/reflex_guard/providers/typesafe.py)，2026-09-22 阅读</sub>
@@ -328,6 +331,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Working-Memory-Jev](https://github.com/AustinAWay/Working-Memory-Jev)** — Passage：帮助教师找出教学文本中可能让学习者同时记住过多概念的地方，借助真实的 Jev API 追踪活跃的概念组与认知负荷的变化。 <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · austinaway · `Py` · 调用点 [`backend/jev.py`](https://github.com/AustinAWay/Working-Memory-Jev/blob/HEAD/backend/jev.py)，2026-09-24 阅读</sub>
+
+- **[x-filter](https://github.com/dfolloni82/x-filter)** — 一个清理 X 时间线的 Chrome 扩展：你写下想看和不想看的内容，Jev 针对每条帖子就这些规则回答是非题，不通过的帖子折叠成一行低调的提示，点击即可展开。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · dfolloni82 · `JS` · `noul` · 调用点 [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js)，2026-12-25 模型阅读</sub>
 
 - **[x-scanner](https://github.com/oso95/x-scanner)** — Chrome 扩展：给你在 X 上滑过的每条帖子打上类型化 Jev 判断与实时评分。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · oso95 · `TS` · 调用点 [`src/shared/jev.ts`](https://github.com/oso95/x-scanner/blob/HEAD/src/shared/jev.ts)，2026-09-22 阅读</sub>
@@ -412,9 +418,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[decision-first](https://github.com/harrymunro/decision-first)** — 适用于 Claude Code、Codex、Cursor 等的智能体技能：当某一步工作是有界判断（分类、分诊、排序、路由、筛选、核验、把关）时，智能体先通过附带的脚本向 Jev 发送 noul、choice 或 score 问题，再考虑写正则或 LLM 提示，并记录每次尝试，无论是否采用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · harrymunro · `Py` · 调用点 [`skills/decision-first/scripts/ask.py`](https://github.com/harrymunro/decision-first/blob/HEAD/skills/decision-first/scripts/ask.py)，2026-09-22 阅读</sub>
-
-- **[DeepEval](https://github.com/confident-ai/deepeval)** — 一个 LLM 评测框架，可在现有指标以及 JevEval 中用 Jev 充当评判者；JevEval 是由 Jev 打分的自定义指标：问题由你编写，Jev 针对每个测试用例给出校准概率而非生成文本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`平台集成` · confident-ai · `Py` · 调用点 [`deepeval/models/system_one/typesafe_model.py`](https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/models/system_one/typesafe_model.py)，2026-12-25 模型阅读</sub>
 
 - **[deslop](https://github.com/yoichiojima-2/deslop)** — 给网页的广告、垃圾内容、SEO 和二手内容打分。一个基于 TypeSafe Jev 的智能体技能：每页四个概率。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · yoichiojima-2 · `Py` · 调用点 [`skills/deslop/jev.py`](https://github.com/yoichiojima-2/deslop/blob/HEAD/skills/deslop/jev.py)，2026-09-24 阅读</sub>
@@ -716,8 +719,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[n8n-nodes-typesafe-ai](https://github.com/DomMonte/n8n-nodes-typesafe-ai)** — 面向 System One API 的 n8n 社区节点：类型化的是非、选择与打分问题。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · dommonte · `TS` · 调用点 [`nodes/TypeSafeAi/constants.ts`](https://github.com/DomMonte/n8n-nodes-typesafe-ai/blob/HEAD/nodes/TypeSafeAi/constants.ts)，2026-09-22 阅读</sub>
 
-- **[NYC 311 JEV Heatmaps](https://github.com/CompleteTech-LLC-AI-Research/jev-311-heatmap)** — 研究演示：让 Jev 判断纽约 311 投诉描述——若情况属实，其潜在影响有多大（score）、是否构成可信的安全隐患（noul）以及属于哪类问题（choice），再把缓存的答案画到 500 米网格的地图上。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · CompleteTech-LLC-AI-Research · `Py` · `score` · `noul` · `choice` · 调用点 [`generate_heatmap.py`](https://github.com/CompleteTech-LLC-AI-Research/jev-311-heatmap/blob/HEAD/generate_heatmap.py)，2026-11-20 模型阅读</sub>
+- **[NYC 311 JEV Heatmaps](https://github.com/Jev-Engineering/jev-311-heatmap)** — 研究演示：让 Jev 判断纽约 311 投诉描述——若情况属实，其潜在影响有多大（score）、是否构成可信的安全隐患（noul）以及属于哪类问题（choice），再把缓存的答案画到 500 米网格的地图上。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · CompleteTech-LLC-AI-Research · `Py` · `score` · `noul` · `choice` · 调用点 [`generate_heatmap.py`](https://github.com/Jev-Engineering/jev-311-heatmap/blob/HEAD/generate_heatmap.py)，2026-11-20 模型阅读</sub>
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — 给 OMP 的模型裁决式权限闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · strml · `TS` · 调用点 [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts)，2026-09-22 阅读 · ⚠ `已归档`</sub>
@@ -835,9 +838,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[X Reply Judge (Clef / Jev)](https://github.com/liaocaoxuezhe/x-reply-judge-jev)** — Chrome 扩展：在 X 上的每条帖子或回复旁加一个徽标，显示对这段文字是否由 AI 写成的实验性估计：它只把文字发给 Jev，提一个 noul，并按概率给徽标上色。静音和屏蔽按钮只在点击时才生效。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · liaocaoxuezhe · `JS` · `noul` · 调用点 [`api.js`](https://github.com/liaocaoxuezhe/x-reply-judge-jev/blob/HEAD/api.js)，2026-11-23 模型阅读</sub>
-
-- **[x-filter](https://github.com/dfolloni82/x-filter)** — 一个清理 X 时间线的 Chrome 扩展：你写下想看和不想看的内容，Jev 针对每条帖子就这些规则回答是非题，不通过的帖子折叠成一行低调的提示，点击即可展开。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · dfolloni82 · `JS` · `noul` · 调用点 [`src/background.js`](https://github.com/dfolloni82/x-filter/blob/HEAD/src/background.js)，2026-12-25 模型阅读</sub>
 
 - **[your-signal](https://github.com/MithrilMan/your-signal)** — 开源的自带密钥 Chrome 扩展：个人化、可撤销的 X 时间线过滤。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · mithrilman · `JS` · 调用点 [`eval/run.py`](https://github.com/MithrilMan/your-signal/blob/HEAD/eval/run.py)，2026-09-22 阅读</sub>

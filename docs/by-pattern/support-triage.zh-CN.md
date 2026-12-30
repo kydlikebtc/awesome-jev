@@ -66,7 +66,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`开源项目` · havietkok-sys · `C#` · `choice` · `score` · `noul` · 调用点 [`src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs`](https://github.com/havietkok-sys/BizzJev/blob/HEAD/src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[Building with Jev and System One Models](https://github.com/apurvamisra/system_one_model_course)** — Apurva Misra 的 O'Reilly Jev 课程配套 Jupyter 笔记本：八个笔记本通过 TypeSafe 的 Python SDK 发送 choice、score 和 noul 问题，构建客服分诊策略，就截图提问，对检索到的文档重排序，并把两个 Jev 版本与 OpenAI 的 Decisions 和 Responses API 对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`教程` · apurvamisra · `Py` · `choice` · `score` · `noul` · 调用点 [`notebooks/01_output_types.ipynb`](https://github.com/apurvamisra/system_one_model_course/blob/HEAD/notebooks/01_output_types.ipynb)，2026-12-24 模型阅读 · ⚠ `无许可证`</sub>
+  <sub>`教程` · apurvamisra · `Py` · `choice` · `score` · `noul` · 调用点 [`notebooks/01_output_types.ipynb`](https://github.com/apurvamisra/system_one_model_course/blob/HEAD/notebooks/01_output_types.ipynb)，2026-12-24 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
 - **[Decision model cookbook](https://github.com/cobusgreyling/decision-model-cookbook)** — 一份把客服台完整跑通的示例：十条消息各自作为一次调用发给 Jev，每次带八个类型化问题，再由一段简短的代码关卡把答案变成转派、拆分、拦截或关闭，录制的运行结果保存在仓库里。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · cobusgreyling · `Py` · `choice` · `noul` · `score` · 调用点 [`cookbook/client.py`](https://github.com/cobusgreyling/decision-model-cookbook/blob/HEAD/cookbook/client.py)，2026-12-12 模型阅读 · ⚠ `仅一次提交`</sub>

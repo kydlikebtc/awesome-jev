@@ -50,6 +50,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jev-pruner](https://github.com/tamaratran/jev-pruner)** — Trims long shell output before the model sees it, asking one Noul per chunk.
   <sub>`Plugin` · ★100+ · tamaratran · `TS` · `noul` · call site [`src/jev.ts`](https://github.com/tamaratran/jev-pruner/blob/HEAD/src/jev.ts), read 2026-09-22</sub>
 
+- **[ldraw-nova](https://github.com/anteloc/ldraw-nova)** — Agent workflow that turns a model idea into an LDraw LEGO model with physics checks and visual evidence; its lucix skill splits long documents into sections and asks Jev whether each one is needed for the task, so the agent reads only the kept sections. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · anteloc · `Py` · `noul` · call site [`.agents/skills/lucix/scripts/lucix/jev.py`](https://github.com/anteloc/ldraw-nova/blob/HEAD/.agents/skills/lucix/scripts/lucix/jev.py), read by a model 2026-12-25</sub>
+
 - **[mu](https://github.com/qybaihe/mu)** — Coding agent and desktop app built on pi that asks Jev at 40 decision points which tool-output chunks enter the context, which stale tool results to drop, whether a rule-flagged command was asked for and whether fetched pages or MCP output carry injected instructions.
   <sub>`Project` · ★100+ · qybaihe · `TS` · `choice` · `noul` · `score` · call site [`packages/kyrn-judge/src/providers/typesafe.ts`](https://github.com/qybaihe/mu/blob/HEAD/packages/kyrn-judge/src/providers/typesafe.ts) · ⚠ `self-submitted`</sub>
 
@@ -131,11 +134,11 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[cairn-jev-lab](https://github.com/Cairn-ink/cairn-jev-lab)** — Test what your AI should remember. An experimental, source-aware memory admission evaluator powered by Jev, with editable cases and inspectable results. <sub>(upstream description)</sub>
   <sub>`Project` · cairn-ink · `JS` · call site [`src/jev.mjs`](https://github.com/Cairn-ink/cairn-jev-lab/blob/HEAD/src/jev.mjs), read 2026-09-22</sub>
 
-- **[claude-jev-advisor](https://github.com/delt96/claude-jev-advisor)** — Claude Code hooks that ask Jev yes/no questions: one suggests /compact or /clear at the end of a turn when the conversation is large and the work has reached a stopping point, the other asks before a command deletes real files that cannot be restored. <sub>(written by a model)</sub>
-  <sub>`Plugin` · delt96 · `TS` · `noul` · call site [`src/jev.ts`](https://github.com/delt96/claude-jev-advisor/blob/HEAD/src/jev.ts), read by a model 2026-12-23</sub>
+- **[claude-jev-advisor](https://github.com/delt96/jev-advisor)** — Claude Code hooks that ask Jev yes/no questions: one suggests /compact or /clear at the end of a turn when the conversation is large and the work has reached a stopping point, the other asks before a command deletes real files that cannot be restored. <sub>(written by a model)</sub>
+  <sub>`Plugin` · delt96 · `TS` · `noul` · call site [`src/jev.ts`](https://github.com/delt96/jev-advisor/blob/HEAD/src/jev.ts), read by a model 2026-12-23</sub>
 
-- **[Codex Decision](https://github.com/philippelhaus/codex-decision)** — VS Code extension for Codex that asks a decision model, one noul per line, whether each line of a long tool output holds a finding the task needs, then shortens the output and links the original. Its MCP tools also score context candidates, classify test failures and check completion claims. <sub>(written by a model)</sub>
-  <sub>`Plugin` · philippelhaus · `Rs` · `noul` · `score` · `choice` · call site [`rust/decision/src/provider.rs`](https://github.com/philippelhaus/codex-decision/blob/HEAD/rust/decision/src/provider.rs), read by a model 2026-11-21</sub>
+- **[Codex Decision](https://github.com/elhaus-tools/Codex-Decision)** — VS Code extension for Codex that asks a decision model, one noul per line, whether each line of a long tool output holds a finding the task needs, then shortens the output and links the original. Its MCP tools also score context candidates, classify test failures and check completion claims. <sub>(written by a model)</sub>
+  <sub>`Plugin` · philippelhaus · `Rs` · `noul` · `score` · `choice` · call site [`rust/decision/src/provider.rs`](https://github.com/elhaus-tools/Codex-Decision/blob/HEAD/rust/decision/src/provider.rs), read by a model 2026-11-21</sub>
 
 - **[Codex Jev](https://github.com/Hyper-AI-Lab/codex-jev)** — Retrieval layer for Codex, as an MCP server: it finds candidate code, test, config and log excerpts locally, can then ask Jev one noul per excerpt (is it useful evidence for the query) and one per stated requirement, and returns a bounded, source-addressed set chosen by relevance and coverage. <sub>(written by a model)</sub>
   <sub>`Plugin` · Hyper-AI-Lab · `JS` · `noul` · call site [`src/investigator.mjs`](https://github.com/Hyper-AI-Lab/codex-jev/blob/HEAD/src/investigator.mjs), read by a model 2026-11-24</sub>
@@ -220,9 +223,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jselect](https://github.com/keltokhy/jselect)** — Useful evidence for your AI, within a token budget. A fast, source-linked context selector for files, records, and agents. <sub>(upstream description)</sub>
   <sub>`Project` · keltokhy · `Py` · call site [`src/jselect/judge.py`](https://github.com/keltokhy/jselect/blob/HEAD/src/jselect/judge.py), read 2026-09-22</sub>
-
-- **[ldraw-nova](https://github.com/anteloc/ldraw-nova)** — Agent workflow that turns a model idea into an LDraw LEGO model with physics checks and visual evidence; its lucix skill splits long documents into sections and asks Jev whether each one is needed for the task, so the agent reads only the kept sections. <sub>(written by a model)</sub>
-  <sub>`Project` · anteloc · `Py` · `noul` · call site [`.agents/skills/lucix/scripts/lucix/jev.py`](https://github.com/anteloc/ldraw-nova/blob/HEAD/.agents/skills/lucix/scripts/lucix/jev.py), read by a model 2026-12-25</sub>
 
 - **[Memworthy](https://github.com/AfnanHussain10/Memworthy)** — Python library deciding what an agent should remember: for each candidate it asks a decision model typed questions, such as whether it is a lasting fact or a passing state, whose fact it is, whether it corrects an old one or holds a secret; a policy turns the answers into store, update or ignore. <sub>(written by a model)</sub>
   <sub>`SDK` · AfnanHussain10 · `Py` · `noul` · `choice` · `score` · call site [`src/memworthy/judges/jev.py`](https://github.com/AfnanHussain10/Memworthy/blob/HEAD/src/memworthy/judges/jev.py), read by a model 2026-12-13</sub>

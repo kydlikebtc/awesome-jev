@@ -230,11 +230,17 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-sim-use](https://github.com/Ryu0118/jev-sim-use)** — 基于 sim-use 的 iOS 模拟器和 Android 设备导航工具：给定目标后，每一步都是一次 Jev 请求，询问接下来执行哪个屏幕操作、作用于哪个目标、这一步是否完成目标，以及点击是否不可撤销。拿不准时它会停下，并留下会话供你的智能体接手。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · Ryu0118 · `Swift` · `choice` · `noul` · 调用点 [`Sources/JevSimUseKit/Agent/JevStepPlanner.swift`](https://github.com/Ryu0118/jev-sim-use/blob/HEAD/Sources/JevSimUseKit/Agent/JevStepPlanner.swift)，2026-11-03 模型阅读</sub>
 
+- **[jev-web-analyzer](https://github.com/replynodes/jev-web-analyzer)** — 看看 Jev 怎么评价你的 SaaS 网站。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · replynodes · `TS` · 调用点 [`app/api/analyze/route.ts`](https://github.com/replynodes/jev-web-analyzer/blob/HEAD/app/api/analyze/route.ts)，2026-09-22 阅读</sub>
+
 - **[jev_antispam_bot](https://github.com/backmeupplz/jev_antispam_bot)** — 基于 grammY 的极简 Telegram 反垃圾机器人。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · backmeupplz · `TS` · 调用点 [`src/spam.ts`](https://github.com/backmeupplz/jev_antispam_bot/blob/HEAD/src/spam.ts)，2026-09-22 阅读</sub>
 
 - **[JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness)** — 一个给编程智能体用的本地 OpenAI 兼容代理：每一步之前问 Jev，智能体的下一步是例行还是困难，再把它交给便宜或强的模型；可选的决策点还能预测工具、接受完成、标出卡住的智能体，或让高风险命令再过一遍。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · JevAgentHarness · `Py` · `choice` · 调用点 [`src/jevagentharness/decision.py`](https://github.com/JevAgentHarness/JevAgentHarness/blob/HEAD/src/jevagentharness/decision.py)，2026-11-27 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[jevc](https://github.com/doronp/jevc)** — 把智能体的策略文字编译成确定性的裁决程序：给模型窄的证据问题，裁决由编译出的代码给出。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · doronp · `TS` · 调用点 [`src/runtime.ts`](https://github.com/doronp/jevc/blob/HEAD/src/runtime.ts)，2026-09-24 阅读</sub>
 
 - **[jevloop](https://github.com/zjunlp/JevLoop)** — 决策不再消耗大模型调用的智能体循环：零依赖、可离线运行。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · zjunlp · `TS` · 调用点 [`bench/compare.ts`](https://github.com/zjunlp/JevLoop/blob/HEAD/bench/compare.ts)，2026-09-22 阅读</sub>
@@ -338,8 +344,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[claude-code-jev](https://github.com/RahulBalakavi/claude-code-jev)** — 经由 OpenRouter 为 Claude Code 提供实验性的 Jev 权限关卡，附可复现的延迟与成本基准。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · rahulbalakavi · `Py` · 调用点 [`src/jev_auto_mode/cli.py`](https://github.com/RahulBalakavi/claude-code-jev/blob/HEAD/src/jev_auto_mode/cli.py)，2026-09-24 阅读 · ⚠ `仅一次提交`</sub>
 
-- **[claude-jev-advisor](https://github.com/delt96/claude-jev-advisor)** — 一组向 Jev 提是非题的 Claude Code 钩子：一个在对话很长且工作告一段落时，于回合结束建议 /compact 或 /clear；另一个在命令将删除无法恢复的真实文件之前先询问。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · delt96 · `TS` · `noul` · 调用点 [`src/jev.ts`](https://github.com/delt96/claude-jev-advisor/blob/HEAD/src/jev.ts)，2026-12-23 模型阅读</sub>
+- **[claude-jev-advisor](https://github.com/delt96/jev-advisor)** — 一组向 Jev 提是非题的 Claude Code 钩子：一个在对话很长且工作告一段落时，于回合结束建议 /compact 或 /clear；另一个在命令将删除无法恢复的真实文件之前先询问。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · delt96 · `TS` · `noul` · 调用点 [`src/jev.ts`](https://github.com/delt96/jev-advisor/blob/HEAD/src/jev.ts)，2026-12-23 模型阅读</sub>
 
 - **[claude-jev-plugin](https://github.com/dr-dimitru/claude-jev-plugin)** — 给 Claude Code 的 Jev 语义护栏。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · dr-dimitru · `TS` · 调用点 [`dist/client.d.ts`](https://github.com/dr-dimitru/claude-jev-plugin/blob/HEAD/dist/client.d.ts)，2026-09-22 阅读</sub>
@@ -599,22 +605,16 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jev-tool-permissions](https://github.com/NicolasMontone/jev-tool-permissions)** — 给 Vercel AI SDK 的 Jev 工具批准闸门与工具列表裁剪。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · nicolasmontone · `TS` · 调用点 [`src/types.ts`](https://github.com/NicolasMontone/jev-tool-permissions/blob/HEAD/src/types.ts)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
-- **[jev-web-analyzer](https://github.com/replynodes/jev-web-analyzer)** — 看看 Jev 怎么评价你的 SaaS 网站。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · replynodes · `TS` · 调用点 [`app/api/analyze/route.ts`](https://github.com/replynodes/jev-web-analyzer/blob/HEAD/app/api/analyze/route.ts)，2026-09-22 阅读</sub>
-
 - **[jevaluate](https://github.com/ElshinQ/jevaluate)** — 先评估再信任：实战笔记、可运行脚本与一个 agent 技能。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · elshinq · `JS` · 调用点 [`scripts/jev.mjs`](https://github.com/ElshinQ/jevaluate/blob/HEAD/scripts/jev.mjs)，2026-09-22 阅读 · ⚠ `仅一次提交`</sub>
 
 - **[jevban](https://github.com/FMXExpress/JevBan)** — 一个类似 fail2ban 的 Web 服务器守护进程：跟踪访问日志，标出试探漏洞的客户端，一次批量询问决策模型每个客户端是否真在攻击、在做什么，并在防火墙里封禁攻击者；模型出错时退回到特征规则。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · FMXExpress · `Pas` · `noul` · `choice` · 调用点 [`Ban.Jev.pas`](https://github.com/FMXExpress/JevBan/blob/HEAD/Ban.Jev.pas)，2026-11-30 模型阅读</sub>
 
-- **[jevc](https://github.com/doronp/jevc)** — 把智能体的策略文字编译成确定性的裁决程序：给模型窄的证据问题，裁决由编译出的代码给出。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · doronp · `TS` · 调用点 [`src/runtime.ts`](https://github.com/doronp/jevc/blob/HEAD/src/runtime.ts)，2026-09-24 阅读</sub>
-
 - **[jevchik](https://github.com/smixs/jevchik)** — Telegram 群机器人，针对每条消息询问 Jev：0 到 4 的有用度评分（score）计入成员的 karma；四个垃圾信息 noul 和一个资料推广 noul 用来筛查新成员；粗鲁与否的 noul、语气 choice，以及是否回答、提问、致谢、刷屏的 noul 决定它的回复和管理动作。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · smixs · `TS` · `noul` · `score` · `choice` · 调用点 [`src/adapters/jev.ts`](https://github.com/smixs/jevchik/blob/HEAD/src/adapters/jev.ts)，2026-11-14 模型阅读</sub>
 
-- **[jevegis](https://github.com/0xArx/jevegis)** — 一次 API 调用搞定 LLM 应用的护栏：提示注入、越狱、泄露与不安全内容。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+- **[jevegis](https://github.com/0xArx/jevegis)** — 一次 API 调用搞定 LLM 应用的护栏：提示注入、越狱、泄露与不安全内容。 <sub>(项目旧自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 0xarx · `TS` · 调用点 [`src/lib/typesafe.ts`](https://github.com/0xArx/jevegis/blob/HEAD/src/lib/typesafe.ts)，2026-09-22 阅读</sub>
 
 - **[jevgate](https://github.com/Tech-Byte-Frontier/jevgate)** — 面向 CI 与编码智能体的代码审查关卡：就函数、文件、测试与依赖向 TypeSafe Jev 提出小而具体的类型化问题。 <sub>(项目自述)</sub> <sub>(机翻)</sub>

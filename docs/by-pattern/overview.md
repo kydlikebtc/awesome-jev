@@ -1442,7 +1442,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Wald-4B](https://github.com/org2AI/wald-4b)** — Open 4B decision model fine-tuned from Qwen that reads a probability for every option from its option-letter logits, thinks briefly only when unsure, reads images, and serves Jev's POST /v1/systemone shape on your own GPU, with GGUF builds for llama.cpp. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · org2AI · `Py` · cited file [`server/src/wald_serve/native.py`](https://github.com/org2AI/wald-4b/blob/HEAD/server/src/wald_serve/native.py), read by a model 2026-11-10 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
-- **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)** — Independent, source-linked research on TypeSafe AI's Jev (System One), with 947 rubric-scored public repositories, recurring patterns, datasets, and bilingual documentation. <sub>(upstream description)</sub>
+- **[what-is-jev](https://github.com/tunahanshn09/what-is-jev)** — Independent, source-linked research on TypeSafe AI's Jev (System One), with 947 rubric-scored public repositories, recurring patterns, datasets, and bilingual documentation. <sub>(upstream description)</sub>
   <sub>`Benchmark` · g0runmezadam · `Py`</sub>
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)** — Calibration benchmark for decision models on Chinese tasks (voice and support routing, urgency, scam detection, escalation): it asks Jev and open models choice, noul and score questions and reports accuracy, calibration error, option-order flips and Traditional Chinese flips. <sub>(written by a model)</sub>
@@ -1520,6 +1520,9 @@ Projects and plugins with code, 140 of them, whose only pattern is `overview` an
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
 
+- **[AIWG](https://github.com/jmagly/aiwg)** — Project context and specialist workflows for the AI tools you already use; its opt-in decision engine offloads bounded decisions, defined as normalized rulesets, to Jev as choice, score or yes/no questions, with a confidence score and a fallback to the assistant's own reasoning. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★100+ · jmagly · `TS` · `choice` · `score` · `noul` · call site [`src/decision/adapters/jev.ts`](https://github.com/jmagly/aiwg/blob/HEAD/src/decision/adapters/jev.ts), read by a model 2026-12-25</sub>
+
 - **[aegis: TypeSafe as a first-class provider](https://github.com/dvjn/aegis)** — A personal Rust AI gateway with a TypeSafe provider, usage extraction and alias resolution tested against real response bodies.
   <sub>`Project` · dvjn · `Rs` · call site [`crates/aegis/src/providers.rs`](https://github.com/dvjn/aegis/blob/HEAD/crates/aegis/src/providers.rs) · ⚠ `code untested` `no licence`</sub>
 
@@ -1528,9 +1531,6 @@ Projects and plugins with code, 140 of them, whose only pattern is `overview` an
 
 - **[ailerix](https://github.com/tylerjharden/ailerix)** — Type-safe model router. Jev (System One) banks each request to a typed catalog route. <sub>(upstream description)</sub>
   <sub>`Project` · tylerjharden · `TS` · call site [`src/app/docs/page.tsx`](https://github.com/tylerjharden/ailerix/blob/HEAD/src/app/docs/page.tsx), read 2026-09-22 · ⚠ `no licence`</sub>
-
-- **[AIWG](https://github.com/jmagly/aiwg)** — Project context and specialist workflows for the AI tools you already use; its opt-in decision engine offloads bounded decisions, defined as normalized rulesets, to Jev as choice, score or yes/no questions, with a confidence score and a fallback to the assistant's own reasoning. <sub>(written by a model)</sub>
-  <sub>`Plugin` · jmagly · `TS` · `choice` · `score` · `noul` · call site [`src/decision/adapters/jev.ts`](https://github.com/jmagly/aiwg/blob/HEAD/src/decision/adapters/jev.ts), read by a model 2026-12-25</sub>
 
 - **[askjev](https://github.com/pZacca/askjev)** — Unofficial MCP server for Jev (Typesafe AI) <sub>(upstream description)</sub>
   <sub>`Plugin` · pzacca · `TS` · call site [`src/jev.ts`](https://github.com/pZacca/askjev/blob/HEAD/src/jev.ts), read 2026-09-22</sub>

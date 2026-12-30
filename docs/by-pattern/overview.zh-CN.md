@@ -1442,7 +1442,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Wald-4B](https://github.com/org2AI/wald-4b)** — 从 Qwen 微调的开源 4B 决策模型：从选项字母的 logit 读出每个选项的概率，只在不确定时短暂思考，能读图片，在你自己的 GPU 上提供 Jev 的 POST /v1/systemone 请求格式，另有供 llama.cpp 使用的 GGUF 版本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · org2AI · `Py` · 引用文件 [`server/src/wald_serve/native.py`](https://github.com/org2AI/wald-4b/blob/HEAD/server/src/wald_serve/native.py)，2026-11-10 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
-- **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)** — 关于 TypeSafe AI Jev（System One）的独立、有来源的研究，包含对 947 个公开仓库的评分。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+- **[what-is-jev](https://github.com/tunahanshn09/what-is-jev)** — 关于 TypeSafe AI Jev（System One）的独立、有来源的研究，包含对 947 个公开仓库的评分。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · g0runmezadam · `Py`</sub>
 
 - **[zh-decision-bench](https://github.com/CodyQin/zh-decision-bench)** — 面向中文任务的决策模型校准基准（语音和客服路由、紧急程度、诈骗识别、上报）：向 Jev 和开源模型提出 choice、noul、score 问题，报告准确率、校准误差、选项顺序翻转率和繁体中文翻转率。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
@@ -1520,6 +1520,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
 
+- **[AIWG](https://github.com/jmagly/aiwg)** — 为你已在使用的 AI 工具提供项目上下文和专业工作流；其可选的决策引擎把以规范化规则集定义的有界决策，以选择、打分或是非题的形式交给 Jev，附带置信度，并可退回助手自身的推理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★100+ · jmagly · `TS` · `choice` · `score` · `noul` · 调用点 [`src/decision/adapters/jev.ts`](https://github.com/jmagly/aiwg/blob/HEAD/src/decision/adapters/jev.ts)，2026-12-25 模型阅读</sub>
+
 - **[aegis: TypeSafe as a first-class provider](https://github.com/dvjn/aegis)** — 一个个人 Rust AI 网关，内置 TypeSafe provider，用真实响应体测试了用量提取与别名解析。
   <sub>`开源项目` · dvjn · `Rs` · 调用点 [`crates/aegis/src/providers.rs`](https://github.com/dvjn/aegis/blob/HEAD/crates/aegis/src/providers.rs) · ⚠ `代码未实测` `无许可证`</sub>
 
@@ -1528,9 +1531,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[ailerix](https://github.com/tylerjharden/ailerix)** — 类型安全的模型路由器：Jev 把每个请求归入一条类型化的目录路线。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · tylerjharden · `TS` · 调用点 [`src/app/docs/page.tsx`](https://github.com/tylerjharden/ailerix/blob/HEAD/src/app/docs/page.tsx)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
-
-- **[AIWG](https://github.com/jmagly/aiwg)** — 为你已在使用的 AI 工具提供项目上下文和专业工作流；其可选的决策引擎把以规范化规则集定义的有界决策，以选择、打分或是非题的形式交给 Jev，附带置信度，并可退回助手自身的推理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · jmagly · `TS` · `choice` · `score` · `noul` · 调用点 [`src/decision/adapters/jev.ts`](https://github.com/jmagly/aiwg/blob/HEAD/src/decision/adapters/jev.ts)，2026-12-25 模型阅读</sub>
 
 - **[askjev](https://github.com/pZacca/askjev)** — 非官方的 Jev MCP server。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · pzacca · `TS` · 调用点 [`src/jev.ts`](https://github.com/pZacca/askjev/blob/HEAD/src/jev.ts)，2026-09-22 阅读</sub>

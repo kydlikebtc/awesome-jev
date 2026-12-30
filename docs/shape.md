@@ -4,7 +4,7 @@
 
 <sub>[awesome-jev](../README.md) · [中文](shape.zh-CN.md)</sub>
 
-Counts that describe this catalogue as a dataset, regenerated from `catalog.json` whenever it changes; the newest link check behind them is dated **2026-12-23**. They describe what the catalogue holds, which is what reached it through the sibling directories, this repository's discovery and its contributors, not the ecosystem at large. A star band is a popularity signal, not a quality verdict, and nothing here was run or reproduced by this repository. `python3 scripts/counts.py` prints the same numbers as text; the headline figures are on [the status page](status.md).
+Counts that describe this catalogue as a dataset, regenerated from `catalog.json` whenever it changes; the newest link check behind them is dated **2026-12-30**. They describe what the catalogue holds, which is what reached it through the sibling directories, this repository's discovery and its contributors, not the ecosystem at large. A star band is a popularity signal, not a quality verdict, and nothing here was run or reproduced by this repository. `python3 scripts/counts.py` prints the same numbers as text; the headline figures are on [the status page](status.md).
 
 ## Evidence by decision pattern
 
@@ -117,18 +117,18 @@ Rows of each kind per star band, from GitHub's count at the last weekly refresh;
 | Kind | Rows | With a star count | under 10 | ★10+ | ★100+ | ★1k+ | ★10k+ | ★100k+ | Median band |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Official docs (`official-docs`) | 31 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | ★1k+ |
-| Integration (`integration`) | 74 | 59 | 35 | 10 | 3 | 4 | 6 | 1 | under 10 |
-| Project (`project`) | 1021 | 976 | 551 | 271 | 110 | 23 | 19 | 2 | under 10 |
-| Plugin (`plugin`) | 463 | 441 | 267 | 133 | 35 | 5 | 1 | 0 | under 10 |
-| SDK (`sdk`) | 188 | 175 | 135 | 30 | 7 | 2 | 1 | 0 | under 10 |
+| Integration (`integration`) | 74 | 64 | 39 | 10 | 3 | 4 | 7 | 1 | under 10 |
+| Project (`project`) | 1021 | 1018 | 586 | 276 | 112 | 23 | 19 | 2 | under 10 |
+| Plugin (`plugin`) | 463 | 463 | 287 | 133 | 37 | 5 | 1 | 0 | under 10 |
+| SDK (`sdk`) | 188 | 187 | 147 | 30 | 7 | 2 | 1 | 0 | under 10 |
 | Snippet (`snippet`) | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Tutorial (`tutorial`) | 41 | 35 | 19 | 12 | 2 | 2 | 0 | 0 | under 10 |
+| Tutorial (`tutorial`) | 41 | 38 | 22 | 12 | 2 | 2 | 0 | 0 | under 10 |
 | Article (`article`) | 17 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | under 10 |
 | Video (`video`) | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Case study (`case-study`) | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | under 10 |
-| Benchmark (`benchmark`) | 146 | 132 | 92 | 29 | 7 | 2 | 1 | 1 | under 10 |
+| Benchmark (`benchmark`) | 146 | 143 | 103 | 29 | 7 | 2 | 1 | 1 | under 10 |
 | Discussion (`discussion`) | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Jev-like alternative (`alternative`) | 159 | 149 | 34 | 67 | 34 | 12 | 2 | 0 | ★10+ |
+| Jev-like alternative (`alternative`) | 159 | 156 | 41 | 67 | 34 | 12 | 2 | 0 | ★10+ |
 
 ## Languages by decision pattern
 
@@ -178,11 +178,10 @@ Rows per pattern recording each of the 6 most recorded languages; the rest share
 
 ## Over time
 
-The catalogue's counts at each weekly refresh, from the snapshots in `history/` (generated data, never a source): 12 since 2026-09-30, the newest 12 shown. A count is what was catalogued on that day, not how the ecosystem grew; a dash is a count that snapshot did not record. Candidates to read is the discovery queue's "To read" (issue #14), recorded since 2026-10-30: when it grows, drafting is behind discovery.
+The catalogue's counts at each weekly refresh, from the snapshots in `history/` (generated data, never a source): 13 since 2026-09-30, the newest 12 shown. A count is what was catalogued on that day, not how the ecosystem grew; a dash is a count that snapshot did not record. Candidates to read is the discovery queue's "To read" (issue #14), recorded since 2026-10-30: when it grows, drafting is behind discovery.
 
 | Snapshot | Entries | With code | Rows citing a call site | Independent reports | Negative results | Alternatives | No licence declared | Candidates to read |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-09-30 | 1210 | 1182 | 1076 | 71 | 5 | 58 | 198 | — |
 | 2026-10-08 | 1214 | 1185 | 1078 | 71 | 5 | 59 | 197 | — |
 | 2026-10-14 | 1217 | 1186 | 1079 | 72 | 5 | 59 | 196 | — |
 | 2026-10-21 | 1218 | 1187 | 1079 | 72 | 5 | 60 | 194 | — |
@@ -194,6 +193,7 @@ The catalogue's counts at each weekly refresh, from the snapshots in `history/` 
 | 2026-12-09 | 1860 | 1828 | 1633 | 112 | 6 | 144 | 246 | 352 |
 | 2026-12-16 | 1956 | 1924 | 1725 | 119 | 6 | 148 | 260 | 321 |
 | 2026-12-23 | 2051 | 2019 | 1816 | 126 | 6 | 151 | 266 | 276 |
+| 2026-12-30 | 2152 | 2119 | 1909 | 136 | 6 | 159 | 278 | 225 |
 
 ---
 

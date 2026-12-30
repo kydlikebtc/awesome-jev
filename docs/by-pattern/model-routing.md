@@ -63,6 +63,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Astra-Ares](https://github.com/miuuyy/Astra-Ares)** — Runs a patched Codex CLI in which Jev reads bounded task context and, with two choices, picks the reasoning effort for GPT-6's next response and how many responses (1, 2, 5 or 10) it should last; GPT-6 can change effort without breaking the prompt cache. An experimental reference implementation. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★100+ · miuuyy · `JS` · call site [`src/jev.mjs`](https://github.com/miuuyy/Astra-Ares/blob/HEAD/src/jev.mjs), read 2026-09-24</sub>
 
+- **[Claude Model Router](https://github.com/alexei-led/claude-router)** — Claude Code mod that picks the model and effort for each turn and each subagent from a classifier's advice. Jev is the default classifier: one choice for the tier and one for the turn's activity, re-asked every few requests. Clef, OpenAI or a local Ollama model can stand in. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★100+ · alexei-led · `JS` · `choice` · call site [`lib/classifier-apis.mjs`](https://github.com/alexei-led/claude-router/blob/HEAD/lib/classifier-apis.mjs), read by a model 2026-10-31</sub>
+
 - **[Claude x Jev](https://github.com/charlesdove977/claude-x-jev)** — Claude Code skill and commands in which Jev, through OpenRouter, sorts and Claude writes: classify, check or score batches, send only unsure items to Claude, verify Claude's drafts, and gate tool calls with a PreToolUse hook that asks whether a call can be undone and whether it serves the task. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★100+ · charlesdove977 · `Py` · `choice` · `noul` · `score` · call site [`skill/scripts/jev.py`](https://github.com/charlesdove977/claude-x-jev/blob/HEAD/skill/scripts/jev.py), read by a model 2026-10-30 · ⚠ `marketing`</sub>
 
@@ -74,6 +77,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Herdr-Jev](https://github.com/flaviomartil/herdr-jev)** — Plugin for Herdr and AI-Harness that routes coding-agent turns: Jev scores each task's difficulty and scope, picks its intent and the tool or skill to use, and other questions gate diffs and read agent panes, before work goes to a worker model with independent review. <sub>(written by a model)</sub>
   <sub>`Plugin` · ★100+ · flaviomartil · `TS` · `score` · `choice` · `noul` · call site [`src/routing/questions.ts`](https://github.com/flaviomartil/herdr-jev/blob/HEAD/src/routing/questions.ts), read by a model 2026-11-28</sub>
+
+- **[HiRoute](https://github.com/higress-group/HiRoute)** — Desktop router for Codex, Claude Code and other agents that sends routine turns to economical models and complex work to your primary model: a decision model such as Jev scores how simple each turn is and its category, and a trust level sets the bar a new model must clear. <sub>(written by a model)</sub>
+  <sub>`Project` · ★100+ · higress-group · `Rs` · `TS` · `Py` · `score` · `choice` · call site [`decision-extensions/extensions/jev-decider/jev_decider/settings.py`](https://github.com/higress-group/HiRoute/blob/HEAD/decision-extensions/extensions/jev-decider/jev_decider/settings.py), read by a model 2026-12-25 · ⚠ `vendor numbers`</sub>
 
 - **[jev-codex-router](https://github.com/0xNatoshi/jev-codex-router)** — Judges how hard a coding turn is, then picks the model tier, reasoning depth and speed mode to match.
   <sub>`Plugin` · ★100+ · `JS` · `choice` · `score` · call site [`server/jev_server.py`](https://github.com/0xNatoshi/jev-codex-router/blob/HEAD/server/jev_server.py), read 2026-09-22 · ⚠ `archived`</sub>
@@ -98,9 +104,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[AI 海龟汤 (AI Turtle Soup)](https://github.com/zerotang05/situation-puzzle)** — Lateral-thinking puzzle game hosted by Jev: each player question gets a choice of Yes, No or Irrelevant, a written solution is ruled Solved, Close or Not yet, and submitted puzzles are reviewed before the public library. A verdict below the confidence threshold goes to a MiniMax model. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · zerotang05 · `TS` · `choice` · call site [`packages/jev/src/config.ts`](https://github.com/zerotang05/situation-puzzle/blob/HEAD/packages/jev/src/config.ts), read by a model 2026-11-12</sub>
-
-- **[Claude Model Router](https://github.com/alexei-led/claude-router)** — Claude Code mod that picks the model and effort for each turn and each subagent from a classifier's advice. Jev is the default classifier: one choice for the tier and one for the turn's activity, re-asked every few requests. Clef, OpenAI or a local Ollama model can stand in. <sub>(written by a model)</sub>
-  <sub>`Plugin` · ★10+ · alexei-led · `JS` · `choice` · call site [`lib/classifier-apis.mjs`](https://github.com/alexei-led/claude-router/blob/HEAD/lib/classifier-apis.mjs), read by a model 2026-10-31</sub>
 
 - **[Codex Jev Router](https://github.com/suenot/codex-jev-router)** — Uses Jev Choice and Noul judgments on short task summaries to select a Codex subagent model and reasoning effort with a Sol fallback.
   <sub>`Project` · ★10+ · suenot · `JS` · `choice` · `noul` · call site [`src/router.mjs`](https://github.com/suenot/codex-jev-router/blob/HEAD/src/router.mjs), read 2026-09-24 · ⚠ `AI-written` `self-submitted`</sub>
@@ -128,6 +131,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-demo](https://github.com/soyjorgepilo/jev-demo)** — Three Spanish-language demos of one pattern, Jev decides and code acts: Jira ticket triage that applies, marks for review or escalates; a pre-flight pass that flags functions before Claude explains only those; and a PR router sending each pull request to rules, Haiku or Sonnet. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · soyjorgepilo · `TS` · `choice` · `noul` · `score` · call site [`shared/jev.ts`](https://github.com/soyjorgepilo/jev-demo/blob/HEAD/shared/jev.ts), read by a model 2026-11-04 · ⚠ `one commit` `no licence` `3rd-party key`</sub>
+
+- **[jev-effort-router](https://github.com/AlphaPerseii3000/jev-effort-router)** — Hermes Agent plugin that asks Jev on every turn for two choices, which model slot and which reasoning effort fit the task, then rewrites the request; a confidence guard degrades weak answers and every route or skip is recorded. <sub>(written by a model)</sub>
+  <sub>`Plugin` · ★10+ · AlphaPerseii3000 · `Py` · `choice` · call site [`client.py`](https://github.com/AlphaPerseii3000/jev-effort-router/blob/HEAD/client.py), read by a model 2026-11-13</sub>
 
 - **[jev-engineering](https://github.com/eugeniughelbur/jev-engineering)** — Claude Code PreToolUse gate: regex hard rules and a read-only allowlist first, then one Noul and one Choice decide allow, ask or deny, so clearly safe commands skip the permission prompt. Codex, Cursor and OpenCode adapters, plus a review-router GitHub Action.
   <sub>`Plugin` · ★10+ · eugeniughelbur · `Py` · `noul` · `choice` · call site [`jev_gate.py`](https://github.com/eugeniughelbur/jev-engineering/blob/HEAD/jev_gate.py), read 2026-09-28 · ⚠ `self-submitted`</sub>
@@ -279,9 +285,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Hiep Paseo plugins](https://github.com/hieppp/hiep-paseo-plugin)** — Plugins for the Paseo agent app, three of them on Jev: a permission gate that asks a noul on whether a shell command is read-only and a choice to allow, deny or escalate it to you, an orchestrator that routes delegated tasks to a model and effort, and an MCP evaluation tool. <sub>(written by a model)</sub>
   <sub>`Plugin` · hieppp · `TS` · `noul` · `choice` · call site [`plugins/jev-permission-gate/server/jev-worker.ts`](https://github.com/hieppp/hiep-paseo-plugin/blob/HEAD/plugins/jev-permission-gate/server/jev-worker.ts), read by a model 2026-11-10 · ⚠ `no licence`</sub>
 
-- **[HiRoute](https://github.com/higress-group/HiRoute)** — Desktop router for Codex, Claude Code and other agents that sends routine turns to economical models and complex work to your primary model: a decision model such as Jev scores how simple each turn is and its category, and a trust level sets the bar a new model must clear. <sub>(written by a model)</sub>
-  <sub>`Project` · higress-group · `Rs` · `TS` · `Py` · `score` · `choice` · call site [`decision-extensions/extensions/jev-decider/jev_decider/settings.py`](https://github.com/higress-group/HiRoute/blob/HEAD/decision-extensions/extensions/jev-decider/jev_decider/settings.py), read by a model 2026-12-25 · ⚠ `vendor numbers`</sub>
-
 - **[honest-jev](https://github.com/bitskc/honest-jev)** — Guard hooks and skills for coding agents: local rules block dangerous commands with no model call, and an optional self-hosted MCP toolbox asks Jev to judge commands, pick a model tier for a task and check whether claims of finished, tested work are backed by evidence. <sub>(written by a model)</sub>
   <sub>`Plugin` · bitskc · `JS` · `noul` · `choice` · `score` · call site [`server/src/kit/jev.mjs`](https://github.com/bitskc/honest-jev/blob/HEAD/server/src/kit/jev.mjs), read by a model 2026-12-07</sub>
 
@@ -356,9 +359,6 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-cognitive-mcp](https://github.com/zhand333/jev-cognitive-mcp)** — Advisory MCP checks for coding agents: after regex rules screen commands and secrets, Jev answers nouls on whether a command is destructive, exfiltrates data or leaks a secret, picks a model tier for a task, reviews a claimed completion and reranks candidates; offline code weighs escalation. <sub>(written by a model)</sub>
   <sub>`Plugin` · zhand333 · `Py` · `noul` · `choice` · `score` · call site [`jev_kit/core.py`](https://github.com/zhand333/jev-cognitive-mcp/blob/HEAD/jev_kit/core.py), read by a model 2026-12-10 · ⚠ `marketing`</sub>
-
-- **[jev-effort-router](https://github.com/AlphaPerseii3000/jev-effort-router)** — Hermes Agent plugin that asks Jev on every turn for two choices, which model slot and which reasoning effort fit the task, then rewrites the request; a confidence guard degrades weak answers and every route or skip is recorded. <sub>(written by a model)</sub>
-  <sub>`Plugin` · AlphaPerseii3000 · `Py` · `choice` · call site [`client.py`](https://github.com/AlphaPerseii3000/jev-effort-router/blob/HEAD/client.py), read by a model 2026-11-13</sub>
 
 - **[jev-effort-router](https://github.com/hasanzaman22/jev-effort-router)** — Claude Code plugin that picks the effort level for every prompt: it asks Jev how much thinking the prompt needs and how risky it is, then runs the turn at the lowest effort that should still get it right, leaning toward more effort when Jev is unsure; the model stays the one you chose. <sub>(written by a model)</sub>
   <sub>`Plugin` · hasanzaman22 · `Py` · `score` · `noul` · call site [`jev_router/judgments.py`](https://github.com/hasanzaman22/jev-effort-router/blob/HEAD/jev_router/judgments.py), read by a model 2026-12-26</sub>

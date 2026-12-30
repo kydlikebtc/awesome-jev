@@ -315,6 +315,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev tutorial (FastCampus)](https://github.com/teddylee777/fastcampus-jev)** — 一套韩语课程，通过 OpenRouter 把 Jev 接到 DeepAgents（LangGraph）智能体上，含 13 个 notebook 和一个示例应用：Jev 负责选工具、充当护栏、拦截高风险操作，说话则交给 LLM。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · ★10+ · teddylee777 · `Py` · `choice` · `noul` · `score` · 调用点 [`jev_agent/jev.py`](https://github.com/teddylee777/fastcampus-jev/blob/HEAD/jev_agent/jev.py)，2026-12-11 模型阅读</sub>
 
+- **[Jev Voice Control](https://github.com/Ayushmaniar/jev-voice-computer-use)** — 一款 Windows 按键通话应用：按住右 Ctrl 说话，它就在前台窗口中执行操作，并用选择题询问 Jev 哪个动作和目标与你的话相符。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ★10+ · Ayushmaniar · `Py` · `choice` · 调用点 [`voice_control/core.py`](https://github.com/Ayushmaniar/jev-voice-computer-use/blob/HEAD/voice_control/core.py)，2026-12-25 模型阅读</sub>
+
 - **[Jev Workflows](https://github.com/integrate-your-mind/jev-codex-plugin)** — 面向 Codex 和 Claude Code 的插件，通过 MCP 工具把智能体的小判断交给 Jev：在现有候选中对决策分类，根据证据诊断失败的命令，检查证据是否支持“已完成”的说法及每条验收标准，或就同一状态提出类型化问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ★10+ · integrate-your-mind · `TS` · `choice` · `noul` · `score` · 调用点 [`source/jev-workflows/src/contracts.ts`](https://github.com/integrate-your-mind/jev-codex-plugin/blob/HEAD/source/jev-workflows/src/contracts.ts)，2026-11-04 模型阅读</sub>
 
@@ -441,8 +444,8 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jevalyn](https://github.com/Ray-Hughes/jevalyn)** — 给 Rails 应用的决策层：对 Jev System One API 的 Rails 原生封装。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · ray-hughes · `Rb` · 调用点 [`lib/jevalyn/configuration.rb`](https://github.com/Ray-Hughes/jevalyn/blob/HEAD/lib/jevalyn/configuration.rb)，2026-09-22 阅读</sub>
 
-- **[Jevbridge](https://github.com/tacticodotai/Jevbridge)** — 把 TypeSafe Jev 与任意 LLM 连起来的 ACP 与 MCP 适配器：在 Codex、Claude 等旁边提供电脑操作和带类型的决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
-  <sub>`插件` · ★10+ · gamesonrblx · `TS` · 调用点 [`src/types.ts`](https://github.com/tacticodotai/Jevbridge/blob/HEAD/src/types.ts)，2026-09-24 阅读</sub>
+- **[Jevbridge](https://github.com/tacticodotsi/Jevbridge)** — 把 TypeSafe Jev 与任意 LLM 连起来的 ACP 与 MCP 适配器：在 Codex、Claude 等旁边提供电脑操作和带类型的决策。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · ★10+ · gamesonrblx · `TS` · 调用点 [`src/types.ts`](https://github.com/tacticodotsi/Jevbridge/blob/HEAD/src/types.ts)，2026-09-24 阅读</sub>
 
 - **[jevcraft](https://github.com/mrubens/jevcraft)** — 从全新生存世界开始通关 Minecraft 的机器人：每一步由代码列出机器人当下真能执行的至多十五个带价格的选项（生命值和时间成本、对目标的收益、已尝试过什么），由 Jev 选出一个；另用 noul 和 score 做检查，比如建筑是否符合玩家的要求。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · mrubens · `JS` · `choice` · `noul` · `score` · 调用点 [`src/typesafe.js`](https://github.com/mrubens/jevcraft/blob/HEAD/src/typesafe.js)，2026-11-07 模型阅读</sub>
@@ -764,9 +767,6 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Skills Market](https://github.com/kangshifu1/jev-skills-market)** — 一个面向自动化、软件测试、金融研究和语音助手的技能市场，以可安装的技能形式组织；其助手入口询问 Jev 哪项已登记技能能直接服务于某个任务，普通聊天则选择无。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · kangshifu1 · `JS` · `choice` · 调用点 [`plugins/jev-assistant/skills/jev-assistant/scripts/router.mjs`](https://github.com/kangshifu1/jev-skills-market/blob/HEAD/plugins/jev-assistant/skills/jev-assistant/scripts/router.mjs)，2026-12-28 模型阅读</sub>
-
-- **[Jev Voice Control](https://github.com/Ayushmaniar/jev-voice-computer-use)** — 一款 Windows 按键通话应用：按住右 Ctrl 说话，它就在前台窗口中执行操作，并用选择题询问 Jev 哪个动作和目标与你的话相符。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · Ayushmaniar · `Py` · `choice` · 调用点 [`voice_control/core.py`](https://github.com/Ayushmaniar/jev-voice-computer-use/blob/HEAD/voice_control/core.py)，2026-12-25 模型阅读</sub>
 
 - **[Jev 棋馆 (gomoku)](https://github.com/tripodxu/board-games)** — 一个五子棋对弈网站，由 Jev 走子，支持自由规则和连珠禁手规则，另有本地 Rapfi WASM 引擎作为对手；一个带 D1 的 Cloudflare Worker 保存棋谱、实验归档、跨对局统计和排行榜。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · tripodxu · `TS` · `choice` · `score` · `noul` · 调用点 [`src/core/jev/client.ts`](https://github.com/tripodxu/board-games/blob/HEAD/src/core/jev/client.ts)，2026-12-22 模型阅读</sub>

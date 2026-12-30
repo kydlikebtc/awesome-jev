@@ -784,7 +784,7 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-30; a maintainer has not yet read the call site.
 
-- **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)**<br>
+- **[what-is-jev](https://github.com/tunahanshn09/what-is-jev)**<br>
   Independent, source-linked research on TypeSafe AI's Jev (System One), with 947 rubric-scored public repositories, recurring patterns, datasets, and bilingual documentation. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · g0runmezadam · `Py`</sub>
 

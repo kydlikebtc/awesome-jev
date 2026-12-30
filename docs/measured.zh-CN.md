@@ -778,7 +778,7 @@
 
   > 本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-30 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
-- **[what-is-jev](https://github.com/g0runmezadam/what-is-jev)**<br>
+- **[what-is-jev](https://github.com/tunahanshn09/what-is-jev)**<br>
   关于 TypeSafe AI Jev（System One）的独立、有来源的研究，包含对 947 个公开仓库的评分。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · g0runmezadam · `Py`</sub>
 
