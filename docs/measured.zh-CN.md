@@ -4,7 +4,7 @@
 
 本目录收录的独立测量报告，包括有助于理解适用边界的**负面结果**。这些是原作者的测量，本仓库没有独立复现。比较结果前，请分别查看数据集、测试方法和模型版本。
 
-本目录收录的全部独立测量报告和负面结果 —— 共 139 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
+本目录收录的全部独立测量报告和负面结果 —— 共 141 条，附全部备注和警示标记，负面结果排在最前。[README](../README.zh-CN.md#实测而非宣称) 先显示负面结果，再显示精选路径[独立测量报告](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=zh)选出的条目和其余条目中靠前的几条；[站点](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=zh)列出同样这些条目，并可进一步筛选。 <sub>(机翻)</sub>
 
 ★ 以区间给出仓库的 GitHub star 数 —— ★10+、★100+、★1k+、★10k+、★100k+；没有仓库或不足 10 星的行不标区间。排序：官方优先，其次是含代码的，再按区间，最后按标题。区间只反映热度，不代表质量；最近一次从 GitHub 读到的精确数字在 [`catalog.json`](../catalog.json) 和[站点](https://kydlikebtc.github.io/awesome-jev/?lang=zh)上。 <sub>(机翻)</sub>
 
@@ -712,6 +712,12 @@
 
   > 作者发现原版 Laya 无法取代 Jev，但在另外 10,000 个产品上微调后的 Laya 三个问题都胜过 Jev（89.2%、97.6%、81.5% 对 86.9%、89.8%、51.8%）。文章发表于 Xebia 博客。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-15 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
+- **[llm-rankers](https://github.com/ielab/llm-rankers)**<br>
+  ielab 的排序库（逐点、成对、列表式和集合式的大模型重排序器），其 jev 目录在 TREC DL 2019 和 2020（BM25 前 100，nDCG@10）上逐一测试 Jev 的各种方式：列表式 score 问题达到 0.737 和 0.709，与 RankZephyr-7B 持平。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · ielab · `Py` · `score` · `choice` · `noul` · [调用点](https://github.com/ielab/llm-rankers/blob/HEAD/jev/jev_rankers.py)，2026-12-31 模型阅读</sub>
+
+  > 每次 Jev 运行都是零样本、只跑一次；基线数字抄自 RankGPT 和 RankZephyr 的论文。据 jev/README.md，score 问题在每种方式下都优于 choice 问题。默认路线是 Vercel AI Gateway。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-31 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
+
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)**<br>
   AI 生命与文明模拟：每个决策都由 Jev 做出。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>
   <sub>`基准测试` · jacquesgariepy · `TS` · [调用点](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION/blob/HEAD/legacy/source/providers.js)，2026-09-22 阅读</sub>
@@ -731,6 +737,12 @@
   <sub>`基准测试` · vclic · `Py` · [调用点](https://github.com/vclic/smoking-extraction-benchmark/blob/HEAD/smoking_eval/providers.py)，2026-09-22 阅读</sub>
 
   **注意:** `仅一次提交` · `无许可证`
+
+- **[sys1bench](https://github.com/rssr25/sys1bench)**<br>
+  一个面向类型化 System One 决策模型的基准，使用按规则标注的生成数据。它从问题措辞变化下的准确率、相对噪声的校准、选择性预测与成本、序数评分和延迟等方面测试 Jev 1.13（托管）、Laya 和 Kev（本地），并公布图表。 <sub>(模型撰写)</sub> <sub>(机翻)</sub><br>
+  <sub>`基准测试` · rssr25 · `Py` · `choice` · `score` · `noul` · [调用点](https://github.com/rssr25/sys1bench/blob/HEAD/src/sys1bench/adapters/jev_typesafe.py)，2026-12-31 模型阅读</sub>
+
+  > Laya 和 Kev 是其他决策模型，不是 Jev。Jev 经 TypeSafe API（首选路线）或 OpenRouter 调用，每次运行都必须固定 Jev 版本。README 中的图表来自 2026 年 9 月，n = 500。本条目由 AI 助手根据发现队列（issue #14）起草，于 2026-12-31 阅读了 README 和所引文件；维护者尚未亲自阅读调用点。
 
 - **[sysone-bench](https://github.com/instax-dutta/sysone-bench)**<br>
   首个独立的 System One 决策模型横评（Laya 对比 Jev）。 <sub>(项目自述)</sub> <sub>(机翻)</sub><br>

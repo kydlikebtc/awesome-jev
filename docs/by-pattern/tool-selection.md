@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 389 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 394 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 377 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 382 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -67,7 +67,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · ★10k+ · Vercel Labs · `TS` · `choice` · call site [`apps/web/lib/jev/compose.ts`](https://github.com/vercel-labs/json-render/blob/HEAD/apps/web/lib/jev/compose.ts), read 2026-09-22</sub>
 
 - **[DeepChat: agent tool-permission review](https://github.com/ThinkInAIXYZ/deepchat)** — Reviews each tool call on three axes — risk level, whether the user authorised it, and an explicit prompt-injection pressure check.
-  <sub>`Project` · ★1k+ · `TS` · `choice` · `noul` · call site [`src/main/agent/dim/review/jevPermissionQuestions.ts`](https://github.com/ThinkInAIXYZ/deepchat/blob/HEAD/src/main/agent/dim/review/jevPermissionQuestions.ts), read by a model 2026-12-10</sub>
+  <sub>`Project` · ★1k+ · `Rs` · `TS` · `choice` · call site [`native/deepchat-core/src/chat/dim/jev.rs`](https://github.com/ThinkInAIXYZ/deepchat/blob/HEAD/native/deepchat-core/src/chat/dim/jev.rs), read by a model 2026-12-31</sub>
 
 - **[hermes-jev-skills](https://github.com/kerpopule/hermes-jev-skills)** — Nine agent skills plus a CLI covering model routing, memory filtering, turn retention, one-of-many skill selection and next-action choice.
   <sub>`Plugin` · ★1k+ · `Py` · `choice` · `score` · `noul` · call site [`jevkit/client.py`](https://github.com/kerpopule/hermes-jev-skills/blob/HEAD/jevkit/client.py), read 2026-09-22 · ⚠ `measured, not adopted`</sub>
@@ -541,7 +541,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
   <sub>`Project` · ★10+ · datadog-labs · `Rs` · `choice` · call site [`crates/reflex-typesafe/src/lib.rs`](https://github.com/datadog-labs/reflex/blob/HEAD/crates/reflex-typesafe/src/lib.rs), read by a model 2026-11-12</sub>
 
 - **[RoboDiag Harness](https://github.com/yuebit/robodiag-harness)** — Diagnostic harness for ROS 2 robots in which Jev sorts each request into query, diagnosis, action or chat and, for a diagnosis, picks the next read-only evidence tool. Code requires a health test and a live measurement before a diagnosis ends, and a chat model explains the evidence. <sub>(written by a model)</sub>
-  <sub>`Project` · ★10+ · yuebit · `Py` · `choice` · call site [`robodiag_jev.py`](https://github.com/yuebit/robodiag-harness/blob/HEAD/robodiag_jev.py), read by a model 2026-11-01</sub>
+  <sub>`Project` · ★10+ · yuebit · `Py` · `choice` · call site [`src/robodiag_jev.py`](https://github.com/yuebit/robodiag-harness/blob/HEAD/src/robodiag_jev.py), read by a model 2026-11-01</sub>
 
 - **[robojev](https://github.com/lykycy123/RoboJEV)** — Two-stage JEV control of a Franka Panda in MuJoCo <sub>(upstream description)</sub>
   <sub>`Project` · ★10+ · lykycy123 · `Py` · call site [`src/jev_vla_sim/config.py`](https://github.com/lykycy123/RoboJEV/blob/HEAD/src/jev_vla_sim/config.py), read 2026-09-22</sub>
@@ -654,6 +654,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[DoomSat](https://github.com/doom-satellite/doomsat)** — Doom runs as a spacecraft payload behind a flight-software stack, and Jev is the pilot on the ground: every half second it scores each direction and the danger ahead and chooses a goal, and the ground uplinks that intent; Claude reviews each attempt. <sub>(written by a model)</sub>
   <sub>`Project` · doom-satellite · `Py` · `score` · `choice` · call site [`ground/providers.py`](https://github.com/doom-satellite/doomsat/blob/HEAD/ground/providers.py), read by a model 2026-11-25 · ⚠ `no licence`</sub>
 
+- **[Doppio](https://github.com/bigai-nlco/doppio)** — Full-duplex voice agent for macOS that listens while it speaks and works in your apps. Jev, with screenshots, picks each next desktop step from the candidates on screen or none, classifies what the request asks for, and allows or denies risky input; a reasoning LLM resolves what Jev is unsure of. <sub>(written by a model)</sub>
+  <sub>`Project` · bigai-nlco · `Py` · `choice` · call site [`doppio/providers/choices.py`](https://github.com/bigai-nlco/doppio/blob/HEAD/doppio/providers/choices.py), read by a model 2026-12-31 · ⚠ `3rd-party key`</sub>
+
 - **[dsh-agent-dispatch](https://github.com/fan56/dsh-agent-dispatch)** — Plugin for the DeepSeek dsh agent host: before a turn reaches the model it asks Jev once whether the work should be delegated and to which registered agent, and appends a short recommendation only when the verdict clears its thresholds. <sub>(written by a model)</sub>
   <sub>`Plugin` · fan56 · `TS` · `choice` · `noul` · call site [`src/index.ts`](https://github.com/fan56/dsh-agent-dispatch/blob/HEAD/src/index.ts), read by a model 2026-12-30</sub>
 
@@ -704,6 +707,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[hsom](https://github.com/gi-dellav/hsom)** — Strict-allowlist harness that runs shell commands chosen by Jev: walking a decision tree from environment.toml, Jev picks the command, subcommand, flags and path slots (choice and yes/no questions); read actions run at once, and write or destructive ones ask for confirmation. <sub>(written by a model)</sub>
   <sub>`Project` · gi-dellav · `Py` · `choice` · `noul` · call site [`src/hsom/questions.py`](https://github.com/gi-dellav/hsom/blob/HEAD/src/hsom/questions.py), read by a model 2026-11-28 · ⚠ `vendor numbers`</sub>
+
+- **[IronBee Express](https://github.com/ironbee-ai/ironbee-express)** — Goal-driven browser agent that also reviews the run: each step is one Jev choice over the page's offered controls, options and values, so model output never becomes a selector, and after the run Jev judges from the final page, API responses and backend logs whether the goal was met and why not. <sub>(written by a model)</sub>
+  <sub>`Project` · ironbee-ai · `TS` · `choice` · call site [`src/engine/jev.ts`](https://github.com/ironbee-ai/ironbee-express/blob/HEAD/src/engine/jev.ts), read by a model 2026-12-31</sub>
 
 - **[jet](https://github.com/arczhi/jet)** — A TypeSafe-native (Jev) coding agent built on Recursive LLM Context Decomposition (RLCD), with a native macOS client <sub>(upstream description)</sub>
   <sub>`Project` · arczhi · `Py` · call site [`src/jet/providers/typesafe_judge.py`](https://github.com/arczhi/jet/blob/HEAD/src/jet/providers/typesafe_judge.py), read 2026-09-24</sub>
@@ -1023,6 +1029,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[jevcumber](https://github.com/RubyBrewsday/jevcumber)** — Write Cucumber tests with just the .feature file. No step definitions — Jev (TypeSafe AI) resolves each Gherkin step and Playwright runs it. <sub>(upstream description)</sub>
   <sub>`Project` · rubybrewsday · `TS` · call site [`src/resolver.ts`](https://github.com/RubyBrewsday/jevcumber/blob/HEAD/src/resolver.ts), read 2026-09-24</sub>
 
+- **[jevdrive](https://github.com/awesamarth/jevdrive)** — Computer use for agents on macOS, as a CLI and MCP server: the agent gives a goal and Jev picks each GUI step from at most 250 accessibility-tree candidates per question or hands back, with speculative follow-up choices in the same request and a final choice on whether the goal is reached. <sub>(written by a model)</sub>
+  <sub>`Plugin` · awesamarth · `TS` · `choice` · call site [`src/decide/jev.ts`](https://github.com/awesamarth/jevdrive/blob/HEAD/src/decide/jev.ts), read by a model 2026-12-31 · ⚠ `vendor numbers`</sub>
+
 - **[jevdroid](https://github.com/antiyro/jevdroid)** — A typed Python framework for controlling Android over ADB with Jev. <sub>(upstream description)</sub>
   <sub>`Project` · antiyro · `Py` · call site [`src/jevdroid/providers/http.py`](https://github.com/antiyro/jevdroid/blob/HEAD/src/jevdroid/providers/http.py), read 2026-09-22</sub>
 
@@ -1104,6 +1113,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[ps2-ai-agent](https://github.com/opaielsheikh/ps2-ai-agent)** — Autonomous PlayStation 2 AI Agent with real-time visual telemetry HUD powered by TypeSafe Jev System One <sub>(upstream description)</sub>
   <sub>`Project` · opaielsheikh · `Py` · call site [`agent_bridge.py`](https://github.com/opaielsheikh/ps2-ai-agent/blob/HEAD/agent_bridge.py), read 2026-09-22 · ⚠ `one commit` `no licence`</sub>
 
+- **[pydantic-jev-examples](https://github.com/adtyavrdhn/pydantic-jev-examples)** — Pydantic AI capabilities made stronger with Jev: small runnable demos, one file each <sub>(upstream description)</sub>
+  <sub>`Project` · adtyavrdhn · `Py` · call site [`flappy_bird/jev_player.py`](https://github.com/adtyavrdhn/pydantic-jev-examples/blob/HEAD/flappy_bird/jev_player.py), read 2026-09-22 · ⚠ `no licence`</sub>
+
 - **[Qualixar Jev Decision Layer](https://github.com/qualixar/decision-layer)** — Plugin and local MCP server that lets an agent hand Jev one closed question at a time, such as which tool, skill or format fits, whether a draft meets its brief, or which team a request belongs to, from 55 recipes; local policy gates check each typed answer and record a receipt. <sub>(written by a model)</sub>
   <sub>`Plugin` · qualixar · `Py` · `choice` · `score` · `noul` · call site [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py), read by a model 2026-11-10</sub>
 
@@ -1151,6 +1163,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[System-One Control Bench](https://github.com/Exemocaro/System-One-Control-Bench)** — Benchmark of whether a decision model can steer an agent through small grid puzzles: Jev reads the grid as text and chooses the next move from a list, against a shortest-route solver, chat models and the open Laya model, in fixed positions and in whole games. <sub>(written by a model)</sub>
   <sub>`Benchmark` · Exemocaro · `Py` · `choice` · call site [`src/system_one_control/players/remote.py`](https://github.com/Exemocaro/System-One-Control-Bench/blob/HEAD/src/system_one_control/players/remote.py), read by a model 2026-11-29</sub>
+
+- **[system-one-chess](https://github.com/dperezcabrera/ai-chess-lab)** — Chess against Jev, TypeSafe AI's System One model, through OpenRouter. Built with the pico framework. <sub>(upstream description)</sub>
+  <sub>`Project` · dperezcabrera · `Py` · call site [`ai_chess_lab/jev.py`](https://github.com/dperezcabrera/ai-chess-lab/blob/HEAD/ai_chess_lab/jev.py), read 2026-09-22</sub>
 
 - **[terrarium](https://github.com/TheGali/terrarium)** — A sandbox where a TypeSafe System One model presses the controls of a small creature. Code runs the world. <sub>(upstream description)</sub>
   <sub>`Project` · thegali · `JS` · call site [`bench/run-jev.mjs`](https://github.com/TheGali/terrarium/blob/HEAD/bench/run-jev.mjs), read 2026-09-22</sub>

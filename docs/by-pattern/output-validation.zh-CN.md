@@ -4,11 +4,11 @@
 
 _在输出到达用户前，按评分标准检查模型产出。_
 
-这个决策的全部已收录例子 —— 共 258 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 261 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#输出校验)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#output-validation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#output-validation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 253 · 接口形态 1 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 255 · 接口形态 2 · 仅示例 0 · 独立报告 16 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -455,6 +455,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev as an LLM Safety Guardrail](https://github.com/anrgusc/llm-safe-jev)** — 一篇关于用 Jev 作为 LLM 安全护栏的论文的复现仓库：Jev 用是非题判断提示和回复是否有害，研究比较不同阈值下的输入过滤、选择性输出审查和过度拒答。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`落地案例` · anrgusc · `Py` · `noul` · 调用点 [`src/jev_repro/protocol.py`](https://github.com/anrgusc/llm-safe-jev/blob/HEAD/src/jev_repro/protocol.py)，2026-12-21 模型阅读</sub>
 
+- **[Jev Atlas](https://github.com/gorock007/jev-atlas)** — 一个关于 Jev 的独立实用指南（构建蓝图、说法核查表、只读 MCP 服务器）。作者的智能体交接脚本向 Jev 提十几个 noul 来检查每份任务简报，提一个工作量 score 并作为影子路由结论记录，再用一个 choice 判断每个工作终端在做什么。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · gorock007 · `sh` · `TS` · `noul` · `score` · `choice` · 调用点 [`handoffs/bin/jev.sh`](https://github.com/gorock007/jev-atlas/blob/HEAD/handoffs/bin/jev.sh)，2026-12-31 模型阅读</sub>
+
 - **[Jev by Example](https://github.com/ReallyArtificial/jev-by-example)** — 十个可运行的 JavaScript 智能体决策，一个文件一个：新记忆与旧记忆冲突时该改还是该留、工具返回 200 是否真的完成了任务、写入超时后该重试还是该对账、上下文分块在预算内如何取舍、压缩后的交接是否丢掉了某条禁令。Jev 只回答带类型的问题，阈值和最终提案由普通代码决定。
   <sub>`开源项目` · Really Artificial · `JS` · `choice` · `score` · `noul` · 调用点 [`src/client.mjs`](https://github.com/ReallyArtificial/jev-by-example/blob/HEAD/src/client.mjs)，2026-09-22 阅读 · ⚠ `疑似 AI 生成`</sub>
 
@@ -680,6 +683,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Juger vite, bloquer juste](https://github.com/lorenzorama/juger-vite-bloquer-juste)** — 一场演讲（IndabaX Madagascar 2026）的演示代码，展示一个遭受提示注入的邮件智能体：Jev 的 noul 把对 AI 下指令的来信隔离，并拦下偏离用户请求或泄露机密的草稿；影子配置只观察不拦截，每次运行再由 Jev 的 score 对照标准集打分。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · lorenzorama · `Py` · `noul` · 调用点 [`backend/app/guard.py`](https://github.com/lorenzorama/juger-vite-bloquer-juste/blob/HEAD/backend/app/guard.py)，2026-11-24 模型阅读</sub>
 
+- **[kblam](https://github.com/hungryboygeorge/kblam)** — 并非 Jev：一个扁平文件知识库，防止大模型智能体存入与已有发现重复或相互覆盖的发现。每条新发现都以 Jev 的请求格式与最相似的几条比较（一个关系 choice 和一个修订 noul），默认发给 OpenRouter 上 Liquid 的决策模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`Jev 替代实现` · hungryboygeorge · `Py` · `choice` · `noul` · 引用文件 [`src/kblam/decider.py`](https://github.com/hungryboygeorge/kblam/blob/HEAD/src/kblam/decider.py)，2026-12-31 模型阅读 · ⚠ `并非 Jev 本身`</sub>
+
 - **[Leash](https://github.com/CMaintz/leash)** — 对照项目 CLAUDE.md 或 AGENTS.md 中无法用 linter 检查的规则评判编程智能体的每一轮：由 Jev 回答每条规则是否被违反，Leash 告诉智能体具体违反了哪条规则，让它先改正再继续；确定性检查优先，并带有棘轮机制。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · CMaintz · `TS` · `choice` · `score` · `noul` · 调用点 [`src/provider.ts`](https://github.com/CMaintz/leash/blob/HEAD/src/provider.ts)，2026-12-27 模型阅读</sub>
 
@@ -733,6 +739,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[profanity-checker](https://github.com/4rays/profanity-checker)** — 用 Jev 检查脏话的 Cloudflare Worker。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · 4rays · `TS` · 调用点 [`src/endpoints/profanityCheck.ts`](https://github.com/4rays/profanity-checker/blob/HEAD/src/endpoints/profanityCheck.ts)，2026-09-22 阅读</sub>
+
+- **[pydantic-jev-examples](https://github.com/adtyavrdhn/pydantic-jev-examples)** — 用 Jev 增强 Pydantic AI 能力的小型可运行演示，每个一个文件。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · adtyavrdhn · `Py` · 调用点 [`flappy_bird/jev_player.py`](https://github.com/adtyavrdhn/pydantic-jev-examples/blob/HEAD/flappy_bird/jev_player.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
 
 - **[pytest-jev](https://github.com/allebee/pytest-jev)** — 给 pytest 的语义断言：测试 LLM 应用输出的含义，由 Jev 判定。 <sub>(机翻)</sub>
   <sub>`插件` · allebee · `Py` · 调用点 [`src/pytest_jev/judge.py`](https://github.com/allebee/pytest-jev/blob/HEAD/src/pytest_jev/judge.py)，2026-09-22 阅读</sub>

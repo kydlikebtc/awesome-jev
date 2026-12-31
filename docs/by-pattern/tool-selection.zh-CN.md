@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 389 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 394 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 377 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 382 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -67,7 +67,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`开源项目` · ★10k+ · Vercel Labs · `TS` · `choice` · 调用点 [`apps/web/lib/jev/compose.ts`](https://github.com/vercel-labs/json-render/blob/HEAD/apps/web/lib/jev/compose.ts)，2026-09-22 阅读</sub>
 
 - **[DeepChat: agent tool-permission review](https://github.com/ThinkInAIXYZ/deepchat)** — 从三个维度审查每次工具调用：风险等级、用户是否授权、以及一个显式的提示注入压力检查。
-  <sub>`开源项目` · ★1k+ · `TS` · `choice` · `noul` · 调用点 [`src/main/agent/dim/review/jevPermissionQuestions.ts`](https://github.com/ThinkInAIXYZ/deepchat/blob/HEAD/src/main/agent/dim/review/jevPermissionQuestions.ts)，2026-12-10 模型阅读</sub>
+  <sub>`开源项目` · ★1k+ · `Rs` · `TS` · `choice` · 调用点 [`native/deepchat-core/src/chat/dim/jev.rs`](https://github.com/ThinkInAIXYZ/deepchat/blob/HEAD/native/deepchat-core/src/chat/dim/jev.rs)，2026-12-31 模型阅读</sub>
 
 - **[hermes-jev-skills](https://github.com/kerpopule/hermes-jev-skills)** — 九个 agent 技能加一个 CLI，覆盖模型路由、记忆过滤、对话轮保留、多选一技能选择和下一步动作决策。
   <sub>`插件` · ★1k+ · `Py` · `choice` · `score` · `noul` · 调用点 [`jevkit/client.py`](https://github.com/kerpopule/hermes-jev-skills/blob/HEAD/jevkit/client.py)，2026-09-22 阅读 · ⚠ `实测后未采用`</sub>
@@ -541,7 +541,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
   <sub>`开源项目` · ★10+ · datadog-labs · `Rs` · `choice` · 调用点 [`crates/reflex-typesafe/src/lib.rs`](https://github.com/datadog-labs/reflex/blob/HEAD/crates/reflex-typesafe/src/lib.rs)，2026-11-12 模型阅读</sub>
 
 - **[RoboDiag Harness](https://github.com/yuebit/robodiag-harness)** — 面向 ROS 2 机器人的诊断工具：由 Jev 把每个请求分为查询、诊断、操作或闲聊，并在诊断时挑选下一个只读的取证工具。代码要求诊断结束前至少有一项健康测试和一次实时测量，再由聊天模型解释证据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
-  <sub>`开源项目` · ★10+ · yuebit · `Py` · `choice` · 调用点 [`robodiag_jev.py`](https://github.com/yuebit/robodiag-harness/blob/HEAD/robodiag_jev.py)，2026-11-01 模型阅读</sub>
+  <sub>`开源项目` · ★10+ · yuebit · `Py` · `choice` · 调用点 [`src/robodiag_jev.py`](https://github.com/yuebit/robodiag-harness/blob/HEAD/src/robodiag_jev.py)，2026-11-01 模型阅读</sub>
 
 - **[robojev](https://github.com/lykycy123/RoboJEV)** — 在 MuJoCo 里对 Franka Panda 做两阶段 JEV 控制。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · lykycy123 · `Py` · 调用点 [`src/jev_vla_sim/config.py`](https://github.com/lykycy123/RoboJEV/blob/HEAD/src/jev_vla_sim/config.py)，2026-09-22 阅读</sub>
@@ -654,6 +654,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[DoomSat](https://github.com/doom-satellite/doomsat)** — Doom 作为航天器载荷运行在一套飞行软件栈之后，Jev 是地面上的驾驶员：每半秒它给每个方向和前方危险打分，并选择一个目标，地面再把这个意图上传；Claude 复盘每一次尝试。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · doom-satellite · `Py` · `score` · `choice` · 调用点 [`ground/providers.py`](https://github.com/doom-satellite/doomsat/blob/HEAD/ground/providers.py)，2026-11-25 模型阅读 · ⚠ `无许可证`</sub>
 
+- **[Doppio](https://github.com/bigai-nlco/doppio)** — 一个 macOS 全双工语音智能体，边说边听，并在你的应用里操作。Jev 结合截图，从屏幕上的候选项（或「无」）中选出下一步桌面操作，判断请求要达成什么，并放行或拒绝有风险的输入；Jev 不确定时由推理大模型裁决。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · bigai-nlco · `Py` · `choice` · 调用点 [`doppio/providers/choices.py`](https://github.com/bigai-nlco/doppio/blob/HEAD/doppio/providers/choices.py)，2026-12-31 模型阅读 · ⚠ `需第三方密钥`</sub>
+
 - **[dsh-agent-dispatch](https://github.com/fan56/dsh-agent-dispatch)** — 一个 DeepSeek dsh 智能体宿主插件：在某轮对话到达模型之前，先向 Jev 询问一次这项工作是否应委派、委派给哪个已注册智能体，只有判断超过阈值时才附加一段简短建议。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · fan56 · `TS` · `choice` · `noul` · 调用点 [`src/index.ts`](https://github.com/fan56/dsh-agent-dispatch/blob/HEAD/src/index.ts)，2026-12-30 模型阅读</sub>
 
@@ -704,6 +707,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[hsom](https://github.com/gi-dellav/hsom)** — 一个严格白名单的执行框架，运行由 Jev 选出的 shell 命令：沿着 environment.toml 定义的决策树，Jev 依次选出命令、子命令、参数和路径槽（选择题和是非题）；只读操作直接运行，写入或破坏性操作需要确认。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · gi-dellav · `Py` · `choice` · `noul` · 调用点 [`src/hsom/questions.py`](https://github.com/gi-dellav/hsom/blob/HEAD/src/hsom/questions.py)，2026-11-28 模型阅读 · ⚠ `厂商自报数据`</sub>
+
+- **[IronBee Express](https://github.com/ironbee-ai/ironbee-express)** — 一个由目标驱动、并会复查运行结果的浏览器智能体：每一步都是 Jev 在页面提供的控件、选项和值之间做一次 choice，模型输出不会变成选择器；运行结束后，Jev 根据最终页面、API 响应和后端日志判断目标是否达成以及失败原因。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ironbee-ai · `TS` · `choice` · 调用点 [`src/engine/jev.ts`](https://github.com/ironbee-ai/ironbee-express/blob/HEAD/src/engine/jev.ts)，2026-12-31 模型阅读</sub>
 
 - **[jet](https://github.com/arczhi/jet)** — 原生面向 TypeSafe（Jev）的编码智能体，基于递归式 LLM 上下文分解，配有原生 macOS 客户端。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arczhi · `Py` · 调用点 [`src/jet/providers/typesafe_judge.py`](https://github.com/arczhi/jet/blob/HEAD/src/jet/providers/typesafe_judge.py)，2026-09-24 阅读</sub>
@@ -1023,6 +1029,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[jevcumber](https://github.com/RubyBrewsday/jevcumber)** — 只写 .feature 文件就能写 Cucumber 测试：无需步骤定义，由 Jev（TypeSafe AI）解析每一个 Gherkin 步骤。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · rubybrewsday · `TS` · 调用点 [`src/resolver.ts`](https://github.com/RubyBrewsday/jevcumber/blob/HEAD/src/resolver.ts)，2026-09-24 阅读</sub>
 
+- **[jevdrive](https://github.com/awesamarth/jevdrive)** — 面向智能体的 macOS 电脑操作工具，提供 CLI 和 MCP 服务器：智能体给出目标，Jev 从每题最多 250 个无障碍树候选项中选出每一步 GUI 操作或交还控制权；推测性的后续选择放在同一请求里，最后再用一个 choice 判断目标是否达成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · awesamarth · `TS` · `choice` · 调用点 [`src/decide/jev.ts`](https://github.com/awesamarth/jevdrive/blob/HEAD/src/decide/jev.ts)，2026-12-31 模型阅读 · ⚠ `厂商自报数据`</sub>
+
 - **[jevdroid](https://github.com/antiyro/jevdroid)** — 用 Jev 通过 ADB 控制 Android 的类型化 Python 框架。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · antiyro · `Py` · 调用点 [`src/jevdroid/providers/http.py`](https://github.com/antiyro/jevdroid/blob/HEAD/src/jevdroid/providers/http.py)，2026-09-22 阅读</sub>
 
@@ -1104,6 +1113,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[ps2-ai-agent](https://github.com/opaielsheikh/ps2-ai-agent)** — 自主的 PS2 AI 智能体，带实时视觉遥测 HUD。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · opaielsheikh · `Py` · 调用点 [`agent_bridge.py`](https://github.com/opaielsheikh/ps2-ai-agent/blob/HEAD/agent_bridge.py)，2026-09-22 阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
+- **[pydantic-jev-examples](https://github.com/adtyavrdhn/pydantic-jev-examples)** — 用 Jev 增强 Pydantic AI 能力的小型可运行演示，每个一个文件。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · adtyavrdhn · `Py` · 调用点 [`flappy_bird/jev_player.py`](https://github.com/adtyavrdhn/pydantic-jev-examples/blob/HEAD/flappy_bird/jev_player.py)，2026-09-22 阅读 · ⚠ `无许可证`</sub>
+
 - **[Qualixar Jev Decision Layer](https://github.com/qualixar/decision-layer)** — 插件加本地 MCP 服务器：让智能体每次把一个封闭问题交给 Jev，比如该用哪个工具、技能或格式，草稿是否符合要求，请求该归哪个团队，共 55 个配方；本地策略关卡检查每个类型化答案并记录凭据。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · qualixar · `Py` · `choice` · `score` · `noul` · 调用点 [`plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py`](https://github.com/qualixar/decision-layer/blob/HEAD/plugins/qualixar-jev-decision-layer/runtime/jev_auto/providers.py)，2026-11-10 模型阅读</sub>
 
@@ -1151,6 +1163,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[System-One Control Bench](https://github.com/Exemocaro/System-One-Control-Bench)** — 一个基准，检验决策模型能否引导智能体走完小型网格谜题：Jev 以文本形式读取网格，从列表中选出下一步，与最短路径求解器、对话模型和开源 Laya 模型对比，既测固定局面，也测完整对局。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · Exemocaro · `Py` · `choice` · 调用点 [`src/system_one_control/players/remote.py`](https://github.com/Exemocaro/System-One-Control-Bench/blob/HEAD/src/system_one_control/players/remote.py)，2026-11-29 模型阅读</sub>
+
+- **[system-one-chess](https://github.com/dperezcabrera/ai-chess-lab)** — 通过 OpenRouter 与 Jev 下国际象棋。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · dperezcabrera · `Py` · 调用点 [`ai_chess_lab/jev.py`](https://github.com/dperezcabrera/ai-chess-lab/blob/HEAD/ai_chess_lab/jev.py)，2026-09-22 阅读</sub>
 
 - **[terrarium](https://github.com/TheGali/terrarium)** — 一个沙盒：System One 模型按下小生物的操控键，代码负责其余。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · thegali · `JS` · 调用点 [`bench/run-jev.mjs`](https://github.com/TheGali/terrarium/blob/HEAD/bench/run-jev.mjs)，2026-09-22 阅读</sub>

@@ -4,7 +4,7 @@
 
 Independent measurement reports in the catalogue, including **negative results** that help explain where an approach fails. These are the original authors' measurements; this repository has not independently reproduced them. Check each report's dataset, method and model version before comparing results.
 
-Every independent measurement report and negative result in the catalogue — 139 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
+Every independent measurement report and negative result in the catalogue — 141 rows — with every note and caveat tag, the negative results first. [The README](../README.md#measured-not-claimed) shows those, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path and the first few others; [the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en) lists the same rows and can filter them further.
 
 ★ gives a repository's GitHub stars as a band — ★10+, ★100+, ★1k+, ★10k+ and ★100k+; rows with no repository or under 10 stars show no band. Rows run official first, then with code, then by band, then by title. A band is a popularity signal, not a quality verdict; the exact count, as last read from GitHub, is in [`catalog.json`](../catalog.json) and on [the site](https://kydlikebtc.github.io/awesome-jev/?lang=en).
 
@@ -718,6 +718,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > The author finds stock Laya cannot replace Jev, but Laya fine-tuned on 10,000 other products beats Jev on all three questions (89.2%, 97.6% and 81.5% against 86.9%, 89.8% and 51.8%). Written up on the Xebia blog. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-15; a maintainer has not yet read the call site.
 
+- **[llm-rankers](https://github.com/ielab/llm-rankers)**<br>
+  The ielab ranking library (pointwise, pairwise, listwise and setwise LLM re-rankers) with a jev folder that tests Jev in each mode on TREC DL 2019 and 2020 (BM25 top 100, nDCG@10): listwise score questions reach 0.737 and 0.709, level with RankZephyr-7B. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · ielab · `Py` · `score` · `choice` · `noul` · [call site](https://github.com/ielab/llm-rankers/blob/HEAD/jev/jev_rankers.py), read by a model 2026-12-31</sub>
+
+  > Every Jev run is zero-shot and run once; baseline figures are copied from the RankGPT and RankZephyr papers. Score questions beat choice questions in every mode, per jev/README.md. The default route is Vercel AI Gateway. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-31; a maintainer has not yet read the call site.
+
 - **[origin-civilization](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION)**<br>
   AI life-and-civilization simulation: TypeSafe Jev makes every decision (typed, probabilistic, auditable); LLMs plan — OpenAI-compatible APIs, local models (Ollama, LM Studio), Claude Code, Codex. <sub>(upstream description)</sub><br>
   <sub>`Benchmark` · jacquesgariepy · `TS` · [call site](https://github.com/JacquesGariepy/ORIGIN-CIVILIZATION/blob/HEAD/legacy/source/providers.js), read 2026-09-22</sub>
@@ -737,6 +743,12 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
   <sub>`Benchmark` · vclic · `Py` · [call site](https://github.com/vclic/smoking-extraction-benchmark/blob/HEAD/smoking_eval/providers.py), read 2026-09-22</sub>
 
   **Caveats:** `one commit` · `no licence`
+
+- **[sys1bench](https://github.com/rssr25/sys1bench)**<br>
+  A benchmark for typed System One decision models on generated, policy-labelled data. It runs Jev 1.13 (hosted), Laya and Kev (local) on accuracy across question wordings, calibration relative to noise, selective prediction and cost, ordinal scores and latency, and publishes the figures. <sub>(written by a model)</sub><br>
+  <sub>`Benchmark` · rssr25 · `Py` · `choice` · `score` · `noul` · [call site](https://github.com/rssr25/sys1bench/blob/HEAD/src/sys1bench/adapters/jev_typesafe.py), read by a model 2026-12-31</sub>
+
+  > Laya and Kev are other decision models, not Jev. Jev runs through TypeSafe's API, the preferred route, or OpenRouter's, and each run must pin a Jev version. The README's figures are from September 2026, n = 500. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-12-31; a maintainer has not yet read the call site.
 
 - **[sysone-bench](https://github.com/instax-dutta/sysone-bench)**<br>
   First independent head-to-head benchmark of System One decision models (Laya vs Jev) on byte-identical inputs <sub>(upstream description)</sub><br>

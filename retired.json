@@ -924,6 +924,72 @@
     "notes_zh": "2026-11-12 退役：自 2026-11-02 起每周检查都无法访问该仓库（最近一次为 2026-11-11）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
   },
   {
+    "slug": "jauvex",
+    "title": "Jauvex",
+    "summary": "Electron desktop app for running Claude Code, Codex and Grok sessions side by side by voice: Jev makes the voice channel's quick decisions, such as whether an utterance is small talk, whether the user wants to restart or is pausing, and which folder or agent they mean.",
+    "summary_source": "model-written",
+    "summary_zh": "一个 Electron 桌面应用，用语音并排操作 Claude Code、Codex 和 Grok 会话：语音通道的快速决定由 Jev 作出，例如一句话是不是闲聊、用户是想重来还是在停顿、指的是哪个文件夹或智能体。",
+    "url": "https://github.com/reindent/jauvex",
+    "kind": "project",
+    "patterns": [
+      "intent-routing",
+      "classification"
+    ],
+    "question_types": [
+      "choice",
+      "noul"
+    ],
+    "platforms": [
+      "typesafe-api",
+      "claude-code"
+    ],
+    "author": {
+      "name": "reindent",
+      "url": "https://github.com/reindent"
+    },
+    "repo_license": "Apache-2.0",
+    "repo_created_at": "2026-10-23T22:59:37Z",
+    "repo_pushed_at": "2026-12-03T00:20:16Z",
+    "repo_commits": 76,
+    "languages": [
+      "typescript"
+    ],
+    "evidence": {
+      "path": "electron/jev.ts",
+      "matched": [
+        "const body = JSON.stringify({ state, model: process.env.JEV_MODEL || 'jev-latest', questions });"
+      ],
+      "model_read_on": "2026-12-12"
+    },
+    "notes": "Retired 2026-12-31: the repository has not resolved in any weekly check since 2026-12-24 (last on 2026-12-30) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-31 退役：自 2026-12-24 起每周检查都无法访问该仓库（最近一次为 2026-12-30）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      },
+      {
+        "catalog": "onlyoasis/awesome-jev-cases",
+        "url": "https://github.com/onlyoasis/awesome-jev-cases"
+      },
+      {
+        "catalog": "robokrunch/awesome-jev",
+        "url": "https://github.com/robokrunch/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-12-12",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-30",
+    "link_status": 404,
+    "stars": 6
+  },
+  {
     "slug": "jev-advisor-gateway",
     "title": "Jev Advisor Gateway",
     "summary": "Local gateway between a coding agent (Codex, Claude Code, OpenCode, Kilo, Gemini CLI, Devin) and its model: Jev chooses the agent's next tool and answers noul questions about it, the session model writes arguments and the answer, and when Jev is unsure an optional read-only advisor adds a note.",
@@ -1151,6 +1217,66 @@
     "link_status": 404,
     "notes": "Retired 2026-11-05: the repository has not resolved in any weekly check since 2026-10-26 (last on 2026-11-04) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
     "notes_zh": "2026-11-05 退役：自 2026-10-26 起每周检查都无法访问该仓库（最近一次为 2026-11-04）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。"
+  },
+  {
+    "slug": "jev-claud",
+    "title": "jev-claud",
+    "summary": "Claude Code plugin and Python library that keeps noise out of the agent's context and splits AI work: Jev answers the typed choice, yes/no, score and ranking questions code branches on, after a free local heuristic settles the obvious ones, and the session's LLM writes text for people.",
+    "summary_source": "model-written",
+    "summary_zh": "一个 Claude Code 插件和 Python 库，把噪音挡在智能体上下文之外，并拆分 AI 的工作：代码据以分支的类型化选择题、是非题、评分题和排序题交给 Jev，免费的本地启发式先处理明显的情况；给人看的文字由会话里的 LLM 来写。",
+    "url": "https://github.com/thiago-lage/jev-claud",
+    "kind": "plugin",
+    "patterns": [
+      "classification"
+    ],
+    "question_types": [
+      "noul",
+      "choice",
+      "score"
+    ],
+    "platforms": [
+      "typesafe-api",
+      "claude-code",
+      "mcp"
+    ],
+    "author": {
+      "name": "thiago-lage",
+      "url": "https://github.com/thiago-lage"
+    },
+    "repo_license": "MIT",
+    "repo_created_at": "2026-10-15T04:22:48Z",
+    "repo_pushed_at": "2026-11-17T02:49:34Z",
+    "repo_commits": 76,
+    "languages": [
+      "python"
+    ],
+    "evidence": {
+      "path": "src/jev_claud/backends/jev.py",
+      "matched": [
+        "DEFAULT_MODEL = \"jev-latest\"",
+        "\"\"\"Envia perguntas ao endpoint System One do TypeSafe via `typesafe-sdk`."
+      ],
+      "model_read_on": "2026-11-30"
+    },
+    "notes": "Retired 2026-12-31: the repository has not resolved in any weekly check since 2026-12-23 (last on 2026-12-30) — deleted, renamed without a redirect, or made private. Kept here so the reference stays searchable.",
+    "notes_zh": "2026-12-31 退役：自 2026-12-23 起每周检查都无法访问该仓库（最近一次为 2026-12-30）—— 已删除、改名且无跳转，或转为私有。保留于此，以便这条引用仍可检索。",
+    "sources": [
+      {
+        "catalog": "sibling-list aggregate (docs/sibling-lists.txt)",
+        "url": "https://github.com/kydlikebtc/awesome-jev/blob/main/docs/sibling-lists.txt"
+      },
+      {
+        "catalog": "Omrigotlieb/awesome-jev",
+        "url": "https://github.com/Omrigotlieb/awesome-jev"
+      }
+    ],
+    "license": "CC0-1.0",
+    "first_seen": "2026-11-30",
+    "zh_machine": true,
+    "has_code": true,
+    "checked": "2026-12-30",
+    "link_status": 404,
+    "stars": 2
   },
   {
     "slug": "jev-curate",
