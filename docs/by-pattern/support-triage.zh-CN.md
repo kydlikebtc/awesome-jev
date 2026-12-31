@@ -4,11 +4,11 @@
 
 _按意图和紧急度路由支持工单与会话。_
 
-这个决策的全部已收录例子 —— 共 39 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 41 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#support-triage)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#support-triage)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 34 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 36 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -65,6 +65,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[BizzJev](https://github.com/havietkok-sys/BizzJev)** — 一个针对客户消息的语义闸门实验项目：把文本和所有启用的闸门一次性发给 Jev，每个闸门是一个是非题，再用业务阈值把概率映射为 NO、REVIEW 或 YES；另有一个流水线客户端询问路由、紧急程度以及客户是否想取消。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · havietkok-sys · `C#` · `choice` · `score` · `noul` · 调用点 [`src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs`](https://github.com/havietkok-sys/BizzJev/blob/HEAD/src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs)，2026-12-26 模型阅读 · ⚠ `无许可证`</sub>
 
+- **[BotStory](https://github.com/Incluwin/BotStory)** — 一个 MapleStory v83 服务器，其中自主行动的同伴、居民和市民可以向 Jev 请求可选的类型化判断：没有分类器匹配的聊天意图、对交易报价和组队任务提问的回复、Director 的下一步行动和练级地图、新角色名以及玩家举报。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Incluwin · `Java` · `choice` · `noul` · `score` · 调用点 [`src/main/java/server/agents/integration/typesafe/TypeSafeSettings.java`](https://github.com/Incluwin/BotStory/blob/HEAD/src/main/java/server/agents/integration/typesafe/TypeSafeSettings.java)，2026-12-31 模型阅读</sub>
+
 - **[Building with Jev and System One Models](https://github.com/apurvamisra/system_one_model_course)** — Apurva Misra 的 O'Reilly Jev 课程配套 Jupyter 笔记本：八个笔记本通过 TypeSafe 的 Python SDK 发送 choice、score 和 noul 问题，构建客服分诊策略，就截图提问，对检索到的文档重排序，并把两个 Jev 版本与 OpenAI 的 Decisions 和 Responses API 对比。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · apurvamisra · `Py` · `choice` · `score` · `noul` · 调用点 [`notebooks/01_output_types.ipynb`](https://github.com/apurvamisra/system_one_model_course/blob/HEAD/notebooks/01_output_types.ipynb)，2026-12-24 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
 
@@ -118,6 +121,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-review (cntryl)](https://github.com/cntryl/jev-review)** — 一个本地命令行工具，用 Jev 进行类型化评审，涵盖代码、找 bug、性能优化、文档和 GitHub issue：每种模式都向 Jev 提固定的是非、选择和打分问题（例如测试强度、失败原子性），并把待办分诊批量归入 P0 至 P3 并打标签。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · cntryl · `TS` · `noul` · `choice` · `score` · 调用点 [`src/jev.ts`](https://github.com/cntryl/jev-review/blob/HEAD/src/jev.ts)，2026-12-16 模型阅读</sub>
+
+- **[jev-tools](https://github.com/CMaintz/jev-tools)** — 三个共用同一客户端的 Jev 工具组成的单体仓库：一个在智能体调用工具前审查（允许、拦截或挂起）的守卫，一个给 issue 打标签、定优先级、分派和去重的 GitHub Action，以及一个给 JSONL 或 CSV 行追加类型化列的 CLI。Jev 不确定的回答交给人或大模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · CMaintz · `TS` · 调用点 [`packages/triage/src/triage.ts`](https://github.com/CMaintz/jev-tools/blob/HEAD/packages/triage/src/triage.ts)，2026-12-31 模型阅读</sub>
 
 - **[jev-triage](https://github.com/boldbug1/jev-triage)** — 按紧急程度给消息排序的 Go 命令行工具：每条消息发一次 Jev 请求，问一个类型 choice（bug、计费、功能请求、账户、其他）、一个 0–3 的紧急程度 score，以及一个“发信人是否显得沮丧”的 noul。类别置信度低于 0.8 的消息放进人工复核列表。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · boldbug1 · `Go` · 调用点 [`main.go`](https://github.com/boldbug1/jev-triage/blob/HEAD/main.go)，2026-09-24 阅读</sub>

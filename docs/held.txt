@@ -12,9 +12,3 @@
 # or changed, a line in declined.txt, or nothing to do, and deletes its line in
 # the same pull request. Nobody else is waited for. A line whose candidate is
 # catalogued or declined is shown as settled until the upkeep deletes it.
-gm2211/jev-polls  # the repository returned 404 on 2026-12-26 (deleted or made private), so its code could not be read
-CMaintz/jev-tools  # monorepo that the catalogued jev-guard-cmaintz moved into (that repository is archived and points to packages/guard here), with two more Jev tools; decide whether to move that row here or add a row
-hungryboygeorge/kblam  # its decider speaks Jev's request shape but defaults to a Liquid decision model on OpenRouter; the old [jev] config table was renamed to [decider], and no Jev preset is shipped
-netcode001/jev  # unofficial information hub site about Jev; its only Jev call is a worker that proxies the site's own demo requests to TypeSafe
-gorock007/jev-atlas  # mainly an independent field-guide website about Jev; its one Jev caller, handoffs/bin/jev.sh, is an optional advisory helper that routes and triages the author's own agent handoffs, so it is unclear whether the repository is a project row or a reference site
-ayushchauhan9389/fast-jev-compaction  # its README says it is a fork of the catalogued tamaratran/fast-jev-compaction; unclear whether it adds enough of its own to be a separate row

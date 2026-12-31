@@ -4,11 +4,11 @@
 
 _Route support tickets and conversations by intent and urgency._
 
-Every catalogued example of this decision — 39 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 41 of them. The same rows, with caveats, are in [the index](../../README.md#support-triage); [the site](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#support-triage): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 34 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 1 · call site 36 · wire shape 0 · example only 0 · independent reports 3 · negative results 0 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -65,6 +65,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[BizzJev](https://github.com/havietkok-sys/BizzJev)** — Experimental lab for semantic gates on customer messages: it sends the text and every active gate to Jev in one request, each gate a yes/no question, and maps the probabilities to NO, REVIEW or YES with business thresholds; a pipeline client also asks routing, urgency and cancellation. <sub>(written by a model)</sub>
   <sub>`Project` · havietkok-sys · `C#` · `choice` · `score` · `noul` · call site [`src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs`](https://github.com/havietkok-sys/BizzJev/blob/HEAD/src/BizzJev.Lab/Infrastructure/TypeSafe/DecisionPipelineClient.cs), read by a model 2026-12-26 · ⚠ `no licence`</sub>
 
+- **[BotStory](https://github.com/Incluwin/BotStory)** — A MapleStory v83 server whose autonomous companions, residents and citizens can ask Jev for optional typed judgments: the intent of chat no classifier matched, replies to trade offers and party-quest questions, the Director's next action and training map, new character names and player reports. <sub>(written by a model)</sub>
+  <sub>`Project` · Incluwin · `Java` · `choice` · `noul` · `score` · call site [`src/main/java/server/agents/integration/typesafe/TypeSafeSettings.java`](https://github.com/Incluwin/BotStory/blob/HEAD/src/main/java/server/agents/integration/typesafe/TypeSafeSettings.java), read by a model 2026-12-31</sub>
+
 - **[Building with Jev and System One Models](https://github.com/apurvamisra/system_one_model_course)** — Jupyter companion to Apurva Misra's O'Reilly course on Jev: eight notebooks send choice, score and noul questions through TypeSafe's Python SDK, build a support-triage policy, ask about screenshots, rerank retrieved documents and compare two Jev versions with OpenAI's Decisions and Responses APIs. <sub>(written by a model)</sub>
   <sub>`Tutorial` · apurvamisra · `Py` · `choice` · `score` · `noul` · call site [`notebooks/01_output_types.ipynb`](https://github.com/apurvamisra/system_one_model_course/blob/HEAD/notebooks/01_output_types.ipynb), read by a model 2026-12-24 · ⚠ `one commit` `no licence`</sub>
 
@@ -118,6 +121,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-review (cntryl)](https://github.com/cntryl/jev-review)** — Local CLI that runs typed Jev reviews of code, bug hunts, optimisations, documents and GitHub issues: for each mode it asks Jev fixed yes/no, choice and score questions, such as test strength or failure atomicity, and batches backlog triage into P0 to P3 with labels. <sub>(written by a model)</sub>
   <sub>`Project` · cntryl · `TS` · `noul` · `choice` · `score` · call site [`src/jev.ts`](https://github.com/cntryl/jev-review/blob/HEAD/src/jev.ts), read by a model 2026-12-16</sub>
+
+- **[jev-tools](https://github.com/CMaintz/jev-tools)** — Monorepo of three Jev tools on one shared client: a guard that vets an agent's tool calls (allow, block or hold), a GitHub Action that labels, prioritises, routes and dedupes issues, and a CLI that adds typed columns to JSONL or CSV rows. Answers Jev is unsure of go to a person or an LLM. <sub>(written by a model)</sub>
+  <sub>`Project` · CMaintz · `TS` · call site [`packages/triage/src/triage.ts`](https://github.com/CMaintz/jev-tools/blob/HEAD/packages/triage/src/triage.ts), read by a model 2026-12-31</sub>
 
 - **[jev-triage](https://github.com/boldbug1/jev-triage)** — Go command-line tool that sorts messages by urgency: one Jev request per message asks a choice of kind (bug, billing, feature request, account, other), a 0–3 urgency score and a noul on whether the sender sounds frustrated. Below 0.8 category confidence a message goes to a review-by-hand list. <sub>(written by a model)</sub>
   <sub>`Project` · boldbug1 · `Go` · call site [`main.go`](https://github.com/boldbug1/jev-triage/blob/HEAD/main.go), read 2026-09-24</sub>
