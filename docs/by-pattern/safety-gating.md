@@ -4,11 +4,11 @@
 
 _Decide whether an action is safe to run. Defence in depth, never a security boundary._
 
-Every catalogued example of this decision — 272 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 275 of them. The same rows, with caveats, are in [the index](../../README.md#safety-gating); [the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#safety-gating): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 262 · wire shape 6 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 265 · wire shape 6 · example only 0 · independent reports 18 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -437,6 +437,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[hush](https://github.com/emreozyoruk/hush)** — Issue triage that stays quiet when it isn't sure. Calibrated labels, spam and duplicate detection — with abstention. <sub>(upstream description)</sub>
   <sub>`Project` · emreozyoruk · `JS` · call site [`src/jev.js`](https://github.com/emreozyoruk/hush/blob/HEAD/src/jev.js), read 2026-09-22</sub>
 
+- **[JADE (Adaptive Decision Governance)](https://github.com/vahidkaargar/jade-decision-governance)** — Runtime that sits between Claude Code and Jev so a coding agent cannot treat a model's answer as permission: it asks Jev whether an action is right, journals every call, and lets policy rules rather than the probability decide what proceeds. <sub>(written by a model)</sub>
+  <sub>`Project` · vahidkaargar · `Py` · `choice` · `score` · `noul` · call site [`jade/adapter.py`](https://github.com/vahidkaargar/jade-decision-governance/blob/HEAD/jade/adapter.py), read by a model 2027-01-01</sub>
+
 - **[jev (Claude Code plugin, zachshallbetter)](https://github.com/zachshallbetter/claude-jev)** — Claude Code plugin that sorts, triages, flags or scores piles of text with Jev using presets or your own questions, calibrates thresholds on labelled examples, and optionally sizes each prompt to suggest a model and auto-approves Bash commands Jev is sure are routine. <sub>(written by a model)</sub>
   <sub>`Plugin` · zachshallbetter · `Py` · `choice` · `noul` · `score` · call site [`skills/jev/scripts/jev.py`](https://github.com/zachshallbetter/claude-jev/blob/HEAD/skills/jev/scripts/jev.py), read by a model 2026-12-16</sub>
 
@@ -689,6 +692,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[mastra-jev-moderation](https://github.com/CodeAlive-AI/mastra-jev-moderation)** — Input moderation for Mastra agents on TypeSafe Jev — one file <sub>(upstream description)</sub>
   <sub>`Project` · codealive-ai · `TS` · call site [`jev-moderation.ts`](https://github.com/CodeAlive-AI/mastra-jev-moderation/blob/HEAD/jev-moderation.ts), read 2026-09-22</sub>
 
+- **[mbc2 (AI video censor and auto-cutter)](https://github.com/Khalil-Alturk/mbc2)** — Self-hosted Rust desktop app that makes local videos family-friendly: Jev answers yes/no questions about sampled frames against plain-English criteria such as nudity or kissing, and FFmpeg cuts the flagged shots at shot boundaries. <sub>(written by a model)</sub>
+  <sub>`Project` · Khalil-Alturk · `Rs` · `noul` · call site [`src/provider.rs`](https://github.com/Khalil-Alturk/mbc2/blob/HEAD/src/provider.rs), read by a model 2027-01-01</sub>
+
 - **[Mechanical Jev](https://github.com/Lasimeri/Mechanical-Jev)** — Rust client, command line and terminal interface for System One questions. Besides one-off queries, its gate acts, asks for review or escalates on each answer, label and rank run questions over many inputs, and a Claude Code hook asks you before a shell command it reads as risky. <sub>(written by a model)</sub>
   <sub>`SDK` · Lasimeri · `Rs` · `noul` · `choice` · `score` · call site [`src/client.rs`](https://github.com/Lasimeri/Mechanical-Jev/blob/HEAD/src/client.rs), read by a model 2026-11-17 · ⚠ `vendor numbers`</sub>
 
@@ -724,6 +730,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[PasteGuard](https://github.com/Ryankapa/PasteGuard)** — Windows tray agent that stops ClickFix attacks: when you copy text that looks like a command, it asks Jev whether it is a ClickFix attack, turns the probability into a 0-100 risk score, and removes the command from the clipboard when the score reaches your threshold. <sub>(written by a model)</sub>
   <sub>`Project` · Ryankapa · `C#` · `noul` · call site [`src/PasteGuard/JevClient.cs`](https://github.com/Ryankapa/PasteGuard/blob/HEAD/src/PasteGuard/JevClient.cs), read by a model 2026-12-14</sub>
+
+- **[PermitMCP](https://github.com/qinpei-dev/permit-mcp)** — MCP server that lets an agent ask Jev to pick one of several skills or judge whether a local file operation should go ahead, while hard rules decide whether a tool may run; the model cannot override a denial or an approval requirement. <sub>(written by a model)</sub>
+  <sub>`Plugin` · qinpei-dev · `Py` · `choice` · call site [`src/jev/typesafe.py`](https://github.com/qinpei-dev/permit-mcp/blob/HEAD/src/jev/typesafe.py), read by a model 2027-01-01</sub>
 
 - **[pi-jev-code](https://github.com/KamilPostrozny/pi-jev-code)** — Single-agent Pi coding coprocessor with Jev semantic gates, baseline-to-current diff review, and append-only observability telemetry. <sub>(upstream description)</sub>
   <sub>`Project` · kamilpostrozny · `TS` · call site [`src/index.ts`](https://github.com/KamilPostrozny/pi-jev-code/blob/HEAD/src/index.ts), read 2026-09-22</sub>

@@ -4,11 +4,11 @@
 
 _Score quality, risk or relevance on an ordered scale._
 
-Every catalogued example of this decision — 275 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 277 of them. The same rows, with caveats, are in [the index](../../README.md#content-scoring); [the site](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#content-scoring): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 266 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 268 · wire shape 5 · example only 0 · independent reports 15 · negative results 1 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -364,6 +364,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Antibait](https://github.com/mormonnegro/antibait)** — Chrome and Brave extension that hides ragebait and clickbait on X, Reddit, YouTube and other sites: Jev answers four to six yes/no questions about each post's tone plus a topic choice, and a small personal filter on local embeddings learns from what you mark. <sub>(written by a model)</sub>
   <sub>`Project` · mormonnegro · `JS` · `noul` · `choice` · call site [`src/lib/jev.js`](https://github.com/mormonnegro/antibait/blob/HEAD/src/lib/jev.js), read by a model 2026-12-25 · ⚠ `no licence`</sub>
+
+- **[Apartment Hunter](https://github.com/itsmartinwho/apartment-hunter)** — Apartment search across StreetEasy and Zillow that ranks listings for the user: Jev scores photo qualities such as views, light, windows, renovation and space, and answers yes/no checks, feeding a ranking the user tunes with sliders. <sub>(written by a model)</sub>
+  <sub>`Project` · itsmartinwho · `Py` · `score` · `noul` · call site [`apartment_hunter/jev.py`](https://github.com/itsmartinwho/apartment-hunter/blob/HEAD/apartment_hunter/jev.py), read by a model 2027-01-01</sub>
 
 - **[arxiv-jev-digest](https://github.com/monkeypox966/arxiv-jev-digest)** — Daily arXiv digest that asks Jev one noul per configured interest and one per exclusion about each new paper, keeps the papers that clear the thresholds and then has another model summarise them. It runs on a schedule in GitHub Actions. <sub>(written by a model)</sub>
   <sub>`Project` · monkeypox966 · `Py` · `noul` · call site [`src/arxiv_digest/clients.py`](https://github.com/monkeypox966/arxiv-jev-digest/blob/HEAD/src/arxiv_digest/clients.py), read by a model 2026-11-22</sub>
@@ -727,6 +730,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — Jev-powered model-judged permission gate for OMP (TypeSafe System One) <sub>(upstream description)</sub>
   <sub>`Project` · strml · `TS` · call site [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts), read 2026-09-22 · ⚠ `archived`</sub>
+
+- **[OneClip](https://github.com/janmm97/oneclip)** — Open-source video clipper that turns long videos, podcasts and streams into short captioned clips: Jev scores the hooks of candidate clips from the transcript to rank the highlights worth cutting. <sub>(written by a model)</sub>
+  <sub>`Project` · janmm97 · `TS` · `choice` · `score` · `noul` · call site [`packages/core/src/one/client.ts`](https://github.com/janmm97/oneclip/blob/HEAD/packages/core/src/one/client.ts), read by a model 2027-01-01</sub>
 
 - **[openevals](https://github.com/memovai/openevals)** — Online evaluation for agents: it grades every trace and every tool call or LLM step of production traffic with Jev questions, such as whether a step made progress or stayed on task, and writes the scores back into Langfuse. Unsure answers can go to Claude for a second opinion. <sub>(written by a model)</sub>
   <sub>`Project` · memovai · `TS` · `noul` · `score` · `choice` · call site [`src/eval/jev.ts`](https://github.com/memovai/openevals/blob/HEAD/src/eval/jev.ts), read by a model 2026-12-19</sub>

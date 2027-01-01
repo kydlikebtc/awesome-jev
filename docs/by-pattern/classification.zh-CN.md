@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 380 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 383 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 365 · 接口形态 6 · 仅示例 0 · 独立报告 42 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 368 · 接口形态 6 · 仅示例 0 · 独立报告 42 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -716,6 +716,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev vs. the right baselines](https://github.com/ickma2311/jev-baselines-eval)** — 两项预注册的独立研究：Jev 以 choice 在 CLINC150 和 Banking77 上分类客户意图，作为升级级联的关卡，与小型和前沿大模型以及有监督编码器对比；第二项研究检验在提示注入下，Jev 的置信度能否区分被劫持的决策和抵抗住的决策。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · ickma2311 · `Py` · `choice` · `noul` · 调用点 [`code/common.py`](https://github.com/ickma2311/jev-baselines-eval/blob/HEAD/code/common.py)，2026-11-10 模型阅读</sub>
 
+- **[Jev workshop exercises](https://github.com/jaimebuelta/jev-workshop)** — 为 2026 年 10 月 24 日一场 Jev 工作坊准备的练习：脚本让 Jev 用选择、打分和是非问题筛选恐怖电影、检查一张图片，并在一个简单智能体中核实电影。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · jaimebuelta · `Py` · `choice` · `score` · `noul` · 调用点 [`horror_movies/one/filter_movies_1984.py`](https://github.com/jaimebuelta/jev-workshop/blob/HEAD/horror_movies/one/filter_movies_1984.py)，2027-01-01 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[Jev World Map](https://github.com/TheHazeEffect/jev-world-map)** — 输入一个是非陈述，例如"靠左行驶"，Cloudflare Worker 就在一次请求中为每个国家各提一个问题，让 Jev 根据该国数据判断这一陈述对 193 个联合国会员国是否成立；地图按回答为各国着色，并按置信度调整深浅。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · TheHazeEffect · `JS` · `noul` · 调用点 [`worker/jev.js`](https://github.com/TheHazeEffect/jev-world-map/blob/HEAD/worker/jev.js)，2026-12-22 模型阅读 · ⚠ `仅一次提交`</sub>
 
@@ -956,6 +959,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Mastering TypeSafe Jev (companion code)](https://github.com/udooz/mastering-jev-and-kev-book)** — 一本书的配套代码，讲如何把软件中的小判断交给 Jev：每章都附可运行的 Python 代码和小项目，在同一个向 Jev 提类型化问题的共享决策客户端上，搭建两个综合项目，其中包括一个分诊系统。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · udooz · `Py` · `noul` · `choice` · `score` · 调用点 [`capstone-project/src/triage/jev_client.py`](https://github.com/udooz/mastering-jev-and-kev-book/blob/HEAD/capstone-project/src/triage/jev_client.py)，2026-12-16 模型阅读</sub>
 
+- **[mbc2 (AI video censor and auto-cutter)](https://github.com/Khalil-Alturk/mbc2)** — 一款自托管的 Rust 桌面应用，让本地视频适合全家观看：Jev 按照裸露、接吻等通俗英文标准对抽样帧回答是非问题，再由 FFmpeg 在镜头边界剪掉被标记的镜头。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · Khalil-Alturk · `Rs` · `noul` · 调用点 [`src/provider.rs`](https://github.com/Khalil-Alturk/mbc2/blob/HEAD/src/provider.rs)，2027-01-01 模型阅读</sub>
+
 - **[Mechanical Jev](https://github.com/Lasimeri/Mechanical-Jev)** — 面向 System One 问题的 Rust 客户端、命令行和终端界面。除单次查询外，gate 按每个回答决定执行、送审或上报，label 和 rank 对大量输入批量提问，还有一个 Claude Code 钩子会在它判断为危险的 shell 命令执行前先问你。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · Lasimeri · `Rs` · `noul` · `choice` · `score` · 调用点 [`src/client.rs`](https://github.com/Lasimeri/Mechanical-Jev/blob/HEAD/src/client.rs)，2026-11-17 模型阅读 · ⚠ `厂商自报数据`</sub>
 
@@ -1078,6 +1084,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Smart Actions for Eidos](https://github.com/eidos-space/eidos-smart-actions-plugin)** — 一个 Eidos 插件，用于对表格行执行可复用的操作：你选择输入字段、定义规则并指定输出字段，Jev 对请求分类、标记紧急程度并给反馈打分，把答案写回 .eidos 文件。也可让对话模型起草操作供你审阅。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · eidos-space · `TS` · `choice` · `noul` · `score` · 调用点 [`src/core.ts`](https://github.com/eidos-space/eidos-smart-actions-plugin/blob/HEAD/src/core.ts)，2026-12-20 模型阅读</sub>
+
+- **[SmartDoc Vision](https://github.com/ImYoyoData/smart-doc-vision)** — 一个用 Go 和 Vue 构建的档案与图档审核平台：除通用大模型外，它把扫描件、图纸和文本连同各审核配置中的选择题和是非题发给 Jev，并让结果可追溯、可供人工复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ImYoyoData · `Go` · `choice` · `noul` · 调用点 [`backend/internal/ai/jev.go`](https://github.com/ImYoyoData/smart-doc-vision/blob/HEAD/backend/internal/ai/jev.go)，2027-01-01 模型阅读</sub>
 
 - **[Social Risk · Qwen3-VL + Jev](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev)** — 关于中文图文表情包中厌女内容的研究项目：经过 LoRA 微调的 Qwen3-VL 把每条内容转成结构化证据，Jev 按固定政策回答一个 noul，判断内容是否攻击或贬低女性；代码再把概率分成风险等级。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · TianJinWeiBoss520 · `Py` · `noul` · 调用点 [`experiments/v1/src/run_ltedi_jev_cloud20.py`](https://github.com/TianJinWeiBoss520/social-risk-qwen-jev/blob/HEAD/experiments/v1/src/run_ltedi_jev_cloud20.py)，2026-11-10 模型阅读</sub>

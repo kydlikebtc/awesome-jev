@@ -4,11 +4,11 @@
 
 _对进来的文档、发票、表单做分类和路由。_
 
-这个决策的全部已收录例子 —— 共 33 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#文档分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 35 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#文档分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=document-triage&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#document-triage)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#document-triage)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 32 · 接口形态 0 · 仅示例 0 · 独立报告 5 · 负面结果 0 · 未引用文件 1。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 0 · 调用点 34 · 接口形态 0 · 仅示例 0 · 独立报告 5 · 负面结果 0 · 未引用文件 1。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -52,6 +52,9 @@ _对进来的文档、发票、表单做分类和路由。_
 
 - **[pdf-race](https://github.com/goodrahstar/pdf-race)** — 让三条流水线在 12 篇 arXiv 论文上比赛：Docling 加 Jev、Docling 加 Gemini 3.8 Flash，以及 Gemini 直接读 PDF，每篇回答四个问题，按 arXiv 自己的元数据评分。三条都答对了 12 篇中全部的类别和标题；Jev 这条的成本是 $0.0022，另两条为 $0.036 和 $0.088。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · ★10+ · goodrahstar · `JS` · 调用点 [`lib/lanes.mjs`](https://github.com/goodrahstar/pdf-race/blob/HEAD/lib/lanes.mjs)，2026-09-24 阅读</sub>
+
+- **[Croma + TypeSafe AI](https://github.com/croma-labs/croma-jev)** — 一个政务科技黑客松模板，逐条读取哥伦比亚官方记录（如法院判决和合同）：Jev 对每条记录回答带概率的是非问题，公开的规则决定处理方式，不确定的情况交给人工。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · croma-labs · `TS` · `noul` · 调用点 [`src/lib/jev.ts`](https://github.com/croma-labs/croma-jev/blob/HEAD/src/lib/jev.ts)，2027-01-01 模型阅读</sub>
 
 - **[decision-first](https://github.com/harrymunro/decision-first)** — 适用于 Claude Code、Codex、Cursor 等的智能体技能：当某一步工作是有界判断（分类、分诊、排序、路由、筛选、核验、把关）时，智能体先通过附带的脚本向 Jev 发送 noul、choice 或 score 问题，再考虑写正则或 LLM 提示，并记录每次尝试，无论是否采用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · harrymunro · `Py` · 调用点 [`skills/decision-first/scripts/ask.py`](https://github.com/harrymunro/decision-first/blob/HEAD/skills/decision-first/scripts/ask.py)，2026-09-22 阅读</sub>
@@ -115,6 +118,9 @@ _对进来的文档、发票、表单做分类和路由。_
 
 - **[paperless-jev](https://github.com/PenDraga/paperless-jev)** — 一个对 Paperless-ngx 收件箱中新文档进行分类的 Docker 服务：Jev 从你已有的 Paperless 元数据中选出文档类型、往来方和存储路径，并选出签发日期和标签，结果在网页界面中等待复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`平台集成` · PenDraga · `Py` · `choice` · `noul` · 调用点 [`src/paperless_jev/jev.py`](https://github.com/PenDraga/paperless-jev/blob/HEAD/src/paperless_jev/jev.py)，2026-11-28 模型阅读</sub>
+
+- **[SmartDoc Vision](https://github.com/ImYoyoData/smart-doc-vision)** — 一个用 Go 和 Vue 构建的档案与图档审核平台：除通用大模型外，它把扫描件、图纸和文本连同各审核配置中的选择题和是非题发给 Jev，并让结果可追溯、可供人工复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · ImYoyoData · `Go` · `choice` · `noul` · 调用点 [`backend/internal/ai/jev.go`](https://github.com/ImYoyoData/smart-doc-vision/blob/HEAD/backend/internal/ai/jev.go)，2027-01-01 模型阅读</sub>
 
 - **[tiab-review-plugin](https://github.com/youkiti/tiab-review-plugin)** — 一个加速系统综述中“标题与摘要筛选”的 Chrome 扩展，已上架 Chrome 应用商店。 <sub>(机翻)</sub>
   <sub>`插件` · youkiti · `TS` · 调用点 [`src/lib/providers/typesafe.ts`](https://github.com/youkiti/tiab-review-plugin/blob/HEAD/src/lib/providers/typesafe.ts)，2026-09-24 阅读</sub>

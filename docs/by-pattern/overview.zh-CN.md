@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 628 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 631 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 458 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 461 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -815,6 +815,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Decision Engine for PHP](https://github.com/swisnl/decisionengine)** — 一个带 Laravel 桥接的 PHP 库，用于在应用代码中做类型化决策：通过链式 API 针对一组应用状态提出选择题、评分题和是非题，默认发送给 TypeSafe API 上的 Jev，支持并行请求、重试和测试用的假实现。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`SDK` · swisnl · `PHP` · `choice` · `score` · `noul` · 调用点 [`src/Engines/Jev/JevEngine.php`](https://github.com/swisnl/decisionengine/blob/HEAD/src/Engines/Jev/JevEngine.php)，2026-12-02 模型阅读</sub>
 
+- **[Decision model demos](https://github.com/jimbobbennett/decision-models-talk)** — 为一场决策模型演讲准备的小型独立演示：向 Jev 发送状态和问题的基础用法、一个井字棋玩家、一个愤怒客户护栏，以及一个“是不是鸟”的图片检查。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · jimbobbennett · `JS` · `choice` · `score` · `noul` · 调用点 [`01-jev-basics/server.mjs`](https://github.com/jimbobbennett/decision-models-talk/blob/HEAD/01-jev-basics/server.mjs)，2027-01-01 模型阅读</sub>
+
 - **[Decision Models Under Pressure](https://github.com/gazelle93/decision-models-under-pressure)** — 研究八个决策系统（包括 Jev）在同一个 choice 任务变难时的表现：候选列表增加到 128 个、选项顺序被打乱、错误答案越来越难分辨。它通过 OpenRouter 的 /v1/systemone 向 Jev 提交每条用例，并保留可续跑的成本账本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · gazelle93 · `Py` · `choice` · 调用点 [`harness/models/jev.py`](https://github.com/gazelle93/decision-models-under-pressure/blob/HEAD/harness/models/jev.py)，2026-11-15 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -1487,6 +1490,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Verdict](https://github.com/Manavarya09/verdict)** — 小型多语言决策模型（默认模型 1.18 亿参数，CPU 即可运行），提供 choose、score 和 check 调用；服务器接受 Jev 的 POST /v1/systemone 请求格式，现有集成改个 base URL 就能切换；还支持用你自己的标注训练。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · Manavarya09 · `Py` · 引用文件 [`src/verdict/server.py`](https://github.com/Manavarya09/verdict/blob/HEAD/src/verdict/server.py)，2026-11-11 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
+- **[verdict4s](https://github.com/softinio/verdict4s)** — 一个面向类型化决策模型（Jev 和 OpenAI Decisions）的 Scala 3 客户端，可同时构建到 JVM 和 Scala.js：关于程序状态的同一组类型化选择、打分和是非问题可用于任一供应商。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`SDK` · softinio · `Scala` · 调用点 [`verdict4s-core/src/jev/JevVendor.scala`](https://github.com/softinio/verdict4s/blob/HEAD/verdict4s-core/src/jev/JevVendor.scala)，2027-01-01 模型阅读</sub>
+
 - **[Wald-4B](https://github.com/org2AI/wald-4b)** — 从 Qwen 微调的开源 4B 决策模型：从选项字母的 logit 读出每个选项的概率，只在不确定时短暂思考，能读图片，在你自己的 GPU 上提供 Jev 的 POST /v1/systemone 请求格式，另有供 llama.cpp 使用的 GGUF 版本。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`Jev 替代实现` · org2AI · `Py` · 引用文件 [`server/src/wald_serve/native.py`](https://github.com/org2AI/wald-4b/blob/HEAD/server/src/wald_serve/native.py)，2026-11-10 模型阅读 · ⚠ `并非 Jev 本身` `厂商自报数据`</sub>
 
@@ -1566,7 +1572,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 120 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 121 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1801,6 +1807,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevcode](https://github.com/miounet11/jevcode)** — JevCode — Jev (TypeSafe System One) 技术解决方案与最佳实践 · https://www.jevcode.ai
   <sub>`开源项目` · miounet11 · `TS` · 调用点 [`scripts/build-jev-cards.mjs`](https://github.com/miounet11/jevcode/blob/HEAD/scripts/build-jev-cards.mjs)，2026-09-24 阅读 · ⚠ `无许可证`</sub>
+
+- **[JevGPT](https://github.com/idlivada/JevGPT)** — 一项用不会写作的模型来写文本的实验：每一步由 Jev 从候选项列表中选出下一个词或一小段续写，再把选中的选项连成句子。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · idlivada · `TS` · `choice` · 调用点 [`lib/backends/typesafe.ts`](https://github.com/idlivada/JevGPT/blob/HEAD/lib/backends/typesafe.ts)，2027-01-01 模型阅读</sub>
 
 - **[jevi](https://github.com/bitomule/jevi)** — Jev 的命令行前端：把文本通过管道传进去，提一个是非、多选或评分标准问题，然后根据答案和概率分支。问题集把措辞和阈值放在一起，可以附带图片，它是一个可以放心在 git 钩子里调用的单一静态二进制文件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · bitomule · `Rs` · `noul` · `choice` · `score` · 调用点 [`src/provider.rs`](https://github.com/bitomule/jevi/blob/HEAD/src/provider.rs)，2026-11-22 模型阅读</sub>

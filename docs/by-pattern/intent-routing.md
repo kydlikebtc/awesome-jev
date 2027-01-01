@@ -4,11 +4,11 @@
 
 _Classify what the user wants and send the request down the right branch._
 
-Every catalogued example of this decision — 95 of them. The same rows, with caveats, are in [the index](../../README.md#intent-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 96 of them. The same rows, with caveats, are in [the index](../../README.md#intent-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=intent-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#intent-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 83 · wire shape 0 · example only 1 · independent reports 6 · negative results 0 · no file cited 11. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 84 · wire shape 0 · example only 1 · independent reports 6 · negative results 0 · no file cited 11. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -290,6 +290,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[langgraph-jev-router](https://github.com/JTankariya/langgraph-jev-router)** — Python package that puts Jev in front of an existing LangGraph router: one choice question picks the route for a new user message, and Jev decides only when it is confident; low confidence, errors, unknown routes and mid-conversation turns go to the router you already have. <sub>(written by a model)</sub>
   <sub>`Integration` · JTankariya · `Py` · `choice` · call site [`src/langgraph_jev_router/backends.py`](https://github.com/JTankariya/langgraph-jev-router/blob/HEAD/src/langgraph_jev_router/backends.py), read by a model 2026-11-24</sub>
+
+- **[OpenClaw + Jev](https://github.com/Hyper-AI-Lab/openclaw-jev)** — Control plane for OpenClaw agents: Jev routes every Slack message to the work it belongs to, with an LLM analyst for the cases Jev is unsure about, and each run executes as a durable Temporal workflow judged by a separate evaluator before reaching the user. <sub>(written by a model)</sub>
+  <sub>`Project` · Hyper-AI-Lab · `Py` · `choice` · `score` · `noul` · call site [`app/decisions/jev.py`](https://github.com/Hyper-AI-Lab/openclaw-jev/blob/HEAD/app/decisions/jev.py), read by a model 2027-01-01</sub>
 
 - **[pi-sieve](https://github.com/risingpresage/pi-sieve)** — Extensions for the Pi coding agent: semantic routing, compaction that asks Jev or Clef which parts of the history to keep, durable tabs and a guardrail suite, using Pi's classifier questions mapped to Jev's yes/no, choice and score types. <sub>(written by a model)</sub>
   <sub>`Plugin` · risingpresage · `TS` · `noul` · `choice` · `score` · call site [`src/classifier-adapter.ts`](https://github.com/risingpresage/pi-sieve/blob/HEAD/src/classifier-adapter.ts), read by a model 2026-12-21</sub>

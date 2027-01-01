@@ -4,11 +4,11 @@
 
 _Pull typed fields out of messy text by choosing among candidates rather than generating them._
 
-Every catalogued example of this decision — 56 of them. The same rows, with caveats, are in [the index](../../README.md#structured-extraction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 57 of them. The same rows, with caveats, are in [the index](../../README.md#structured-extraction); [the site](https://kydlikebtc.github.io/awesome-jev/?p=data-extraction&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#data-extraction): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 52 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 53 · wire shape 0 · example only 0 · independent reports 4 · negative results 0 · no file cited 4. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -115,6 +115,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Evaluation Lab](https://github.com/marchexe/jev-evaluation-lab)** — Research workspace for Jev: it analyzes AI-system descriptions, finds evidence in synthetic documents with Jev questions and compares the results with human reviews, including a documentary check demonstrator for regulatory assessments. <sub>(written by a model)</sub>
   <sub>`Project` · marchexe · `JS` · `noul` · `choice` · `score` · call site [`src/system-one.js`](https://github.com/marchexe/jev-evaluation-lab/blob/HEAD/src/system-one.js), read by a model 2026-12-20 · ⚠ `no licence`</sub>
+
+- **[Jev research paper package](https://github.com/Jev-Engineering/paper-package)** — Manuscript draft and reproducible evidence for an empirical paper on improving Jev decisions with a DSPy-based optimizer of the questions; the main finding is a narrow entity-matching gain on a fixed split, while relation verification showed no resolved gain. <sub>(written by a model)</sub>
+  <sub>`Benchmark` · Jev-Engineering · `Py` · `choice` · call site [`graph_synthesis/dspy_jev_optimizer/providers.py`](https://github.com/Jev-Engineering/paper-package/blob/HEAD/graph_synthesis/dspy_jev_optimizer/providers.py), read by a model 2027-01-01 · ⚠ `vendor numbers`</sub>
 
 - **[Jev × DimABSA](https://github.com/zhangyiqun018/jev-dimabsa)** — SemEval-2026 Task 3 (DimABSA) system built on Jev alone, without generation or fine-tuning: scores place each aspect's valence and arousal on a 1 to 9 scale, and choices and nouls pull out aspect, opinion and category triplets and quadruplets. <sub>(written by a model)</sub>
   <sub>`Benchmark` · zhangyiqun018 · `Py` · `score` · `choice` · `noul` · call site [`jev/client.py`](https://github.com/zhangyiqun018/jev-dimabsa/blob/HEAD/jev/client.py), read by a model 2026-11-10 · ⚠ `no licence`</sub>

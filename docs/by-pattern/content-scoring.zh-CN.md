@@ -4,11 +4,11 @@
 
 _在有序量表上给质量、风险或相关性打分。_
 
-这个决策的全部已收录例子 —— 共 275 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 277 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#内容评分)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=content-scoring&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#content-scoring)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#content-scoring)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 266 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 268 · 接口形态 5 · 仅示例 0 · 独立报告 15 · 负面结果 1 · 未引用文件 4。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -364,6 +364,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Antibait](https://github.com/mormonnegro/antibait)** — 一个 Chrome 和 Brave 扩展，在 X、Reddit、YouTube 等网站上隐藏愤怒诱饵和标题党：Jev 针对每条帖子的语气回答四到六个是非题外加一个主题选择题，基于本地嵌入的小型个人过滤器则从你的标记中学习。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · mormonnegro · `JS` · `noul` · `choice` · 调用点 [`src/lib/jev.js`](https://github.com/mormonnegro/antibait/blob/HEAD/src/lib/jev.js)，2026-12-25 模型阅读 · ⚠ `无许可证`</sub>
+
+- **[Apartment Hunter](https://github.com/itsmartinwho/apartment-hunter)** — 一个跨 StreetEasy 和 Zillow 的找房工具，为用户给房源排序：Jev 为景观、采光、窗户、装修和空间等照片特征打分并回答是非检查，结果进入用户可用滑块调整的排名。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · itsmartinwho · `Py` · `score` · `noul` · 调用点 [`apartment_hunter/jev.py`](https://github.com/itsmartinwho/apartment-hunter/blob/HEAD/apartment_hunter/jev.py)，2027-01-01 模型阅读</sub>
 
 - **[arxiv-jev-digest](https://github.com/monkeypox966/arxiv-jev-digest)** — 每日 arXiv 摘要：对每篇新论文，按配置的每个兴趣和每个排除条件各向 Jev 提一个 noul，保留超过阈值的论文，再交给另一个模型写摘要。它在 GitHub Actions 上定时运行。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · monkeypox966 · `Py` · `noul` · 调用点 [`src/arxiv_digest/clients.py`](https://github.com/monkeypox966/arxiv-jev-digest/blob/HEAD/src/arxiv_digest/clients.py)，2026-11-22 模型阅读</sub>
@@ -727,6 +730,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[omp-jevens-classifier](https://github.com/STRML/omp-jevens-classifier)** — 给 OMP 的模型裁决式权限闸门。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · strml · `TS` · 调用点 [`jev.ts`](https://github.com/STRML/omp-jevens-classifier/blob/HEAD/jev.ts)，2026-09-22 阅读 · ⚠ `已归档`</sub>
+
+- **[OneClip](https://github.com/janmm97/oneclip)** — 一个开源视频剪辑工具，把长视频、播客和直播剪成带字幕的短片：Jev 根据转录稿为候选片段的开头吸引力打分，从而排出值得剪辑的精彩片段。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · janmm97 · `TS` · `choice` · `score` · `noul` · 调用点 [`packages/core/src/one/client.ts`](https://github.com/janmm97/oneclip/blob/HEAD/packages/core/src/one/client.ts)，2027-01-01 模型阅读</sub>
 
 - **[openevals](https://github.com/memovai/openevals)** — 面向智能体的在线评估：用 Jev 问题给生产流量中的每条轨迹、每次工具调用或 LLM 步骤打分，例如这一步是否取得进展、是否偏离任务，并把分数写回 Langfuse。不确定的答案可交给 Claude 复核。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · memovai · `TS` · `noul` · `score` · `choice` · 调用点 [`src/eval/jev.ts`](https://github.com/memovai/openevals/blob/HEAD/src/eval/jev.ts)，2026-12-19 模型阅读</sub>

@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 628 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 631 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 458 · wire shape 129 · example only 0 · independent reports 39 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 461 · wire shape 129 · example only 0 · independent reports 39 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -815,6 +815,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Decision Engine for PHP](https://github.com/swisnl/decisionengine)** — PHP library with a Laravel bridge for typed decisions in application code: a fluent API asks choice, score and noul questions about an array of application state and sends them to Jev on TypeSafe's API by default, with parallel requests, retries and fakes for tests. <sub>(written by a model)</sub>
   <sub>`SDK` · swisnl · `PHP` · `choice` · `score` · `noul` · call site [`src/Engines/Jev/JevEngine.php`](https://github.com/swisnl/decisionengine/blob/HEAD/src/Engines/Jev/JevEngine.php), read by a model 2026-12-02</sub>
 
+- **[Decision model demos](https://github.com/jimbobbennett/decision-models-talk)** — Small self-contained demos for a talk on decision models: the basics of sending state and questions to Jev, a tic-tac-toe player, an angry-customer guardrail and an is-it-a-bird image check. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · jimbobbennett · `JS` · `choice` · `score` · `noul` · call site [`01-jev-basics/server.mjs`](https://github.com/jimbobbennett/decision-models-talk/blob/HEAD/01-jev-basics/server.mjs), read by a model 2027-01-01</sub>
+
 - **[Decision Models Under Pressure](https://github.com/gazelle93/decision-models-under-pressure)** — Study of eight decision systems, Jev among them, on one choice task as it gets harder: the candidate list grows to 128, the option order is shuffled, and the wrong answers get harder. It asks Jev each case through OpenRouter's /v1/systemone and keeps a resumable cost ledger. <sub>(written by a model)</sub>
   <sub>`Benchmark` · gazelle93 · `Py` · `choice` · call site [`harness/models/jev.py`](https://github.com/gazelle93/decision-models-under-pressure/blob/HEAD/harness/models/jev.py), read by a model 2026-11-15 · ⚠ `no licence`</sub>
 
@@ -1487,6 +1490,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Verdict](https://github.com/Manavarya09/verdict)** — Small multilingual decision models (the default has 118M parameters and runs on a CPU) with choose, score and check calls, a server that takes Jev's POST /v1/systemone shape so existing integrations can switch by base URL, and training on your own labels. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · Manavarya09 · `Py` · cited file [`src/verdict/server.py`](https://github.com/Manavarya09/verdict/blob/HEAD/src/verdict/server.py), read by a model 2026-11-11 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
+- **[verdict4s](https://github.com/softinio/verdict4s)** — Scala 3 client for typed decision models, Jev and OpenAI Decisions, cross-built for the JVM and Scala.js: the same typed choice, score and yes/no questions about program state work with either vendor. <sub>(written by a model)</sub>
+  <sub>`SDK` · softinio · `Scala` · call site [`verdict4s-core/src/jev/JevVendor.scala`](https://github.com/softinio/verdict4s/blob/HEAD/verdict4s-core/src/jev/JevVendor.scala), read by a model 2027-01-01</sub>
+
 - **[Wald-4B](https://github.com/org2AI/wald-4b)** — Open 4B decision model fine-tuned from Qwen that reads a probability for every option from its option-letter logits, thinks briefly only when unsure, reads images, and serves Jev's POST /v1/systemone shape on your own GPU, with GGUF builds for llama.cpp. <sub>(written by a model)</sub>
   <sub>`Jev-like alternative` · org2AI · `Py` · cited file [`server/src/wald_serve/native.py`](https://github.com/org2AI/wald-4b/blob/HEAD/server/src/wald_serve/native.py), read by a model 2026-11-10 · ⚠ `not Jev itself` `vendor numbers`</sub>
 
@@ -1566,7 +1572,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 120 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 121 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1801,6 +1807,9 @@ Projects and plugins with code, 120 of them, whose only pattern is `overview` an
 
 - **[jevcode](https://github.com/miounet11/jevcode)** — JevCode: technical solutions and best practices for Jev (TypeSafe System One), with a companion website.
   <sub>`Project` · miounet11 · `TS` · call site [`scripts/build-jev-cards.mjs`](https://github.com/miounet11/jevcode/blob/HEAD/scripts/build-jev-cards.mjs), read 2026-09-24 · ⚠ `no licence`</sub>
+
+- **[JevGPT](https://github.com/idlivada/JevGPT)** — Experiment that writes text with a model that does not write: at each step Jev chooses the next word, or a whole short continuation, from a list of candidate options, and the chosen options are strung into sentences. <sub>(written by a model)</sub>
+  <sub>`Project` · idlivada · `TS` · `choice` · call site [`lib/backends/typesafe.ts`](https://github.com/idlivada/JevGPT/blob/HEAD/lib/backends/typesafe.ts), read by a model 2027-01-01</sub>
 
 - **[jevi](https://github.com/bitomule/jevi)** — Shell front end for Jev: pipe in a text, ask a yes/no, multiple-choice or rubric question, and branch on the answer and its probability. Question sets keep wording and thresholds together, images can be attached, and it ships as one static binary safe to call from a git hook. <sub>(written by a model)</sub>
   <sub>`Project` · bitomule · `Rs` · `noul` · `choice` · `score` · call site [`src/provider.rs`](https://github.com/bitomule/jevi/blob/HEAD/src/provider.rs), read by a model 2026-11-22</sub>
