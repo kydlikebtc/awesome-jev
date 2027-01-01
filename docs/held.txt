@@ -12,3 +12,4 @@
 # or changed, a line in declined.txt, or nothing to do, and deletes its line in
 # the same pull request. Nobody else is waited for. A line whose candidate is
 # catalogued or declined is shown as settled until the upkeep deletes it.
+ingebyd/fast-jev-compaction-openrouter  # its README says it is a fork of the catalogued tamaratran/fast-jev-compaction with the compaction logic unchanged and only the transport moved to OpenRouter; unclear whether that is enough for a separate row

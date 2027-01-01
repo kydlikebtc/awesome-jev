@@ -107,23 +107,39 @@ class Unreadable(Exception):
     """The Actions API gave no usable answer about a workflow."""
 
 
+# How many of a workflow's newest runs are read to find its newest success.
+RECENT = 10
+
+
+def newest_success(recent: list, filtered: dict | None) -> dict | None:
+    """The newest successful run, from the workflow's newest runs and from the
+    `status=success` query. That query can miss a run for days after it passed
+    (metadata's 2026-12-30 success was still missing on 2026-12-31 and raised
+    watchdog #191), so a success among the newest runs counts as well."""
+    found = [r for r in recent if r and r.get("conclusion") == "success"]
+    if filtered:
+        found.append(filtered)
+    return max(found, key=when, default=None)
+
+
 def look(name: str, repo: str) -> dict:
     """What the Actions API says about one workflow file: its state and page,
     its newest run of any outcome and its newest successful run (or None)."""
     base = f"/repos/{repo}/actions/workflows/{name}"
     workflow = _github.api_get(base)
-    latest = _github.api_get(f"{base}/runs?per_page=1")
+    latest = _github.api_get(f"{base}/runs?per_page={RECENT}")
     success = _github.api_get(f"{base}/runs?per_page=1&status=success")
     for answer in (workflow, latest, success):
         if not isinstance(answer, dict) or answer.get("blocked"):
             raise Unreadable(f"{name}: the Actions API did not answer")
+    recent = latest.get("workflow_runs") or []
     return {
         "name": name,
         "state": workflow.get("state", "unknown"),
         # Its Actions page, where its runs are listed and "Run workflow" is.
         "url": f"https://github.com/{repo}/actions/workflows/{name}",
-        "latest": (latest.get("workflow_runs") or [None])[0],
-        "success": (success.get("workflow_runs") or [None])[0],
+        "latest": (recent or [None])[0],
+        "success": newest_success(recent, (success.get("workflow_runs") or [None])[0]),
         "created": workflow.get("created_at"),
         "allowed": allowed_days(name),
     }
