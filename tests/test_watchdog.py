@@ -47,6 +47,37 @@ def seen(name="links.yml", state="active", latest=None, success=None) -> dict:
             "latest": latest, "success": success}
 
 
+class LookTest(unittest.TestCase):
+    def answers(self, recent, filtered):
+        def api_get(path):
+            if "status=success" in path:
+                return {"workflow_runs": filtered}
+            if "/runs?" in path:
+                return {"workflow_runs": recent}
+            return {"state": "active", "created_at": "2026-01-01T00:00:00Z"}
+        return api_get
+
+    def test_a_success_the_status_query_has_not_indexed_yet_still_counts(self):
+        # metadata.yml on 2026-12-31: its 2026-12-30 run passed, but the
+        # status=success query still answered with the 2026-12-23 run (#191).
+        newest, older = run(1), run(8.1)
+        with mock.patch.object(watchdog._github, "api_get", self.answers([newest, older], [older])):
+            seen_now = watchdog.look("metadata.yml", "o/r")
+        self.assertEqual(seen_now["success"], newest)
+        self.assertIsNone(watchdog.problem(seen_now, NOW))
+
+    def test_the_status_query_still_finds_a_success_older_than_the_newest_runs(self):
+        failures, old = [run(1, "failure"), run(2, "failure")], run(5)
+        with mock.patch.object(watchdog._github, "api_get", self.answers(failures, [old])):
+            seen_now = watchdog.look("metadata.yml", "o/r")
+        self.assertEqual(seen_now["latest"], failures[0])
+        self.assertEqual(seen_now["success"], old)
+
+    def test_no_success_anywhere_is_none(self):
+        with mock.patch.object(watchdog._github, "api_get", self.answers([run(1, "failure")], [])):
+            self.assertIsNone(watchdog.look("metadata.yml", "o/r")["success"])
+
+
 class VerdictTest(unittest.TestCase):
     def test_the_scheduled_workflows_are_found_by_their_files(self):
         names = watchdog.scheduled()
