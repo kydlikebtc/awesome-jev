@@ -4,11 +4,11 @@
 
 _用校准置信度决定哪些情况必须由人来看。_
 
-这个决策的全部已收录例子 —— 共 158 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 161 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#人工升级)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#human-escalation)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#human-escalation)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 143 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 7 · 调用点 146 · 接口形态 5 · 仅示例 0 · 独立报告 11 · 负面结果 1 · 未引用文件 10。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -394,6 +394,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[luce](https://github.com/scienthoon/luce)** — Luce：一份校准决策模型的配方 —— 输入一句任务描述，产出一个小模型。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · scienthoon · `Py` · 调用点 [`scripts/jev_eval.mjs`](https://github.com/scienthoon/luce/blob/HEAD/scripts/jev_eval.mjs)，2026-09-22 阅读</sub>
 
+- **[Mailhub](https://github.com/IshanVats-6/mailhub)** — 一个会生成公司专属标签的 Gmail 分拣工具：Jev 根据公司描述为每封邮件选出最合适的现有标签，并判断它是否在等用户处理，Claude 只处理需要真正判断的邮件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · IshanVats-6 · `Py` · `choice` · `noul` · 调用点 [`mailhub/classifier.py`](https://github.com/IshanVats-6/mailhub/blob/HEAD/mailhub/classifier.py)，2027-01-02 模型阅读</sub>
+
 - **[Mastering TypeSafe Jev (companion code)](https://github.com/udooz/mastering-jev-and-kev-book)** — 一本书的配套代码，讲如何把软件中的小判断交给 Jev：每章都附可运行的 Python 代码和小项目，在同一个向 Jev 提类型化问题的共享决策客户端上，搭建两个综合项目，其中包括一个分诊系统。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · udooz · `Py` · `noul` · `choice` · `score` · 调用点 [`capstone-project/src/triage/jev_client.py`](https://github.com/udooz/mastering-jev-and-kev-book/blob/HEAD/capstone-project/src/triage/jev_client.py)，2026-12-16 模型阅读</sub>
 
@@ -408,6 +411,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[onesie](https://github.com/frodi-karlsson/onesie)** — 用 Jev 给脚本和 CI 把关的命令行工具：--pick 提 choice，--rate 提 score，普通问题提 noul，再由阈值把每个回答变成退出码（0 通过，1 拦下，7 不确定、交给人处理）。附带 shell 安全闸门、GitHub Action 和 Claude Code 插件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · frodi-karlsson · `Go` · `choice` · `score` · `noul` · 调用点 [`internal/plan/wire.go`](https://github.com/frodi-karlsson/onesie/blob/HEAD/internal/plan/wire.go)，2026-11-17 模型阅读</sub>
+
+- **[opencode-auto-question](https://github.com/jflowers/opencode-auto-question)** — 一个 opencode 插件，为自主智能体回答 question 工具：Jev 在借助工具收集上下文后代替人类选出答案，当置信度低或适用人工关卡时，问题交回给人类。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · jflowers · `TS` · `choice` · 调用点 [`src/engines/jev.ts`](https://github.com/jflowers/opencode-auto-question/blob/HEAD/src/engines/jev.ts)，2027-01-02 模型阅读</sub>
 
 - **[opencode-jev-guard](https://github.com/CogFlux/opencode-jev-guard)** — OpenCode 2 插件：把每条 shell 命令发给 TypeSafe 的 Jev，看起来有风险时先询问你。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`插件` · cogflux · `TS` · 调用点 [`src/jev.ts`](https://github.com/CogFlux/opencode-jev-guard/blob/HEAD/src/jev.ts)，2026-11-05 模型阅读</sub>
@@ -450,6 +456,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[reflex](https://github.com/ursuciprian/reflex)** — 面向 Claude Code、Codex CLI、opencode 和 pi 的执行前钩子。工具运行前，它可以问 Jev：这次调用是否会改动、外泄或偏离任务（noul），影响范围多大（score），属于哪个环境（choice）；它还防范提示注入，并挑选 LiteLLM 模型。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · ursuciprian · `JS` · `noul` · `score` · `choice` · 调用点 [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs)，2026-11-14 模型阅读</sub>
+
+- **[Relay Support Agent](https://github.com/its-bismay/relay-support)** — 一个多语言客服智能体：Jev 结合之前的对话轮次对每个请求分类，并判断起草的回复是否需要人工审核，检索负责找到相似的历史对话，LLM 负责起草回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · its-bismay · `Py` · `choice` · `noul` · 调用点 [`server/app/services/jev.py`](https://github.com/its-bismay/relay-support/blob/HEAD/server/app/services/jev.py)，2027-01-02 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[ResolveIQ-by-Jev](https://github.com/Tanish-o9/ResolveIQ-by-Jev)** — 一个客服工单分诊平台：对每张工单，它问 Jev 应由哪个团队负责、紧急程度如何、是否涉及退款，以及在自动处理前是否需要人工复核，同时配有敏感信息脱敏和 CRM 信息补充。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Tanish-o9 · `Py` · `choice` · `score` · `noul` · 调用点 [`services/jev_service.py`](https://github.com/Tanish-o9/ResolveIQ-by-Jev/blob/HEAD/services/jev_service.py)，2026-12-07 模型阅读</sub>

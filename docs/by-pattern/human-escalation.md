@@ -4,11 +4,11 @@
 
 _Use calibrated confidence to decide what a person must see._
 
-Every catalogued example of this decision — 158 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 161 of them. The same rows, with caveats, are in [the index](../../README.md#human-escalation); [the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#human-escalation): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 143 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 7 · call site 146 · wire shape 5 · example only 0 · independent reports 11 · negative results 1 · no file cited 10. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -394,6 +394,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[luce](https://github.com/scienthoon/luce)** — Luce: a recipe for calibrated decision models — a sentence about your task in, a small model that answers typed questions with honest probabilities out (init → synth → train → eval → serve) <sub>(upstream description)</sub>
   <sub>`Project` · scienthoon · `Py` · call site [`scripts/jev_eval.mjs`](https://github.com/scienthoon/luce/blob/HEAD/scripts/jev_eval.mjs), read 2026-09-22</sub>
 
+- **[Mailhub](https://github.com/IshanVats-6/mailhub)** — Gmail sorter that grows company-specific labels: Jev picks the best existing label for each email given a description of the company and says whether it is waiting on the user, and Claude handles only the mail that needs real judgment. <sub>(written by a model)</sub>
+  <sub>`Project` · IshanVats-6 · `Py` · `choice` · `noul` · call site [`mailhub/classifier.py`](https://github.com/IshanVats-6/mailhub/blob/HEAD/mailhub/classifier.py), read by a model 2027-01-02</sub>
+
 - **[Mastering TypeSafe Jev (companion code)](https://github.com/udooz/mastering-jev-and-kev-book)** — Companion code for a book on moving small judgments in software into Jev: every chapter ships working Python and a mini-project, building two capstones, including a triage system, on one shared decision client that asks Jev typed questions. <sub>(written by a model)</sub>
   <sub>`Tutorial` · udooz · `Py` · `noul` · `choice` · `score` · call site [`capstone-project/src/triage/jev_client.py`](https://github.com/udooz/mastering-jev-and-kev-book/blob/HEAD/capstone-project/src/triage/jev_client.py), read by a model 2026-12-16</sub>
 
@@ -408,6 +411,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[onesie](https://github.com/frodi-karlsson/onesie)** — Command line tool that gates scripts and CI on Jev: --pick asks a choice, --rate a score and a plain question a noul, and thresholds turn each answer into an exit code (0 pass, 1 block, 7 unsure: hand off to a person). It ships a shell-safety gate, a GitHub Action and a Claude Code plugin. <sub>(written by a model)</sub>
   <sub>`Project` · frodi-karlsson · `Go` · `choice` · `score` · `noul` · call site [`internal/plan/wire.go`](https://github.com/frodi-karlsson/onesie/blob/HEAD/internal/plan/wire.go), read by a model 2026-11-17</sub>
+
+- **[opencode-auto-question](https://github.com/jflowers/opencode-auto-question)** — opencode plugin that answers the question tool for autonomous agents: Jev picks an answer on the human's behalf, after gathering context with tools, and the question goes back to the human when confidence is low or a human gate applies. <sub>(written by a model)</sub>
+  <sub>`Plugin` · jflowers · `TS` · `choice` · call site [`src/engines/jev.ts`](https://github.com/jflowers/opencode-auto-question/blob/HEAD/src/engines/jev.ts), read by a model 2027-01-02</sub>
 
 - **[opencode-jev-guard](https://github.com/CogFlux/opencode-jev-guard)** — OpenCode 2 plugin that sends every shell command (local or via FarHand) to TypeSafe's Jev and asks you first when it leaves files outside the project, installs software globally, changes global settings, is harmful or exposes private data <sub>(upstream description)</sub>
   <sub>`Plugin` · cogflux · `TS` · call site [`src/jev.ts`](https://github.com/CogFlux/opencode-jev-guard/blob/HEAD/src/jev.ts), read by a model 2026-11-05</sub>
@@ -450,6 +456,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[reflex](https://github.com/ursuciprian/reflex)** — Pre-execution hook for Claude Code, Codex CLI, opencode and pi. Before a tool runs it can ask Jev whether the call mutates, exfiltrates or strays off task (nouls), its blast radius (score) and environment (choice); it also guards against prompt injection and picks a LiteLLM model. <sub>(written by a model)</sub>
   <sub>`Plugin` · ursuciprian · `JS` · `noul` · `score` · `choice` · call site [`providers.mjs`](https://github.com/ursuciprian/reflex/blob/HEAD/providers.mjs), read by a model 2026-11-14</sub>
+
+- **[Relay Support Agent](https://github.com/its-bismay/relay-support)** — Multilingual customer-support agent: Jev classifies each request in the context of earlier turns and says whether a drafted reply needs human review, while retrieval finds similar past conversations and an LLM drafts the reply. <sub>(written by a model)</sub>
+  <sub>`Project` · its-bismay · `Py` · `choice` · `noul` · call site [`server/app/services/jev.py`](https://github.com/its-bismay/relay-support/blob/HEAD/server/app/services/jev.py), read by a model 2027-01-02 · ⚠ `no licence`</sub>
 
 - **[ResolveIQ-by-Jev](https://github.com/Tanish-o9/ResolveIQ-by-Jev)** — Customer-support triage hub: for each ticket it asks Jev which team should own it, how urgent it is, whether it is about a refund and whether a human should review it before any automated action, alongside PII masking and CRM enrichment. <sub>(written by a model)</sub>
   <sub>`Project` · Tanish-o9 · `Py` · `choice` · `score` · `noul` · call site [`services/jev_service.py`](https://github.com/Tanish-o9/ResolveIQ-by-Jev/blob/HEAD/services/jev_service.py), read by a model 2026-12-07</sub>

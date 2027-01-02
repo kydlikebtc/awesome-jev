@@ -4,11 +4,11 @@
 
 _按意图和紧急度路由支持工单与会话。_
 
-这个决策的全部已收录例子 —— 共 41 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 43 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工单分拣)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=support-triage&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#support-triage)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#support-triage)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 36 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 38 · 接口形态 0 · 仅示例 0 · 独立报告 3 · 负面结果 0 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -116,6 +116,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev on Cloudflare Workers AI](https://developers.cloudflare.com/ai/models/typesafe/jev/)** — Workers AI binding 与 REST 示例：一次调用同时问 noul、choice、score，并给出含逐答案置信度的完整响应。
   <sub>`平台集成` · `TS` · `sh` · `noul` · `choice` · `score`</sub>
 
+- **[Jev Playground](https://github.com/haibt163/jev)** — 一个演练场，把杂乱的真实输入交给 Jev，变成供应用代码使用的类型化判断：例如在支持路由中，Jev 选出意图和处理方、为紧急程度打分并判断是否需要人工，再由应用作决定。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · haibt163 · `TS` · `choice` · `score` · `noul` · 调用点 [`src/lib/jev/core/typesafe.server.ts`](https://github.com/haibt163/jev/blob/HEAD/src/lib/jev/core/typesafe.server.ts)，2027-01-02 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[jev-guardrails](https://github.com/deepansh-saxena/jev-guardrails)** — 一个模拟运营商客服智能体，用同样的 25 条规则和阈值把护栏做了两遍（LLM 评判和 Jev），再在 51 个带标注的案例上对比。Jev 在一次请求中为每条规则回答一个 noul，用 choice 判断范围和受理部门，并对每次工具调用给出允许、确认或拦截。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · deepansh-saxena · `Py` · `noul` · `choice` · 调用点 [`tlife_agent/guardrails/backends/jev_backend.py`](https://github.com/deepansh-saxena/jev-guardrails/blob/HEAD/tlife_agent/guardrails/backends/jev_backend.py)，2026-11-19 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -139,6 +142,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Mercury Agent](https://github.com/ms1963/Mercury-Agent-featuring-Jev)** — 一个自托管的 TypeScript 智能体平台，带命令行、网页界面、聊天网关和多智能体工作流，另有一个经 OpenRouter 调用、可选的 Jev 决策引擎，负责在模型间分派任务、判断风险、分拣来信并驱动反思。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ms1963 · `TS` · `choice` · `noul` · `score` · 调用点 [`packages/core/src/decision/jev.ts`](https://github.com/ms1963/Mercury-Agent-featuring-Jev/blob/HEAD/packages/core/src/decision/jev.ts)，2026-12-13 模型阅读</sub>
+
+- **[Relay Support Agent](https://github.com/its-bismay/relay-support)** — 一个多语言客服智能体：Jev 结合之前的对话轮次对每个请求分类，并判断起草的回复是否需要人工审核，检索负责找到相似的历史对话，LLM 负责起草回复。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · its-bismay · `Py` · `choice` · `noul` · 调用点 [`server/app/services/jev.py`](https://github.com/its-bismay/relay-support/blob/HEAD/server/app/services/jev.py)，2027-01-02 模型阅读 · ⚠ `无许可证`</sub>
 
 - **[ResolveIQ-by-Jev](https://github.com/Tanish-o9/ResolveIQ-by-Jev)** — 一个客服工单分诊平台：对每张工单，它问 Jev 应由哪个团队负责、紧急程度如何、是否涉及退款，以及在自动处理前是否需要人工复核，同时配有敏感信息脱敏和 CRM 信息补充。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · Tanish-o9 · `Py` · `choice` · `score` · `noul` · 调用点 [`services/jev_service.py`](https://github.com/Tanish-o9/ResolveIQ-by-Jev/blob/HEAD/services/jev_service.py)，2026-12-07 模型阅读</sub>

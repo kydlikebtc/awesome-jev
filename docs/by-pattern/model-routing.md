@@ -4,11 +4,11 @@
 
 _Pick which downstream model or tier should handle a request._
 
-Every catalogued example of this decision — 170 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 172 of them. The same rows, with caveats, are in [the index](../../README.md#model-routing); [the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#model-routing): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 157 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 2 · call site 159 · wire shape 5 · example only 2 · independent reports 0 · negative results 1 · no file cited 6. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -234,6 +234,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[understudy](https://github.com/Endgame-Labs/understudy)** — CPU-only drop-in proxy for System One models: it forwards each /v1/systemone request to a lead model such as Jev, trains small CPU models on the lead's answers per question, serves a question from its student once it nears parity, and keeps auditing the student against the lead. <sub>(written by a model)</sub>
   <sub>`Project` · ★10+ · Endgame-Labs · `Rs` · `choice` · `noul` · `score` · call site [`src/serve.rs`](https://github.com/Endgame-Labs/understudy/blob/HEAD/src/serve.rs), read by a model 2026-11-13</sub>
 
+- **[00.Decision_Router](https://github.com/gary3207/00.decision_router)** — Router that picks a model and reasoning effort from the models the user allows: once per main turn Jev judges the work's category, difficulty and importance, and code chooses the model and effort from A/B results, scores, cost and quota. <sub>(written by a model)</sub>
+  <sub>`Plugin` · gary3207 · `Py` · `choice` · `score` · `noul` · call site [`source/decision-router/decision.py`](https://github.com/gary3207/00.decision_router/blob/HEAD/source/decision-router/decision.py), read by a model 2027-01-02</sub>
+
 - **[auto-mode-for-paseo](https://github.com/obetomuniz/auto-mode-for-paseo)** — A Paseo provider that uses TypeSafe Jev to route each Codex turn.
   <sub>`Plugin` · obetomuniz · `TS` · call site [`server/jev.ts`](https://github.com/obetomuniz/auto-mode-for-paseo/blob/HEAD/server/jev.ts), read 2026-09-22</sub>
 
@@ -326,6 +329,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Model Router](https://github.com/zerone-agents/jev-model-router)** — Model router for AI agents behind OpenAI Chat Completions and Anthropic Messages endpoints. With model auto, each request asks Jev to choose a model from your plain-language descriptions of their strengths, cost and speed, and the reasoning effort (choices). <sub>(written by a model)</sub>
   <sub>`Project` · zerone-agents · `Go` · `choice` · call site [`internal/decision/jev.go`](https://github.com/zerone-agents/jev-model-router/blob/HEAD/internal/decision/jev.go), read by a model 2026-11-17 · ⚠ `3rd-party key` `vendor numbers`</sub>
+
+- **[Jev Orchestration](https://github.com/gkrtjd99/Jev_Orchestration)** — Claude Code and Codex hooks that fire when the main agent delegates to a subagent: Jev picks which confirmed model profile and effort level the subagent should run with and which skills it should get, so each subagent gets only the skills it needs. <sub>(written by a model)</sub>
+  <sub>`Plugin` · gkrtjd99 · `JS` · `choice` · `noul` · call site [`orchestration/src/jev.mjs`](https://github.com/gkrtjd99/Jev_Orchestration/blob/HEAD/orchestration/src/jev.mjs), read by a model 2027-01-02</sub>
 
 - **[JEV Orchestrator](https://github.com/hiyoku/jev-orc)** — Claude Code plugin that sends every Agent spawn through Jev: two scores (how hard the task is, how much reasoning it needs) and nouls (does it edit files, run shell commands, need the web, library docs or a browser) pick the subagent's model, effort and tool profile. <sub>(written by a model)</sub>
   <sub>`Plugin` · hiyoku · `TS` · `score` · `noul` · call site [`src/jev/client.ts`](https://github.com/hiyoku/jev-orc/blob/HEAD/src/jev/client.ts), read by a model 2026-11-13</sub>

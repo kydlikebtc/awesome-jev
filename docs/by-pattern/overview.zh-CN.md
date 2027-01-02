@@ -4,11 +4,11 @@
 
 _介绍模型或整个领域，而非单一模式。_
 
-这个决策的全部已收录例子 —— 共 631 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 632 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#总览)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=zh)还能按语言、原语和形态进一步筛选。
 
 `overview` 在本目录里是什么意思、为什么只归在它下面的带代码项目算作尚未按模式索引，见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#overview)（由模型从[英文版](../patterns.md#overview)译写，以英文版为准）。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 461 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 6 · 调用点 462 · 接口形态 129 · 仅示例 0 · 独立报告 39 · 负面结果 0 · 未引用文件 41。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -1572,7 +1572,7 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 ## 尚未按模式索引
 
-带代码的项目或插件，共 121 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
+带代码的项目或插件，共 122 行：唯一的模式是 `overview`，且没有记录 `patterns_reviewed`。`overview` 也是关键词规则无法归类时给出的默认值，所以这些行可能从未被归类。有人为某行指定模式，或对照[决策模式](../patterns.zh-CN.md#overview)读过它并把日期记入 `patterns_reviewed` 后，该行就会离开此列表。[复核队列](../review-queue.md#unsorted-overview)列出了它们以及规则给出的建议。 <sub>(机翻)</sub>
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — 为应用、电话、导览屏和元宇宙打造语音 AI 虚拟形象的工具包。它的 Jev 话轮结束闸门就转写文本提一个 noul：助手是否应保持沉默、让用户的话轮继续，并把这个概率换算成 0.4 到 2 秒的等待；出错时直接结束话轮。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★100+ · uezo · `Py` · 调用点 [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py)，2026-09-22 阅读</sub>
@@ -1678,6 +1678,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Dashboard (jev-laya-toolkit)](https://github.com/codelivin/jev-laya-toolkit)** — 一个用来试用 Jev 的本地网页面板：写一个 state 和至多八道选择题、是非题、评分题，经一个小型 Python 代理发到 OpenCode Zen 的免费 Jev 路线（默认）或其他 System One 端点，并以图表展示每个答案及其延迟和 token 数。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · codelivin · `JS` · `Py` · `choice` · `noul` · `score` · 调用点 [`index.html`](https://github.com/codelivin/jev-laya-toolkit/blob/HEAD/index.html)，2026-11-30 模型阅读 · ⚠ `仅一次提交` `无许可证`</sub>
+
+- **[Jev Decision Lab](https://github.com/inematds/jev)** — 一个用于定义、测试和比较 AI 决策的实验室：用户编写选择、打分和是非问题，连同状态直接或通过 OpenRouter 发给 Jev，并比较类型化答案，另附葡萄牙语课程。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · inematds · `Py` · 调用点 [`jev_lab/core.py`](https://github.com/inematds/jev/blob/HEAD/jev_lab/core.py)，2027-01-02 模型阅读</sub>
 
 - **[jev drone cam](https://github.com/twidtwid/jev-dronecam)** — 一个演示：模拟无人机在房间中寻找照片里的物体；每一帧画面连同目标照片发给 Jev，询问目标在画面中的位置以及是否可见，普通代码随后飞向 Jev 框出的位置，或继续按扫视路线前进。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · twidtwid · `Py` · `noul` · 调用点 [`server.py`](https://github.com/twidtwid/jev-dronecam/blob/HEAD/server.py)，2026-12-26 模型阅读</sub>

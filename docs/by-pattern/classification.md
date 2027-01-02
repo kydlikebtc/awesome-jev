@@ -4,11 +4,11 @@
 
 _Put an item into a taxonomy, including deep hierarchies walked with probabilities._
 
-Every catalogued example of this decision — 383 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 387 of them. The same rows, with caveats, are in [the index](../../README.md#classification); [the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#classification): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 368 · wire shape 6 · example only 0 · independent reports 42 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 4 · call site 372 · wire shape 6 · example only 0 · independent reports 42 · negative results 2 · no file cited 9. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -590,6 +590,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Fault Diagnosis PoC](https://github.com/meddle-connect/jev-fault-diagnosis-poc)** — Proof of concept that replays compressor telemetry through an emulated Modbus device: code spots suspicious behaviour, then Jev answers which fault from the machine's manual explains it (or none), how severe it is and how sure, and the answer is checked against review and ticket thresholds. <sub>(written by a model)</sub>
   <sub>`Project` · meddle-connect · `TS` · `choice` · `noul` · `score` · call site [`apps/backend/src/decision/jev/index.ts`](https://github.com/meddle-connect/jev-fault-diagnosis-poc/blob/HEAD/apps/backend/src/decision/jev/index.ts), read by a model 2026-12-12</sub>
 
+- **[gavel (jif)](https://github.com/copyleftdev/gavel)** — Unix pipeline tool whose command jif works like grep but asks Jev a question about each record instead of matching a pattern, keeping or dropping the record, picking an option or giving a score, with bytes in, bytes out and grep's exit codes. <sub>(written by a model)</sub>
+  <sub>`Project` · copyleftdev · `Rs` · call site [`crates/gavel-cli/src/live.rs`](https://github.com/copyleftdev/gavel/blob/HEAD/crates/gavel-cli/src/live.rs), read by a model 2027-01-02</sub>
+
 - **[GeoDecisions](https://github.com/cruiseresearchgroup/geodecisions)** — Research benchmark of decision models' spatial awareness and geographic bias: geo-aware image classification of satellite, everyday and species photos from image, coordinates or both, and rating 2,000 world locations on objective and subjective topics. Jev is one of the models tested. <sub>(written by a model)</sub>
   <sub>`Benchmark` · cruiseresearchgroup · `Py` · `choice` · `score` · `noul` · call site [`src/modules/typesafe_jev.py`](https://github.com/cruiseresearchgroup/geodecisions/blob/HEAD/src/modules/typesafe_jev.py), read by a model 2026-12-22</sub>
 
@@ -701,6 +704,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Jev Persian Benchmark](https://github.com/armanjr/jev-persian-benchmark)** — Benchmark of Jev against open decision models on 480 authored general Persian questions, 560 literary questions and a classical poetry pilot, asked as choices, nouls and scores with raw responses saved and scored locally; Jev leads on choice and noul accuracy. <sub>(written by a model)</sub>
   <sub>`Benchmark` · armanjr · `Py` · `choice` · `noul` · `score` · call site [`jev_benchmark/runner.py`](https://github.com/armanjr/jev-persian-benchmark/blob/HEAD/jev_benchmark/runner.py), read by a model 2026-11-11 · ⚠ `no licence`</sub>
 
+- **[Jev Playground](https://github.com/haibt163/jev)** — Playground that gives Jev messy real-world input and turns it into typed judgments for application code: for example a support router where Jev picks the intent and handler, scores urgency and says whether a human is needed, and the app decides. <sub>(written by a model)</sub>
+  <sub>`Tutorial` · haibt163 · `TS` · `choice` · `score` · `noul` · call site [`src/lib/jev/core/typesafe.server.ts`](https://github.com/haibt163/jev/blob/HEAD/src/lib/jev/core/typesafe.server.ts), read by a model 2027-01-02 · ⚠ `no licence`</sub>
+
 - **[Jev plays Factorio](https://github.com/kgaspard/jev-factorio)** — Plays Factorio from screenshots to craft 10 red science packs. Each tick it sends Jev a screenshot or close-up and asks whether a resource or panel is visible (nouls), where it is (Box), which way it lies and which detour or side to take (choices); code then presses the keys. <sub>(written by a model)</sub>
   <sub>`Project` · kgaspard · `Py` · `noul` · `choice` · call site [`jev_factorio/brain.py`](https://github.com/kgaspard/jev-factorio/blob/HEAD/jev_factorio/brain.py), read by a model 2026-11-16 · ⚠ `no licence`</sub>
 
@@ -781,6 +787,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jev-labeler-action](https://github.com/yamadashy/jev-labeler-action)** — Zero-config AI issue labeling with TypeSafe's Jev. No generated text. Unofficial. <sub>(upstream description)</sub>
   <sub>`Project` · yamadashy · `TS` · call site [`src/jev/client.ts`](https://github.com/yamadashy/jev-labeler-action/blob/HEAD/src/jev/client.ts), read 2026-09-24</sub>
+
+- **[jev-labels (CompozyOS extension)](https://github.com/compozy/compozy-ext-jev-labels)** — CompozyOS extension in which Jev reads each root session after an agent turn and sets labels in five groups, such as the type of work, the business it belongs to and its status; a label a person changed is kept. <sub>(written by a model)</sub>
+  <sub>`Plugin` · compozy · `Go` · `choice` · `noul` · call site [`jev.go`](https://github.com/compozy/compozy-ext-jev-labels/blob/HEAD/jev.go), read by a model 2027-01-02</sub>
 
 - **[jev-linkedin-slop-filter](https://github.com/Arpit-Khandelwal/jev-linkedin-slop-filter)** — Slams a BAIT, CORP or BRAG stamp onto LinkedIn engagement-bait, judged live by Jev (TypeSafe System One). <sub>(upstream description)</sub>
   <sub>`Project` · arpit-khandelwal · `JS` · call site [`server/jev.js`](https://github.com/Arpit-Khandelwal/jev-linkedin-slop-filter/blob/HEAD/server/jev.js), read 2026-09-24</sub>
@@ -955,6 +964,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Liuyao · 六爻](https://github.com/masonweb3/liuyao)** — I Ching divination site in which Jev only reads the user's question: a choice sorts it into a topic, which picks the use god for the reading, and nouls screen out self-harm, emergencies and gambling and check the question is sincere; the chart and the verdict come from deterministic rules. <sub>(written by a model)</sub>
   <sub>`Project` · masonweb3 · `TS` · `choice` · `noul` · call site [`src/pages/api/judge.ts`](https://github.com/masonweb3/liuyao/blob/HEAD/src/pages/api/judge.ts), read by a model 2026-11-25</sub>
+
+- **[Mailhub](https://github.com/IshanVats-6/mailhub)** — Gmail sorter that grows company-specific labels: Jev picks the best existing label for each email given a description of the company and says whether it is waiting on the user, and Claude handles only the mail that needs real judgment. <sub>(written by a model)</sub>
+  <sub>`Project` · IshanVats-6 · `Py` · `choice` · `noul` · call site [`mailhub/classifier.py`](https://github.com/IshanVats-6/mailhub/blob/HEAD/mailhub/classifier.py), read by a model 2027-01-02</sub>
 
 - **[Mastering TypeSafe Jev (companion code)](https://github.com/udooz/mastering-jev-and-kev-book)** — Companion code for a book on moving small judgments in software into Jev: every chapter ships working Python and a mini-project, building two capstones, including a triage system, on one shared decision client that asks Jev typed questions. <sub>(written by a model)</sub>
   <sub>`Tutorial` · udooz · `Py` · `noul` · `choice` · `score` · call site [`capstone-project/src/triage/jev_client.py`](https://github.com/udooz/mastering-jev-and-kev-book/blob/HEAD/capstone-project/src/triage/jev_client.py), read by a model 2026-12-16</sub>

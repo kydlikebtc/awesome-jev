@@ -4,11 +4,11 @@
 
 _Surveys the model or the space rather than one pattern._
 
-Every catalogued example of this decision — 631 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 632 of them. The same rows, with caveats, are in [the index](../../README.md#overview); [the site](https://kydlikebtc.github.io/awesome-jev/?p=overview&lang=en) can filter them further by language, primitive and kind.
 
 What `overview` means in this catalogue, and why a project with code filed only under it counts as not yet indexed by pattern: [docs/patterns.md](../patterns.md#overview).
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 461 · wire shape 129 · example only 0 · independent reports 39 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 6 · call site 462 · wire shape 129 · example only 0 · independent reports 39 · negative results 0 · no file cited 41. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -1572,7 +1572,7 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 ## Not yet indexed by pattern
 
-Projects and plugins with code, 121 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
+Projects and plugins with code, 122 of them, whose only pattern is `overview` and whose rows record no `patterns_reviewed`. `overview` is also where the keyword rules put a description they could not place, so these rows may never have been placed at all. A row leaves this list when a person gives it a pattern, or reads it against [the patterns](../patterns.md#overview) and records the date in `patterns_reviewed`. The [review queue](../review-queue.md#unsorted-overview) lists them with the rules' suggestion.
 
 - **[aiavatarkit](https://github.com/uezo/aiavatarkit)** — Toolkit for voice AI avatars in apps, phone lines, signage and the metaverse. Its Jev turn-end gate asks a noul on the transcript, whether the assistant should stay silent and leave the user's turn open, and maps that probability to a wait of 0.4 to 2 seconds; on any error the turn ends. <sub>(written by a model)</sub>
   <sub>`Project` · ★100+ · uezo · `Py` · call site [`aiavatar/sts/vad/turn_end_gates/jev.py`](https://github.com/uezo/aiavatarkit/blob/HEAD/aiavatar/sts/vad/turn_end_gates/jev.py), read 2026-09-22</sub>
@@ -1678,6 +1678,9 @@ Projects and plugins with code, 121 of them, whose only pattern is `overview` an
 
 - **[Jev Dashboard (jev-laya-toolkit)](https://github.com/codelivin/jev-laya-toolkit)** — Local web dashboard for trying Jev: write a state and at most eight choice, noul and score questions, send them through a small Python proxy to OpenCode Zen's free Jev route by default or another System One endpoint, and see each answer charted with latency and tokens. <sub>(written by a model)</sub>
   <sub>`Project` · codelivin · `JS` · `Py` · `choice` · `noul` · `score` · call site [`index.html`](https://github.com/codelivin/jev-laya-toolkit/blob/HEAD/index.html), read by a model 2026-11-30 · ⚠ `one commit` `no licence`</sub>
+
+- **[Jev Decision Lab](https://github.com/inematds/jev)** — Lab for defining, testing and comparing AI decisions: the user writes choice, score and yes/no questions, sends them with a state to Jev directly or through OpenRouter, and compares the typed answers, with a course in Portuguese. <sub>(written by a model)</sub>
+  <sub>`Project` · inematds · `Py` · call site [`jev_lab/core.py`](https://github.com/inematds/jev/blob/HEAD/jev_lab/core.py), read by a model 2027-01-02</sub>
 
 - **[jev drone cam](https://github.com/twidtwid/jev-dronecam)** — Demo in which a simulated drone finds a photographed object in a room: each camera frame goes to Jev with the destination photo, asking where the destination is in the frame and whether it is visible at all, and plain code flies to the box Jev draws or moves on in its sweep. <sub>(written by a model)</sub>
   <sub>`Project` · twidtwid · `Py` · `noul` · call site [`server.py`](https://github.com/twidtwid/jev-dronecam/blob/HEAD/server.py), read by a model 2026-12-26</sub>

@@ -4,11 +4,11 @@
 
 _智能体下一步该调用哪个工具或动作。_
 
-这个决策的全部已收录例子 —— 共 395 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 398 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#工具选择)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#tool-selection)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#tool-selection)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 383 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 3 · 调用点 386 · 接口形态 7 · 仅示例 0 · 独立报告 17 · 负面结果 2 · 未引用文件 5。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -627,6 +627,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Chess with Jev](https://github.com/cwdx/chess-with-jev)** — 一个浏览器象棋和 Chess960 游戏：由代码算出每步合法走法的相关事实，Jev 每回合在所有合法走法中用一个选择题挑出一步，并说明其计划，请求经 Vercel AI Gateway 发送，TypeSafe API 为备用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · cwdx · `TS` · `choice` · 调用点 [`packages/chess/src/jev-move.ts`](https://github.com/cwdx/chess-with-jev/blob/HEAD/packages/chess/src/jev-move.ts)，2026-12-09 模型阅读</sub>
 
+- **[ChessWithJev](https://github.com/iamvineeth23/ChessWithJev)** — 一款桌面国际象棋应用，用来检验 Jev 在国际象棋决策上的水平：Jev 从合法着法中选出自己的一步，与人类、Stockfish、随机走子或另一个 Jev 的对局可与 Stockfish 分析对比，并导出为 PGN。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · iamvineeth23 · `Py` · `choice` · 调用点 [`src/game/controller.py`](https://github.com/iamvineeth23/ChessWithJev/blob/HEAD/src/game/controller.py)，2027-01-02 模型阅读</sub>
+
 - **[CloakBrowser Agent](https://github.com/CloakHQ/CloakBrowser-Agent)** — 浏览器智能体：每一步都由 Jev 在一次请求里决定，用 choice 选择操作，并为每种可能的操作再用 choice 选出目标元素，由 CloakBrowser 隐身 Chromium 以类人的方式执行；可作为 MCP 服务器、CLI 或库使用。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · CloakHQ · `Py` · `choice` · 调用点 [`cloak_agent/model.py`](https://github.com/CloakHQ/CloakBrowser-Agent/blob/HEAD/cloak_agent/model.py)，2026-11-11 模型阅读</sub>
 
@@ -746,6 +749,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Harness (Apixly)](https://github.com/apixly-ai/jev-harness)** — 运行由另一个 AI 为开放目标编写的任务脚本：脚本定义工具、参数提供方和完成检查，每一步 Jev 读取目标、新状态和历史，选出下一个工具及参数，拿不准时选择复核。由代码执行这一步并检查是否完成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · apixly-ai · `Py` · `choice` · 调用点 [`src/apixly_jev_harness/backend.py`](https://github.com/apixly-ai/jev-harness/blob/HEAD/src/apixly_jev_harness/backend.py)，2026-11-22 模型阅读</sub>
+
+- **[Jev Orchestration](https://github.com/gkrtjd99/Jev_Orchestration)** — 在主智能体向子智能体委派任务时触发的 Claude Code 和 Codex 钩子：Jev 选出子智能体应使用哪个已确认的模型配置和推理强度，以及应获得哪些技能，让每个子智能体只拿到所需技能。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · gkrtjd99 · `JS` · `choice` · `noul` · 调用点 [`orchestration/src/jev.mjs`](https://github.com/gkrtjd99/Jev_Orchestration/blob/HEAD/orchestration/src/jev.mjs)，2027-01-02 模型阅读</sub>
 
 - **[JEV Orchestrator](https://github.com/hiyoku/jev-orc)** — Claude Code 插件，让每次 Agent 派生都先经过 Jev：两个 score（任务有多难、需要多少推理）和若干 noul（是否要改文件、跑 shell 命令、上网、查库文档或用浏览器）决定子智能体的模型、推理强度和工具配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hiyoku · `TS` · `score` · `noul` · 调用点 [`src/jev/client.ts`](https://github.com/hiyoku/jev-orc/blob/HEAD/src/jev/client.ts)，2026-11-13 模型阅读</sub>
@@ -1028,6 +1034,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jevcumber](https://github.com/RubyBrewsday/jevcumber)** — 只写 .feature 文件就能写 Cucumber 测试：无需步骤定义，由 Jev（TypeSafe AI）解析每一个 Gherkin 步骤。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · rubybrewsday · `TS` · 调用点 [`src/resolver.ts`](https://github.com/RubyBrewsday/jevcumber/blob/HEAD/src/resolver.ts)，2026-09-24 阅读</sub>
+
+- **[JevDive](https://github.com/DrGekoz/JevDive)** — 一个通过 CUA Driver 由决策模型驱动的 Windows 桌面智能体：它读取屏幕，由决策模型选择朝用户所说目标迈进的下一次点击、按键或其他动作，并以 LLM 作为视觉规划器。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · DrGekoz · `Py` · `choice` · 调用点 [`src/jevdive/decision/typesafe.py`](https://github.com/DrGekoz/JevDive/blob/HEAD/src/jevdive/decision/typesafe.py)，2027-01-02 模型阅读</sub>
 
 - **[jevdrive](https://github.com/awesamarth/jevdrive)** — 面向智能体的 macOS 电脑操作工具，提供 CLI 和 MCP 服务器：智能体给出目标，Jev 从每题最多 250 个无障碍树候选项中选出每一步 GUI 操作或交还控制权；推测性的后续选择放在同一请求里，最后再用一个 choice 判断目标是否达成。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · awesamarth · `TS` · `choice` · 调用点 [`src/decide/jev.ts`](https://github.com/awesamarth/jevdrive/blob/HEAD/src/decide/jev.ts)，2026-12-31 模型阅读 · ⚠ `厂商自报数据`</sub>

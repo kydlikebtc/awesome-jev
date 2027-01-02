@@ -4,11 +4,11 @@
 
 _把条目归入分类体系，包括用概率遍历的深层层级。_
 
-这个决策的全部已收录例子 —— 共 383 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 387 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#分类)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#classification)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#classification)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 368 · 接口形态 6 · 仅示例 0 · 独立报告 42 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 4 · 调用点 372 · 接口形态 6 · 仅示例 0 · 独立报告 42 · 负面结果 2 · 未引用文件 9。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -590,6 +590,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Fault Diagnosis PoC](https://github.com/meddle-connect/jev-fault-diagnosis-poc)** — 一个概念验证项目，通过模拟的 Modbus 设备回放压缩机遥测数据：由代码发现可疑行为，再由 Jev 回答这是机器手册里的哪种故障（或都不是）、有多严重、有多确定，答案再对照复核和开工单的阈值处理。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · meddle-connect · `TS` · `choice` · `noul` · `score` · 调用点 [`apps/backend/src/decision/jev/index.ts`](https://github.com/meddle-connect/jev-fault-diagnosis-poc/blob/HEAD/apps/backend/src/decision/jev/index.ts)，2026-12-12 模型阅读</sub>
 
+- **[gavel (jif)](https://github.com/copyleftdev/gavel)** — 一个 Unix 管道工具，其命令 jif 用法类似 grep，但对每条记录向 Jev 提问而不是匹配模式，据此保留或丢弃记录、选择选项或给出分数，保持字节进字节出和 grep 的退出码。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · copyleftdev · `Rs` · 调用点 [`crates/gavel-cli/src/live.rs`](https://github.com/copyleftdev/gavel/blob/HEAD/crates/gavel-cli/src/live.rs)，2027-01-02 模型阅读</sub>
+
 - **[GeoDecisions](https://github.com/cruiseresearchgroup/geodecisions)** — 一个研究型基准，评估决策模型的空间意识和地理偏差：根据图像、坐标或两者对卫星、日常和物种照片做地理感知分类，并就客观与主观主题为 2000 个世界地点打分。Jev 是受测模型之一。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · cruiseresearchgroup · `Py` · `choice` · `score` · `noul` · 调用点 [`src/modules/typesafe_jev.py`](https://github.com/cruiseresearchgroup/geodecisions/blob/HEAD/src/modules/typesafe_jev.py)，2026-12-22 模型阅读</sub>
 
@@ -701,6 +704,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[Jev Persian Benchmark](https://github.com/armanjr/jev-persian-benchmark)** — 在 480 道自编通用波斯语题、560 道文学题和一个古典诗歌试点上，把 Jev 与开源决策模型对比的基准：以 choice、noul 和 score 提问，保存原始响应并在本地评分；Jev 在 choice 和 noul 准确率上领先。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`基准测试` · armanjr · `Py` · `choice` · `noul` · `score` · 调用点 [`jev_benchmark/runner.py`](https://github.com/armanjr/jev-persian-benchmark/blob/HEAD/jev_benchmark/runner.py)，2026-11-11 模型阅读 · ⚠ `无许可证`</sub>
 
+- **[Jev Playground](https://github.com/haibt163/jev)** — 一个演练场，把杂乱的真实输入交给 Jev，变成供应用代码使用的类型化判断：例如在支持路由中，Jev 选出意图和处理方、为紧急程度打分并判断是否需要人工，再由应用作决定。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · haibt163 · `TS` · `choice` · `score` · `noul` · 调用点 [`src/lib/jev/core/typesafe.server.ts`](https://github.com/haibt163/jev/blob/HEAD/src/lib/jev/core/typesafe.server.ts)，2027-01-02 模型阅读 · ⚠ `无许可证`</sub>
+
 - **[Jev plays Factorio](https://github.com/kgaspard/jev-factorio)** — 只看截图玩 Factorio，目标是做出 10 个红色科技包。每一步它把截图或特写发给 Jev，问资源或信息面板是否可见（noul）、在哪里（Box）、在哪个方向以及绕哪条路或从哪一侧下手（choice），再由代码按键。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · kgaspard · `Py` · `noul` · `choice` · 调用点 [`jev_factorio/brain.py`](https://github.com/kgaspard/jev-factorio/blob/HEAD/jev_factorio/brain.py)，2026-11-16 模型阅读 · ⚠ `无许可证`</sub>
 
@@ -781,6 +787,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[jev-labeler-action](https://github.com/yamadashy/jev-labeler-action)** — 零配置的 AI 议题打标签工具，基于 TypeSafe 的 Jev。不生成文本，非官方。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · yamadashy · `TS` · 调用点 [`src/jev/client.ts`](https://github.com/yamadashy/jev-labeler-action/blob/HEAD/src/jev/client.ts)，2026-09-24 阅读</sub>
+
+- **[jev-labels (CompozyOS extension)](https://github.com/compozy/compozy-ext-jev-labels)** — 一个 CompozyOS 扩展：每轮智能体回合后，Jev 阅读每个根会话并设置五组标签，例如工作类型、所属业务和状态；人工修改过的标签会被保留。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · compozy · `Go` · `choice` · `noul` · 调用点 [`jev.go`](https://github.com/compozy/compozy-ext-jev-labels/blob/HEAD/jev.go)，2027-01-02 模型阅读</sub>
 
 - **[jev-linkedin-slop-filter](https://github.com/Arpit-Khandelwal/jev-linkedin-slop-filter)** — 给 LinkedIn 上的流量诱饵贴上 BAIT、CORP 或 BRAG 的标签，由 Jev（TypeSafe System One）实时判定。 <sub>(项目自述)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · arpit-khandelwal · `JS` · 调用点 [`server/jev.js`](https://github.com/Arpit-Khandelwal/jev-linkedin-slop-filter/blob/HEAD/server/jev.js)，2026-09-24 阅读</sub>
@@ -955,6 +964,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Liuyao · 六爻](https://github.com/masonweb3/liuyao)** — 一个六爻占卜网站，Jev 只读用户的问题：用 choice 把问题归入某个主题，由此确定用神；再用 noul 筛掉自伤、紧急情况和赌博，并判断问题是否诚心；排盘和吉凶都由确定性规则得出。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · masonweb3 · `TS` · `choice` · `noul` · 调用点 [`src/pages/api/judge.ts`](https://github.com/masonweb3/liuyao/blob/HEAD/src/pages/api/judge.ts)，2026-11-25 模型阅读</sub>
+
+- **[Mailhub](https://github.com/IshanVats-6/mailhub)** — 一个会生成公司专属标签的 Gmail 分拣工具：Jev 根据公司描述为每封邮件选出最合适的现有标签，并判断它是否在等用户处理，Claude 只处理需要真正判断的邮件。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`开源项目` · IshanVats-6 · `Py` · `choice` · `noul` · 调用点 [`mailhub/classifier.py`](https://github.com/IshanVats-6/mailhub/blob/HEAD/mailhub/classifier.py)，2027-01-02 模型阅读</sub>
 
 - **[Mastering TypeSafe Jev (companion code)](https://github.com/udooz/mastering-jev-and-kev-book)** — 一本书的配套代码，讲如何把软件中的小判断交给 Jev：每章都附可运行的 Python 代码和小项目，在同一个向 Jev 提类型化问题的共享决策客户端上，搭建两个综合项目，其中包括一个分诊系统。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`教程` · udooz · `Py` · `noul` · `choice` · `score` · 调用点 [`capstone-project/src/triage/jev_client.py`](https://github.com/udooz/mastering-jev-and-kev-book/blob/HEAD/capstone-project/src/triage/jev_client.py)，2026-12-16 模型阅读</sub>

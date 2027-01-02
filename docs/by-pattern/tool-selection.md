@@ -4,11 +4,11 @@
 
 _Which tool or action the agent should call next._
 
-Every catalogued example of this decision — 395 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
+Every catalogued example of this decision — 398 of them. The same rows, with caveats, are in [the index](../../README.md#tool-selection); [the site](https://kydlikebtc.github.io/awesome-jev/?p=tool-selection&lang=en) can filter them further by language, primitive and kind.
 
 Design notes for this decision are in [docs/patterns.md](../patterns.md#tool-selection): what it decides and which primitive shapes it, and, where one is written, when not to use a decision model for it.
 
-Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 383 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
+Evidence recorded for this pattern's rows (reports counted, not a verdict; a row may count more than once): official documentation 3 · call site 386 · wire shape 7 · example only 0 · independent reports 17 · negative results 2 · no file cited 5. “Independent” = a benchmark not flagged vendor-reported, not reproduced by this repository. [Every pattern side by side](../shape.md#evidence-by-decision-pattern).
 
 ## Official material
 
@@ -627,6 +627,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 - **[Chess with Jev](https://github.com/cwdx/chess-with-jev)** — Browser chess and Chess960 where code works out every legal move's facts and Jev picks one move per turn as a single choice over the legal moves, also naming its plan, through Vercel AI Gateway with TypeSafe's API as the fallback. <sub>(written by a model)</sub>
   <sub>`Project` · cwdx · `TS` · `choice` · call site [`packages/chess/src/jev-move.ts`](https://github.com/cwdx/chess-with-jev/blob/HEAD/packages/chess/src/jev-move.ts), read by a model 2026-12-09</sub>
 
+- **[ChessWithJev](https://github.com/iamvineeth23/ChessWithJev)** — Desktop chess app for reviewing how good Jev is at chess decisions: Jev chooses its move from the legal moves, and games against a human, Stockfish, random moves or another Jev can be compared with Stockfish analysis and exported as PGN. <sub>(written by a model)</sub>
+  <sub>`Project` · iamvineeth23 · `Py` · `choice` · call site [`src/game/controller.py`](https://github.com/iamvineeth23/ChessWithJev/blob/HEAD/src/game/controller.py), read by a model 2027-01-02</sub>
+
 - **[CloakBrowser Agent](https://github.com/CloakHQ/CloakBrowser-Agent)** — Browser agent in which Jev decides every step in one request: a choice of operation plus a choice of target element for each possible operation, while the CloakBrowser stealth Chromium carries it out with human-like input; it runs as an MCP server, a CLI or a library. <sub>(written by a model)</sub>
   <sub>`Project` · CloakHQ · `Py` · `choice` · call site [`cloak_agent/model.py`](https://github.com/CloakHQ/CloakBrowser-Agent/blob/HEAD/cloak_agent/model.py), read by a model 2026-11-11</sub>
 
@@ -746,6 +749,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[Jev Harness (Apixly)](https://github.com/apixly-ai/jev-harness)** — Runs task scripts another AI writes for open goals: the script defines tools, parameter providers and completion checks, and at each step Jev reads the goal, new state and history and chooses the next tool and its arguments, or review when unsure. Code runs the step and checks completion. <sub>(written by a model)</sub>
   <sub>`Project` · apixly-ai · `Py` · `choice` · call site [`src/apixly_jev_harness/backend.py`](https://github.com/apixly-ai/jev-harness/blob/HEAD/src/apixly_jev_harness/backend.py), read by a model 2026-11-22</sub>
+
+- **[Jev Orchestration](https://github.com/gkrtjd99/Jev_Orchestration)** — Claude Code and Codex hooks that fire when the main agent delegates to a subagent: Jev picks which confirmed model profile and effort level the subagent should run with and which skills it should get, so each subagent gets only the skills it needs. <sub>(written by a model)</sub>
+  <sub>`Plugin` · gkrtjd99 · `JS` · `choice` · `noul` · call site [`orchestration/src/jev.mjs`](https://github.com/gkrtjd99/Jev_Orchestration/blob/HEAD/orchestration/src/jev.mjs), read by a model 2027-01-02</sub>
 
 - **[JEV Orchestrator](https://github.com/hiyoku/jev-orc)** — Claude Code plugin that sends every Agent spawn through Jev: two scores (how hard the task is, how much reasoning it needs) and nouls (does it edit files, run shell commands, need the web, library docs or a browser) pick the subagent's model, effort and tool profile. <sub>(written by a model)</sub>
   <sub>`Plugin` · hiyoku · `TS` · `score` · `noul` · call site [`src/jev/client.ts`](https://github.com/hiyoku/jev-orc/blob/HEAD/src/jev/client.ts), read by a model 2026-11-13</sub>
@@ -1028,6 +1034,9 @@ A *call site* link opens the one file a row cites (`evidence.path`) at `HEAD` of
 
 - **[jevcumber](https://github.com/RubyBrewsday/jevcumber)** — Write Cucumber tests with just the .feature file. No step definitions — Jev (TypeSafe AI) resolves each Gherkin step and Playwright runs it. <sub>(upstream description)</sub>
   <sub>`Project` · rubybrewsday · `TS` · call site [`src/resolver.ts`](https://github.com/RubyBrewsday/jevcumber/blob/HEAD/src/resolver.ts), read 2026-09-24</sub>
+
+- **[JevDive](https://github.com/DrGekoz/JevDive)** — Windows desktop agent driven by a decision model through CUA Driver: it reads the screen and the decision model chooses the next click, keystroke or other action toward what the user said, with an LLM as a vision planner. <sub>(written by a model)</sub>
+  <sub>`Project` · DrGekoz · `Py` · `choice` · call site [`src/jevdive/decision/typesafe.py`](https://github.com/DrGekoz/JevDive/blob/HEAD/src/jevdive/decision/typesafe.py), read by a model 2027-01-02</sub>
 
 - **[jevdrive](https://github.com/awesamarth/jevdrive)** — Computer use for agents on macOS, as a CLI and MCP server: the agent gives a goal and Jev picks each GUI step from at most 250 accessibility-tree candidates per question or hands back, with speculative follow-up choices in the same request and a final choice on whether the goal is reached. <sub>(written by a model)</sub>
   <sub>`Plugin` · awesamarth · `TS` · `choice` · call site [`src/decide/jev.ts`](https://github.com/awesamarth/jevdrive/blob/HEAD/src/decide/jev.ts), read by a model 2026-12-31 · ⚠ `vendor numbers`</sub>

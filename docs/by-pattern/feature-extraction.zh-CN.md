@@ -4,11 +4,11 @@
 
 _把自由文本转成数值特征，喂给下游的传统模型。_
 
-这个决策的全部已收录例子 —— 共 12 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#机器学习特征抽取)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=feature-extraction&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 13 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#机器学习特征抽取)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=feature-extraction&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#feature-extraction)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#feature-extraction)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 11 · 接口形态 0 · 仅示例 0 · 独立报告 0 · 负面结果 0 · 未引用文件 1。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 1 · 调用点 12 · 接口形态 0 · 仅示例 0 · 独立报告 0 · 负面结果 0 · 未引用文件 1。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -43,6 +43,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Wisp](https://github.com/nomanjack/wisp)** — 一个把视频边缘柔和淡入网页的播放器：事先由 Jev 查看画面，询问是否有人、动物或文字以及位置（框选题），让淡出效果在边缘附近的人周围留出空间；一个质检工具还让 Jev 检查 Wisp 绘制的每一帧。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · nomanjack · `JS` · `noul` · 调用点 [`jev.mjs`](https://github.com/nomanjack/wisp/blob/HEAD/jev.mjs)，2026-11-28 模型阅读</sub>
+
+- **[Jev Box on a Sprite](https://github.com/kjaymiller/jev-box-demo)** — 一个关于 Jev box 数据类型的小演示：用户上传图片并描述目标，Jev 通过 OpenRouter 返回类型化的边界框，同一请求中还有一个是否存在的是非问题，让界面能判断目标是否缺失。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`教程` · kjaymiller · `Py` · `noul` · 调用点 [`app.py`](https://github.com/kjaymiller/jev-box-demo/blob/HEAD/app.py)，2027-01-02 模型阅读</sub>
 
 - **[Jev Flywheel](https://github.com/AnthusAI/Jev-Flywheel)** — 一个按评分标准给文本打分的研究演示：Jev 在一次请求中回答关于每条文本的一组简单问题，一个可读的小模型把答案汇成结论；当人工判断与之不符时，循环会调整各答案的权重或提出一个新问题。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · AnthusAI · `Py` · `noul` · `choice` · `score` · 调用点 [`jev_flywheel/jev.py`](https://github.com/AnthusAI/Jev-Flywheel/blob/HEAD/jev_flywheel/jev.py)，2026-12-19 模型阅读 · ⚠ `厂商自报数据`</sub>

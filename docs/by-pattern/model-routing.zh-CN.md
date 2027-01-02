@@ -4,11 +4,11 @@
 
 _选择由哪个下游模型或档位处理请求。_
 
-这个决策的全部已收录例子 —— 共 170 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
+这个决策的全部已收录例子 —— 共 172 条。同样这些行及其警示也在[索引](../../README.zh-CN.md#模型路由)里；[站点](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=zh)还能按语言、原语和形态进一步筛选。
 
 这个决策的设计说明见 [docs/patterns.zh-CN.md](../patterns.zh-CN.md#model-routing)：它决定什么、用哪种原语来建模，以及（凡写了的）什么时候不该用决策模型。那一页由模型从[英文版](../patterns.md#model-routing)译写，以英文版为准。 <sub>(机翻)</sub>
 
-本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 157 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
+本模式各行记录的证据（只是计数，不是结论；一行可能计入多项）：官方文档 2 · 调用点 159 · 接口形态 5 · 仅示例 2 · 独立报告 0 · 负面结果 1 · 未引用文件 6。“独立”指未标 vendor-reported 的基准测试，未经本仓库复现。[各模式并排对照](../shape.zh-CN.md#按决策模式看证据)。 <sub>(机翻)</sub>
 
 ## 官方材料
 
@@ -234,6 +234,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 - **[understudy](https://github.com/Endgame-Labs/understudy)** — 面向 System One 模型、只用 CPU 的即插即用代理：把每个 /v1/systemone 请求转发给 Jev 等主模型，按问题用主模型的答案训练小型 CPU 模型；某个问题的学生模型接近主模型水平后就由它作答，并持续用主模型抽查它。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · ★10+ · Endgame-Labs · `Rs` · `choice` · `noul` · `score` · 调用点 [`src/serve.rs`](https://github.com/Endgame-Labs/understudy/blob/HEAD/src/serve.rs)，2026-11-13 模型阅读</sub>
 
+- **[00.Decision_Router](https://github.com/gary3207/00.decision_router)** — 一个从用户允许的模型中选择模型和推理强度的路由器：每个主对话回合 Jev 判断工作的类别、难度和重要性，再由代码依据 A/B 测试结果、评分、成本和配额选定模型与强度。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · gary3207 · `Py` · `choice` · `score` · `noul` · 调用点 [`source/decision-router/decision.py`](https://github.com/gary3207/00.decision_router/blob/HEAD/source/decision-router/decision.py)，2027-01-02 模型阅读</sub>
+
 - **[auto-mode-for-paseo](https://github.com/obetomuniz/auto-mode-for-paseo)** — 一个 Paseo provider，用 Jev 路由 Codex 的每一轮。 <sub>(机翻)</sub>
   <sub>`插件` · obetomuniz · `TS` · 调用点 [`server/jev.ts`](https://github.com/obetomuniz/auto-mode-for-paseo/blob/HEAD/server/jev.ts)，2026-09-22 阅读</sub>
 
@@ -326,6 +329,9 @@ TypeSafe AI 自己发布、归在这个模式下的材料（标为 `official` �
 
 - **[Jev Model Router](https://github.com/zerone-agents/jev-model-router)** — 面向 AI 智能体的模型路由器，提供 OpenAI Chat Completions 和 Anthropic Messages 端点。模型设为 auto 时，每个请求都让 Jev 根据你用自然语言写的各模型长处、成本和速度描述选出模型和推理强度（choice）。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`开源项目` · zerone-agents · `Go` · `choice` · 调用点 [`internal/decision/jev.go`](https://github.com/zerone-agents/jev-model-router/blob/HEAD/internal/decision/jev.go)，2026-11-17 模型阅读 · ⚠ `需第三方密钥` `厂商自报数据`</sub>
+
+- **[Jev Orchestration](https://github.com/gkrtjd99/Jev_Orchestration)** — 在主智能体向子智能体委派任务时触发的 Claude Code 和 Codex 钩子：Jev 选出子智能体应使用哪个已确认的模型配置和推理强度，以及应获得哪些技能，让每个子智能体只拿到所需技能。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
+  <sub>`插件` · gkrtjd99 · `JS` · `choice` · `noul` · 调用点 [`orchestration/src/jev.mjs`](https://github.com/gkrtjd99/Jev_Orchestration/blob/HEAD/orchestration/src/jev.mjs)，2027-01-02 模型阅读</sub>
 
 - **[JEV Orchestrator](https://github.com/hiyoku/jev-orc)** — Claude Code 插件，让每次 Agent 派生都先经过 Jev：两个 score（任务有多难、需要多少推理）和若干 noul（是否要改文件、跑 shell 命令、上网、查库文档或用浏览器）决定子智能体的模型、推理强度和工具配置。 <sub>(模型撰写)</sub> <sub>(机翻)</sub>
   <sub>`插件` · hiyoku · `TS` · `score` · `noul` · 调用点 [`src/jev/client.ts`](https://github.com/hiyoku/jev-orc/blob/HEAD/src/jev/client.ts)，2026-11-13 模型阅读</sub>
